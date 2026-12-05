@@ -163,7 +163,7 @@ Or add it to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_context_menu: ^1.1.0
+  smart_context_menu: ^1.2.0
 ```
 
 Import the package, then wrap an existing widget in `SmartContextMenu` to give it an
@@ -221,7 +221,7 @@ SmartContextMenu(
 )
 ```
 
-The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L155-L220)
+The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L155-L221)
 uses `onPreviewTap` to open a photo.
 
 ### Widget parameters
@@ -475,7 +475,7 @@ returning from a submenu, and the submenu loads again when it opens again.
 
 *In the dark theme: Share is a submenu, and Messages inside it loads when it opens. The back
 item and a swipe right go back. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/files/ui/files_page.dart#L187-L225).*
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/files/ui/files_page.dart#L187-L225).*
 
 ```dart
 SmartContextMenuItem.submenu(
@@ -503,7 +503,7 @@ To turn the swipe off, set `enableSwipeBack: false` in `SmartContextMenuConfig`.
 <img src="doc/gifs/async_submenu.gif" width="300" alt="Move to shows an activity indicator, then the folders, with the folder of the file disabled, in the light theme">
 
 *In the light theme: Move to loads the folders when it opens; Work, the folder of the file, is
-disabled. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/files/ui/files_page.dart#L227-L245).*
+disabled. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/files/ui/files_page.dart#L227-L245).*
 
 The items are loaded when the submenu opens and cached until the menu closes.
 While loading, the submenu shows an activity indicator in the middle; pass a
@@ -537,7 +537,7 @@ SmartContextMenuItem.asyncSubmenu(
 <img src="doc/gifs/paginated_submenu.gif" width="300" alt="The Reactions submenu loads the first page of people, then the next page when it scrolls to the end, in the light theme">
 
 *In the light theme: Reactions loads the first page of people when it opens and the next page
-when it scrolls to the end. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/chat/ui/chat_page.dart#L296-L327).*
+when it scrolls to the end. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L298-L329).*
 
 The first page is loaded with `initialMetadata`. The last item of each page, a `simple` item,
 a separator or a [row](#row), carries the metadata of the next page in `pagingMetadata`; the next
@@ -580,7 +580,7 @@ SmartContextMenuItem.pagingSubmenu(
 *In the light theme: Seen by is an async item whose loader returns a regular submenu. Unlike an
 async submenu, it loads as the menu opens, before a tap, so the count is seen at once; after
 going back, the loaded item stays. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/chat/ui/chat_page.dart#L329-L353).*
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L331-L355).*
 
 The placeholder loads its item as soon as it appears. While loading, it shows `loading`,
 a `SmartContextMenuItem.loading` with the loading label by default. If loading fails or takes
@@ -635,7 +635,7 @@ SmartContextMenuItem.async(
 
 *In the dark theme: after a tap, Download shows its progress in the open menu and turns into
 Remove Download when it is done. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/files/ui/files_page.dart#L269-L297).*
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/files/ui/files_page.dart#L269-L297).*
 
 Use it when the state of an item lives in your app and can change while the menu is open:
 a toggle that keeps the menu open, a counter, or an action that is already running.
@@ -769,7 +769,7 @@ SmartContextMenuItem.listenable(
 <img src="doc/gifs/error_and_empty.gif" width="300" alt="Shared files fails to load, a tap retries it and shows the files, and Archive shows its empty item, in the dark theme">
 
 *In the dark theme: Shared files fails to load, and a tap on the row loads it again; Archive
-has no items. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/lab/domain/lab_items.dart#L132-L187).*
+has no items. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/lab/domain/lab_items.dart#L132-L187).*
 
 An error item shows a failed load: its `title` (the error label by default) with the error icon.
 As the `error` of an async item, an async or a paginated submenu, it loads again on tap and shows
@@ -867,7 +867,7 @@ For a thin line instead of a band, set a small `separatorThickness` and the
 <img src="doc/gifs/rows.png" width="800" alt="The Quick actions, Only rows and Wide row menus of the example and the Shapes submenu of Wide row, in the light theme above and the dark theme below">
 
 *Menus from the example, in the light and dark themes: a row above the list, a menu of rows
-only, seven tools in a wider menu, and its Shapes submenu of one row. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/appearance/domain/appearance_items.dart#L147-L366).*
+only, seven tools in a wider menu, and its Shapes submenu of one row. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L148-L369).*
 
 A row puts the most used actions side by side, as the compact menus of iOS do. Its cells
 are items of the other types: actions, submenus, async and listenable items, loading, error
@@ -1073,7 +1073,7 @@ Dispose a controller you create when it is no longer needed; the menu disposes i
 <img src="doc/gifs/header_slivers.gif" width="300" alt="A reactions bar above a photo in a chat, in the dark theme">
 
 *In the dark theme: a reactions bar above the message; a tap on a reaction closes the menu.
-[Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/chat/ui/chat_page.dart#L222-L247).*
+[Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L223-L249).*
 
 To show your own content above the widget while the menu is open, pass `headerSliversBuilder`.
 It returns a list of slivers, which fade in and out with the menu and move with the widget
@@ -1167,7 +1167,7 @@ SmartContextMenu(
 
 *In the light theme: a double tap next to the photo opens the menu from code; a tap on the
 preview opens the photo with its own `Hero`. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/chat/ui/chat_page.dart#L155-L220).*
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L155-L221).*
 
 The widget can have its own `Hero`, for example a photo in a chat that opens full screen.
 The menu flies the preview with a `Hero` too, but never puts it around your widget: it adds
@@ -1386,7 +1386,7 @@ with a badge and colors to pick.*
 monospaced Terminal, compact Tiny, cyan Glow and Editing rows with formatting and clipboard
 actions. Below are warm Paper with a serif font, Colorful with icons in colored squares,
 Indigo with a row of shortcuts and Drawing toolbar with seven tools. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/appearance/ui/theme_styles.dart).*
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/ui/theme_styles.dart).*
 
 The look of the menu is set by `SmartContextMenuStyle`, the `style` of the config. See
 [Liquid Glass](#liquid-glass) for the two surfaces and their controls.
@@ -1603,7 +1603,7 @@ indicator of a loading submenu or page:
 The own `trailing` of an item replaces its icon or indicator. Size `loadingIndicator` to fit an
 item row. The Status items menu of the example puts the titles at the start and uses a Material
 indicator and other icons ([code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/appearance/ui/appearance_styles.dart#L61-L78)):
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/ui/appearance_styles.dart#L48-L66)):
 
 ```dart
 const style = SmartContextMenuStyle(
@@ -1648,7 +1648,7 @@ The own `padding` and `childrenGap` of a row, and the `padding` and `childrenGap
 in a cell, take precedence. Colors, icons, `titleMaxLines`, separators and dividers of rows
 come from the menu style. The Styled rows menu of the example sets bolder titles, gaps between
 the cells and dividers that stop short of the edges ([code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/appearance/ui/appearance_styles.dart#L80-L87)):
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/ui/appearance_styles.dart#L68-L75)):
 
 ```dart
 const style = SmartContextMenuStyle(
@@ -1692,7 +1692,7 @@ builder can fit both. The cell keeps its padding and highlight, but only the bui
 is centered in it: align your own content yourself. In a small cell, also label it with
 `Semantics`, as the built-in content is labeled with the `title`. For example, an icon with
 a badge, as Inbox in the Styled rows menu of the example ([code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/appearance/domain/appearance_items.dart#L263-L327)):
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L264-L328)):
 
 ```dart
 SmartContextMenuItem.simple(
@@ -1769,13 +1769,14 @@ with you:
 
 *In the light theme, close up: as the finger slides over the items and past the edges,
 the menu stretches towards it, and the message and the reactions bar drift after it. [Code
-in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/chat/ui/chat_page.dart#L155-L220).*
+in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L155-L221).*
 
 The menu and the preview move as one. Nothing appears, resizes or moves without an animation,
 and while a finger is on the menu, both respond to every movement of it.
 
-- **Lift.** On a long press, the background blurs and dims, the preview lifts above it,
-  and the menu scales in; on closing, everything plays back.
+- **Lift.** When the menu opens, the background dims, the preview lifts, and the menu
+  scales in. The animation reverses on closing. Set [`backgroundBlur`](#appearance) to
+  blur the whole screen behind the menu.
 - **Liquid stretch.** Slide a finger over the items, and the menu stretches towards it like
   liquid while the preview and the [header slivers](#header-slivers) drift after it. Release,
   and everything settles back. With a mouse, it works while the button is held.
@@ -1786,22 +1787,22 @@ and while a finger is on the menu, both respond to every movement of it.
   they glide back down as the menu gets shorter (see [Positioning](#positioning)).
 - **Layered submenus.** A submenu slides in over the menu while the menu moves half its width
   aside and fades; the back item plays it in reverse.
-- **Swipe back.** Drag a submenu to the right, and it follows the finger, revealing the parent
-  menu under it. The height of the menu flows from the submenu to the parent with every step
-  of the finger, so there is no jump at the end. Let go past the middle or with a flick,
-  and the swipe finishes smoothly from where it is; let go early, and it slides back in place.
+- **Swipe back.** Drag a submenu to the right in LTR or to the left in RTL. It follows
+  your finger, revealing the parent menu under it. The height flows from the submenu
+  to the parent with each movement of your finger. Let go past the middle or with a flick
+  to finish the swipe smoothly. Let go early, and the submenu slides back in place.
 
 <img src="doc/gifs/make_room.gif" width="300" alt="A file low on the screen glides up with its menu to make room, then a submenu and the back item resize the menu smoothly, in the dark theme">
 
 *In the dark theme: Backup.zip is low on the screen, so it glides up together with the menu
 just enough to fit it; Share and the back item change the height of the menu smoothly. [Code
-in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/files/ui/files_page.dart#L139-L152).*
+in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/files/ui/files_page.dart#L139-L152).*
 
 <img src="doc/gifs/swipe_back.gif" width="300" alt="The Messages submenu follows a swipe right while the height of the menu flows towards Share, in the light theme">
 
 *In the light theme: a slow swipe right from Messages drags it after the finger while
 the height of the menu flows towards Share; after a short swipe, Messages slides back,
-and a long one finishes on its own. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/files/ui/files_page.dart#L187-L225).*
+and a long one finishes on its own. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/files/ui/files_page.dart#L187-L225).*
 
 In debug builds, the first openings and transitions may stutter while the code is
 compiled. Check animation smoothness in a release build on a physical device or on
@@ -1817,9 +1818,10 @@ Planned for the next versions:
   rows and submenus, and announcements of loading and errors.
 - `SmartContextMenuItem.listenableSubmenu`: a submenu that rebuilds from the state of your app
   while it is open, for example the people who liked a post, updated as new likes come in.
+- **AI Skills** to help coding assistants add and customize the menu in Flutter apps.
 
-`listenableSubmenu` is a new item type, so keep a `_` case when you switch on items, see
-[Item types](#item-types).
+`listenableSubmenu` will be a new item type. Keep a `_` case when you switch on items,
+as described in [Item types](#item-types).
 
 [↑ Back to contents](#contents)
 
