@@ -38,77 +38,56 @@ Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)
 
 ## Features
 
-**On every platform**
+**Interaction and motion**
 
-- **Mobile, desktop and web**: a long press on a touch screen, a right click with a mouse
-  or a two-finger click on a trackpad opens the same menu. No platform code needed.
-- **Cursor hover**: on desktop and the web, items highlight under the pointer, as in
-  native menus. Click to select.
-- **Drag-to-select**: once the menu is open, put your finger on it and slide across the
-  items, rows included. Lift it on the one you want.
-- **Open from a button or from code**: any widget inside the wrapped one, such as
-  a button, opens and closes its menu with `SmartContextMenu.of(context)`, no controller
-  needed. A `SmartContextMenuController` does the same from anywhere else, and the
-  gestures can be turned off.
-- **[Liquid Glass](#liquid-glass)** is the default surface. The menu uses Standard where the renderer
-  cannot run the glass effect or high contrast is enabled.
-
-**Motion**
-
-- **Alive under the finger**: as you slide over the items, the menu stretches towards
-  your finger and the preview follows. Both spring back when you lift it.
-- **No jumps**: the menu smoothly changes its height as a submenu opens or items load.
-  If there's not enough space, the preview and the menu glide up together to make room.
-- **Swipe back** drags the submenu with your finger while the menu smoothly takes the
-  height of the parent menu.
-
-You can find all these effects in [Animations](#animations).
-
-**Content**
-
-- **Actions** with icons, destructive and tinted colors, disabled items, separators,
-  section titles and dividers.
-- **Rows** put the most used actions side by side, as the compact menus of iOS do: icons
-  with titles or icons alone, mixed with the usual items. Drag-to-select glides across the
-  cells and on into the list.
-- **Custom items**: any widget can be the content of an item, for a look entirely your
-  own. It knows whether the item is pressed or hovered, can have its own buttons, and the
-  item still highlights and handles taps correctly.
-- **Submenus** can be static, loaded asynchronously or paginated. They have a back item
-  and support swipe back.
-- **RTL submenus**: transitions, swipe back and the default navigation chevrons follow
-  the reading direction. The example app has an RTL layout switch to try them.
-- **Async items** can show loading, error and empty states and be retried on failure,
-  with the same look throughout the menu.
-- **Lazy lists**: items are built only as they scroll into view, and async items start
-  loading only then, so long menus stay fast.
-- **Listenable items** rebuild from app state while the menu is open: toggles, counters
-  and actions in progress, such as a download.
-- **Custom widgets above the preview**: slivers, such as a reactions bar, above the
-  preview, animated with the menu and optionally pinned to the top.
-
-**Preview**
-
-- **Lifted preview**: the widget lifts over a blurred background. A tap on it runs the
-  main action of the widget, for example opens a message.
-- **`Hero` support**: a photo that opens full screen keeps its `Hero` and flies from its
-  place after a tap on the preview.
-
-**Positioning**
-
-- **The widget stays in place**: if there is enough space, the preview stays put and
-  moves only as much as needed. A widget that is too tall scrolls with the menu.
-- **Long menus** scroll inside, up to the part of the screen you choose.
+- **Drag-to-select and hover.** Slide across list items and action rows to pick
+  one on release. On desktop and web, items highlight under the pointer.
+- **Alive under the finger.** The menu stretches towards your finger and the
+  preview follows. Both spring back when you lift your finger.
+- **Swipe back.** Drag a submenu back with your finger while the menu smoothly
+  takes the height of its parent.
+- **Fluid resizing.** The menu smoothly changes height as submenus open or items
+  load. See the [animations](#animations).
 
 **Appearance**
 
-- **Light and dark themes** out of the box. Colors given as `CupertinoDynamicColor`s
-  adapt to the theme of the app (see [Item style](#item-style)).
-- **Customizable**: size, colors, text, icons, blur, shadows and labels. Set them once
-  for the whole app with a theme, for a single menu, or for a single item.
+- **[Liquid Glass and Standard](#liquid-glass).** Choose either
+  surface for your menu.
+- **Light and dark themes.** Both surfaces adapt to your app’s light or dark theme.
+- **[Make it your own](#appearance).** Set colors, corners, blur,
+  shadows, text, and icons through a shared theme or per menu. You can also
+  style individual items.
+
+**Content**
+
+- **Lists and [action rows](#row).** Start with a simple list or group
+  your most-used actions in a compact row. Mix rows with regular items, section
+  titles, and dividers. Actions can be tinted, destructive, or disabled.
+- **[Submenus](#submenu).** Use static, async and paginated submenus
+  to show a fixed list, load it on demand, or fetch more items as you scroll.
+- **RTL support.** Submenu transitions, swipe back, navigation chevrons, and the
+  order of cells in action rows follow the reading direction.
+- **Live and async items.** Use [live items](#listenable-item) to
+  update an open menu, or [async items](#async-item) for loading,
+  empty, and error states with retry.
+- **Lazy lists.** Build items as they scroll into view and start loading async
+  items only when needed.
+- **Your own widgets.** Use [custom item content](#custom-item-content)
+  inside the menu or [header slivers](#header-slivers) above the
+  preview, where they can stay pinned as you scroll.
+
+**Positioning and preview**
+
+- **[Fits the available space](#positioning).** The preview stays put
+  when there’s room and moves only as far as needed. Long menus scroll within
+  the available space, and tall previews can scroll together with the menu.
+- **Lifted preview with [Hero support](#hero-widgets).** A tap on the
+  preview can run its main action, such as opening a photo with a Hero transition.
 
 The [example app](example/) shows all of the above: a files app, a chat, a gallery of
 styles and a lab of edge cases.
+
+**[Get started →](#getting-started)**
 
 ## Contents
 
