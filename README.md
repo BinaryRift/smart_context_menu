@@ -107,8 +107,13 @@ styles and a lab of edge cases.
 
 - [Why not `CupertinoContextMenu`?](#why-not-cupertinocontextmenu)
 - [Getting started](#getting-started)
-- [Liquid Glass](#liquid-glass)
 - [Usage](#usage)
+  - [Message menu](#message-menu)
+  - [Widget parameters](#widget-parameters)
+- [Liquid Glass](#liquid-glass)
+- [Advanced usage](#advanced-usage)
+  - [Gestures and nested menus](#gestures-and-nested-menus)
+  - [Browser context menu](#browser-context-menu)
   - [Positioning](#positioning)
   - [Item types](#item-types)
     - [Submenu](#submenu)
@@ -175,59 +180,79 @@ dependencies:
   smart_context_menu: ^1.1.0
 ```
 
-Import it:
+Import the package, then wrap an existing widget in `SmartContextMenu` to give it an
+easy-to-use context menu.
 
 ```dart
 import 'package:smart_context_menu/smart_context_menu.dart';
 ```
 
-Wrap your widget with `SmartContextMenu` and pass the items:
-
 ```dart
 SmartContextMenu(
   items: [
     SmartContextMenuItem.simple(
+      title: 'Say hello',
+      onTap: () => debugPrint('Hello!'),
+    ),
+  ],
+  child: const Text('Open my menu'),
+)
+```
+
+Open the menu with a long press, a right-click, or a two-finger click on a trackpad.
+See [Usage](#usage) for a message menu with actions and a tappable preview.
+
+[↑ Back to contents](#contents)
+
+## Usage
+
+### Message menu
+
+This example puts **Copy** and **Delete** in a message’s menu and uses your app’s own
+message widget and callbacks. The preview is a snapshot of the child. Use `onPreviewTap`
+to handle a tap on the whole preview and open the message. The menu closes first, then
+calls `onPreviewTap` once the preview is back in place. Here [`config`](#configuration)
+sets the menu width to 280 logical pixels.
+
+```dart
+SmartContextMenu(
+  config: const SmartContextMenuConfig(menuWidth: 280),
+  onPreviewTap: () => openMessage(message),
+  items: [
+    SmartContextMenuItem.simple(
       title: 'Copy',
       leading: const Icon(CupertinoIcons.doc_on_doc),
-      onTap: () => copy(),
+      onTap: () => copyMessage(message),
     ),
     SmartContextMenuItem.simple(
       title: 'Delete',
       leading: const Icon(CupertinoIcons.delete),
       isDestructive: true,
-      onTap: () => delete(),
+      onTap: () => deleteMessage(message),
     ),
   ],
-  child: const MessageBubble(),
+  child: MessageBubble(message),
 )
 ```
 
-That's it: a long press, a right click or a two-finger click on a trackpad opens the menu.
-See [Usage](#usage) for everything else.
+The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L155-L220)
+uses `onPreviewTap` to open a photo.
 
-**Good to know**
+### Widget parameters
 
-- Requires Flutter 3.32 or later (Dart 3.8).
-- On desktop and the web, a long press of the mouse opens the menu too, and haptics
-  do nothing.
-- On the web, the browser shows its own context menu on a right click as well. To hide
-  it, call `BrowserContextMenu.disableContextMenu()` in your app. This affects the whole
-  page, including text fields, so the package leaves that choice to the app:
+| Parameter | What it does |
+| --- | --- |
+| `child` | The widget that opens the menu on long press and is shown as the preview. |
+| `items` | The items of the menu, see [Item types](#item-types). |
+| `config` | The settings of this menu, see [Configuration](#configuration). |
+| `controller` | Opens and closes the menu from outside the child, see [Opening from code](#opening-from-code). |
+| `onPreviewTap` | Runs the main action of the child once the menu has closed after a tap on the preview. |
+| `headerSliversBuilder` | Builds your slivers above the widget, see [Header slivers](#header-slivers). |
+| `fadeHeaderSlivers` | Whether the slivers fade in and out with the menu, `true` by default. |
+| `headerSliversDelay` | Shows the slivers later than the menu, no delay by default. |
 
-  ```dart
-  import 'package:flutter/foundation.dart' show kIsWeb;
-  import 'package:flutter/services.dart' show BrowserContextMenu;
-
-  Future<void> main() async {
-    WidgetsFlutterBinding.ensureInitialized();
-    if (kIsWeb) await BrowserContextMenu.disableContextMenu();
-    runApp(const MyApp());
-  }
-  ```
-
-- In debug builds, the first openings of the menu and its transitions may stutter while
-  the code is compiled; release builds are smooth from the start. The iOS Simulator runs
-  only debug builds, so check smoothness on a device or in a release build on macOS.
+Customize the surface in [Liquid Glass](#liquid-glass), or see [Advanced usage](#advanced-usage)
+for gestures, item types, and configuration.
 
 [↑ Back to contents](#contents)
 
@@ -313,6 +338,8 @@ In a menu header, omit `style` to share the surface selected for that opening. P
 `header.animation` as the panel's `opacity` and set `fadeHeaderSlivers: false` on the menu
 to animate the panel's backdrop effects with the header.
 
+See the [reactions bar in the example app](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
+
 ### Platform support
 
 The package requires Flutter 3.32.0 or later. Refraction is available when
@@ -329,10 +356,14 @@ The package requires Flutter 3.32.0 or later. Refraction is available when
 
 [↑ Back to contents](#contents)
 
-## Usage
+## Advanced usage
 
-Wrap a widget with `SmartContextMenu` and pass the items, as in [Getting started](#getting-started).
-The menu takes only the long press from the child: its taps, drags and other gestures keep working.
+### Gestures and nested menus
+
+The child keeps its own taps and drags. A long press opens the menu, including when
+you hold the primary mouse button on desktop and web. Haptic feedback is available
+on supported mobile devices.
+
 The child's secondary pointer-down handler also runs. A secondary tap handler that
 waits for release can be canceled as the menu opens. Use `manual` and open the menu
 from the child's handler with `SmartContextMenu.of(context).open()` when you need to
@@ -342,31 +373,22 @@ Menus can be nested, for example a photo with its own menu inside a card with a 
 A long press or a right click on the photo opens only its menu, and anywhere else
 on the card opens the menu of the card.
 
-The preview above the open menu is a snapshot of the child, so its own buttons do not
-work there. To run the main action of the child when the preview is tapped, for example
-to open a message, pass `onPreviewTap`. The menu closes first, and `onPreviewTap` is called
-once the preview is back in place:
+### Browser context menu
+
+On the web, the browser shows its own context menu on a right click as well. Call
+`BrowserContextMenu.disableContextMenu()` in your app to hide it across the whole page,
+including on text fields.
 
 ```dart
-SmartContextMenu(
-  onPreviewTap: () => openMessage(message),
-  items: items,
-  child: MessageBubble(message),
-)
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show BrowserContextMenu;
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb) await BrowserContextMenu.disableContextMenu();
+  runApp(const MyApp());
+}
 ```
-
-`SmartContextMenu` takes:
-
-| Parameter | What it does |
-| --- | --- |
-| `child` | The widget that opens the menu on long press and is shown as the preview. |
-| `items` | The items of the menu, see [Item types](#item-types). |
-| `config` | The settings of this menu, see [Configuration](#configuration). |
-| `controller` | Opens and closes the menu from outside the child, see [Opening from code](#opening-from-code). |
-| `onPreviewTap` | Runs the main action of the child once the menu has closed after a tap on the preview. |
-| `headerSliversBuilder` | Builds your slivers above the widget, see [Header slivers](#header-slivers). |
-| `fadeHeaderSlivers` | Whether the slivers fade in and out with the menu, `true` by default. |
-| `headerSliversDelay` | Shows the slivers later than the menu, no delay by default. |
 
 [↑ Back to contents](#contents)
 
@@ -1794,6 +1816,10 @@ in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/exa
 *In the light theme: a slow swipe right from Messages drags it after the finger while
 the height of the menu flows towards Share; after a short swipe, Messages slides back,
 and a long one finishes on its own. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.1.0/example/lib/pages/files/ui/files_page.dart#L187-L225).*
+
+In debug builds, the first openings and transitions may stutter while the code is
+compiled. Check animation smoothness in a release build on a physical device or on
+macOS. The iOS Simulator runs debug builds only.
 
 [↑ Back to contents](#contents)
 
