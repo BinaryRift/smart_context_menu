@@ -34,8 +34,6 @@
 
 **[Попробовать демо в браузере →](https://thenothingworks.dev/demo/smart-context-menu/)** 
 
-**[Посмотреть 90-секундный обзор →](https://youtube.com/shorts/8x6S-AkH4R8)**
-
 ## Возможности
 
 **Жесты и анимации**
@@ -253,6 +251,23 @@ Liquid Glass — поверхность меню по умолчанию. На I
 загрузки, недоступных шейдерных фильтрах или высокой контрастности в месте открытия меню
 используется Standard. Выбранная поверхность сохраняется до закрытия меню.
 
+### Поддержка платформ
+
+Для пакета нужен Flutter 3.32.0 или новее. Для Liquid Glass нужен Impeller с поддержкой
+шейдерных фильтров (`ImageFilter.isShaderFilterSupported`). Для настольных платформ в таблице
+указаны версии Flutter, с которых этот движок включён по умолчанию.
+[Матрица поддержки Impeller во Flutter](https://github.com/flutter/flutter/blob/3.50.1/engine/src/flutter/impeller/README.md#availability-matrix) · [Настройки Impeller по умолчанию](https://docs.flutter.dev/perf/impeller)
+
+| Поверхность | iOS | Android | macOS | Windows | Linux | Web |
+| --- | --- | --- | --- | --- | --- | --- |
+| Liquid Glass | ✅ 3.32+ | ✅ 3.32+ | ✅ 3.47+ | ✅ 3.47+ | ✅ 3.47+ | ❌ По запросу |
+| Standard | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ CanvasKit / Skwasm |
+
+В приложении-примере Glass проверен на симуляторе iOS и эмуляторе Android с OpenGLES
+на Flutter 3.32.0 и 3.47.7. Прототип Glass на macOS проверен на 3.47.7.
+Веб-сборки прошли на 3.32.0 и 3.50.1, переход на Standard в Chromium проверен
+на 3.47.7.
+
 ### Настройка Glass и Standard
 
 Чтобы меню всегда открывалось со Standard, задайте `SmartContextMenuSurface.standard`
@@ -330,20 +345,6 @@ SmartContextMenuPanel(
 чтобы эффекты фона анимировались вместе с заголовком.
 
 См. [панель реакций в приложении-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
-
-### Поддержка платформ
-
-Для пакета нужен Flutter 3.32.0 или новее. Преломление доступно, когда
-`ImageFilter.isShaderFilterSupported` возвращает `true`. Standard доступен на всех
-поддерживаемых платформах. [Матрица поддержки Impeller во Flutter](https://github.com/flutter/flutter/blob/3.50.1/engine/src/flutter/impeller/README.md#availability-matrix) · [Настройки Impeller по умолчанию](https://docs.flutter.dev/perf/impeller)
-
-| Платформа | Поддерживаемая поверхность | Проверено в приложении-примере |
-| --- | --- | --- |
-| iOS | Glass на Impeller с Flutter 3.32 | Glass на 3.32.0 и 3.47.7 (симулятор iOS) |
-| Android | Glass на Impeller с Flutter 3.32 | Glass на 3.32.0 и 3.47.7 (эмулятор OpenGLES) |
-| macOS | Glass на Impeller. Impeller включён по умолчанию с Flutter 3.47 | Прототип Glass на 3.47.7 |
-| Windows и Linux | Glass на Impeller, включённом по умолчанию с Flutter 3.47 | — |
-| Web | Standard на CanvasKit и Skwasm | Web-сборки на 3.32.0 и 3.50.1. Fallback в Chromium на 3.47.7 |
 
 [↑ К содержанию](#содержание)
 

@@ -34,8 +34,6 @@ Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)
 
 **[Try the live demo in your browser →](https://thenothingworks.dev/demo/smart-context-menu/)** 
 
-**[Watch the 90-second overview →](https://youtube.com/shorts/8x6S-AkH4R8)**
-
 ## Features
 
 **Interaction and motion**
@@ -249,6 +247,23 @@ panel on Impeller renderers that support shader filters. The menu uses Standard 
 loads, if loading fails, if shader filters are unavailable, or when high contrast is enabled at
 the menu anchor. The chosen surface stays in place until the menu closes.
 
+### Platform support
+
+The package requires Flutter 3.32.0 or later. Liquid Glass requires Impeller with shader
+filter support (`ImageFilter.isShaderFilterSupported`). The desktop versions in the
+table show when Flutter made that renderer the default.
+[Flutter's Impeller availability matrix](https://github.com/flutter/flutter/blob/3.50.1/engine/src/flutter/impeller/README.md#availability-matrix) · [Impeller defaults](https://docs.flutter.dev/perf/impeller)
+
+| Surface | iOS | Android | macOS | Windows | Linux | Web |
+| --- | --- | --- | --- | --- | --- | --- |
+| Liquid Glass | ✅ 3.32+ | ✅ 3.32+ | ✅ 3.47+ | ✅ 3.47+ | ✅ 3.47+ | ❌ On request |
+| Standard | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ CanvasKit / Skwasm |
+
+The example's Glass surface was checked on the iOS Simulator and an Android OpenGLES emulator
+with Flutter 3.32.0 and 3.47.7. The Glass prototype was checked on macOS with 3.47.7.
+Web builds passed on 3.32.0 and 3.50.1, and the Standard fallback was checked in Chromium
+with 3.47.7.
+
 ### Configure Glass and Standard
 
 Set `SmartContextMenuStyle.surface` to `SmartContextMenuSurface.standard` to use Standard
@@ -325,20 +340,6 @@ In a menu header, omit `style` to share the surface selected for that opening. P
 to animate the panel's backdrop effects with the header.
 
 See the [reactions bar in the example app](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
-
-### Platform support
-
-The package requires Flutter 3.32.0 or later. Refraction is available when
-`ImageFilter.isShaderFilterSupported` is true. Standard is available on every supported platform.
-[Flutter's Impeller availability matrix](https://github.com/flutter/flutter/blob/3.50.1/engine/src/flutter/impeller/README.md#availability-matrix) · [Impeller defaults](https://docs.flutter.dev/perf/impeller)
-
-| Platform | Surface support | Checked in the example |
-| --- | --- | --- |
-| iOS | Glass on Impeller from Flutter 3.32 | Glass on 3.32.0 and 3.47.7 (iOS Simulator) |
-| Android | Glass with Impeller from Flutter 3.32 | Glass on 3.32.0 and 3.47.7 (OpenGLES emulator) |
-| macOS | Glass with Impeller. Impeller is on by default from Flutter 3.47 | Glass prototype on 3.47.7 |
-| Windows and Linux | Glass with Impeller, on by default from Flutter 3.47 | — |
-| Web | Standard on CanvasKit and Skwasm | Web builds on 3.32.0 and 3.50.1. Chromium fallback on 3.47.7 |
 
 [↑ Back to contents](#contents)
 
