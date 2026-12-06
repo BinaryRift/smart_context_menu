@@ -15,7 +15,7 @@ surface and [make it your own](#appearance).
 
 Open it with a right-click, a long press, or a call from anywhere in your code.
 With [drag-to-select](#features), users can slide across items and release on the one
-they want. Use your own widgets as menu items or place them above the preview,
+they want. It takes your own widgets as menu items and above the preview,
 like a reactions bar over a chat message.
 
 You can build it in many ways: a simple list of items, a compact row of the most used actions,
@@ -26,7 +26,7 @@ Give your own widgets the same look as the menu with
 The menu works out of the box on mobile, desktop, and web.
 Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)**
 
-<img src="doc/gifs/open_and_select_themes.gif" width="600" alt="File and chat menus open in light and dark themes; a finger drags across their items, from the row of the file menu down its list, and down the chat menu under a reactions bar">
+<img src="doc/gifs/open_and_select_themes.gif" width="600" alt="A file menu opens on light Android and a chat menu with reactions opens on dark iOS. A finger drags across the file action row and down the items in both menus">
 
 <img src="doc/gifs/wide_row.gif" width="600" alt="A menu of one row of seven tools, its left half in the light theme and its right half in the dark theme; Shapes opens a submenu of one row of shapes, and Back returns to the tools">
 
@@ -381,9 +381,9 @@ Future<void> main() async {
 
 ### Positioning
 
-<img src="doc/gifs/positioning.png" width="600" alt="Menus lined up with the left edge, the center and the right edge of a file, and a file row moved up to fit its submenu, in the dark theme">
+<img src="doc/gifs/positioning.webp" width="600" alt="Menus lined up with the left edge, the center and the right edge of a file, and a file row moved up to fit its menu, in the dark theme">
 
-*In the dark theme: the menu is positioned to the left, center or right of the widget. If the widget is low on the screen, it will be moved up only as much as needed to fit the menu and the submenu.*
+*In the dark theme, the menu is positioned to the left, center or right of the widget. If the widget is low on the screen, it moves up just enough to fit the menu.*
 
 The menu will be shown directly below the pressed widget, which stays in place.
 The widget moves up only if the menu and the widget together take up too much space. The widget is moved up by the smallest distance required to fit the menu. 
@@ -824,10 +824,10 @@ SmartContextMenuItem.asyncSubmenu(
 
 #### Separator
 
-<img src="doc/gifs/separators.png" width="300" alt="A menu with a gray band between Pin and Share, and a thin line with the title Danger zone above Delete, in the light theme">
+<img src="doc/gifs/dividers-separators.webp" width="300" alt="A light menu with inset dividers between Reply, Copy, and Pin, a band above Share, and a Danger zone heading above Delete">
 
-*In the light theme: a band separates Pin from Share, and a separator with its own `child`
-titles the last group.*
+*In the light theme, inset dividers separate Reply, Copy, and Pin. A band separates Pin from
+Share, and a separator with its own `child` adds the Danger zone heading above Delete.*
 
 A separator splits the items into groups. It has no actions and no press highlight,
 and drag-to-select passes over it. By default it is a band set by `separatorThickness`
@@ -865,10 +865,10 @@ For a thin line instead of a band, set a small `separatorThickness` and the
 
 #### Row
 
-<img src="doc/gifs/rows.png" width="800" alt="The Quick actions, Only rows and Wide row menus of the example and the Shapes submenu of Wide row, in the light theme above and the dark theme below">
+<img src="doc/gifs/rows.webp" width="800" alt="Quick actions, Only rows, Wide row, and its Shapes submenu on iOS, in the light theme above and the dark theme below">
 
-*Menus from the example, in the light and dark themes: a row above the list, a menu of rows
-only, seven tools in a wider menu, and its Shapes submenu of one row. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L148-L369).*
+*The iOS example shows a row above the list, a menu of rows only, seven tools in a wider menu,
+and its single-row Shapes submenu. The light theme is above the dark theme. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L148-L369).*
 
 A row puts the most used actions side by side, as the compact menus of iOS do. Its cells
 are items of the other types: actions, submenus, async and listenable items, loading, error
@@ -1071,9 +1071,10 @@ Dispose a controller you create when it is no longer needed; the menu disposes i
 
 ### Header slivers
 
-<img src="doc/gifs/header_slivers.gif" width="300" alt="A reactions bar above a photo in a chat, in the dark theme">
+<img src="doc/gifs/header_slivers.gif" width="300" alt="A reactions bar stays visible above a photo as the menu scrolls, then a tap on a reaction closes the menu, in the dark theme">
 
-*In the dark theme: a reactions bar above the message; a tap on a reaction closes the menu.
+*In the dark theme, the reactions bar stays visible above the photo while the menu scrolls.
+Tapping a reaction closes the menu.
 [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L223-L249).*
 
 To show your own content above the widget while the menu is open, pass `headerSliversBuilder`.
@@ -1523,11 +1524,6 @@ in `SmartContextMenuDefaults`.
 
 #### Dividers
 
-<img src="doc/gifs/dividers.png" width="300" alt="A menu with thin lines between the items that start under the titles, in the dark theme">
-
-*In the dark theme: lines between items, with `dividerIndent: 52` to start under the titles, as
-in the example below.*
-
 Dividers are thin lines between items, as in iOS. They are off by default; set
 `dividersBetweenItems: true` in the style to draw a line between every two items.
 No line is drawn next to a separator, so groups stay split by separators only.
@@ -1543,7 +1539,8 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-To split items into groups, use a [separator](#separator).
+To split items into groups, use a [separator](#separator). The screenshot in that section
+shows dividers with `dividerIndent: 52` alongside both kinds of separator.
 
 [↑ Back to contents](#contents)
 
