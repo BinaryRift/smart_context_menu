@@ -70,10 +70,10 @@ final class _AppearancePageState extends State<AppearancePage> {
               items: compactItems(),
             ),
             _buildPreset(
-              title: 'Inset dividers',
-              subtitle: 'Lines between items, inset on both sides',
+              title: 'Dividers & separators',
+              subtitle: 'Inset dividers, a band, and a titled separator',
               config: (app) => app.copyWith(style: insetDividersStyle),
-              items: sampleItems(_loader),
+              items: separatorItems(),
             ),
             _buildPreset(
               title: 'Colorful',

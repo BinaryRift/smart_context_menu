@@ -34,6 +34,17 @@ List<SmartContextMenuItem> sampleItems(DemoLoader loader) => [
   _action('Delete', CupertinoIcons.delete, isDestructive: true),
 ];
 
+/// A band between action groups and a titled separator above Delete.
+List<SmartContextMenuItem> separatorItems() => [
+  _action('Reply', CupertinoIcons.reply),
+  _action('Copy', CupertinoIcons.doc_on_doc),
+  _action('Pin', CupertinoIcons.pin),
+  SmartContextMenuItem.separator(),
+  _action('Share', CupertinoIcons.share),
+  _titledSeparator('Danger zone'),
+  _action('Delete', CupertinoIcons.delete, isDestructive: true),
+];
+
 /// Items with their own content: a row of buttons and two lines of text,
 /// items tinted with their own colors and a separator with a title; the
 /// preset adds dividers between the items.

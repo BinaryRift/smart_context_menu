@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 // ignore: implementation_imports
 import 'package:smart_context_menu/src/ui/view/smart_context_menu_overlay.dart';
+// ignore: implementation_imports
+import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_divider.dart';
 import 'package:smart_context_menu_example/core/data/demo_loader.dart';
 import 'package:smart_context_menu_example/pages/appearance/ui/appearance_styles.dart';
 import 'package:smart_context_menu_example/pages/appearance/ui/theme_styles.dart';
@@ -34,7 +36,6 @@ void main() {
   for (final (preset, item) in [
     ('Default', find.text('Copy')),
     ('Compact', find.text('Duplicate')),
-    ('Inset dividers', find.text('Copy')),
     ('Colorful', find.text('Favorite')),
     ('Brand', find.text('Copy')),
     ('Terminal', find.text('rm -rf')),
@@ -62,6 +63,23 @@ void main() {
       await tester.settleMenu();
     });
   }
+
+  testWidgets('Dividers & separators shows inset lines and group separators', (
+    tester,
+  ) async {
+    await openAppearance(tester);
+    await openPreset(tester, 'Dividers & separators');
+
+    expect(find.text('Danger zone'), findsOneWidget);
+    final dividers = find.byType(SmartContextMenuDivider);
+    expect(dividers, findsNWidgets(2));
+    for (final divider in tester.widgetList<SmartContextMenuDivider>(
+      dividers,
+    )) {
+      expect(divider.style.dividerIndent, 16);
+      expect(divider.style.dividerEndIndent, 16);
+    }
+  });
 
   for (final (name, style) in [
     ('Colorful', colorfulStyle),

@@ -51,7 +51,7 @@ final class _ExampleAppState extends State<ExampleApp> {
               enabled: _settings.showTouches,
               // One config for all menus of the app.
               child: SmartContextMenuTheme(
-                config: _settings.menuConfig(appMenuConfig),
+                config: _settings.menuConfig(appMenuConfig(context)),
                 child: DemoNotice(child: child!),
               ),
             ),
