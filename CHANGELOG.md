@@ -1,4 +1,4 @@
-## 1.2.0 (unreleased)
+## 1.2.0
 
 * `SmartContextMenuStyle.surface` selects the surface of the menu. The default,
   `SmartContextMenuSurface.glass`, blurs and refracts the backdrop inside the menu on Impeller
@@ -22,6 +22,7 @@
 * Fix Impeller validation errors when animating Liquid Glass shadows.
 * Set `SmartContextMenuBackButtonStyle.highlightColor` to style the pressed and hovered Back
   row independently.
+* Set `SmartContextMenuBackButtonStyle.backgroundColor` to customize the pinned Back row's fill.
 * Make the default hover highlight more visible in dark mode.
 * Standard draws a directional edge highlight by default and its border defaults to
   `BorderSide.none`. Set `standardStyle.border` to add a border, `standardStyle.lightDirection`
@@ -32,6 +33,7 @@
   the menu's selected surface, as the example app's reactions bar does.
 * `SmartContextMenuStyle.backgroundBlur` is `null` by default. To restore the full-screen
   blur from 1.1.x, set `backgroundBlur: SmartContextMenuBlur.medium`.
+* Fix the preview jump and the flash of header content when opening a menu that needs to scroll.
 
 ## 1.1.0
 
