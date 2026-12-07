@@ -207,7 +207,7 @@ void main() {
       tester.element(find.byType(SizedBox)),
       highContrast: false,
     )!;
-    expect(lightGlass.style.color, isSameColorAs(const Color(0x92F7FAFF)));
+    expect(lightGlass.style.color, isSameColorAs(const Color(0x85F7FAFF)));
     expect(lightGlass.style.edgeHighlight, 1);
     expect(lightGlass.style.blur.sigmaX, 2);
     expect(loadCount, 1);

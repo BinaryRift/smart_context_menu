@@ -100,7 +100,7 @@ abstract final class SmartContextMenuDefaults {
   /// The default tint of the Liquid Glass surface.
   static const CupertinoDynamicColor glassTint =
       CupertinoDynamicColor.withBrightness(
-        color: Color(0x92F7FAFF),
+        color: Color(0x85F7FAFF),
         darkColor: Color(0x862C2D30),
       );
 
