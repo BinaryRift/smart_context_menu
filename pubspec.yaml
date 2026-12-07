@@ -11,15 +11,15 @@ topics:
   - chat-context-menu
 screenshots:
   - description: "Light Android file menu and dark iOS chat menu with reactions. Drag to select across the file action row and down the items in both menus."
-    path: doc/gifs/open_and_select_themes.gif
+    path: doc/media/open_and_select_themes.gif
   - description: "Adaptive surface comparison. Liquid Glass on the left and Standard on the right, each showing a file menu, a chat menu with reactions, and a drawing toolbar."
-    path: doc/gifs/cover/carousel_cover.webp
+    path: doc/media/cover/carousel_cover.webp
   - description: "Custom content on iOS in light and dark themes. A default menu, reactions above a photo preview, custom items, and styled rows."
-    path: doc/gifs/cover/carousel_custom_content.webp
+    path: doc/media/cover/carousel_custom_content.webp
   - description: "Flexible action layouts in light and dark themes. Quick actions, Only rows, Wide row with seven tools, and its Shapes submenu."
-    path: doc/gifs/cover/carousel_rows.webp
+    path: doc/media/cover/carousel_rows.webp
   - description: "Custom menu styles in alternating dark and light themes. Terminal, Compact, Glow, Editing rows, Paper, Colorful, Brand, and Drawing toolbar."
-    path: doc/gifs/cover/carousel_themes.webp
+    path: doc/media/cover/carousel_themes.webp
 
 environment:
   sdk: ^3.8.0

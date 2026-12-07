@@ -26,9 +26,9 @@ Give your own widgets the same look as the menu with
 The menu works out of the box on mobile, desktop, and web.
 Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)**
 
-<img src="doc/gifs/open_and_select_themes.gif" width="600" alt="A file menu opens on light Android and a chat menu with reactions opens on dark iOS. A finger drags across the file action row and down the items in both menus">
+<img src="doc/media/open_and_select_themes.gif" width="600" alt="A file menu opens on light Android and a chat menu with reactions opens on dark iOS. A finger drags across the file action row and down the items in both menus">
 
-<img src="doc/gifs/wide_row.gif" width="600" alt="A menu of one row of seven tools, its left half in the light theme and its right half in the dark theme; Shapes opens a submenu of one row of shapes, and Back returns to the tools">
+<img src="doc/media/wide_row.gif" width="600" alt="A menu of one row of seven tools, its left half in the light theme and its right half in the dark theme; Shapes opens a submenu of one row of shapes, and Back returns to the tools">
 
 <br>
 
@@ -247,7 +247,7 @@ panel on Impeller renderers that support shader filters. The menu uses Standard 
 loads, if loading fails, if shader filters are unavailable, or when high contrast is enabled at
 the menu anchor. The chosen surface stays in place until the menu closes.
 
-<img src="doc/gifs/surface-comparison.webp" width="600" alt="Liquid Glass on the left and Standard on the right, with the same submenu over diagonal stripes. Light theme above, dark theme below">
+<img src="doc/media/surface-comparison.webp" width="600" alt="Liquid Glass on the left and Standard on the right, with the same submenu over diagonal stripes. Light theme above, dark theme below">
 
 *The same submenu in the light and dark themes. The stripes bend along the rim of Liquid Glass.*
 
@@ -343,7 +343,7 @@ In a menu header, omit `style` to share the surface selected for that opening. P
 `header.animation` as the panel's `opacity` and set `fadeHeaderSlivers: false` on the menu
 to animate the panel's backdrop effects with the header.
 
-<img src="doc/gifs/panel-reactions.gif" width="400" alt="Colored stripes scroll behind the pinned Liquid Glass reactions bar and reveal the menu preview below in the dark theme">
+<img src="doc/media/panel-reactions.gif" width="400" alt="Colored stripes scroll behind the pinned Liquid Glass reactions bar and reveal the menu preview below in the dark theme">
 
 *The stripes scroll behind the pinned reactions bar, revealing the menu preview below.*
 
@@ -389,7 +389,7 @@ Future<void> main() async {
 
 ### Positioning
 
-<img src="doc/gifs/positioning.webp" width="600" alt="Menus lined up with the left edge, the center and the right edge of a file, and a file row moved up to fit its menu, in the dark theme">
+<img src="doc/media/positioning.webp" width="600" alt="Menus lined up with the left edge, the center and the right edge of a file, and a file row moved up to fit its menu, in the dark theme">
 
 *In the dark theme, the menu is positioned to the left, center or right of the widget. If the widget is low on the screen, it moves up just enough to fit the menu.*
 
@@ -480,7 +480,7 @@ returning from a submenu, and the submenu loads again when it opens again.
 
 #### Submenu
 
-<img src="doc/gifs/submenu.gif" width="300" alt="Share opens a submenu with an async submenu inside, the back item and a swipe right go back, in the dark theme">
+<img src="doc/media/submenu.gif" width="300" alt="Share opens a submenu with an async submenu inside, the back item and a swipe right go back, in the dark theme">
 
 *In the dark theme: Share is a submenu, and Messages inside it loads when it opens. The back
 item and a swipe right go back. [Code in the
@@ -509,7 +509,7 @@ To turn the swipe off, set `enableSwipeBack: false` in `SmartContextMenuConfig`.
 
 #### Async submenu
 
-<img src="doc/gifs/async_submenu.gif" width="300" alt="Move to shows an activity indicator, then the folders, with the folder of the file disabled, in the light theme">
+<img src="doc/media/async_submenu.gif" width="300" alt="Move to shows an activity indicator, then the folders, with the folder of the file disabled, in the light theme">
 
 *In the light theme: Move to loads the folders when it opens; Work, the folder of the file, is
 disabled. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/files/ui/files_page.dart#L227-L245).*
@@ -543,7 +543,7 @@ SmartContextMenuItem.asyncSubmenu(
 
 #### Paginated submenu
 
-<img src="doc/gifs/paginated_submenu.gif" width="300" alt="The Reactions submenu loads the first page of people, then the next page when it scrolls to the end, in the light theme">
+<img src="doc/media/paginated_submenu.gif" width="300" alt="The Reactions submenu loads the first page of people, then the next page when it scrolls to the end, in the light theme">
 
 *In the light theme: Reactions loads the first page of people when it opens and the next page
 when it scrolls to the end. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/chat/ui/chat_page.dart#L298-L329).*
@@ -584,7 +584,7 @@ SmartContextMenuItem.pagingSubmenu(
 
 #### Async item
 
-<img src="doc/gifs/async_item.gif" width="300" alt="Seen by loads in the open menu of a message and turns into a regular submenu with the people who saw it, in the light theme">
+<img src="doc/media/async_item.gif" width="300" alt="Seen by loads in the open menu of a message and turns into a regular submenu with the people who saw it, in the light theme">
 
 *In the light theme: Seen by is an async item whose loader returns a regular submenu. Unlike an
 async submenu, it loads as the menu opens, before a tap, so the count is seen at once; after
@@ -640,7 +640,7 @@ SmartContextMenuItem.async(
 
 #### Listenable item
 
-<img src="doc/gifs/listenable_item.gif" width="300" alt="Download turns into a progress that grows in the open menu, then into Remove Download, in the dark theme">
+<img src="doc/media/listenable_item.gif" width="300" alt="Download turns into a progress that grows in the open menu, then into Remove Download, in the dark theme">
 
 *In the dark theme: after a tap, Download shows its progress in the open menu and turns into
 Remove Download when it is done. [Code in the
@@ -775,7 +775,7 @@ SmartContextMenuItem.listenable(
 
 #### Error item
 
-<img src="doc/gifs/error_and_empty.gif" width="300" alt="Shared files fails to load, a tap retries it and shows the files, and Archive shows its empty item, in the dark theme">
+<img src="doc/media/error_and_empty.gif" width="300" alt="Shared files fails to load, a tap retries it and shows the files, and Archive shows its empty item, in the dark theme">
 
 *In the dark theme: Shared files fails to load, and a tap on the row loads it again; Archive
 has no items. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/lab/domain/lab_items.dart#L132-L187).*
@@ -832,7 +832,7 @@ SmartContextMenuItem.asyncSubmenu(
 
 #### Separator
 
-<img src="doc/gifs/dividers-separators.webp" width="300" alt="A light menu with inset dividers between Reply, Copy, and Pin, a band above Share, and a Danger zone heading above Delete">
+<img src="doc/media/dividers-separators.webp" width="300" alt="A light menu with inset dividers between Reply, Copy, and Pin, a band above Share, and a Danger zone heading above Delete">
 
 *In the light theme, inset dividers separate Reply, Copy, and Pin. A band separates Pin from
 Share, and a separator with its own `child` adds the Danger zone heading above Delete.*
@@ -873,7 +873,7 @@ For a thin line instead of a band, set a small `separatorThickness` and the
 
 #### Row
 
-<img src="doc/gifs/rows.webp" width="800" alt="Quick actions, Only rows, Wide row, and its Shapes submenu on iOS, in the light theme above and the dark theme below">
+<img src="doc/media/rows.webp" width="800" alt="Quick actions, Only rows, Wide row, and its Shapes submenu on iOS, in the light theme above and the dark theme below">
 
 *The iOS example shows a row above the list, a menu of rows only, seven tools in a wider menu,
 and its single-row Shapes submenu. The light theme is above the dark theme. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L148-L369).*
@@ -1002,7 +1002,7 @@ need no extra checks.
 the cells of this row; the gap belongs to no cell, so a finger over it removes the highlight.
 The look of all rows is set by the [row style](#row-style).
 
-<img src="doc/gifs/row_drag_to_select.gif" width="300" alt="A finger slides across the cells of a row and on into the items of the list below, in the light theme">
+<img src="doc/media/row_drag_to_select.gif" width="300" alt="A finger slides across the cells of a row and on into the items of the list below, in the light theme">
 
 *In the light theme: the highlight follows the finger from cell to cell and on into the list.*
 
@@ -1079,7 +1079,7 @@ Dispose a controller you create when it is no longer needed; the menu disposes i
 
 ### Header slivers
 
-<img src="doc/gifs/header_slivers.gif" width="300" alt="A reactions bar stays visible above a photo as the menu scrolls, then a tap on a reaction closes the menu, in the dark theme">
+<img src="doc/media/header_slivers.gif" width="300" alt="A reactions bar stays visible above a photo as the menu scrolls, then a tap on a reaction closes the menu, in the dark theme">
 
 *In the dark theme, the reactions bar stays visible above the photo while the menu scrolls.
 Tapping a reaction closes the menu.
@@ -1173,7 +1173,7 @@ SmartContextMenu(
 
 ### Hero widgets
 
-<img src="doc/gifs/hero.gif" width="300" alt="A tap on the preview opens the photo full screen with its own Hero, in the light theme">
+<img src="doc/media/hero.gif" width="300" alt="A tap on the preview opens the photo full screen with its own Hero, in the light theme">
 
 *In the light theme: a double tap next to the photo opens the menu from code; a tap on the
 preview opens the photo with its own `Hero`. [Code in the
@@ -1384,12 +1384,12 @@ use. Version 2.0.0 of this package moves to `cupertino_ui`, and the bridge will 
 
 ### Appearance
 
-<img src="doc/gifs/custom_content.webp" width="800" alt="Default, a reactions bar above a photo preview, Custom content, and Styled rows on iOS. Light theme above, dark theme below">
+<img src="doc/media/custom_content.webp" width="800" alt="Default, a reactions bar above a photo preview, Custom content, and Styled rows on iOS. Light theme above, dark theme below">
 
 *The iOS example shows the default style, a reactions bar above a photo preview, items with custom
 content, and styled rows with a badge and color choices. The light theme is above the dark theme.*
 
-<img src="doc/gifs/themes.webp" width="800" alt="Eight iOS menus in alternating dark and light themes, with Terminal, Compact, Glow, and Editing rows above Paper, Colorful, Brand, and Drawing toolbar">
+<img src="doc/media/themes.webp" width="800" alt="Eight iOS menus in alternating dark and light themes, with Terminal, Compact, Glow, and Editing rows above Paper, Colorful, Brand, and Drawing toolbar">
 
 *Eight iOS presets in alternating dark and light themes. The top row shows monospaced
 Terminal, a narrow Compact menu, cyan Glow, and Editing rows with formatting and clipboard
@@ -1770,7 +1770,7 @@ with you:
 
 ## Animations
 
-<img src="doc/gifs/liquid_stretch.gif" width="400" alt="Close-up of the menu of a chat message that stretches towards the finger while the message and the reactions bar drift after it, in the light theme">
+<img src="doc/media/liquid_stretch.gif" width="400" alt="Close-up of the menu of a chat message that stretches towards the finger while the message and the reactions bar drift after it, in the light theme">
 
 *In the light theme, close up: as the finger slides over the items and past the edges,
 the menu stretches towards it, and the message and the reactions bar drift after it. [Code
@@ -1797,13 +1797,13 @@ and while a finger is on the menu, both respond to every movement of it.
   to the parent with each movement of your finger. Let go past the middle or with a flick
   to finish the swipe smoothly. Let go early, and the submenu slides back in place.
 
-<img src="doc/gifs/make_room.gif" width="300" alt="A file low on the screen glides up with its menu to make room, then a submenu and the back item resize the menu smoothly, in the dark theme">
+<img src="doc/media/make_room.gif" width="300" alt="A file low on the screen glides up with its menu to make room, then a submenu and the back item resize the menu smoothly, in the dark theme">
 
 *In the dark theme: Backup.zip is low on the screen, so it glides up together with the menu
 just enough to fit it; Share and the back item change the height of the menu smoothly. [Code
 in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/files/ui/files_page.dart#L139-L152).*
 
-<img src="doc/gifs/swipe_back.gif" width="300" alt="The Messages submenu follows a swipe right while the height of the menu flows towards Share, in the light theme">
+<img src="doc/media/swipe_back.gif" width="300" alt="The Messages submenu follows a swipe right while the height of the menu flows towards Share, in the light theme">
 
 *In the light theme: a slow swipe right from Messages drags it after the finger while
 the height of the menu flows towards Share; after a short swipe, Messages slides back,
