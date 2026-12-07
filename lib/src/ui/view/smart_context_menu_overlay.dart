@@ -103,6 +103,11 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
           _scrollController.hasClients && _scrollController.offset > 0,
       vsync: this,
     );
+    if (widget.headerSliversBuilder != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _headerAnimation.completeInitialLayout();
+      });
+    }
   }
 
   @override

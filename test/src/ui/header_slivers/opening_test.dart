@@ -8,10 +8,9 @@ import '../../../helpers/header_slivers_tester.dart';
 import '../../../helpers/menu_tester.dart';
 
 void main() {
-  testWidgets('flies smoothly between a tall header and a long root menu', (
-    tester,
-  ) async {
+  testWidgets('opens a tall header without a flash or jump', (tester) async {
     const anchorTop = 210.0;
+    const headerOpacityKey = ValueKey('header-opacity');
     tester.view.physicalSize = const Size(402, 874);
     tester.view.devicePixelRatio = 1;
     tester.view.padding = const FakeViewPadding(top: 62, bottom: 34);
@@ -27,13 +26,27 @@ void main() {
               right: 16,
               child: SmartContextMenu(
                 config: const SmartContextMenuConfig(enableHaptics: false),
+                fadeHeaderSlivers: false,
                 items: [
                   for (var index = 0; index < 12; index++)
                     SmartContextMenuItem.simple(title: 'Item $index'),
                 ],
-                headerSliversBuilder: (_, _) => [
+                headerSliversBuilder: (_, header) => [
                   const PinnedHeaderSliver(child: SizedBox(height: 46)),
-                  boxSliver(headerText, 248),
+                  SliverToBoxAdapter(
+                    child: AnimatedBuilder(
+                      animation: header.animation,
+                      builder: (_, child) => Opacity(
+                        key: headerOpacityKey,
+                        opacity: header.animation.value,
+                        child: child,
+                      ),
+                      child: const SizedBox(
+                        height: 248,
+                        child: Text(headerText),
+                      ),
+                    ),
+                  ),
                   boxSliver('gap', 8),
                 ],
                 child: const SizedBox(height: 72, child: Text(menuTargetText)),
@@ -45,14 +58,23 @@ void main() {
     );
     await tester.longPress(find.text(menuTargetText));
 
+    final preview = find.byType(SmartContextMenuPreview);
+    final headerOpacity = find.byKey(headerOpacityKey);
     final previewTops = [anchorTop];
+    final earlyHeaderOpacities = <double>[];
     for (var index = 0; index < 25; index++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 8)),
       );
       await tester.pump(const Duration(milliseconds: 16));
-      if (find.byType(SmartContextMenuPreview).evaluate().isNotEmpty) {
+      if (preview.evaluate().isNotEmpty) {
         previewTops.add(tester.getTopLeft(previewFinder).dy);
+        final route = ModalRoute.of(tester.element(preview))!.animation!;
+        if (route.value < 3 / 4) {
+          earlyHeaderOpacities.add(
+            tester.widget<Opacity>(headerOpacity).opacity,
+          );
+        }
       }
     }
 
@@ -61,6 +83,10 @@ void main() {
     expect(position.pixels, position.maxScrollExtent);
     expect(previewTops, hasLength(greaterThan(10)));
     expect(previewTops.last, greaterThan(anchorTop));
+    expect(earlyHeaderOpacities, isNotEmpty);
+    expect(earlyHeaderOpacities, everyElement(0));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Opacity>(headerOpacity).opacity, 1);
     for (var index = 1; index < previewTops.length; index++) {
       expect(
         previewTops[index],

@@ -27,6 +27,7 @@ final class SmartContextMenuHeaderAnimation {
   final AnimationController _appearance;
   Timer? _delayTimer;
   bool _isDelayOver;
+  bool _hasInitialLayout = false;
   bool _waitsForPreview = false;
 
   /// Runs from 0 to 1 as the slivers appear and back as they hide.
@@ -42,12 +43,25 @@ final class SmartContextMenuHeaderAnimation {
          duration: MotionDurations.standard,
        ),
        _isDelayOver = delay <= Duration.zero {
-    if (_isDelayOver) {
-      _appearance.value = 1;
-    } else {
+    if (!_isDelayOver) {
       _delayTimer = Timer(delay, _onDelayOver);
     }
     route.addStatusListener(_onRouteStatus);
+  }
+
+  /// The first layout determines whether the preview moves into a scrolled
+  /// viewport. Until then, painting the header can expose an early frame.
+  void completeInitialLayout() {
+    _hasInitialLayout = true;
+    if (route.status == AnimationStatus.reverse) return;
+
+    final scrolled = isScrolled();
+    if (scrolled) waitForPreview();
+    if (!scrolled && delay <= Duration.zero) {
+      _appearance.value = 1;
+    } else {
+      _appear();
+    }
   }
 
   /// Keeps the slivers hidden until the preview is nearly in place.
@@ -94,7 +108,7 @@ final class SmartContextMenuHeaderAnimation {
   void _appear() {
     final bool isOpening = route.status == AnimationStatus.forward;
     final bool isOpen = route.status == AnimationStatus.completed;
-    if (!_isDelayOver || !(isOpening || isOpen)) return;
+    if (!_hasInitialLayout || !_isDelayOver || !(isOpening || isOpen)) return;
     if (_waitsForPreview && route.value < _previewNearlyInPlace) return;
     _appearance.forward();
   }
