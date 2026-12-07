@@ -37,6 +37,7 @@ final class _LabPageState extends State<LabPage> {
   final _tapAreaMenuController = SmartContextMenuController();
   bool _dividersBetweenItems = false;
   _Header _header = _Header.none;
+  bool _useMenuSurfaceForHeader = false;
   bool _pinHeader = false;
   bool _delayHeader = false;
 
@@ -192,6 +193,13 @@ final class _LabPageState extends State<LabPage> {
             },
           ),
         ),
+        if (_header == _Header.tall)
+          _buildSwitch(
+            title: 'Use menu surface',
+            value: _useMenuSurfaceForHeader,
+            onChanged: (value) =>
+                setState(() => _useMenuSurfaceForHeader = value),
+          ),
         _buildSwitch(
           title: 'Pinned header',
           value: _pinHeader,
@@ -350,28 +358,70 @@ final class _LabPageState extends State<LabPage> {
           PinnedHeaderSliver(child: reactions)
         else
           SliverToBoxAdapter(child: reactions),
-        if (_header == _Header.tall)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Align(
-                alignment: header.alignment,
-                child: FadeTransition(
-                  opacity: header.animation,
-                  child: const SizedBox(
-                    width: 240,
-                    height: 240,
-                    child: DemoCard(
-                      title: 'Tall header',
-                      subtitle: 'A sliver above the preview',
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+        if (_header == _Header.tall) _buildTallHeader(header),
         const SliverToBoxAdapter(child: SizedBox(height: 8)),
       ];
     };
+  }
+
+  Widget _buildTallHeader(SmartContextMenuHeaderDetails header) {
+    const headerSize = 240.0;
+    final card = DemoCard(
+      title: 'Tall header',
+      subtitle: 'A sliver above the preview',
+      height: headerSize,
+      backgroundColor: _useMenuSurfaceForHeader
+          ? CupertinoColors.transparent
+          : null,
+      content: _buildHeaderStripes(),
+    );
+
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Align(
+          alignment: header.alignment,
+          child: _useMenuSurfaceForHeader
+              ? SmartContextMenuPanel(
+                  width: headerSize,
+                  opacity: header.animation,
+                  child: card,
+                )
+              : FadeTransition(
+                  opacity: header.animation,
+                  child: SizedBox(width: headerSize, child: card),
+                ),
+        ),
+      ),
+    );
+  }
+
+  /// Contrasting lines make refraction under the pinned reactions visible.
+  Widget _buildHeaderStripes() {
+    const colors = [
+      Color(0xFFE98D77),
+      Color(0xFFE8C469),
+      Color(0xFF71CBC0),
+      Color(0xFF88A5F1),
+      Color(0xFFBC91E1),
+    ];
+    const stripeHeight = 5.0;
+    const stripePadding = EdgeInsets.symmetric(vertical: 9);
+
+    return ExcludeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final color in colors)
+            Padding(
+              padding: stripePadding,
+              child: SizedBox(
+                height: stripeHeight,
+                child: ColoredBox(color: color),
+              ),
+            ),
+        ],
+      ),
+    );
   }
 }

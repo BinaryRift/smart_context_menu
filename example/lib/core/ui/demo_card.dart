@@ -5,16 +5,22 @@ final class DemoCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final double? height;
+  final Color? backgroundColor;
 
   /// Shown at the end of the card, after the texts.
   final Widget? trailing;
+
+  /// Shown below the subtitle.
+  final Widget? content;
 
   const DemoCard({
     super.key,
     required this.title,
     required this.subtitle,
     this.height,
+    this.backgroundColor,
     this.trailing,
+    this.content,
   });
 
   @override
@@ -35,6 +41,7 @@ final class DemoCard extends StatelessWidget {
             ),
           ),
         ),
+        ?content,
       ],
     );
 
@@ -44,7 +51,7 @@ final class DemoCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: CupertinoDynamicColor.resolve(
-          CupertinoColors.secondarySystemGroupedBackground,
+          backgroundColor ?? CupertinoColors.secondarySystemGroupedBackground,
           context,
         ),
         borderRadius: BorderRadius.circular(12),

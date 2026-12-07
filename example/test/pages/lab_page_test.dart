@@ -361,6 +361,65 @@ void main() {
     expect(find.byType(ReactionsBar), findsNothing);
   });
 
+  testWidgets('the striped tall header can use the active menu surface', (
+    tester,
+  ) async {
+    await tester.pumpPhoneApp();
+    tester.view.physicalSize = const Size(1170, 2070);
+    await tester.tap(find.text('Lab'));
+    await tester.pumpAndSettle();
+
+    Finder optionSwitch(String label) => find.descendant(
+      of: find.widgetWithText(CupertinoListTile, label),
+      matching: find.byType(CupertinoSwitch),
+    );
+
+    final surfaceSwitch = optionSwitch('Use menu surface');
+    expect(surfaceSwitch, findsNothing);
+    await tester.tap(find.text('Tall'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<CupertinoSwitch>(surfaceSwitch).value, isFalse);
+    await tester.tap(surfaceSwitch);
+    await tester.tap(optionSwitch('Pinned header'));
+    await tester.pumpAndSettle();
+
+    final preview = find.text('Tall widget');
+    await tester.scrollUntilVisible(preview, 240);
+    await tester.pumpAndSettle();
+    await tester.openMenu(preview);
+    await tester.pumpAndSettle();
+
+    final header = find.text('Tall header');
+    final panel = find.ancestor(
+      of: header,
+      matching: find.byType(SmartContextMenuPanel),
+    );
+    expect(panel, findsOneWidget);
+    // The panel inherits the surface resolved for the menu opening.
+    expect(tester.widget<SmartContextMenuPanel>(panel).style, isNull);
+    final stripes = find.descendant(
+      of: panel,
+      matching: find.byType(ColoredBox),
+    );
+    expect(stripes, findsNWidgets(5));
+
+    final reactions = find.descendant(
+      of: find.byType(PinnedHeaderSliver),
+      matching: find.byType(ReactionsBar),
+    );
+    expect(reactions, findsOneWidget);
+    final reactionsRect = tester.getRect(reactions);
+    final stripeRects = List.generate(
+      stripes.evaluate().length,
+      (index) => tester.getRect(stripes.at(index)),
+    );
+    expect(
+      stripeRects.any(reactionsRect.overlaps),
+      isTrue,
+      reason: 'Expected one of $stripeRects to overlap $reactionsRect.',
+    );
+  });
+
   testWidgets('a long press on the photo opens only its menu', (tester) async {
     await tester.pumpPhoneApp();
     await tester.tap(find.text('Lab'));
