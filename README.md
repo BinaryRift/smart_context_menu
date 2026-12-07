@@ -349,7 +349,7 @@ to animate the panel's backdrop effects with the header.
 
 <img src="doc/media/panel-reactions.gif" width="400" alt="Colored stripes scroll behind the pinned Liquid Glass reactions bar and reveal the menu preview below in the dark theme">
 
-*The stripes scroll behind the pinned reactions bar, revealing the menu preview below.*
+*In the dark theme, the stripes scroll behind the pinned reactions bar, revealing the menu preview below.*
 
 See the [reactions bar in the example app](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
 
@@ -880,7 +880,7 @@ For a thin line instead of a band, set a small `separatorThickness` and the
 <img src="doc/media/rows.webp" width="800" alt="Quick actions, Only rows, Wide row, and its Shapes submenu on iOS, in the light theme above and the dark theme below">
 
 *The iOS example shows a row above the list, a menu of rows only, seven tools in a wider menu,
-and its single-row Shapes submenu. The light theme is above the dark theme. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L148-L369).*
+and its single-row Shapes submenu. The light theme is above the dark theme. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L159-L380).*
 
 A row puts the most used actions side by side, as the compact menus of iOS do. Its cells
 are items of the other types: actions, submenus, async and listenable items, loading, error
@@ -1701,7 +1701,7 @@ builder can fit both. The cell keeps its padding and highlight, but only the bui
 is centered in it: align your own content yourself. In a small cell, also label it with
 `Semantics`, as the built-in content is labeled with the `title`. For example, an icon with
 a badge, as Inbox in the Styled rows menu of the example ([code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L264-L328)):
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L275-L339)):
 
 ```dart
 SmartContextMenuItem.simple(

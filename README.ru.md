@@ -343,7 +343,7 @@ SmartContextMenuPanel(
   style: style,
   child: const Padding(
     padding: EdgeInsets.all(12),
-    child: Text('Быстрые действия'),
+    child: Text('Quick actions'),
   ),
 )
 ```
@@ -354,7 +354,7 @@ SmartContextMenuPanel(
 
 <img src="doc/media/panel-reactions.gif" width="400" alt="В тёмной теме цветные полосы прокручиваются под закреплённой панелью реакций Liquid Glass, открывая превью меню ниже">
 
-*Цветные полосы проходят под закреплённой панелью реакций. При прокрутке становится видно превью меню.*
+*В тёмной теме цветные полосы проходят под закреплённой панелью реакций. При прокрутке становится видно превью меню.*
 
 См. [панель реакций в приложении-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
 
@@ -888,7 +888,7 @@ Share, а разделитель с `child` добавляет заголово�
 
 *В примере на iOS показаны ряд над списком, меню только из рядов, семь инструментов в широком
 меню и его подменю Shapes из одного ряда. Сверху светлая тема, снизу тёмная. [Код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L148-L369).*
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L159-L380).*
 
 Ряд ставит самые частые действия рядом, как компактные меню iOS. Его ячейки — пункты других
 видов: действия, подменю, асинхронные пункты и пункты на `Listenable`, загрузка, ошибка, пустое
@@ -1709,7 +1709,7 @@ SmartContextMenuItem.simple(
 только встроенное содержимое: своё выравнивайте сами. В маленькой ячейке ещё и подпишите его
 через `Semantics` — встроенное содержимое подписано `title`. Например, значок с бейджем, как
 Inbox в меню Styled rows из примера ([код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L264-L328)):
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/domain/appearance_items.dart#L275-L339)):
 
 ```dart
 SmartContextMenuItem.simple(
