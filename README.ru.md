@@ -12,6 +12,8 @@
 Добавьте во Flutter-приложение контекстное меню, которое ведёт себя как системное
 и [оживает под пальцем](#анимации). Выберите поверхность Liquid Glass или Standard
 и [настройте её под своё приложение](#внешний-вид).
+Liquid Glass подстраивается под устройство и настройки, а при необходимости меню
+[автоматически использует Standard](#liquid-glass).
 
 Открывайте меню правым кликом, долгим нажатием или из любого места в коде.
 С [drag-to-select](#возможности) можно провести пальцем по пунктам и отпустить на нужном.
@@ -32,7 +34,9 @@
 
 <br>
 
-**[Попробовать демо в браузере →](https://thenothingworks.dev/demo/smart-context-menu/)** 
+**[Попробовать демо в браузере →](https://thenothingworks.dev/demo/smart-context-menu/)**
+
+В веб-демо используется Standard. Поддержка Liquid Glass в браузере в разработке.
 
 ## Возможности
 
@@ -264,7 +268,7 @@ Liquid Glass — поверхность меню по умолчанию. На I
 
 | Поверхность | iOS | Android | macOS | Windows | Linux | Web |
 | --- | --- | --- | --- | --- | --- | --- |
-| Liquid Glass | ✅ 3.32+ | ✅ 3.32+ | ✅ 3.47+ | ✅ 3.47+ | ✅ 3.47+ | ❌ По запросу |
+| Liquid Glass | ✅ 3.32+ | ✅ 3.32+ | ✅ 3.47+ | ✅ 3.47+ | ✅ 3.47+ | 🚧 В разработке |
 | Standard | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ CanvasKit / Skwasm |
 
 В приложении-примере Glass проверен на симуляторе iOS и эмуляторе Android с OpenGLES
@@ -1827,6 +1831,7 @@ SmartContextMenuItem.simple(
 
 В следующих версиях:
 
+- Поддержка Liquid Glass в браузере.
 - Полная проработка доступности с VoiceOver и TalkBack: открытие меню, все виды пунктов, ряды
   и подменю, озвучивание загрузки и ошибок.
 - `SmartContextMenuItem.listenableSubmenu`: подменю, которое обновляется из состояния
@@ -1841,7 +1846,9 @@ SmartContextMenuItem.simple(
 
 ## Дополнительно
 
-**[Попробовать демо в браузере →](https://thenothingworks.dev/demo/smart-context-menu/)** — все возможности приложения-примера, собранного для web.
+**[Попробовать демо в браузере →](https://thenothingworks.dev/demo/smart-context-menu/)**
+
+В веб-демо используется Standard. Поддержка Liquid Glass в браузере в разработке.
 
 Что изменилось в каждой версии — в [CHANGELOG](CHANGELOG.md), все классы и настройки —
 в [документации API](https://pub.dev/documentation/smart_context_menu/latest/).

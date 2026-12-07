@@ -12,6 +12,8 @@
 Give your Flutter app a context menu that feels native and
 [comes alive under your finger](#animations). Choose a Liquid Glass or Standard
 surface and [make it your own](#appearance).
+Liquid Glass adapts to your device and settings, with Standard as a
+[built-in fallback](#liquid-glass).
 
 Open it with a right-click, a long press, or a call from anywhere in your code.
 With [drag-to-select](#features), users can slide across items and release on the one
@@ -32,7 +34,9 @@ Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)
 
 <br>
 
-**[Try the live demo in your browser →](https://thenothingworks.dev/demo/smart-context-menu/)** 
+**[Try the live demo in your browser →](https://thenothingworks.dev/demo/smart-context-menu/)**
+
+The web demo uses Standard. Liquid Glass for the web is in development.
 
 ## Features
 
@@ -260,7 +264,7 @@ table show when Flutter made that renderer the default.
 
 | Surface | iOS | Android | macOS | Windows | Linux | Web |
 | --- | --- | --- | --- | --- | --- | --- |
-| Liquid Glass | ✅ 3.32+ | ✅ 3.32+ | ✅ 3.47+ | ✅ 3.47+ | ✅ 3.47+ | ❌ On request |
+| Liquid Glass | ✅ 3.32+ | ✅ 3.32+ | ✅ 3.47+ | ✅ 3.47+ | ✅ 3.47+ | 🚧 In development |
 | Standard | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ CanvasKit / Skwasm |
 
 The example's Glass surface was checked on the iOS Simulator and an Android OpenGLES emulator
@@ -1819,6 +1823,7 @@ macOS. The iOS Simulator runs debug builds only.
 
 Planned for the next versions:
 
+- Liquid Glass support for the web.
 - A full accessibility pass with VoiceOver and TalkBack: opening the menu, every item type,
   rows and submenus, and announcements of loading and errors.
 - `SmartContextMenuItem.listenableSubmenu`: a submenu that rebuilds from the state of your app
@@ -1832,7 +1837,9 @@ as described in [Item types](#item-types).
 
 ## Additional information
 
-**[Try the live demo in your browser →](https://thenothingworks.dev/demo/smart-context-menu/)**: every feature of the example app, built for the web.
+**[Try the live demo in your browser →](https://thenothingworks.dev/demo/smart-context-menu/)**
+
+The web demo uses Standard. Liquid Glass for the web is in development.
 
 See the [changelog](CHANGELOG.md) for the changes in each version and the
 [API reference](https://pub.dev/documentation/smart_context_menu/latest/) for all classes
