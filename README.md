@@ -247,6 +247,10 @@ panel on Impeller renderers that support shader filters. The menu uses Standard 
 loads, if loading fails, if shader filters are unavailable, or when high contrast is enabled at
 the menu anchor. The chosen surface stays in place until the menu closes.
 
+<img src="doc/gifs/surface-comparison.webp" width="600" alt="Liquid Glass on the left and Standard on the right, with the same submenu over diagonal stripes. Light theme above, dark theme below">
+
+*The same submenu in the light and dark themes. The stripes bend along the rim of Liquid Glass.*
+
 ### Platform support
 
 The package requires Flutter 3.32.0 or later. Liquid Glass requires Impeller with shader
@@ -338,6 +342,10 @@ SmartContextMenuPanel(
 In a menu header, omit `style` to share the surface selected for that opening. Pass
 `header.animation` as the panel's `opacity` and set `fadeHeaderSlivers: false` on the menu
 to animate the panel's backdrop effects with the header.
+
+<img src="doc/gifs/panel-reactions.gif" width="400" alt="Colored stripes scroll behind the pinned Liquid Glass reactions bar and reveal the menu preview below in the dark theme">
+
+*The stripes scroll behind the pinned reactions bar, revealing the menu preview below.*
 
 See the [reactions bar in the example app](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
 
@@ -1376,19 +1384,18 @@ use. Version 2.0.0 of this package moves to `cupertino_ui`, and the bridge will 
 
 ### Appearance
 
-<img src="doc/gifs/appearance.png" width="800" alt="The Brand, Solid, Custom content and Styled rows menus of the example, in the light theme above and the dark theme below">
+<img src="doc/gifs/custom_content.webp" width="800" alt="Default, a reactions bar above a photo preview, Custom content, and Styled rows on iOS. Light theme above, dark theme below">
 
-*Four styles from the example, in the light and dark themes: brand colors with only dimming
-behind the menu, an opaque menu, items with their own content, and rows in their own style
-with a badge and colors to pick.*
+*The iOS example shows the default style, a reactions bar above a photo preview, items with custom
+content, and styled rows with a badge and color choices. The light theme is above the dark theme.*
 
-<img src="doc/gifs/themes.png" width="800" alt="Eight menus in alternating light and dark themes, with Terminal, Tiny, Glow and Editing rows above Paper, Colorful, Indigo and Drawing toolbar.">
+<img src="doc/gifs/themes.webp" width="800" alt="Eight iOS menus in alternating dark and light themes, with Terminal, Compact, Glow, and Editing rows above Paper, Colorful, Brand, and Drawing toolbar">
 
-*Eight presets from the example in alternating light and dark themes. The top row shows
-monospaced Terminal, compact Tiny, cyan Glow and Editing rows with formatting and clipboard
-actions. Below are warm Paper with a serif font, Colorful with icons in colored squares,
-Indigo with a row of shortcuts and Drawing toolbar with seven tools. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/ui/theme_styles.dart).*
+*Eight iOS presets in alternating dark and light themes. The top row shows monospaced
+Terminal, a narrow Compact menu, cyan Glow, and Editing rows with formatting and clipboard
+actions. Below are Paper with a serif font on the Standard surface, Colorful with icons in
+colored squares, indigo Brand, and Drawing toolbar with seven tools. [Code in the
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/ui/appearance_page.dart).*
 
 The look of the menu is set by `SmartContextMenuStyle`, the `style` of the config. See
 [Liquid Glass](#liquid-glass) for the two surfaces and their controls.

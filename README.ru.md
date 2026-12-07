@@ -251,6 +251,10 @@ Liquid Glass — поверхность меню по умолчанию. На I
 загрузки, недоступных шейдерных фильтрах или высокой контрастности в месте открытия меню
 используется Standard. Выбранная поверхность сохраняется до закрытия меню.
 
+<img src="doc/gifs/surface-comparison.webp" width="600" alt="Одно и то же подменю на фоне диагональных полос. Слева Liquid Glass, справа Standard. Сверху светлая тема, снизу тёмная">
+
+*Одно и то же подменю в светлой и тёмной темах. У кромки Liquid Glass полосы изгибаются.*
+
 ### Поддержка платформ
 
 Для пакета нужен Flutter 3.32.0 или новее. Для Liquid Glass нужен Impeller с поддержкой
@@ -343,6 +347,10 @@ SmartContextMenuPanel(
 В заголовке меню опустите `style`, чтобы панель использовала поверхность текущего открытия.
 Передайте `header.animation` как `opacity` панели и задайте `fadeHeaderSlivers: false` у меню,
 чтобы эффекты фона анимировались вместе с заголовком.
+
+<img src="doc/gifs/panel-reactions.gif" width="400" alt="В тёмной теме цветные полосы прокручиваются под закреплённой панелью реакций Liquid Glass, открывая превью меню ниже">
+
+*Цветные полосы проходят под закреплённой панелью реакций. При прокрутке становится видно превью меню.*
 
 См. [панель реакций в приложении-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
 
@@ -1383,19 +1391,19 @@ builder: (context, child) => CupertinoUiCompatibilityBridge(
 
 ### Внешний вид
 
-<img src="doc/gifs/appearance.png" width="800" alt="Меню Brand, Solid, Custom content и Styled rows из примера, сверху в светлой теме, снизу в тёмной">
+<img src="doc/gifs/custom_content.webp" width="800" alt="Default, панель реакций над превью фото, Custom content и Styled rows на iOS. Сверху светлая тема, снизу тёмная">
 
-*Четыре стиля из примера в светлой и тёмной темах: фирменные цвета и только затемнение за меню,
-непрозрачное меню, пункты со своим контентом и ряды в своём стиле с бейджем и выбором цвета.*
+*В примере на iOS показаны оформление по умолчанию, панель реакций над превью фото, пункты со
+своим контентом и ряды в своём стиле с бейджем и выбором цвета. Сверху светлая тема, снизу тёмная.*
 
-<img src="doc/gifs/themes.png" width="800" alt="Восемь меню с чередованием светлой и тёмной тем. Сверху Terminal, Tiny, Glow и Editing rows. Снизу Paper, Colorful, Indigo и Drawing toolbar.">
+<img src="doc/gifs/themes.webp" width="800" alt="Восемь меню на iOS с чередованием тёмной и светлой тем. Сверху Terminal, Compact, Glow и Editing rows. Снизу Paper, Colorful, Brand и Drawing toolbar">
 
-*Восемь пресетов из примера с чередованием светлой и тёмной тем. Сверху Terminal
-с моноширинным шрифтом, компактное меню Tiny, Glow с бирюзовым свечением и Editing rows
-с командами форматирования и буфера обмена. Снизу Paper со шрифтом с засечками, Colorful
-с иконками в цветных квадратах, Indigo с рядом быстрых действий и Drawing toolbar
-с семью инструментами. [Код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/ui/theme_styles.dart).*
+*Восемь пресетов на iOS с чередованием тёмной и светлой тем. Сверху Terminal с моноширинным
+шрифтом, узкое меню Compact, Glow с бирюзовым свечением и Editing rows с командами
+форматирования и буфера обмена. Снизу Paper со шрифтом с засечками на поверхности Standard,
+Colorful с иконками в цветных квадратах, Brand цвета индиго и Drawing toolbar с семью
+инструментами. [Код в
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/pages/appearance/ui/appearance_page.dart).*
 
 Внешний вид меню задаёт `SmartContextMenuStyle` — поле `style` в конфиге. Обе поверхности
 и их настройки описаны в разделе [Liquid Glass](#liquid-glass).
