@@ -20,9 +20,10 @@ void main() {
         slivers: () => [
           PinnedHeaderSliver(
             child: GestureDetector(
+              key: const ValueKey('bar'),
               behavior: HitTestBehavior.opaque,
               onTap: () => barTaps++,
-              child: const SizedBox(key: ValueKey('bar'), height: 30),
+              child: const SizedBox(height: 30),
             ),
           ),
           boxSliver('gap', 10),

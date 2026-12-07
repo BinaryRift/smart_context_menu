@@ -12,6 +12,7 @@ import '../../domain/smart_context_menu_header_details.dart';
 import '../../domain/smart_context_menu_item.dart';
 import '../components/fixed_extent_header_delegate.dart';
 import '../components/smart_menu_reactive_physics.dart';
+import '../components/smart_context_menu_scroll_controller.dart';
 import '../extensions/animation_ext.dart';
 import '../extensions/render_object_ext.dart';
 import '../layout/smart_context_menu_horizontal_layout.dart';
@@ -59,7 +60,7 @@ final class SmartContextMenuOverlay extends StatefulWidget {
 
 final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     with SingleTickerProviderStateMixin {
-  late final ScrollController _scrollController;
+  final _scrollController = SmartContextMenuScrollController();
   final GlobalKey _menuKey = GlobalKey();
   final GlobalKey _previewKey = GlobalKey();
   final List<GlobalKey> _headerKeys = [];
@@ -84,7 +85,6 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController();
     _verticalLayout = SmartContextMenuVerticalLayout(
       anchorTop: widget.anchorRect.top,
       previewHeight: widget.anchorRect.height,
@@ -213,6 +213,11 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
           builder: (context, child) {
             if (_verticalLayout.update(_currentMenuHeight.value)) {
               _scrollToBottom();
+            } else if (!_scrollController.hasClients ||
+                !_scrollController.position.hasContentDimensions) {
+              _scrollController.scrollToBottomOnLayout(
+                extraTopPadding: _verticalLayout.topPadding - topSafe,
+              );
             }
 
             return SliverPadding(
@@ -346,17 +351,24 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     return false;
   }
 
-  /// Scrolls to the menu after this frame.
+  /// Aligns the menu during layout when the preview is flying to its slot.
   ///
-  /// While the menu opens, the header slivers then wait for the preview,
+  /// While the menu opens, the header slivers wait for the preview,
   /// so it does not fly over a pinned sliver.
   void _scrollToBottom() {
+    final isOpening = widget.routeAnimation.status == AnimationStatus.forward;
+    if (isOpening) _scrollController.scrollToBottomOnLayout();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _headerAnimation.waitForPreview();
+      // A height notification can arrive when the viewport already has the
+      // right extent and does not need another layout.
       if (_scrollController.hasClients) {
         final max = _scrollController.position.maxScrollExtent;
-        _scrollController.jumpTo(max);
+        if (!isOpening || _scrollController.takePendingScrollToBottom(max)) {
+          _scrollController.jumpTo(max);
+        }
       }
     });
   }
