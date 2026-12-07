@@ -4,11 +4,13 @@ import 'dart:ui' as ui show Brightness;
 import 'package:flutter/cupertino.dart'
     show
         CupertinoIcons,
+        CupertinoDynamicColor,
         CupertinoListTile,
         CupertinoModalPopupRoute,
         CupertinoSlider,
         CupertinoSwitch,
         CupertinoTextField;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
@@ -17,12 +19,33 @@ import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_glass_surfa
 // ignore: implementation_imports
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_highlight.dart';
 import 'package:smart_context_menu_example/core/ui/reactions_bar.dart';
-import 'package:smart_context_menu_example/pages/lab/ui/liquid_glass_settings_sheet.dart';
+import 'package:smart_context_menu_example/pages/lab/ui/surface_settings_sheet.dart';
 import 'package:smart_context_menu_example/pages/settings/ui/settings_sheet.dart';
 
 import '../helpers/menu_tester.dart';
 
 void main() {
+  Finder slider(String label) => find.descendant(
+    of: find.byWidgetPredicate(
+      (widget) => widget is Semantics && widget.properties.label == label,
+    ),
+    matching: find.byType(CupertinoSlider),
+  );
+
+  Future<void> resetSettings(WidgetTester tester) async {
+    final reset = find.text('Reset');
+    final scrollable = find
+        .descendant(
+          of: find.byType(SurfaceSettingsSheet),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(reset, 150, scrollable: scrollable);
+    await tester.pumpAndSettle();
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+  }
+
   final highlight = find.byWidgetPredicate(
     (widget) =>
         widget is CustomPaint &&
@@ -93,7 +116,7 @@ void main() {
     expect(highlight, findsOneWidget);
   });
 
-  testWidgets('Standard can show its highlight above both menu levels', (
+  testWidgets('Standard settings apply to the preview and both menu levels', (
     tester,
   ) async {
     await tester.pumpPhoneApp();
@@ -107,14 +130,58 @@ void main() {
       matching: find.byType(CupertinoSwitch),
     );
     expect(toggle, findsNothing);
+    final options = find.byType(CupertinoListTile);
+    expect(options, findsNWidgets(3));
+    expect(
+      find.text(kIsWeb ? 'Standard settings' : 'Glass settings'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Standard'));
     await tester.pumpAndSettle();
+    expect(options, findsNWidgets(3));
+    expect(toggle, findsNothing);
 
+    Future<void> openSettings() async {
+      await tester.tap(
+        find.widgetWithText(CupertinoListTile, 'Standard settings'),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    SmartContextMenuStyle previewStyle() {
+      final preview = tester.element(find.text('Open menu'));
+      return preview
+          .findAncestorWidgetOfExactType<SmartContextMenu>()!
+          .config!
+          .style;
+    }
+
+    final glassDefaults = previewStyle().glassStyle;
+    await openSettings();
+    expect(find.byType(SurfaceSettingsSheet), findsOneWidget);
     expect(tester.widget<CupertinoSwitch>(toggle).value, isTrue);
-    final direction = find.byType(CupertinoSlider);
+    final direction = slider('Light direction');
     expect(tester.widget<CupertinoSlider>(direction).value, -135);
     tester.widget<CupertinoSlider>(direction).onChanged!(90);
+    final blur = slider('Local blur');
+    expect(tester.widget<CupertinoSlider>(blur).value, 1);
+    tester.widget<CupertinoSlider>(blur).onChanged!(8);
+    final fill = find.byType(CupertinoTextField);
+    await tester.ensureVisible(fill);
+    await tester.enterText(fill, '334455');
+    final opacity = slider('Fill opacity');
+    await tester.ensureVisible(opacity);
+    expect(tester.widget<CupertinoSlider>(opacity).value, 0.3);
+    tester.widget<CupertinoSlider>(opacity).onChanged!(0.5);
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle();
+
+    expect(previewStyle().standardStyle.blur?.sigmaX, 8);
+    expect(previewStyle().standardStyle.color.toARGB32() & 0xFFFFFF, 0x334455);
+    expect(previewStyle().standardStyle.color.a, 0.5);
+    expect(previewStyle().glassStyle, glassDefaults);
+
     await tester.tap(find.text('Open menu'));
     await tester.settleMenu();
     final painter = tester.element(highlight);
@@ -134,13 +201,38 @@ void main() {
 
     Navigator.of(painter).pop();
     await tester.pumpAndSettle();
+    await openSettings();
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(direction, findsNothing);
+    expect(tester.widget<CupertinoSlider>(direction).onChanged, isNull);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(previewStyle().standardStyle.showEdgeHighlight, isTrue);
+
+    await openSettings();
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Open menu'));
     await tester.settleMenu();
     expect(find.text('Browse folders'), findsOneWidget);
     expect(highlight, findsNothing);
+
+    Navigator.of(tester.element(find.text('Browse folders'))).pop();
+    await tester.pumpAndSettle();
+    await openSettings();
+    await resetSettings(tester);
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle();
+    final standard = previewStyle().standardStyle;
+    expect(standard.blur?.sigmaX, 1);
+    final fillColor = standard.color as CupertinoDynamicColor;
+    final defaultFill = SmartContextMenuDefaults.menuColor;
+    expect(fillColor.color, defaultFill.color.withValues(alpha: 0.3));
+    expect(fillColor.darkColor, defaultFill.darkColor.withValues(alpha: 0.3));
+    expect(standard.showEdgeHighlight, isTrue);
+    expect(standard.lightDirection, const Offset(-1, -1));
   });
 
   testWidgets('Glass settings apply to the preview and reset to defaults', (
@@ -164,6 +256,10 @@ void main() {
     }
 
     final defaults = previewStyle();
+    expect(defaults.blur.sigmaX, 1);
+    final tintColor = defaults.color as CupertinoDynamicColor;
+    expect(tintColor.color.a, 0.3);
+    expect(tintColor.darkColor.a, 0.3);
     Future<void> openSettings() async {
       await tester.tap(find.text('Glass settings'));
       await tester.pumpAndSettle();
@@ -174,21 +270,21 @@ void main() {
     }
 
     await openSettings();
-    final slider = find.descendant(
-      of: find.byWidgetPredicate(
-        (widget) =>
-            widget is Semantics && widget.properties.label == 'Refraction',
-      ),
-      matching: find.byType(CupertinoSlider),
+    final blur = slider('Local blur');
+    expect(tester.widget<CupertinoSlider>(blur).value, 1);
+    tester.widget<CupertinoSlider>(blur).onChanged!(2.5);
+    final refraction = slider('Refraction');
+    expect(
+      tester.widget<CupertinoSlider>(refraction).value,
+      defaults.refraction,
     );
-    expect(tester.widget<CupertinoSlider>(slider).value, defaults.refraction);
-    final size = tester.getSize(slider);
+    final size = tester.getSize(refraction);
     await tester.dragFrom(
-      tester.getTopLeft(slider) + Offset(size.width / 3, size.height / 2),
+      tester.getTopLeft(refraction) + Offset(size.width / 3, size.height / 2),
       const Offset(75, 0),
     );
     await tester.pumpAndSettle();
-    final editedRefraction = tester.widget<CupertinoSlider>(slider).value;
+    final editedRefraction = tester.widget<CupertinoSlider>(refraction).value;
     expect(editedRefraction, greaterThan(defaults.refraction));
 
     final tint = find.byType(CupertinoTextField);
@@ -212,9 +308,11 @@ void main() {
     tester.view.resetViewInsets();
     await tester.pumpAndSettle();
     expect(previewStyle().refraction, editedRefraction);
+    expect(previewStyle().blur.sigmaX, 2.5);
     expect(previewStyle().color.toARGB32() & 0xFFFFFF, 0x2299CC);
     expect(
       previewStyle().copyWith(
+        blur: defaults.blur,
         color: defaults.color,
         refraction: defaults.refraction,
       ),
@@ -228,29 +326,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(previewStyle().refraction, editedRefraction);
 
-    Future<void> resetSettings() async {
-      final reset = find.text('Reset');
-      final scrollable = find
-          .descendant(
-            of: find.byType(LiquidGlassSettingsSheet),
-            matching: find.byType(Scrollable),
-          )
-          .first;
-      await tester.scrollUntilVisible(reset, 150, scrollable: scrollable);
-      await tester.pumpAndSettle();
-      await tester.tap(reset);
-      await tester.pumpAndSettle();
-    }
-
     await openSettings();
-    await resetSettings();
+    await resetSettings(tester);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(previewStyle().refraction, editedRefraction);
     expect(previewStyle().color.toARGB32() & 0xFFFFFF, 0x2299CC);
 
     await openSettings();
-    await resetSettings();
+    await resetSettings(tester);
     await tester.tap(find.text('Apply'));
     await tester.pumpAndSettle();
     expect(previewStyle(), defaults);

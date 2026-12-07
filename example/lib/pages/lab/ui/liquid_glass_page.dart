@@ -1,14 +1,10 @@
-import 'dart:math' as math;
-
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:smart_context_menu/smart_context_menu.dart';
 
 import '../../settings/ui/widgets/settings_button.dart';
-import 'liquid_glass_settings_sheet.dart';
-
-enum _Surface { standard, glass }
+import 'surface_settings_sheet.dart';
 
 /// Compares the same menu and background in the real overlay.
 final class LiquidGlassPage extends StatefulWidget {
@@ -29,19 +25,22 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
     ),
   );
 
-  _Surface _surface = _Surface.glass;
-  bool _highlightStandard = true;
-  Offset _standardLight = const SmartContextMenuStandardStyle().lightDirection;
+  var _surface = SmartContextMenuSurface.glass;
   bool _useSoftBackground = false;
-  var _glassSettings = defaultGlassPreviewSettings;
+  var _settings = defaultSurfacePreviewSettings;
 
-  Future<void> _editGlass() async {
-    final settings = await showCupertinoModalPopup<GlassPreviewSettings>(
+  SmartContextMenuSurface get _settingsSurface =>
+      kIsWeb ? SmartContextMenuSurface.standard : _surface;
+
+  Future<void> _editSurface() async {
+    final surface = _settingsSurface;
+    final settings = await showCupertinoModalPopup<SurfacePreviewSettings>(
       context: context,
-      builder: (_) => LiquidGlassSettingsSheet(settings: _glassSettings),
+      builder: (_) =>
+          SurfaceSettingsSheet(surface: surface, settings: _settings),
     );
     if (mounted && settings != null) {
-      setState(() => _glassSettings = settings);
+      setState(() => _settings = settings);
     }
   }
 
@@ -104,7 +103,6 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
   }
 
   Widget _buildOptions() {
-    final standardAngle = _standardLight.direction * 180 / math.pi;
     return CupertinoListSection.insetGrouped(
       header: const Text('Options'),
       footer: kIsWeb
@@ -116,53 +114,22 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
       children: [
         CupertinoListTile.notched(
           title: const Text('Surface'),
-          trailing: CupertinoSlidingSegmentedControl<_Surface>(
+          trailing: CupertinoSlidingSegmentedControl<SmartContextMenuSurface>(
             groupValue: _surface,
             onValueChanged: (value) {
               if (value != null) setState(() => _surface = value);
             },
             children: const {
-              _Surface.standard: Text('Standard'),
-              _Surface.glass: Text('Glass'),
+              SmartContextMenuSurface.standard: Text('Standard'),
+              SmartContextMenuSurface.glass: Text('Glass'),
             },
           ),
         ),
-        if (_surface == _Surface.standard)
-          CupertinoListTile.notched(
-            title: const Text('Edge highlight'),
-            trailing: CupertinoSwitch(
-              value: _highlightStandard,
-              onChanged: (value) => setState(() => _highlightStandard = value),
-            ),
-          ),
-        if (_surface == _Surface.standard && _highlightStandard)
-          CupertinoListTile.notched(
-            title: const Text('Light direction'),
-            subtitle: Text('${standardAngle.round()}°'),
-            trailing: SizedBox(
-              width: 132,
-              child: Semantics(
-                label: 'Light direction',
-                child: CupertinoSlider(
-                  value: standardAngle.clamp(-180, 180),
-                  min: -180,
-                  max: 180,
-                  divisions: 360,
-                  onChanged: (degrees) => setState(
-                    () => _standardLight = Offset.fromDirection(
-                      degrees * math.pi / 180,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        if (_surface == _Surface.glass && !kIsWeb)
-          CupertinoListTile.notched(
-            title: const Text('Glass settings'),
-            trailing: const CupertinoListTileChevron(),
-            onTap: _editGlass,
-          ),
+        CupertinoListTile.notched(
+          title: Text(SurfaceSettingsSheet.titleFor(_settingsSurface)),
+          trailing: const CupertinoListTileChevron(),
+          onTap: _editSurface,
+        ),
         CupertinoListTile.notched(
           title: const Text('Half dimming + blur'),
           trailing: CupertinoSwitch(
@@ -179,18 +146,11 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
     return SmartContextMenu(
       config: theme.copyWith(
         style: SmartContextMenuStyle(
-          surface: _surface == _Surface.glass
-              ? SmartContextMenuSurface.glass
-              : SmartContextMenuSurface.standard,
-          glassStyle: _glassSettings.style.copyWith(
-            blur: _glassSettings.blur,
-            edgeHighlight: _glassSettings.edgeHighlight,
+          surface: _surface,
+          glassStyle: _settings.glassStyle.copyWith(
+            edgeHighlight: _settings.glassEdgeHighlight,
           ),
-          standardStyle: SmartContextMenuStandardStyle(
-            blur: SmartContextMenuBlur.small,
-            showEdgeHighlight: _surface == _Surface.glass || _highlightStandard,
-            lightDirection: _standardLight,
-          ),
+          standardStyle: _settings.standardStyle,
           borderRadius: const BorderRadius.all(Radius.circular(20)),
           backgroundColor: _useSoftBackground ? _halfDimming : _standardDimming,
           backgroundBlur: _useSoftBackground
