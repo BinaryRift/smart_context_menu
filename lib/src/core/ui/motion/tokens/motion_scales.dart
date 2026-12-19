@@ -11,6 +11,9 @@ final class MotionScale {
   static const none = MotionScale._(1.0, 1.0, 1.0);
   static const pressed = MotionScale._(0.92, 0.92, 0.92);
 
+  /// The brief expansion of an open menu under a press.
+  static const menuPressed = MotionScale._(1.01, 1.01, 1.0);
+
   /// The maximum stretch of the menu while it is dragged.
   static const stretch = MotionScale._(1.05, 1.04, 1.0);
 }

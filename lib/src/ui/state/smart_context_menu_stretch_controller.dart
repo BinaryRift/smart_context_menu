@@ -5,8 +5,9 @@ import '../../core/ui/motion/tokens/motion_scales.dart';
 import '../../core/ui/motion/tokens/motion_translation_factor.dart';
 import '../../core/ui/motion/tokens/motion_translation.dart';
 
-/// Stretches the menu towards the pointer while it is dragged.
+/// Transforms the menu while the pointer presses or drags it.
 final class SmartContextMenuStretchController extends ChangeNotifier {
+  double _pressScale = MotionScale.none.x;
   double _scaleX = MotionScale.none.x;
   double _scaleY = MotionScale.none.y;
   double _translateX = MotionTranslationFactor.none.dx;
@@ -14,6 +15,8 @@ final class SmartContextMenuStretchController extends ChangeNotifier {
 
   /// The menu shift, followed by the preview.
   Offset get translation => Offset(_translateX, _translateY);
+
+  double get pressScale => _pressScale;
 
   Matrix4 get transform => Matrix4.identity()
     ..setTranslationRaw(
@@ -26,10 +29,17 @@ final class SmartContextMenuStretchController extends ChangeNotifier {
     ..setEntry(2, 2, MotionScale.none.value);
 
   bool get _isStretched =>
+      _pressScale != MotionScale.none.x ||
       _scaleX != MotionScale.none.x ||
       _scaleY != MotionScale.none.y ||
       _translateX != MotionTranslationFactor.none.dx ||
       _translateY != MotionTranslationFactor.none.dy;
+
+  void press() {
+    if (_pressScale == MotionScale.menuPressed.x) return;
+    _pressScale = MotionScale.menuPressed.x;
+    notifyListeners();
+  }
 
   /// Stretches the menu of [menuSize] by the pointer offset [delta]
   /// from the pointer-down position.
@@ -58,6 +68,7 @@ final class SmartContextMenuStretchController extends ChangeNotifier {
 
   void reset() {
     if (!_isStretched) return;
+    _pressScale = MotionScale.none.x;
     _scaleX = MotionScale.none.x;
     _scaleY = MotionScale.none.y;
     _translateX = MotionTranslationFactor.none.dx;

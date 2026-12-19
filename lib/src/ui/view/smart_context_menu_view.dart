@@ -95,6 +95,7 @@ final class _SmartContextMenuViewState extends State<SmartContextMenuView>
       child: SmartContextMenuPointerTracker(
         hoverController: _hoverController,
         isSwiping: _isSwiping,
+        onPress: _stretchController.press,
         onDrag: _setMenuEffect,
         onRelease: _resetMenuEffect,
         child: SmartContextMenuLevelSwitcher(
@@ -121,7 +122,12 @@ final class _SmartContextMenuViewState extends State<SmartContextMenuView>
           curve: MotionCurves.quartOut,
           transformAlignment: Alignment.center,
           transform: _stretchController.transform,
-          child: child,
+          child: AnimatedScale(
+            scale: _stretchController.pressScale,
+            duration: MotionDurations.fast,
+            curve: MotionCurves.entrance,
+            child: child,
+          ),
         ),
         child: SmartContextMenuPanel(
           width: _config.menuWidth,

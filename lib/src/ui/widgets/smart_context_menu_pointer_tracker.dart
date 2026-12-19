@@ -20,6 +20,9 @@ final class SmartContextMenuPointerTracker extends StatefulWidget {
   /// Whether a menu level is being swiped back.
   final ValueListenable<bool> isSwiping;
 
+  /// Called when a primary pointer presses the menu.
+  final VoidCallback onPress;
+
   /// Called on pointer move with the offset from the pointer-down position.
   final ValueChanged<Offset> onDrag;
 
@@ -32,6 +35,7 @@ final class SmartContextMenuPointerTracker extends StatefulWidget {
     super.key,
     required this.hoverController,
     required this.isSwiping,
+    required this.onPress,
     required this.onDrag,
     required this.onRelease,
     required this.child,
@@ -123,6 +127,7 @@ final class _SmartContextMenuPointerTrackerState
     _isMousePress = event.kind == PointerDeviceKind.mouse;
     _isSelectionBlocked = false;
     _updatePressedItem(event.position);
+    widget.onPress();
   }
 
   void _handlePointerMove(PointerMoveEvent event) {
