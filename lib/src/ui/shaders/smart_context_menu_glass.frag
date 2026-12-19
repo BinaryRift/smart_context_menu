@@ -9,8 +9,8 @@ precision highp float;
 // in local logical pixels; the backdrop is sampled in texture space.
 //
 // Integration: use ImageFilter.shader() with an external rounded-rectangle
-// clip. The input backdrop is assumed opaque. The coordinate mapping
-// supports positive axis-aligned scale and translation.
+// clip. The coordinate mapping supports positive axis-aligned scale and
+// translation.
 //
 // Float slots 0-1 and sampler slot 0 are supplied by Flutter Engine.
 // The remaining float slots must be populated by the host before rendering.
@@ -49,11 +49,52 @@ const float kRimStrengthLight = 0.78;
 const float kRimStrengthDark = 0.45;
 const float kRimDarkTint = 0.20;
 const float kSecondaryArc = 0.42;
+const vec3 kLuma = vec3(0.2126, 0.7152, 0.0722);
 
 // Fresnel-weighted reflection shoulder within the optical bevel.
-const float kShoulderWidth = 5.0;
+const float kShoulderWidth = 4.0;
 const float kShoulderLight = 0.075;
 const float kShoulderDark = 0.045;
+
+// Reflection samples cover the space from just outside the rim to this limit.
+const float kReflectionReach = 21.0;
+
+// Uses the same texture orientation for refraction and reflected color.
+vec2 backdropUV(vec2 pixel, float flipY) {
+  vec2 uv = pixel / u_backdropSize;
+  uv.y = mix(uv.y, 1.0 - uv.y, flipY);
+  return uv;
+}
+
+vec3 reflectedBackdrop(vec2 pixel, float flipY) {
+  vec2 uv = backdropUV(pixel, flipY);
+  if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
+    return vec3(0.0);
+  }
+  return texture(u_backdrop, uv).rgb;
+}
+
+float colorRange(vec3 color) {
+  return max(max(color.r, color.g), color.b) - min(min(color.r, color.g), color.b);
+}
+
+vec4 weightedReflectionSample(vec2 pixel, vec2 spread, float flipY) {
+  vec3 left = reflectedBackdrop(pixel - spread, flipY);
+  vec3 right = reflectedBackdrop(pixel + spread, flipY);
+  vec3 color = 0.5 * (left + right);
+  // A thin stripe may hit only one pair. Fill in the tangent samples at
+  // color boundaries to avoid a flat half-and-half band between hues.
+  if (any(greaterThan(abs(left - right), vec3(0.04)))) {
+    vec3 middle = reflectedBackdrop(pixel, flipY);
+    vec3 sides = reflectedBackdrop(pixel - 0.5 * spread, flipY)
+               + reflectedBackdrop(pixel + 0.5 * spread, flipY);
+    color = (color + sides + middle) * 0.25;
+  }
+  // Neutral samples should barely dilute a narrow stripe on a white backdrop.
+  float chroma = colorRange(color);
+  float weight = 0.003 + chroma * chroma;
+  return vec4(color * weight, weight);
+}
 
 // Interpolates bevel width between the tangency points of a straight edge.
 // The distance to adjacent outer sides bounds the width to limit refraction
@@ -117,6 +158,18 @@ void main() {
       ? direction * (corner / cornerLength)
       : (q.x > q.y ? vec2(direction.x, 0.0) : vec2(0.0, direction.y));
 
+  // Match a one-pixel antialiased boundary under scale and translation.
+  float halfPixel = 0.5 * dot(abs(normal) / u_scale, vec2(1.0));
+  float coverage = 1.0 - smoothstep(-halfPixel, halfPixel, distance);
+  float flipY = 0.0;
+#if !defined(IMPELLER_OPENGLES_UNFLIPPED_DEPRECATED)
+#if defined(IMPELLER_TARGET_OPENGLES)
+  flipY = 1.0;
+#elif defined(IMPELLER_GRAPHICS_BACKEND)
+  if (dFdy(fragment.y) < 0.0) flipY = 1.0;
+#endif
+#endif
+
   // Refraction is confined to the optical bevel. Zero-width bevels leave
   // only magnification, tint and rim lighting.
   float bevel = opticalBevel(p, halfSize, radii, radius, corner, normal);
@@ -145,16 +198,7 @@ void main() {
   float magnification = 1.0 + (kMagnification - 1.0) * u_refraction;
   vec2 magnificationShift = p / magnification - p;
   vec2 samplePosition = fragment + (magnificationShift + refractionShift) * u_scale;
-  vec2 uv = samplePosition / u_backdropSize;
-
-  // Account for backend-dependent orientation of the input texture.
-#if !defined(IMPELLER_OPENGLES_UNFLIPPED_DEPRECATED)
-#if defined(IMPELLER_TARGET_OPENGLES)
-  uv.y = 1.0 - uv.y;
-#elif defined(IMPELLER_GRAPHICS_BACKEND)
-  if (dFdy(fragment.y) < 0.0) uv.y = 1.0 - uv.y;
-#endif
-#endif
+  vec2 uv = backdropUV(samplePosition, flipY);
 
   // Clamp sampling to texel centers at the texture boundary.
   vec2 halfTexel = 0.5 / u_backdropSize;
@@ -173,7 +217,7 @@ void main() {
   float arc = facing * facing * (facing < 0.0 ? kSecondaryArc : 1.0);
   // Estimate material darkness from tint luminance and alpha. The alpha
   // gate prevents a nearly transparent tint from strongly suppressing light.
-  float tintLuma = dot(u_tint.rgb, vec3(0.2126, 0.7152, 0.0722));
+  float tintLuma = dot(u_tint.rgb, kLuma);
   float darkMaterial = (1.0 - smoothstep(0.10, 0.50, tintLuma))
                        * smoothstep(0.15, 0.65, u_tint.a);
 
@@ -194,10 +238,66 @@ void main() {
 
   // Let reflections inherit part of the dark material's tint.
   vec3 reflectionColor = mix(vec3(1.0), u_tint.rgb, darkMaterial * kRimDarkTint);
-  glass = mix(glass, reflectionColor,
-              clamp(highlight * u_edgeHighlight, 0.0, 1.0));
+  float highlightWeight = clamp(highlight * u_edgeHighlight, 0.0, 1.0);
+  glass = mix(glass, reflectionColor, highlightWeight);
+  if (highlightWeight > 0.0) {
+    // Sample the full reach, giving nearby colors more influence. Stagger
+    // the pairs along the tangent to soften transitions.
+    vec2 outward = normal * u_scale;
+    vec2 tangent = vec2(-normal.y, normal.x) * u_scale;
+    vec2 edge = fragment - distance * outward;
+    vec2 firstSample = edge + outward;
+    vec2 stepOutwards = outward * ((kReflectionReach - 1.0) / 5.0);
+    vec4 nearSamples =
+        1.65 * weightedReflectionSample(firstSample, 2.2 * tangent, flipY) +
+        1.35 * weightedReflectionSample(firstSample + stepOutwards, 0.6 * tangent, flipY) +
+        1.15 * weightedReflectionSample(firstSample + 2.0 * stepOutwards, 1.5 * tangent, flipY);
+    vec4 farSamples =
+        0.95 * weightedReflectionSample(firstSample + 3.0 * stepOutwards, 0.25 * tangent, flipY) +
+        0.80 * weightedReflectionSample(firstSample + 4.0 * stepOutwards, 1.1 * tangent, flipY) +
+        0.65 * weightedReflectionSample(firstSample + 5.0 * stepOutwards, 1.8 * tangent, flipY);
+    // A colored object touching the panel obscures more distant stripes.
+    float nearby = smoothstep(0.02, 0.22, colorRange(nearSamples.rgb / nearSamples.a));
+    vec4 reflectedSamples = nearSamples + (1.0 - nearby) * farSamples;
+    vec3 reflected = reflectedSamples.rgb / reflectedSamples.a;
+    // Let objects just under the glass catch the rim when the outside is
+    // neutral. Keep a distinct outside reflection free of interior colors.
+    float outside = smoothstep(0.02, 0.18, colorRange(reflected));
+    if (outside < 1.0) {
+      vec4 inside = weightedReflectionSample(edge - 3.0 * outward, 1.5 * tangent, flipY)
+                  + weightedReflectionSample(edge - 8.5 * outward, 0.6 * tangent, flipY);
+      reflected = mix(inside.rgb / inside.a, reflected, outside);
+    }
+    float brightest = max(max(reflected.r, reflected.g), reflected.b);
+    float colorWeight = mix(0.65, 0.85, outside) * smoothstep(0.02, 0.20, colorRange(reflected));
+    // Lift the brightness of the colored glint and keep its hue saturated.
+    vec3 hue = reflected / max(brightest, 1e-5);
+    vec3 chroma = hue - vec3(dot(hue, kLuma));
+    // Let bright sources retain more light so yellows stay luminous on dark glass.
+    float sourceBrightness = smoothstep(0.60, 0.85, dot(reflected, kLuma));
+    float chromaGain = 1.65 + 3.80 * darkMaterial + 0.20 * sourceBrightness;
+    float brightnessLift = 0.40 + 1.15 * darkMaterial + 0.44 * sourceBrightness;
+    float reflectedWeight = highlightWeight * colorWeight;
+    // Soften the gain for saturated sources so a bright glint retains
+    // room for luminance as well as color.
+    vec3 colorShift = chromaGain * chroma * reflectedWeight;
+    float saturation = colorRange(colorShift) / mix(1.0, 0.60, darkMaterial);
+    colorShift *= inversesqrt(1.0 + saturation * saturation);
+    colorShift += vec3(brightnessLift * reflectedWeight);
+    // Retain luminance, but keep the refracted backdrop and tint from
+    // shifting the hue even on the less strongly lit edges.
+    float hueWeight = smoothstep(0.0, 0.075, reflectedWeight);
+    vec3 neutralGlass = vec3(dot(glass, kLuma));
+    vec3 colored = mix(glass, neutralGlass, hueWeight) + colorShift;
+    // Fit the color by shifting all channels together. A highlight near
+    // white can then gain chroma even when the brightest channel is full.
+    float floorValue = min(min(colored.r, colored.g), colored.b);
+    vec3 spread = colored - floorValue;
+    float range = max(max(spread.r, spread.g), spread.b);
+    glass = spread / max(1.0, range) +
+            vec3(clamp(floorValue, 0.0, max(1.0 - range, 0.0)));
+  }
 
-  // Premultiplied RGBA output for an opaque input backdrop. The external
-  // clip defines coverage; u_opacity scales both RGB and alpha.
+  // The external clip defines coverage. Scale both RGB and alpha.
   fragColor = vec4(glass, 1.0) * u_opacity;
 }

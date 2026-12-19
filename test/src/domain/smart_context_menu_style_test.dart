@@ -39,7 +39,7 @@ void main() {
     expect(defaultStyle.surface, SmartContextMenuSurface.glass);
     expect(defaultStyle.glassStyle.blur.sigmaX, 2);
     expect(defaultStyle.glassStyle.blur.sigmaY, 2);
-    expect(defaultStyle.glassStyle.rimWidth, 5.8);
+    expect(defaultStyle.glassStyle.rimWidth, 4.6);
     expect(defaultStyle.glassStyle.bevelWidth, 24);
     expect(defaultStyle.glassStyle.lightDirection, const Offset(-0.6, -0.8));
     expect(defaultStyle.standardStyle.blur, isNull);

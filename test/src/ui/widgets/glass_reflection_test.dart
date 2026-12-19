@@ -1,0 +1,259 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_context_menu/smart_context_menu.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('the rim reflects nearby colors on either side of the edge', () async {
+    const size = 96;
+    const panel = ui.Rect.fromLTRB(28, 28, 68, 68);
+    const background = ui.Color(0xFF202020);
+    final program = await ui.FragmentProgram.fromAsset(
+      'lib/src/ui/shaders/smart_context_menu_glass.frag',
+    );
+
+    Future<ByteData> render(
+      ui.Color source, {
+      ui.Rect sourceRect = const ui.Rect.fromLTRB(28, 2, 68, 24),
+      ui.Offset lightDirection = const ui.Offset(0, -1),
+      double? rimWidth,
+      double edgeHighlight = 0.8,
+      bool hasYellowInset = false,
+      ui.Color? underGlass,
+      ui.Color? adjacentColor,
+      ui.Color backdropColor = background,
+      ui.Color tint = const ui.Color.from(
+        alpha: 0.5,
+        red: 0.1,
+        green: 0.1,
+        blue: 0.1,
+      ),
+    }) async {
+      final backdropRecorder = ui.PictureRecorder();
+      final backdropCanvas = ui.Canvas(backdropRecorder)
+        ..drawColor(backdropColor, ui.BlendMode.src)
+        ..drawRect(sourceRect, ui.Paint()..color = source);
+      if (underGlass != null) {
+        backdropCanvas.drawRect(panel, ui.Paint()..color = underGlass);
+      }
+      if (adjacentColor != null) {
+        backdropCanvas.drawRect(
+          const ui.Rect.fromLTRB(28, 68, 68, 71),
+          ui.Paint()..color = adjacentColor,
+        );
+      }
+      if (hasYellowInset) {
+        backdropCanvas.drawRect(
+          const ui.Rect.fromLTRB(53, 4, 60, 24),
+          ui.Paint()..color = const ui.Color(0xFFFFDA31),
+        );
+      }
+      final backdropPicture = backdropRecorder.endRecording();
+      final backdrop = await backdropPicture.toImage(size, size);
+      final shader = program.fragmentShader();
+      final uniforms = <double>[
+        size.toDouble(), size.toDouble(), // Backdrop size.
+        panel.left, panel.top, 1, 1, // Panel origin and scale.
+        panel.width, panel.height, 8, 8, 8, 8, // Panel size and radii.
+        1, tint.r, tint.g, tint.b, tint.a, // Surface opacity and tint.
+        0,
+        edgeHighlight,
+        rimWidth ?? const SmartContextMenuGlassStyle().rimWidth,
+        24,
+        lightDirection.dx, lightDirection.dy,
+      ];
+      for (var index = 0; index < uniforms.length; index++) {
+        shader.setFloat(index, uniforms[index]);
+      }
+      shader.setImageSampler(0, backdrop);
+      final recorder = ui.PictureRecorder();
+      ui.Canvas(recorder).drawRect(
+        const ui.Rect.fromLTWH(0, 0, size * 1.0, size * 1.0),
+        ui.Paint()..shader = shader,
+      );
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(size, size);
+      try {
+        return (await image.toByteData())!;
+      } finally {
+        image.dispose();
+        picture.dispose();
+        shader.dispose();
+        backdrop.dispose();
+        backdropPicture.dispose();
+      }
+    }
+
+    List<int> pixel(ByteData data, int y, {int x = size ~/ 2}) => List.generate(
+      4,
+      (channel) => data.getUint8((y * size + x) * 4 + channel),
+    );
+
+    double luma(List<int> pixel) =>
+        0.2126 * pixel[0] + 0.7152 * pixel[1] + 0.0722 * pixel[2];
+
+    final neutral = await render(background);
+    final purple = await render(const ui.Color(0xFF9953F0));
+    final green = await render(const ui.Color(0xFF30D062));
+    final neutralRim = pixel(neutral, 28);
+    final purpleRim = pixel(purple, 28);
+    final greenRim = pixel(green, 28);
+    expect(neutralRim[1], neutralRim[2]);
+    expect(purpleRim[2] - purpleRim[1], greaterThan(50));
+    expect(greenRim[1] - greenRim[2], greaterThan(35));
+    expect(luma(purpleRim), greaterThan(luma(neutralRim) + 15));
+    expect(luma(greenRim), greaterThan(luma(neutralRim) + 15));
+    expect(pixel(purple, 67), pixel(neutral, 67));
+    expect(pixel(purple, 48), pixel(neutral, 48));
+
+    const lightBackdrop = ui.Color(0xFFF9F9F9);
+    const lightTint = ui.Color(0x85F7FAFF);
+    final lightNeutral = await render(
+      lightBackdrop,
+      backdropColor: lightBackdrop,
+      tint: lightTint,
+      edgeHighlight: 1,
+    );
+    final lightPurple = await render(
+      const ui.Color(0xFFBC91E1),
+      backdropColor: lightBackdrop,
+      tint: lightTint,
+      edgeHighlight: 1,
+    );
+    final lightRim = pixel(lightPurple, 28);
+    expect(lightRim[2] - lightRim[1], greaterThan(25));
+    expect(lightRim[2], greaterThan(245));
+    expect(pixel(lightPurple, 48), pixel(lightNeutral, 48));
+
+    final purpleOnWarmGlass = await render(
+      const ui.Color(0xFFBC91E1),
+      backdropColor: lightBackdrop,
+      tint: const ui.Color(0xA0FFD386),
+      edgeHighlight: 1,
+    );
+    final warmRim = pixel(purpleOnWarmGlass, 28);
+    final hueRatio = (warmRim[0] - warmRim[1]) / (warmRim[2] - warmRim[1]);
+    expect(warmRim[2] - warmRim[1], greaterThan(25));
+    expect(hueRatio, closeTo((188 - 145) / (225 - 145), 0.07));
+
+    // Lab's pinned reactions have a weaker lower rim. The refracted blue
+    // stripe under the panel must not turn the purple reflection blue.
+    const labPurple = ui.Color(0xFFBC91E1);
+    const labBlue = ui.Color(0xFF88A5F1);
+    const darkTint = ui.Color(0x862C2D30);
+    const direction = ui.Offset(-0.6, -0.8);
+    for (final dark in [false, true]) {
+      final lab = await render(
+        labPurple,
+        sourceRect: const ui.Rect.fromLTRB(28, 74, 68, 79),
+        underGlass: labBlue,
+        backdropColor: dark ? background : lightBackdrop,
+        tint: dark ? darkTint : lightTint,
+        edgeHighlight: dark ? 0.45 : 1,
+        lightDirection: direction,
+      );
+      final rim = pixel(lab, 67);
+      final range = rim[2] - rim[1];
+      expect(range, greaterThan(20));
+      expect((rim[0] - rim[1]) / range, closeTo(43 / 80, 0.07));
+    }
+
+    final competing = await render(
+      const ui.Color(0xFFFFDA31),
+      sourceRect: const ui.Rect.fromLTRB(28, 87, 68, 92),
+      adjacentColor: labBlue,
+      lightDirection: direction,
+    );
+    final nearRim = pixel(competing, 67);
+    expect(nearRim[2] - nearRim[1], greaterThan(15));
+    expect(nearRim[1], greaterThan(nearRim[0]));
+
+    final inside = await render(
+      labPurple,
+      sourceRect: const ui.Rect.fromLTRB(28, 56, 68, 61),
+      tint: darkTint,
+      edgeHighlight: 0.45,
+      lightDirection: direction,
+    );
+    final insideRim = pixel(inside, 67);
+    expect(insideRim[2] - insideRim[1], greaterThan(12));
+    final deeper = await render(
+      labPurple,
+      sourceRect: const ui.Rect.fromLTRB(28, 50, 68, 55),
+    );
+    expect(pixel(deeper, 67), pixel(neutral, 67));
+
+    final mixed = await render(
+      const ui.Color(0xFF9953F0),
+      hasYellowInset: true,
+    );
+    final yellowRim = pixel(mixed, 28, x: 56);
+    expect(yellowRim[0], greaterThan(185));
+    expect(yellowRim[0], greaterThan(yellowRim[1]));
+    expect(yellowRim[1] - yellowRim[2], greaterThan(65));
+    expect(luma(yellowRim), greaterThan(luma(purpleRim) + 25));
+    expect(pixel(mixed, 28, x: 44), pixel(purple, 28, x: 44));
+    expect(pixel(mixed, 28, x: 64), pixel(purple, 28, x: 64));
+    for (final x in [52, 53, 59, 60]) {
+      final transition = pixel(mixed, 28, x: x);
+      expect(transition, isNot(yellowRim));
+      expect(transition, isNot(purpleRim));
+    }
+
+    final narrowStripe = await render(
+      const ui.Color(0xFFBC91E1),
+      sourceRect: const ui.Rect.fromLTRB(28, 16, 68, 20),
+      lightDirection: const ui.Offset(-0.6, -0.8),
+      edgeHighlight: 0.45,
+    );
+    final narrowRim = pixel(narrowStripe, 28);
+    expect(narrowRim[2] - narrowRim[1], greaterThan(8));
+
+    final adjacentStripe = await render(
+      const ui.Color(0xFF9953F0),
+      sourceRect: const ui.Rect.fromLTRB(28, 24, 68, 28),
+    );
+    final adjacentRim = pixel(adjacentStripe, 28);
+    expect(adjacentRim[2] - adjacentRim[1], greaterThan(12));
+
+    final distantStripe = await render(
+      const ui.Color(0xFF9953F0),
+      sourceRect: const ui.Rect.fromLTRB(28, 1, 68, 5),
+    );
+    expect(pixel(distantStripe, 28), neutralRim);
+
+    final atReach = await render(
+      labPurple,
+      sourceRect: const ui.Rect.fromLTRB(4, 28, 8, 68),
+      lightDirection: direction,
+      edgeHighlight: 0.45,
+      tint: darkTint,
+    );
+    final leftRim = pixel(atReach, 48, x: 28);
+    expect(leftRim[2] - leftRim[1], greaterThan(20));
+
+    final wideNeutral = await render(background, rimWidth: 5.8);
+    final widePurple = await render(const ui.Color(0xFF9953F0), rimWidth: 5.8);
+    expect(luma(neutralRim), closeTo(luma(pixel(wideNeutral, 28)), 6));
+    expect(luma(purpleRim), closeTo(luma(pixel(widePurple, 28)), 6));
+    expect(luma(pixel(neutral, 30)), lessThan(luma(pixel(wideNeutral, 30))));
+    expect(luma(pixel(purple, 30)), lessThan(luma(pixel(widePurple, 30))));
+
+    const right = ui.Offset(1, 0);
+    final neutralSide = await render(background, lightDirection: right);
+    final greenSide = await render(
+      const ui.Color(0xFF30D062),
+      sourceRect: const ui.Rect.fromLTRB(72, 28, 94, 68),
+      lightDirection: right,
+    );
+    final rightRim = pixel(greenSide, 48, x: 67);
+    expect(rightRim[1] - rightRim[2], greaterThan(8));
+    expect(
+      luma(rightRim),
+      greaterThan(luma(pixel(neutralSide, 48, x: 67)) + 15),
+    );
+  });
+}

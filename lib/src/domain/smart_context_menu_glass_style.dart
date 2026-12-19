@@ -50,7 +50,7 @@ final class SmartContextMenuGlassStyle {
   double get edgeHighlight => _edgeHighlight ?? 1;
   final double? _edgeHighlight;
 
-  /// The width of the rim reflection in logical pixels. Defaults to 5.8.
+  /// The width of the rim reflection in logical pixels. Defaults to 4.6.
   ///
   /// Zero, negative and non-finite values hide the rim reflection. The
   /// inner Fresnel reflection follows the [bevelWidth].
@@ -83,7 +83,7 @@ final class SmartContextMenuGlassStyle {
     SmartContextMenuBlur? blur,
     this.refraction = 1,
     double? edgeHighlight,
-    this.rimWidth = 5.8,
+    this.rimWidth = 4.6,
     this.bevelWidth = 24,
     this.lightDirection = const Offset(-0.6, -0.8),
     this.border = BorderSide.none,
