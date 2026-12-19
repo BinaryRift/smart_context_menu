@@ -104,6 +104,7 @@ styles and a lab of edge cases.
   - [Browser context menu](#browser-context-menu)
   - [Positioning](#positioning)
   - [Item types](#item-types)
+    - [Simple item](#simple-item-and-shared-settings)
     - [Submenu](#submenu)
     - [Async submenu](#async-submenu)
     - [Paginated submenu](#paginated-submenu)
@@ -431,19 +432,19 @@ When the menu is opened, the positions of the widget and the snapshot are stored
 
 Create items with the method that matches what the item does:
 
-| Method | What it does |
-| --- | --- |
-| `SmartContextMenuItem.simple` | Runs `onTap`. |
-| `SmartContextMenuItem.submenu` | Opens a submenu with `children`. |
-| `SmartContextMenuItem.asyncSubmenu` | Opens a submenu and loads its items. |
-| `SmartContextMenuItem.pagingSubmenu` | Opens a submenu and loads its items page by page. |
-| `SmartContextMenuItem.async` | Shows a placeholder and replaces it with a loaded item. |
-| `SmartContextMenuItem.listenable` | Rebuilds from a `Listenable` while the menu is open. |
-| `SmartContextMenuItem.loading` | Shows a loading state of an async item, an async or paginated submenu, or a listenable item. |
-| `SmartContextMenuItem.error` | Shows a failed load; tapping it retries when it is the `error` of an async item or an async or paginated submenu. |
-| `SmartContextMenuItem.empty` | Shows a submenu without items. |
-| `SmartContextMenuItem.separator` | Separates groups of items. |
-| `SmartContextMenuItem.row` | Shows other items as compact cells side by side in one line. |
+| Method | What it does | Section |
+| --- | --- | --- |
+| `SmartContextMenuItem.simple` | Runs `onTap`. | [Simple item](#simple-item-and-shared-settings) |
+| `SmartContextMenuItem.submenu` | Opens a submenu with `children`. | [Submenu](#submenu) |
+| `SmartContextMenuItem.asyncSubmenu` | Opens a submenu and loads its items. | [Async submenu](#async-submenu) |
+| `SmartContextMenuItem.pagingSubmenu` | Opens a submenu and loads its items page by page. | [Paginated submenu](#paginated-submenu) |
+| `SmartContextMenuItem.async` | Shows a placeholder and replaces it with a loaded item. | [Async item](#async-item) |
+| `SmartContextMenuItem.listenable` | Rebuilds from a `Listenable` while the menu is open. | [Listenable item](#listenable-item) |
+| `SmartContextMenuItem.loading` | Shows a loading state of an async item, an async or paginated submenu, or a listenable item. | [Loading item](#loading-item) |
+| `SmartContextMenuItem.error` | Shows a failed load; tapping it retries when it is the `error` of an async item or an async or paginated submenu. | [Error item](#error-item) |
+| `SmartContextMenuItem.empty` | Shows a submenu without items. | [Empty item](#empty-item) |
+| `SmartContextMenuItem.separator` | Separates groups of items. | [Separator](#separator) |
+| `SmartContextMenuItem.row` | Shows other items as compact cells side by side in one line. | [Row](#row) |
 
 Async items and async or paginated submenus load their data themselves: the menu calls
 the loader, shows the loading and error states, and keeps the result until it closes.
@@ -452,6 +453,8 @@ A listenable item shows state that your app owns and updates, and rebuilds whene
 Each method returns its own subtype of `SmartContextMenuItem`, such as `SmartContextMenuSimpleItem`,
 so you can `switch` on an item and read the fields of its type. New item types may be added in minor
 versions, so keep a `_` case when you switch on items.
+
+#### Simple item and shared settings
 
 Simple items and submenus share these settings:
 
