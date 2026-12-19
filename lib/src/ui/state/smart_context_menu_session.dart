@@ -35,7 +35,9 @@ final class SmartContextMenuSession {
     return sessionId;
   }
 
-  void bind(Future<void> future) {
+  void bind(int sessionId, Future<void> future) {
+    // Opening can fail and finish before returning its future.
+    if (!_isCurrentSession(sessionId)) return;
     _sessionFuture = future;
   }
 

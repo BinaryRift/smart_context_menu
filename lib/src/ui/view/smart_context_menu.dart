@@ -316,72 +316,70 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
     final sessionId = _session.begin();
     _refreshSessionState();
     final future = _runOpenSession(sessionId);
-    _session.bind(future);
+    _session.bind(sessionId, future);
     return future;
   }
 
   Future<void> _runOpenSession(int sessionId) async {
-    final navigator = Navigator.of(context, rootNavigator: true);
-    // Capture one config and surface for this opening, before the preview.
-    final config = _config;
-    final glass = _glassShader.select(
-      config.style,
-      context,
-      highContrast: MediaQuery.maybeHighContrastOf(context) ?? false,
-    );
-    // An app without Cupertino localizations, such as a bare WidgetsApp,
-    // gets the English label.
-    final localizations =
-        Localizations.of<CupertinoLocalizations>(
-          context,
-          CupertinoLocalizations,
-        ) ??
-        const DefaultCupertinoLocalizations();
-    final barrierLabel = localizations.modalBarrierDismissLabel;
-
-    final image = await _captureSnapshot();
-    if (!_session.canContinueOpening(sessionId, mounted: mounted) ||
-        image == null) {
-      image?.dispose();
-      _finishSession(sessionId);
-      return;
-    }
-    _session.setSnapshot(image);
-
-    final anchorRect = _calculateAnchorRect();
-    if (!_session.canContinueOpening(sessionId, mounted: mounted) ||
-        anchorRect == Rect.zero) {
-      _finishSession(sessionId);
-      return;
-    }
-
-    final route = SmartContextMenuRoute(
-      anchorRect: anchorRect,
-      snapshot: _session.snapshot,
-      heroTag: _heroTag,
-      items: widget.items,
-      config: config,
-      glass: glass,
-      onPreviewTap: widget.onPreviewTap,
-      headerSliversBuilder: widget.headerSliversBuilder,
-      fadeHeaderSlivers: widget.fadeHeaderSlivers,
-      headerSliversDelay: widget.headerSliversDelay,
-      barrierLabel: barrierLabel,
-    );
-
-    _session.attachRoute(
-      sessionId: sessionId,
-      route: route,
-      navigator: navigator,
-    );
-    navigator.push(route);
-    _scheduleRouteOpened(sessionId);
-
-    if (_session.isClosing) {
-      _dismissRouteIfNeeded(route);
-    }
-
     try {
+      final navigator = Navigator.of(context, rootNavigator: true);
+      // Capture one config and surface for this opening, before the preview.
+      final config = _config;
+      final glass = _glassShader.select(
+        config.style,
+        context,
+        highContrast: MediaQuery.maybeHighContrastOf(context) ?? false,
+      );
+      // An app without Cupertino localizations, such as a bare WidgetsApp,
+      // gets the English label.
+      final localizations =
+          Localizations.of<CupertinoLocalizations>(
+            context,
+            CupertinoLocalizations,
+          ) ??
+          const DefaultCupertinoLocalizations();
+      final barrierLabel = localizations.modalBarrierDismissLabel;
+
+      final image = await _captureSnapshot();
+      if (!_session.canContinueOpening(sessionId, mounted: mounted) ||
+          image == null) {
+        image?.dispose();
+        return;
+      }
+      _session.setSnapshot(image);
+
+      final anchorRect = _calculateAnchorRect();
+      if (!_session.canContinueOpening(sessionId, mounted: mounted) ||
+          anchorRect == Rect.zero) {
+        return;
+      }
+
+      final route = SmartContextMenuRoute(
+        anchorRect: anchorRect,
+        snapshot: _session.snapshot,
+        heroTag: _heroTag,
+        items: widget.items,
+        config: config,
+        glass: glass,
+        onPreviewTap: widget.onPreviewTap,
+        headerSliversBuilder: widget.headerSliversBuilder,
+        fadeHeaderSlivers: widget.fadeHeaderSlivers,
+        headerSliversDelay: widget.headerSliversDelay,
+        barrierLabel: barrierLabel,
+      );
+
+      _session.attachRoute(
+        sessionId: sessionId,
+        route: route,
+        navigator: navigator,
+      );
+      navigator.push(route);
+      _scheduleRouteOpened(sessionId);
+
+      if (_session.isClosing) {
+        _dismissRouteIfNeeded(route);
+      }
+
       await route.completed;
     } finally {
       _finishSession(sessionId);
