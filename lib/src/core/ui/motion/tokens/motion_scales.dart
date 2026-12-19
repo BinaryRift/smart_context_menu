@@ -16,4 +16,7 @@ final class MotionScale {
 
   /// The maximum stretch of the menu while it is dragged.
   static const stretch = MotionScale._(1.05, 1.04, 1.0);
+
+  /// The minimum scale perpendicular to a drag.
+  static const dragCompression = MotionScale._(0.98, 0.975, 1.0);
 }

@@ -18,37 +18,45 @@ void main() {
   test('dragging keeps the held press scale independent of stretch', () {
     controller.press();
     expect(controller.translation, Offset.zero);
-    expect(controller.pressScale, 1.015);
+    expect(controller.pressScale, 1.01);
     expect(controller.transform, Matrix4.identity());
 
     controller.stretch(const Offset(2, 0), _menuSize);
-    expect(controller.pressScale, 1.015);
+    expect(controller.pressScale, 1.01);
     expect(controller.transform.entry(0, 0), closeTo(1.0005, 1e-9));
-    expect(controller.transform.entry(1, 1), 1);
+    expect(controller.transform.entry(1, 1), closeTo(0.99975, 1e-9));
 
     controller.stretch(const Offset(50, 0), _menuSize);
-    expect(controller.pressScale, 1.015);
+    expect(controller.pressScale, 1.01);
     expect(controller.transform.entry(0, 0), closeTo(1.0125, 1e-9));
-    expect(controller.transform.entry(1, 1), 1);
+    expect(controller.transform.entry(1, 1), closeTo(0.99375, 1e-9));
     controller.reset();
     expect(controller.pressScale, 1);
     expect(controller.transform, Matrix4.identity());
   });
 
-  test('stretches in proportion to the pointer offset', () {
+  test('vertical drag stretches height and compresses width', () {
+    controller.stretch(const Offset(0, -50), _menuSize);
+
+    expect(controller.translation, const Offset(0, -4));
+    expect(controller.transform.entry(0, 0), closeTo(0.99, 1e-9));
+    expect(controller.transform.entry(1, 1), closeTo(1.02, 1e-9));
+  });
+
+  test('diagonal drag combines the net scale on each axis', () {
     controller.stretch(const Offset(50, 25), _menuSize);
 
     expect(controller.translation, const Offset(2, 2));
-    expect(controller.transform.entry(0, 0), closeTo(1.0125, 1e-9));
-    expect(controller.transform.entry(1, 1), closeTo(1.01, 1e-9));
+    expect(controller.transform.entry(0, 0), closeTo(1.0075, 1e-9));
+    expect(controller.transform.entry(1, 1), closeTo(1.00375, 1e-9));
   });
 
   test('limits the stretch to the menu size', () {
     controller.stretch(const Offset(1000, -1000), _menuSize);
 
     expect(controller.translation, const Offset(8, -8));
-    expect(controller.transform.entry(0, 0), closeTo(1.05, 1e-9));
-    expect(controller.transform.entry(1, 1), closeTo(1.04, 1e-9));
+    expect(controller.transform.entry(0, 0), closeTo(1.03, 1e-9));
+    expect(controller.transform.entry(1, 1), closeTo(1.015, 1e-9));
   });
 
   test('reset removes the stretch and notifies only once', () {

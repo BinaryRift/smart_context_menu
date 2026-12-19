@@ -59,11 +59,11 @@ void main() {
     final gesture = await tester.startGesture(itemCenter);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 120));
-    expect(tester.getRect(panel).width, lessThan(original.width * 1.015));
+    expect(tester.getRect(panel).width, lessThan(original.width * 1.01));
     await tester.pump(const Duration(milliseconds: 80));
     final pressed = tester.getRect(panel);
-    expect(pressed.width, closeTo(original.width * 1.015, 0.01));
-    expect(pressed.height, closeTo(original.height * 1.015, 0.01));
+    expect(pressed.width, closeTo(original.width * 1.01, 0.01));
+    expect(pressed.height, closeTo(original.height * 1.01, 0.01));
     expect(pressed.center.dx, closeTo(original.center.dx, 0.01));
     expect(pressed.center.dy, closeTo(original.center.dy, 0.01));
     expect(previewMotion.value, Offset.zero);
@@ -72,7 +72,7 @@ void main() {
     await tester.pumpAndSettle();
     final dragged = tester.getRect(panel);
     expect(dragged.width, greaterThan(pressed.width));
-    expect(dragged.height, closeTo(pressed.height, 0.01));
+    expect(dragged.height, lessThan(pressed.height));
 
     await gesture.cancel();
     await tester.pumpAndSettle();
@@ -160,13 +160,11 @@ void main() {
         tester.getCenter(find.text('Item')),
       );
       await tester.pumpAndSettle();
-      expect(
-        tester.getRect(panel).width,
-        closeTo(original.width * 1.015, 0.01),
-      );
+      expect(tester.getRect(panel).width, closeTo(original.width * 1.01, 0.01));
       await gesture.moveBy(const Offset(40, 0));
       await tester.pumpAndSettle();
 
+      expect(tester.getRect(panel).height, lessThan(original.height * 1.01));
       expect(previewOffset().dx, greaterThan(0));
       expect(previewOffset().dy, 0);
 

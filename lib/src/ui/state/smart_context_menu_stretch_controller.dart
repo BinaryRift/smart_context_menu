@@ -41,8 +41,8 @@ final class SmartContextMenuStretchController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Stretches the menu of [menuSize] by the pointer offset [delta]
-  /// from the pointer-down position.
+  /// Stretches the menu along the pointer offset [delta] from the press and
+  /// compresses it across that offset. [menuSize] bounds both effects.
   void stretch(Offset delta, Size menuSize) {
     final maxTranslation = MotionTranslationFactor.full;
     final double relX = (delta.dx / menuSize.width).clamp(
@@ -55,10 +55,17 @@ final class SmartContextMenuStretchController extends ChangeNotifier {
     );
 
     final maxScale = MotionScale.stretch;
+    final minScale = MotionScale.dragCompression;
+    final horizontal = relX.abs();
+    final vertical = relY.abs();
     _scaleX =
-        MotionScale.none.x + relX.abs() * (maxScale.x - MotionScale.none.x);
+        MotionScale.none.x +
+        horizontal * (maxScale.x - MotionScale.none.x) +
+        vertical * (minScale.x - MotionScale.none.x);
     _scaleY =
-        MotionScale.none.y + relY.abs() * (maxScale.y - MotionScale.none.y);
+        MotionScale.none.y +
+        vertical * (maxScale.y - MotionScale.none.y) +
+        horizontal * (minScale.y - MotionScale.none.y);
 
     _translateX = relX * MotionTranslation.subtle.dx;
     _translateY = relY * MotionTranslation.subtle.dy;
