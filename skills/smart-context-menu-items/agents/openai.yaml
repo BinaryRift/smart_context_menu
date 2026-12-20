@@ -1,0 +1,3 @@
+interface:
+  display_name: "SCM · Items"
+  short_description: "Build dynamic menu items, rows and submenus"
