@@ -1,9 +1,10 @@
 ---
 name: smart-context-menu-items
 description: >-
-  Use when building or fixing actions, rows and submenus in Flutter apps
-  using smart_context_menu. Covers loading choices on tap, paging through
-  results, and updating progress or toggles while the menu stays open.
+  Use when building, organizing or fixing actions, rows and submenus in
+  Flutter apps using smart_context_menu. Covers extracting a large menu
+  into a widget, loading choices on tap, paging through results, and
+  updating progress or toggles while the menu stays open.
 ---
 
 # Smart Context Menu — Items
@@ -11,6 +12,12 @@ description: >-
 Find the `SmartContextMenu` for the target widget and follow its `items` back
 to the app's data and callbacks. Keep the existing trigger, theme and localized
 labels. Build entries with `SmartContextMenuItem` from the public package import.
+
+Keep a few simple actions inline. As the menu grows, name related items
+with local variables and extract helpers for groups or live items. If the
+menu obscures the screen's layout or appears in several places, consider
+a dedicated widget that accepts the original `child`. See
+[Organizing menu items](references/organizing-items.md) for a message menu built in stages.
 
 ## Choose when to get the data
 
