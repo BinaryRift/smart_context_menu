@@ -37,6 +37,15 @@ when to start the request, how to handle empty results and how to retry.
 For page numbers, cursors or paginated rows, see [Paginated submenus](references/pagination.md).
 The menu can request another page immediately if the first page fits on screen.
 
+## Choose the layout
+
+For a new menu, default to a vertical list in the order the user gives.
+Use `.row()` when the user asks for a row or compact toolbar, or the
+supplied design shows one. If the user identifies frequent actions but
+leaves the layout open, suggest a top row for those actions. Never infer
+frequency from action names. For styling-only changes, keep the existing
+layout and order.
+
 Use `.row(children: ...)` to place actions side by side. For a compact vertical
 toolbar, stack several rows in `items`, each with one action, such as
 `.row(children: [copy])` followed by `.row(children: [share])`. A single cell
@@ -47,8 +56,9 @@ only, use `SmartContextMenuRowSize.small` with a `leading` icon and keep the
 
 A row can contain any item except another row. Use `.separator()` between
 groups, `isDisabled` for unavailable actions and `isDestructive` for destructive
-styling. Keep any confirmation in the app. For working examples of a mixed
-menu and a vertical toolbar, see [Actions and rows](references/actions-and-rows.md).
+styling. Keep any confirmation in the app. For guidance on which actions
+fit in a row and examples of a mixed menu and a vertical toolbar, see
+[Actions and rows](references/actions-and-rows.md).
 
 ## Update an action in the open menu
 

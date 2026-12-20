@@ -22,8 +22,8 @@ return SmartContextMenu(
 
 ## 2. Name the parts of a group
 
-When Copy and Reply move into a row, local variables let the reader see
-the order at a glance. Dart infers the concrete type of each cell.
+Suppose the user now wants Copy and Reply side by side. Name the items
+locally to make their order clear. Dart infers the concrete type of each cell.
 
 ```dart
 final copy = SmartContextMenuItem.simple(title: 'Copy', onTap: onCopy);

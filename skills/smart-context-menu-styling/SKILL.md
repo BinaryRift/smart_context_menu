@@ -24,8 +24,8 @@ For surface styling, unexpected Standard fallback or a toolbar that
 should look like the menu, read
 [Glass, Standard and standalone panels](references/surfaces-and-panels.md).
 
-For row spacing, dividers, loading and retry indicators, the Back button
-or custom content that responds to hover and press, read
+For touch target sizes, row spacing, dividers, status indicators, the
+Back button or custom content that responds to hover and press, read
 [Item styles and states](references/item-styles-and-states.md).
 
 ## Choose the theme scope

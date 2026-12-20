@@ -5,12 +5,32 @@ layout for a title with a leading icon or trailing value. Reach for
 `customBuilder` when the content needs a different layout or has to
 react to the item's pointer state.
 
+## Design guidelines
+
+For touch, aim for at least 44 × 44 points on iOS or 48 × 48 dp for
+Material. Measure the whole tappable cell in Flutter logical pixels,
+including its internal padding. Check both width and height. A denser
+layout can work for a mouse, but check touch on devices that support both.
+
+| Menu width | Equal cells | Width per cell before spacing |
+| --- | --- | --- |
+| 250 (default) | 5 | 50 |
+| 250 | 6 | ≈ 41.7 |
+| 336 | 7 | 48 |
+
+Start with the rendered menu width. On a 360-wide screen with the default
+`screenPadding` of 16 on each side and no other insets, a requested width
+of 336 shrinks to 328. Subtract horizontal row padding, gaps, dividers and
+separators before dividing the remaining width among cells. With
+`SmartContextMenuRowFlex`, check the smallest share. If targets are too
+small, widen the menu where possible or move actions into the list.
+
 ## Compact — fit a row above a list
 
-The Compact example fits five icon cells above a list at a menu width
-of 190. Treat that width as a starting point. Check the actual touch
-targets after padding, dividers and screen constraints. Widen the menu
-or move actions to the list if the cells are too small.
+This deliberately dense example fits five icons into 190 logical pixels.
+With four default dividers of 0.5 and no row padding or gaps, each cell
+is only 37.6 wide. For touch, try `menuWidth: 250` with the same five
+cells and dividers. That gives each cell 49.6 when the full width fits.
 
 ```dart
 import 'package:flutter/cupertino.dart';

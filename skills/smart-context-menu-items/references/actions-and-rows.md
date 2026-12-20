@@ -5,6 +5,24 @@ those same items to `.row(children: ...)`. Each cell keeps its own action,
 enabled state and closing behavior. Keep the app's callbacks and localize
 the sample labels.
 
+## Design guidelines
+
+| User request | Layout |
+| --- | --- |
+| “Add Copy, Share, Pin and Delete.” | Use a vertical list in that order. |
+| “Copy and Share are the actions I use most.” | Suggest a top row for Copy and Share with the remaining actions below. Keep the list until the user chooses the row. |
+| “Put Copy and Share side by side.” | Build a row for those actions and keep the remaining actions in their original order. |
+| “Make the icons smaller.” | Keep the current grouping and order. |
+
+- Give each icon action a `leading` and a localized `title`. Use `small`
+  for familiar icons such as bold and italic. Choose `medium` when the
+  visible label helps distinguish actions, such as Copy and Copy link.
+- At the default `menuWidth` of 250, start with up to five equal cells
+  for touch. That leaves 50 logical pixels each before row padding, gaps
+  and dividers. Check the narrowest cell on the smallest supported screen,
+  especially with unequal flex values. If space is tight, widen the menu
+  where possible or suggest moving an action to the list.
+
 ## Mix a row with a list
 
 Pass `fileActions(...)` as the menu's `items`. Supply icons from the app.
@@ -116,8 +134,9 @@ snapshot of the child.
 ## Check layout and interaction
 
 - Rows stay on one line. Check the narrowest supported screen and large
-  text. Split crowded actions into multiple rows. Each row divides its
-  width independently, so a shorter final row has wider cells.
+  text. If the layout allows, split crowded actions across rows in order.
+  Each row divides its width independently, so a shorter final row has
+  wider cells.
 - In the open menu, press Copy, drag to Copy link and release. Only the
   enabled cell under the release should run. Repeat with Copy link disabled
   and verify that the menu stays open. Drag across the separator to Delete
