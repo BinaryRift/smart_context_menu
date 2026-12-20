@@ -64,6 +64,22 @@ listener can also run, but a secondary tap waiting for release can be
 canceled. If the app must finish handling the click before opening the
 menu, use `manual` and call `open()` from that handler.
 
+## Check right-click on the web
+
+A right-click can bring up the browser's own menu over the Flutter
+menu. Check the app's existing browser menu settings before changing
+them. `BrowserContextMenu.disableContextMenu()` affects the **whole
+page**, including text fields. If users need it in a search field,
+leave it enabled and explain that both menus can appear on right-click.
+Offer a More button as another way to open the Flutter menu.
+
+If the app should suppress the browser menu everywhere, import
+`BrowserContextMenu` from `package:flutter/services.dart` and `kIsWeb`
+from `package:flutter/foundation.dart`. In the app's async startup,
+after `WidgetsFlutterBinding.ensureInitialized()` and before `runApp`,
+use `if (kIsWeb) await BrowserContextMenu.disableContextMenu();`.
+Check right-click on the target and text selection in a field.
+
 ## Open from inside the card
 
 `SmartContextMenu.of(context)` returns the nearest enclosing menu's
@@ -144,6 +160,16 @@ opening even from code. An empty or `manual` inner menu lets the outer
 menu handle the gesture over the photo. If the photo must be excluded
 from the card's gestures, put the two menus on separate sibling regions
 and check that the resulting preview bounds still fit the request.
+
+## Diagnose a failed snapshot
+
+If a Material row fails to open from an `IconButton` or right-click
+with a `!debugNeedsPaint` assertion in `RenderRepaintBoundary.toImage`,
+the preview boundary still needs painting. For a `ListTile` in its
+own `Material`, try `child: RepaintBoundary(child: materialRow)` on
+`SmartContextMenu` to isolate the row's repaints. Keep the decoration
+and button inside that boundary. Retry both triggers and check the
+snapshot. Use this workaround only if the failure reproduces.
 
 ## Check the result
 
