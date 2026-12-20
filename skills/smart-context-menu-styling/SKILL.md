@@ -2,8 +2,9 @@
 name: smart-context-menu-styling
 description: >-
   Use when styling smart_context_menu in Flutter. Match a design or
-  screenshot, theme menus across the app, adjust one menu's width,
-  typography or spacing, or troubleshoot lost styles and local overrides.
+  screenshot, theme menus across the app, adjust width, typography or
+  spacing, configure Liquid Glass and Standard, reuse SmartContextMenuPanel,
+  or troubleshoot lost styles and local overrides.
 ---
 
 # Smart Context Menu — Styling
@@ -17,6 +18,10 @@ For a screenshot or design mockup, read
 [Match a design reference](references/matching-a-design.md). It shows how
 to map visible details to app tokens, align dividers with titles and
 decide when an item needs a custom layout.
+
+For surface styling, unexpected Standard fallback or a toolbar that
+should look like the menu, read
+[Glass, Standard and standalone panels](references/surfaces-and-panels.md).
 
 ## Choose the theme scope
 
