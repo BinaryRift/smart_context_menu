@@ -1,0 +1,3 @@
+interface:
+  display_name: "SCM · Setup"
+  short_description: "Attach menus to widgets and configure opening gestures"
