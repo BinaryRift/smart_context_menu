@@ -28,6 +28,10 @@ the scroll view, horizontal padding and movement during a drag.
 - Put `Align(alignment: header.alignment, child: ...)` **inside** the
   sliver to follow the preview's left edge, center or right edge.
 
+For a toolbar that stays visible while a caption scrolls with the photo,
+see [Photo toolbar and caption](references/photo-toolbar.md). It also
+shows how to open the photo from the preview after the menu closes.
+
 ## Pin a file label picker
 
 This Material example applies each choice immediately. Done only closes
