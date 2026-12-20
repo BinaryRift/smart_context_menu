@@ -1,0 +1,131 @@
+# Actions and rows
+
+Use `.simple()` for a command. To put several commands side by side, pass
+those same items to `.row(children: ...)`. Each cell keeps its own action,
+enabled state and closing behavior. Keep the app's callbacks and localize
+the sample labels.
+
+## Mix a row with a list
+
+Pass `fileActions(...)` as the menu's `items`. Supply icons from the app.
+The default `SmartContextMenuRowSize.medium` places each icon above its
+title. Give the longer “Copy link” label twice the width of “Copy” and
+keep Delete separate so the user can see which action is destructive.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:smart_context_menu/smart_context_menu.dart';
+
+List<SmartContextMenuItem> fileActions({
+  required Widget copyIcon,
+  required Widget linkIcon,
+  required VoidCallback copy,
+  required VoidCallback copyLink,
+  required bool canCopyLink,
+  required Future<void> Function() confirmDelete,
+}) {
+  final actions = <SmartContextMenuRowEntry>[
+    SmartContextMenuItem.simple(title: 'Copy', leading: copyIcon, onTap: copy),
+    SmartContextMenuRowFlex(
+      flex: 2,
+      child: SmartContextMenuItem.simple(
+        title: 'Copy link',
+        leading: linkIcon,
+        isDisabled: !canCopyLink,
+        onTap: copyLink,
+      ),
+    ),
+  ];
+  return [
+    SmartContextMenuItem.row(children: actions),
+    SmartContextMenuItem.separator(),
+    SmartContextMenuItem.simple(
+      title: 'Delete',
+      isDestructive: true,
+      onTap: confirmDelete,
+    ),
+  ];
+}
+```
+
+- A simple item starts closing the menu before calling `onTap` by default.
+  Avoid an extra `Navigator.pop` to dismiss it. The app's `confirmDelete`
+  handles confirmation and deletion. `isDestructive` only changes the color.
+- Use `isDisabled: true` to keep an unavailable command visible. Omitting
+  `onTap` alone leaves a simple item that still closes the menu. Omit the
+  entire item when it should be hidden.
+- Use `List<SmartContextMenuRowEntry>` for a list of cells built in advance.
+  For a helper that returns a simple cell, keep the concrete return type
+  `SmartContextMenuSimpleItem`. The broader `SmartContextMenuItem` also
+  permits rows, which cannot be nested.
+- A plain `.separator()` draws a horizontal band between list entries or
+  a vertical band between cells. Leading and trailing bands disappear.
+  Use `dividersBetweenChildren: true` on a row for lines between its cells.
+
+## Stack single-cell rows for a narrow toolbar
+
+For repeated zoom adjustments, set `closeOnTap: false` on both actions.
+Build one row per action. A single cell takes the available row width, so
+set the menu width locally and preserve the rest of the theme.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:smart_context_menu/smart_context_menu.dart';
+
+Widget zoomMenu(
+  BuildContext context, {
+  required Widget child,
+  required VoidCallback zoomIn,
+  required VoidCallback zoomOut,
+}) {
+  final actions = [
+    SmartContextMenuItem.simple(
+      title: 'Zoom in',
+      leading: const ExcludeSemantics(child: Text('+')),
+      closeOnTap: false,
+      onTap: zoomIn,
+    ),
+    SmartContextMenuItem.simple(
+      title: 'Zoom out',
+      leading: const ExcludeSemantics(child: Text('−')),
+      closeOnTap: false,
+      onTap: zoomOut,
+    ),
+  ];
+  return SmartContextMenu(
+    config: SmartContextMenuTheme.of(context).copyWith(menuWidth: 80),
+    items: [
+      for (final action in actions)
+        SmartContextMenuItem.row(
+          size: SmartContextMenuRowSize.small,
+          children: [action],
+        ),
+    ],
+    child: child,
+  );
+}
+```
+
+In a small cell, `leading` is visible and `title` supplies the semantic
+label. Exclude the decorative symbol's own semantics so the label contains
+“Zoom in” only once, without an extra “+”. Without a `leading`, the title
+is visible. Neither size displays `trailing`. If a value must change while
+the menu stays open, use a `.listenable()` cell. The preview itself is a
+snapshot of the child.
+
+## Check layout and interaction
+
+- Rows stay on one line. Check the narrowest supported screen and large
+  text. Split crowded actions into multiple rows. Each row divides its
+  width independently, so a shorter final row has wider cells.
+- In the open menu, press Copy, drag to Copy link and release. Only the
+  enabled cell under the release should run. Repeat with Copy link disabled
+  and verify that the menu stays open. Drag across the separator to Delete
+  and check that the app asks for confirmation once.
+- In a submenu, horizontal drags starting on a row select cells by default.
+  To allow a back swipe there, enable `enableSwipeBack` on the row and
+  keep it enabled in the menu config.
+- Tap both zoom controls without reopening the menu. Check the semantics
+  tree for “Zoom in” and “Zoom out” even though only the symbols are visible.
+  For multiple cells in one row, also check whether each action receives
+  focus separately. A single semantics node can contain several labels.

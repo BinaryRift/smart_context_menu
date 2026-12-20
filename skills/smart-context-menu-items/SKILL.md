@@ -40,7 +40,8 @@ only, use `SmartContextMenuRowSize.small` with a `leading` icon and keep the
 
 A row can contain any item except another row. Use `.separator()` between
 groups, `isDisabled` for unavailable actions and `isDestructive` for destructive
-styling. Keep any confirmation in the app.
+styling. Keep any confirmation in the app. For working examples of a mixed
+menu and a vertical toolbar, see [Actions and rows](references/actions-and-rows.md).
 
 ## Update an action in the open menu
 

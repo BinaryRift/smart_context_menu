@@ -93,7 +93,7 @@ SmartContextMenuPagingSubmenuItem reactionsItem({
               for (final reaction in page.reactions.skip(i).take(columns))
                 SmartContextMenuItem.simple(
                   title: reaction.label,
-                  leading: Text(reaction.emoji),
+                  leading: ExcludeSemantics(child: Text(reaction.emoji)),
                   onTap: () => react(reaction.emoji),
                 ),
             ],
