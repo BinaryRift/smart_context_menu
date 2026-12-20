@@ -4,7 +4,7 @@ description: >-
   Use when adding smart_context_menu to an existing Flutter widget or
   fixing how it opens. Keep a card tappable, choose what appears in the
   preview, handle long presses and right-clicks, open from a button or
-  give a photo inside a card its own menu.
+  controller, nest menus, or localize built-in menu labels.
 ---
 
 # Smart Context Menu — Setup
@@ -12,6 +12,10 @@ description: >-
 Find the widget the user wants to lift into the preview. Check what a
 tap, long press, right-click and drag already do there. Import
 `package:smart_context_menu/smart_context_menu.dart`.
+
+To translate Back, retry and status text, see
+[Localize menu labels](references/localization.md). The app supplies
+action titles separately.
 
 ## Choose the preview
 
@@ -55,13 +59,22 @@ listener can also run, but a secondary tap waiting for release can be
 canceled. If the app must finish handling the click before opening the
 menu, use `manual` and call `open()` from that handler.
 
-## Keep long press for selection
+## Open from inside the card
+
+`SmartContextMenu.of(context)` returns the nearest enclosing menu's
+controller, including one supplied by the app. A button built inside
+`ArticleCard.build` can use that method's context directly. For an inline
+callback, put a `Builder` inside `child` as shown below. The context that
+builds the menu itself can find an outer menu or none at all. The menu
+items live on a separate route, outside `child`.
+
+Use `SmartContextMenu.maybeOf(context)` when the widget also works
+outside a menu. It returns `null` there. Leave disposal to the owner.
 
 If holding the card selects the article, let the card keep that gesture
 and open the menu from its More button. Here the app's `ArticleCard`
-accepts `onLongPress` and `onMore`. Use a context inside `child` so
-`SmartContextMenu.of` finds this menu. Start from the existing local
-config if present, or copy the theme as shown.
+accepts `onLongPress` and `onMore`. Start from the existing local config
+if present, or copy the theme as shown.
 
 ```dart
 final base = SmartContextMenuTheme.of(context);
@@ -84,6 +97,25 @@ return SmartContextMenu(
 This also turns off automatic right-click opening for this menu. If the
 card should still open the menu on right-click, wire its secondary tap
 to the same callback as More.
+
+## Open from outside the card
+
+For a toolbar button or another sibling, see
+[Article page with an external controller](references/article_page.dart).
+The page owns one `SmartContextMenuController` in its `State`, passes it
+to the menu and disposes it when the page goes away. Keep the app's card,
+localized button label and actions. Only the card appears in the preview.
+The example inherits the theme's gestures, so the button can coexist
+with long press.
+
+- Attach a controller to only one menu at a time. Calling `open()` before
+  attachment or with no items does nothing.
+- To observe visibility, listen to the controller and read `isOpen`.
+  For a menu that opens, `await controller.open()` resumes after it
+  **closes**, including dismissal. Handle the choice in the item's
+  callback. Check `mounted` before using page state after the wait.
+- To dismiss from code, call `controller.close()`. Await it if the next
+  operation needs the closing animation to finish.
 
 ## Give the photo its own menu
 
