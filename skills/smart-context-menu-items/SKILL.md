@@ -20,12 +20,15 @@ labels. Build entries with `SmartContextMenuItem` from the public package import
 | Show choices already in memory | `.submenu(children: ...)`. |
 | Show a count as soon as the item appears, then open details on tap | `.async(asyncItem: ...)` returning a `.submenu()` with the count and children. |
 | Fetch folders only when the user enters “Move to” | `.asyncSubmenu(asyncChildren: ...)`. Call the repository inside the loader. |
-| Fetch another page on scroll | `.pagingSubmenu(initialMetadata: ..., asyncPagingChildren: ...)`. |
+| Load results in pages | `.pagingSubmenu(initialMetadata: ..., asyncPagingChildren: ...)`. Put the next request's metadata on the last item of each page. |
 | Follow a download, toggle or counter owned by the app | `.listenable(listenable: ..., builder: ...)`. Read the current state inside the builder. |
 
 For a count with details or choices fetched on tap, see
 [Async items and submenus](references/async-items.md). The examples cover
 when to start the request, how to handle empty results and how to retry.
+
+For page numbers, cursors or paginated rows, see [Paginated submenus](references/pagination.md).
+The menu can request another page immediately if the first page fits on screen.
 
 Use `.row(children: ...)` to place actions side by side. For a compact vertical
 toolbar, stack several rows in `items`, each with one action, such as
