@@ -36,12 +36,14 @@ final class SmartContextMenuGlassStyle {
   /// A multiplier for the displacement at the edge and the magnification
   /// through the pane.
   ///
-  /// Defaults to 1. Use 0 for a flat tinted pane. Finite values above 1
+  /// At the default strength of 1, the bevel mirrors nearby details of
+  /// the backdrop inside the rim. Use 0 for a flat tinted pane with no
+  /// inner reflection or magnification. Finite values above 1
   /// strengthen the effect, subject to the edge displacement limit.
   /// Negative and non-finite values are rendered as 0.
   final double refraction;
 
-  /// A multiplier for the reflections along the edge of the glass.
+  /// A multiplier for the rim highlight, including its reflected color.
   ///
   /// With no explicit value, this getter returns 1 and the menu uses 0.45
   /// when opened from a dark anchor. Use 0 to remove the edge highlight.

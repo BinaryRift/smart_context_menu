@@ -38,9 +38,8 @@ const float kTravelDepth = 24.0;
 const float kIOR = 1.28;
 const float kMagnification = 1.03;
 
-// Bounds ray displacement relative to the bevel width to mitigate sampling
-// folds. This limit depends on the refractive index and displacement taper.
-const float kMaxTravelToBevel = 1.03;
+// Keep rays on their own side of the center of a rounded corner.
+const float kMaxTravelToBevel = 0.97;
 
 // Rim lighting: ambient edge reflection and two opposing directional lobes.
 const float kRimBaseLight = 0.10;
@@ -179,19 +178,12 @@ void main() {
   if (bevel > 1e-4 && depth < bevel) {
     h = clamp(depth / bevel, 0.0, 1.0);
 
-    // Lift the 2D boundary normal onto a rounded 3D optical surface.
-    float bulge = sqrt(max(1.0 - h * h, 0.0));
-    vec3 surfaceNormal = vec3(normal * bulge, h);
-    vec2 ray = refract(vec3(0.0, 0.0, -1.0), surfaceNormal,
-                       1.0 / kIOR).xy;
-
-    // Taper displacement to zero at the flat interior and limit travel
-    // relative to bevel width to reduce sampling-map distortion.
-    float maxTravel = bevel * kMaxTravelToBevel;
-    // Bound the multiplier before multiplying, even for extreme uniforms.
-    float travel = min(kTravelDepth * min(u_refraction, maxTravel / kTravelDepth),
-                       maxTravel);
-    refractionShift = ray * travel * (1.0 - h * h);
+    // Sample depth = depth + travel * (1 - h)^4.5. Near the rim the
+    // displacement falls faster than depth grows, mirroring the backdrop
+    // across the first third of the bevel. The two images join smoothly.
+    float reach = min(kTravelDepth, bevel);
+    float travel = reach * min(u_refraction, kMaxTravelToBevel * bevel / reach);
+    refractionShift = -normal * travel * pow(1.0 - h, 4.5);
   }
 
   // Combine local optical offsets and convert to backdrop texture coordinates.

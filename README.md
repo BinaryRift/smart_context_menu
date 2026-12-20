@@ -301,8 +301,8 @@ const style = SmartContextMenuStyle(
 | --- | --- |
 | `color` | Glass tint. Its alpha sets the opacity. Defaults to the theme-aware `SmartContextMenuDefaults.glassTint`. |
 | `blur` | Blurs the backdrop inside the panel before refraction. Defaults to a sigma of `2` in light mode and `1.8` in dark mode. Use `SmartContextMenuBlur.none` to turn it off. |
-| `refraction` | Controls edge displacement and magnification. Defaults to `1`. Set `0` to disable both while keeping the other Glass settings. |
-| `edgeHighlight` | Controls reflection strength. Defaults to `1` in light mode and `0.45` in dark mode. Set `0` to turn off the reflection. |
+| `refraction` | Controls edge displacement and magnification. At the default of `1`, nearby details under the glass appear mirrored just inside the rim. Set `0` to disable refraction and magnification. |
+| `edgeHighlight` | Controls the rim highlight and its reflected color. Defaults to `1` in light mode and `0.45` in dark mode. Set `0` to hide the highlight while keeping refraction. |
 | `rimWidth` | Width of the rim reflection in logical pixels. Defaults to `4.6`. |
 | `bevelWidth` | Maximum width of the refracting bevel in logical pixels. Defaults to `24`. |
 | `lightDirection` | Direction towards the light. Defaults to `Offset(-0.6, -0.8)`, towards the upper left. |

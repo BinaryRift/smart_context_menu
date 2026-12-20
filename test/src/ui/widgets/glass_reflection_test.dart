@@ -7,91 +7,153 @@ import 'package:smart_context_menu/smart_context_menu.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('the rim reflects nearby colors on either side of the edge', () async {
-    const size = 96;
-    const panel = ui.Rect.fromLTRB(28, 28, 68, 68);
-    const background = ui.Color(0xFF202020);
-    final program = await ui.FragmentProgram.fromAsset(
+  const size = 96;
+  const panel = ui.Rect.fromLTRB(28, 28, 68, 68);
+  const background = ui.Color(0xFF202020);
+  late ui.FragmentProgram program;
+  setUpAll(() async {
+    program = await ui.FragmentProgram.fromAsset(
       'lib/src/ui/shaders/smart_context_menu_glass.frag',
     );
+  });
 
-    Future<ByteData> render(
-      ui.Color source, {
-      ui.Rect sourceRect = const ui.Rect.fromLTRB(28, 2, 68, 24),
-      ui.Offset lightDirection = const ui.Offset(0, -1),
-      double? rimWidth,
-      double edgeHighlight = 0.8,
-      bool hasYellowInset = false,
-      ui.Color? underGlass,
-      ui.Color? adjacentColor,
-      ui.Color backdropColor = background,
-      ui.Color tint = const ui.Color.from(
-        alpha: 0.5,
-        red: 0.1,
-        green: 0.1,
-        blue: 0.1,
-      ),
-    }) async {
-      final backdropRecorder = ui.PictureRecorder();
-      final backdropCanvas = ui.Canvas(backdropRecorder)
-        ..drawColor(backdropColor, ui.BlendMode.src)
-        ..drawRect(sourceRect, ui.Paint()..color = source);
-      if (underGlass != null) {
-        backdropCanvas.drawRect(panel, ui.Paint()..color = underGlass);
-      }
-      if (adjacentColor != null) {
-        backdropCanvas.drawRect(
-          const ui.Rect.fromLTRB(28, 68, 68, 71),
-          ui.Paint()..color = adjacentColor,
-        );
-      }
-      if (hasYellowInset) {
-        backdropCanvas.drawRect(
-          const ui.Rect.fromLTRB(53, 4, 60, 24),
-          ui.Paint()..color = const ui.Color(0xFFFFDA31),
-        );
-      }
-      final backdropPicture = backdropRecorder.endRecording();
-      final backdrop = await backdropPicture.toImage(size, size);
-      final shader = program.fragmentShader();
-      final uniforms = <double>[
-        size.toDouble(), size.toDouble(), // Backdrop size.
-        panel.left, panel.top, 1, 1, // Panel origin and scale.
-        panel.width, panel.height, 8, 8, 8, 8, // Panel size and radii.
-        1, tint.r, tint.g, tint.b, tint.a, // Surface opacity and tint.
-        0,
-        edgeHighlight,
-        rimWidth ?? const SmartContextMenuGlassStyle().rimWidth,
-        24,
-        lightDirection.dx, lightDirection.dy,
-      ];
-      for (var index = 0; index < uniforms.length; index++) {
-        shader.setFloat(index, uniforms[index]);
-      }
-      shader.setImageSampler(0, backdrop);
-      final recorder = ui.PictureRecorder();
-      ui.Canvas(recorder).drawRect(
-        const ui.Rect.fromLTWH(0, 0, size * 1.0, size * 1.0),
-        ui.Paint()..shader = shader,
-      );
-      final picture = recorder.endRecording();
-      final image = await picture.toImage(size, size);
-      try {
-        return (await image.toByteData())!;
-      } finally {
-        image.dispose();
-        picture.dispose();
-        shader.dispose();
-        backdrop.dispose();
-        backdropPicture.dispose();
-      }
+  Future<ByteData> render(
+    ui.Color source, {
+    ui.Rect sourceRect = const ui.Rect.fromLTRB(28, 2, 68, 24),
+    ui.Offset lightDirection = const ui.Offset(0, -1),
+    double? rimWidth,
+    double radius = 8,
+    double refraction = 0,
+    double bevelWidth = 24,
+    double edgeHighlight = 0.8,
+    bool hasYellowInset = false,
+    ui.Color? underGlass,
+    ui.Color? adjacentColor,
+    ui.Color backdropColor = background,
+    ui.Color tint = const ui.Color.from(
+      alpha: 0.5,
+      red: 0.1,
+      green: 0.1,
+      blue: 0.1,
+    ),
+  }) async {
+    final backdropRecorder = ui.PictureRecorder();
+    final backdropCanvas = ui.Canvas(backdropRecorder)
+      ..drawColor(backdropColor, ui.BlendMode.src)
+      ..drawRect(sourceRect, ui.Paint()..color = source);
+    if (underGlass != null) {
+      backdropCanvas.drawRect(panel, ui.Paint()..color = underGlass);
     }
-
-    List<int> pixel(ByteData data, int y, {int x = size ~/ 2}) => List.generate(
-      4,
-      (channel) => data.getUint8((y * size + x) * 4 + channel),
+    if (adjacentColor != null) {
+      backdropCanvas.drawRect(
+        const ui.Rect.fromLTRB(28, 68, 68, 71),
+        ui.Paint()..color = adjacentColor,
+      );
+    }
+    if (hasYellowInset) {
+      backdropCanvas.drawRect(
+        const ui.Rect.fromLTRB(53, 4, 60, 24),
+        ui.Paint()..color = const ui.Color(0xFFFFDA31),
+      );
+    }
+    final backdropPicture = backdropRecorder.endRecording();
+    final backdrop = await backdropPicture.toImage(size, size);
+    final shader = program.fragmentShader();
+    final uniforms = <double>[
+      size.toDouble(), size.toDouble(), // Backdrop size.
+      panel.left, panel.top, 1, 1, // Panel origin and scale.
+      panel.width, panel.height, radius, radius, radius, radius,
+      1, tint.r, tint.g, tint.b, tint.a, // Surface opacity and tint.
+      refraction,
+      edgeHighlight,
+      rimWidth ?? const SmartContextMenuGlassStyle().rimWidth,
+      bevelWidth,
+      lightDirection.dx, lightDirection.dy,
+    ];
+    for (var index = 0; index < uniforms.length; index++) {
+      shader.setFloat(index, uniforms[index]);
+    }
+    shader.setImageSampler(0, backdrop);
+    final recorder = ui.PictureRecorder();
+    ui.Canvas(recorder).drawRect(
+      const ui.Rect.fromLTWH(0, 0, size * 1.0, size * 1.0),
+      ui.Paint()..shader = shader,
     );
+    final picture = recorder.endRecording();
+    final image = await picture.toImage(size, size);
+    try {
+      return (await image.toByteData())!;
+    } finally {
+      image.dispose();
+      picture.dispose();
+      shader.dispose();
+      backdrop.dispose();
+      backdropPicture.dispose();
+    }
+  }
 
+  List<int> pixel(ByteData data, int y, {int x = size ~/ 2}) => List.generate(
+    4,
+    (channel) => data.getUint8((y * size + x) * 4 + channel),
+  );
+
+  Future<ByteData> stripe(
+    ui.Rect rect, {
+    double refraction = 1,
+    double bevelWidth = 24,
+  }) => render(
+    const ui.Color(0xFFFFFFFF),
+    sourceRect: rect,
+    tint: const ui.Color(0x00000000),
+    radius: 20,
+    refraction: refraction,
+    bevelWidth: bevelWidth,
+    edgeHighlight: 0,
+  );
+
+  test(
+    'a moving stripe and its inner reflection travel in opposite directions',
+    () async {
+      final near = await stripe(const ui.Rect.fromLTRB(28, 41, 68, 43));
+      final far = await stripe(const ui.Rect.fromLTRB(28, 43, 68, 45));
+
+      // Sample from the top edge toward the center. The reversed copy
+      // moves toward the rim as the original moves away.
+      expect(pixel(near, 30).first, greaterThan(200));
+      expect(pixel(far, 30).first, lessThan(80));
+      expect(pixel(near, 29).first, lessThan(80));
+      expect(pixel(far, 29).first, greaterThan(200));
+      for (final image in [near, far]) {
+        expect(pixel(image, 35).first, lessThan(80));
+        expect(pixel(image, 48).first, lessThan(80));
+      }
+      expect(pixel(near, 41).first, greaterThan(200));
+      expect(pixel(far, 41).first, lessThan(80));
+      expect(pixel(near, 43).first, lessThan(80));
+      expect(pixel(far, 43).first, greaterThan(200));
+    },
+  );
+
+  test(
+    'the inner reflection follows the edge normal and needs refraction',
+    () async {
+      const vertical = ui.Rect.fromLTRB(53, 28, 55, 68);
+      final right = await stripe(vertical);
+      expect(pixel(right, 48, x: 65).first, greaterThan(200));
+      expect(pixel(right, 48, x: 60).first, lessThan(80));
+      expect(pixel(right, 48, x: 54).first, greaterThan(200));
+      for (final image in [
+        await stripe(vertical, refraction: 0),
+        await stripe(vertical, bevelWidth: 0),
+        await stripe(vertical, bevelWidth: 8),
+      ]) {
+        expect(pixel(image, 48, x: 65).first, lessThan(80));
+        expect(pixel(image, 48, x: 54).first, greaterThan(200));
+      }
+    },
+  );
+
+  test('the rim reflects nearby colors on either side of the edge', () async {
     double luma(List<int> pixel) =>
         0.2126 * pixel[0] + 0.7152 * pixel[1] + 0.0722 * pixel[2];
 
