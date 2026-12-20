@@ -4,7 +4,8 @@ description: >-
   Use when adding smart_context_menu to an existing Flutter widget or
   fixing how it opens. Keep a card tappable, choose what appears in the
   preview, handle long presses and right-clicks, open from a button or
-  controller, nest menus, or localize built-in menu labels.
+  controller, nest menus, localize built-in labels, or extract a menu
+  widget while preserving gestures and controller ownership.
 ---
 
 # Smart Context Menu — Setup
@@ -12,6 +13,10 @@ description: >-
 Find the widget the user wants to lift into the preview. Check what a
 tap, long press, right-click and drag already do there. Import
 `package:smart_context_menu/smart_context_menu.dart`.
+
+When moving an existing menu into a reusable widget, see
+[Extract a card menu](references/extracting-a-menu.md). It keeps the
+same preview and handles both an in-card button and a page toolbar.
 
 To translate Back, retry and status text, see
 [Localize menu labels](references/localization.md). The app supplies
