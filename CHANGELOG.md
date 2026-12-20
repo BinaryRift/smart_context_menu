@@ -1,3 +1,17 @@
+## 1.2.1 (unreleased)
+
+* The Liquid Glass rim picks up colors from nearby objects outside the panel and beneath
+  the glass. The default `glassStyle.rimWidth` is now 4.6 logical pixels, down from 5.8.
+* The glass bevel mirrors nearby backdrop details just inside the rim. Set
+  `glassStyle.edgeHighlight` to 0 to hide the rim highlight while keeping the inner
+  reflection, or `glassStyle.refraction` to 0 to turn off refraction and magnification.
+* On both Glass and Standard, pressing an open menu enlarges it slightly until the pointer
+  is released or the gesture is canceled. Dragging stretches the menu in the direction of
+  the drag and compresses it along the other axis.
+* Allow the menu to open again after a failed opening attempt. Release the preview snapshot
+  if pushing the menu route fails.
+* Link each entry in the item types table to its section in both READMEs.
+
 ## 1.2.0
 
 * `SmartContextMenuStyle.surface` selects the surface of the menu. The default,
