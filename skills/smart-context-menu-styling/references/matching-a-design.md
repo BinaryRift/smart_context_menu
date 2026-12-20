@@ -30,6 +30,13 @@ gives **12 + 28 + 12 = 52**. A fixed indent works because every item
 reserves the same leading space. Check for item-level `childrenGap`
 overrides or missing tiles if only some titles line up.
 
+For a panel with white labels and matching icons, use
+`titleStyle: base.titleStyle.copyWith(color: CupertinoColors.white)` in
+`base.copyWith(...)`. Leave the color off ordinary `Icon` widgets so they
+follow the item's resolved foreground, including disabled and destructive
+states. The colored tiles below set the glyph color explicitly because
+the reference keeps every glyph white.
+
 ```dart
 import 'package:flutter/cupertino.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
