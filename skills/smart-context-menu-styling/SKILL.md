@@ -13,6 +13,11 @@ Find the target `SmartContextMenu`, its current `config` and the nearest
 spacing. Reuse those values and change only the requested properties.
 Use the public import `package:smart_context_menu/smart_context_menu.dart`.
 
+For a screenshot or design mockup, read
+[Match a design reference](references/matching-a-design.md). It shows how
+to map visible details to app tokens, align dividers with titles and
+decide when an item needs a custom layout.
+
 ## Choose the theme scope
 
 Look for existing menu themes, shared styles and repeated local configs.
