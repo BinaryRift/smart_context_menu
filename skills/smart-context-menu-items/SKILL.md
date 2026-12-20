@@ -23,6 +23,10 @@ labels. Build entries with `SmartContextMenuItem` from the public package import
 | Fetch another page on scroll | `.pagingSubmenu(initialMetadata: ..., asyncPagingChildren: ...)`. |
 | Follow a download, toggle or counter owned by the app | `.listenable(listenable: ..., builder: ...)`. Read the current state inside the builder. |
 
+For a count with details or choices fetched on tap, see
+[Async items and submenus](references/async-items.md). The examples cover
+when to start the request, how to handle empty results and how to retry.
+
 Use `.row(children: ...)` to place actions side by side. For a compact vertical
 toolbar, stack several rows in `items`, each with one action, such as
 `.row(children: [copy])` followed by `.row(children: [share])`. A single cell
@@ -102,6 +106,5 @@ open menu.
   menu shows Remove download and that a tap during progress never restarts it.
 - Publish a failure and tap Retry. Expect one new request. Close the menu
   while the app continues the download and reopen it to see the latest state.
-- For lazy choices, count requests before entry, after going back and entering
-  again, and after closing and reopening the menu. Expect zero before entry,
-  one across both successful visits, then a fresh request on the next visit.
+- For async items and submenus, count loader calls on first display, on
+  returning from a submenu and after closing and reopening the menu.
