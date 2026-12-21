@@ -21,6 +21,17 @@ determine which commands are available. Capture the message ID when
 building the row, e.g. `onReply: canReply ? () => reply(id) : null`.
 A new message can change list indices while the menu is open.
 
+## Organize the message menu
+
+Keep simple actions inline. As the menu grows, build the action list
+and header slivers separately. Give the reaction bar its own widget
+and extract complex items such as Forward and Pin into helper functions.
+
+When the menu starts to obscure the chat layout, move it into a
+`MessageContextMenu` widget that accepts the original bubble as its
+`child`. Follow the app's existing architecture and keep permissions,
+state and business logic in the app.
+
 ## Add reactions above a text message
 
 This Material example takes the existing bubble, localized action labels
