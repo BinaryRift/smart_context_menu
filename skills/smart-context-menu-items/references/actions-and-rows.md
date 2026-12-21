@@ -23,6 +23,52 @@ the sample labels.
   especially with unequal flex values. If space is tight, widen the menu
   where possible or suggest moving an action to the list.
 
+## Group actions under headings
+
+Use `.separator(child: ...)` for a section heading. It has no action or
+press highlight. A disabled command would still look like an action.
+Here the app supplies localized headings, a readable text style and two
+lists of actions filtered by permission. Use the result as the menu's
+`items` or a submenu's `children`.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:smart_context_menu/smart_context_menu.dart';
+
+List<SmartContextMenuItem> groupedActions({
+  required String shareLabel,
+  required String manageLabel,
+  required TextStyle headingStyle,
+  required List<SmartContextMenuItem> share,
+  required List<SmartContextMenuItem> manage,
+}) {
+  if (share.isEmpty && manage.isEmpty) return [];
+
+  SmartContextMenuSeparatorItem heading(String label) {
+    return SmartContextMenuItem.separator(
+      child: Semantics(
+        header: true,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Text(label, style: headingStyle),
+        ),
+      ),
+    );
+  }
+
+  return [heading(shareLabel), ...share, heading(manageLabel), ...manage];
+}
+```
+
+A heading can start a list, just below Back in a submenu. A plain band
+appears only between entries. Consecutive separators collapse to the
+last one with a child, or the first band if all are plain. Trailing
+separators disappear. Try hiding Share's actions, then Manage's. Only
+the heading for the remaining group should appear.
+
+The early return keeps the root menu from opening with just separators
+when both groups are empty.
+
 ## Mix a row with a list
 
 Pass `fileActions(...)` as the menu's `items`. Supply icons from the app.
@@ -80,11 +126,29 @@ List<SmartContextMenuItem> fileActions({
   a vertical band between cells. Leading and trailing bands disappear.
   Use `dividersBetweenChildren: true` on a row for lines between its cells.
 
-## Stack single-cell rows for a narrow toolbar
+## Stack single-cell rows for a compact vertical menu
+
+For a narrow column with Reply, Forward, Delete, Copy, Edit, Star and
+Info each centered below its icon, use the default `medium` size. Keep
+the app's actions in order, each with a `leading` icon and localized
+`title`. Here `actions` is a `List<SmartContextMenuRowEntry>` and `base`
+is the menu's effective config. Start with a width that fits the longest
+label and check it at the app's supported text scales.
+
+```dart
+final config = base.copyWith(menuWidth: 96);
+final items = [
+  for (final action in actions) SmartContextMenuItem.row(children: [action]),
+];
+```
+
+Pass `config` and `items` to the existing menu. Each action keeps its
+callback and closing behavior. To show only the icons, set
+`size: SmartContextMenuRowSize.small` on each row.
+
+### Icon-only zoom controls
 
 For repeated zoom adjustments, set `closeOnTap: false` on both actions.
-Build one row per action. A single cell takes the available row width, so
-set the menu width locally and preserve the rest of the theme.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -131,6 +195,24 @@ is visible. Neither size displays `trailing`. If a value must change while
 the menu stays open, use a `.listenable()` cell. The preview itself is a
 snapshot of the child.
 
+## Navigate a submenu
+
+The pinned Back item returns one level and keeps the menu open. A back
+swipe goes right in LTR and left in RTL. A short, slow swipe snaps back
+to the current level. To disable the gesture across the menu, use
+`base.copyWith(enableSwipeBack: false)` on its effective config. Back
+remains available.
+
+| Where the drag starts | Default behavior in a submenu |
+| --- | --- |
+| A list item or Back | Swipe toward the trailing edge to return to the parent. |
+| A row | Drag horizontally across cells to select on release. Set `enableSwipeBack: true` on that row to allow a back swipe there too. The menu's setting must also be enabled. |
+
+Keep cells in logical order. The menu follows the route's `Directionality`
+for row order, default navigation chevrons and submenu transitions. In RTL
+the first cell is on the right. Reversing `children` manually flips it twice.
+Check custom arrows separately.
+
 ## Check layout and interaction
 
 - Rows stay on one line. Check the narrowest supported screen and large
@@ -141,9 +223,10 @@ snapshot of the child.
   enabled cell under the release should run. Repeat with Copy link disabled
   and verify that the menu stays open. Drag across the separator to Delete
   and check that the app asks for confirmation once.
-- In a submenu, horizontal drags starting on a row select cells by default.
-  To allow a back swipe there, enable `enableSwipeBack` on the row and
-  keep it enabled in the menu config.
+- Open a long submenu in each reading direction. Scroll the list vertically,
+  then swipe back from a list item. Neither gesture should run a command.
+  Repeat the back swipe from a row and check whether the row should select
+  a cell or return to the parent. Try the pinned Back item as well.
 - Tap both zoom controls without reopening the menu. Check the semantics
   tree for “Zoom in” and “Zoom out” even though only the symbols are visible.
   For multiple cells in one row, also check whether each action receives

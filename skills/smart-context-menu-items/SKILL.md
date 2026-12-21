@@ -1,10 +1,11 @@
 ---
 name: smart-context-menu-items
 description: >-
-  Use when building, organizing or fixing actions, rows and submenus in
-  Flutter apps using smart_context_menu. Covers organizing a long list
-  of actions, loading choices on tap, paging through results, and
-  updating progress or toggles while the menu stays open.
+  Use when building, organizing or fixing menu items in Flutter apps
+  using smart_context_menu. Build action rows, compact vertical menus
+  or sections with headings, handle swipe back in submenus and RTL
+  layouts, load choices on tap, paginate results or update progress
+  and toggles in an open menu.
 ---
 
 # Smart Context Menu — Items
@@ -39,26 +40,23 @@ The menu can request another page immediately if the first page fits on screen.
 
 ## Choose the layout
 
-For a new menu, default to a vertical list in the order the user gives.
-Use `.row()` when the user asks for a row or compact toolbar, or the
-supplied design shows one. If the user identifies frequent actions but
-leaves the layout open, suggest a top row for those actions. Never infer
-frequency from action names. For styling-only changes, keep the existing
-layout and order.
+Default to a vertical list of ordinary items in the user's order.
+For side-by-side actions, put several items in one `.row()`. Suggest
+a top row only when the user identifies frequent actions. Preserve
+grouping and order for styling-only changes.
 
-Use `.row(children: ...)` to place actions side by side. For a compact vertical
-toolbar, stack several rows in `items`, each with one action, such as
-`.row(children: [copy])` followed by `.row(children: [share])`. A single cell
-fills the row, so reduce `menuWidth` for a narrow column. The default
-`SmartContextMenuRowSize.medium` shows the icon above the title. For icons
-only, use `SmartContextMenuRowSize.small` with a `leading` icon and keep the
-`title` for screen readers.
+For a **compact vertical menu**, stack one `.row(children: [action])`
+per action in `items`. Each cell fills the row, so reduce `menuWidth`
+to fit the column. The default `SmartContextMenuRowSize.medium` shows
+the `leading` icon above its `title`. For a column of icons only,
+use `SmartContextMenuRowSize.small` with a `leading` icon and
+keep the `title` for screen readers.
 
-A row can contain any item except another row. Use `.separator()` between
-groups, `isDisabled` for unavailable actions and `isDestructive` for destructive
-styling. Keep any confirmation in the app. For guidance on which actions
-fit in a row and examples of a mixed menu and a vertical toolbar, see
-[Actions and rows](references/actions-and-rows.md).
+Use `.separator()` between groups, `isDisabled` for unavailable actions
+and `isDestructive` for destructive styling. Keep confirmation in the app.
+See [Actions and rows](references/actions-and-rows.md) for section headings,
+compact toolbars, accessible icon cells, drag-to-select and swipe back
+in LTR and RTL submenus.
 
 ## Update an action in the open menu
 
