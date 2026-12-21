@@ -1,9 +1,12 @@
+import 'dart:ui' as ui;
+
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:smart_context_menu/smart_context_menu.dart';
 
 import '../../settings/ui/widgets/settings_button.dart';
+import 'glass_shader_page.dart';
 import 'surface_settings_sheet.dart';
 
 /// Compares the same menu and background in the real overlay.
@@ -59,14 +62,32 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    'Preview',
-                    style: CupertinoTheme.of(
-                      context,
-                    ).textTheme.navTitleTextStyle,
-                  ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          'Preview',
+                          style: CupertinoTheme.of(
+                            context,
+                          ).textTheme.navTitleTextStyle,
+                        ),
+                      ),
+                    ),
+                    if (kIsWeb || ui.ImageFilter.isShaderFilterSupported)
+                      CupertinoButton(
+                        padding: EdgeInsets.zero,
+                        onPressed: () => Navigator.of(context).push<void>(
+                          CupertinoPageRoute<void>(
+                            builder: (_) => const GlassShaderPage(
+                              pattern: _ContrastPattern(),
+                            ),
+                          ),
+                        ),
+                        child: const Text('Shader test'),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -107,8 +128,8 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
       header: const Text('Options'),
       footer: kIsWeb
           ? const Text(
-              'Liquid Glass is unavailable on the web. '
-              'The preview uses Standard.',
+              'Web menus use Standard. '
+              'Shader test uses a fixed image.',
             )
           : null,
       children: [
