@@ -98,10 +98,6 @@ return SmartContextMenu(
   for conflicts with the tile's existing gestures. If the app must
   control the trigger, use `SmartContextMenuActivationMode.manual` and
   call an attached `SmartContextMenuController.open()` from its handler.
-- For `CupertinoContextMenu.builder`, inspect what changes as the menu
-  opens. A tap anywhere on the snapshot can run one `onPreviewTap`
-  callback after closing. Individual controls in the snapshot cannot
-  receive taps.
 
 ## Verify the route stack
 
