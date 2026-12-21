@@ -1,0 +1,3 @@
+interface:
+  display_name: "SCM · Migration"
+  short_description: "Migrate existing Flutter menus to smart_context_menu"
