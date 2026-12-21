@@ -1,0 +1,3 @@
+interface:
+  display_name: "SCM · Chat"
+  short_description: "Add reactions and actions to chat message menus"

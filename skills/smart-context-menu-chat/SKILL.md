@@ -1,0 +1,119 @@
+---
+name: smart-context-menu-chat
+description: >-
+  Use when building a chat message menu in a Flutter app using
+  smart_context_menu. Combine emoji reactions above incoming and
+  outgoing message bubbles with actions like Reply and Copy, respecting
+  the actions allowed for each message.
+---
+
+# Smart Context Menu — Chat
+
+## Choose the preview and actions
+
+Wrap the message bubble in `SmartContextMenu` **inside** the row's
+existing alignment. Keep the avatar, space beside the bubble and any
+separate footer outside the snapshot. A full-width row can center the
+preview even when the bubble sits on the right.
+
+Use the app's permissions for each message. Authorship alone doesn't
+determine which commands are available. Capture the message ID when
+building the row, e.g. `onReply: canReply ? () => reply(id) : null`.
+A new message can change list indices while the menu is open.
+
+## Add reactions above a text message
+
+This Material example takes the existing bubble, localized action labels
+and a short list of allowed emoji with accessible names. Pass null for
+unavailable actions and an empty list to omit the reaction bar. The app
+handles reply, copying the message text and updating the chosen reaction.
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:smart_context_menu/smart_context_menu.dart';
+
+Widget textMessageMenu({
+  required Widget bubble,
+  required String replyLabel,
+  required String copyLabel,
+  required VoidCallback? onReply,
+  required VoidCallback? onCopy,
+  required List<({String emoji, String label, VoidCallback select})> reactions,
+}) {
+  final items = <SmartContextMenuItem>[
+    if (onReply != null)
+      SmartContextMenuItem.simple(title: replyLabel, onTap: onReply),
+    if (onCopy != null)
+      SmartContextMenuItem.simple(title: copyLabel, onTap: onCopy),
+  ];
+  if (items.isEmpty) return bubble;
+
+  List<Widget> buildReactions(
+    BuildContext context,
+    SmartContextMenuHeaderDetails header,
+  ) {
+    return [
+      PinnedHeaderSliver(
+        child: Align(
+          alignment: header.alignment,
+          child: SmartContextMenuPanel(
+            opacity: header.animation,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                for (final reaction in reactions)
+                  IconButton(
+                    tooltip: reaction.label,
+                    icon: ExcludeSemantics(
+                      child: Text(
+                        reaction.emoji,
+                        style: const TextStyle(fontSize: 24),
+                      ),
+                    ),
+                    onPressed: () async {
+                      await header.close();
+                      reaction.select();
+                    },
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      const SliverToBoxAdapter(child: SizedBox(height: 8)),
+    ];
+  }
+
+  return SmartContextMenu(
+    items: items,
+    headerSliversBuilder: reactions.isEmpty ? null : buildReactions,
+    fadeHeaderSlivers: false,
+    child: bubble,
+  );
+}
+```
+
+The menu needs at least one item to open. This example leaves the
+bubble alone when both commands are unavailable. If users can only
+react, keep the app's separate reaction picker or offer the allowed
+reactions as menu items.
+
+`header.alignment` follows the preview's actual position on either
+side. `PinnedHeaderSliver` keeps the controls reachable while a long
+message scrolls underneath. The panel inherits the menu surface and
+fades with `header.animation`, so turn off the extra header fade.
+
+Reply and Copy close the menu automatically. Header buttons handle
+closing themselves. `await header.close()` resumes 75% through the
+closing animation. Apply the reaction once in the app, for example
+`select: () => react(id, emoji)`. The preview is a snapshot.
+Show the updated reaction on the original message.
+
+## Check the result
+
+- Long-press incoming and outgoing bubbles. Check the preview bounds,
+  reaction bar alignment and available actions on each side.
+- Scroll a long message, pick a reaction and reopen. Only that message
+  should change, exactly once. Try a narrow screen and a rapid second tap.
+- Check the reply target and copied text. Dismiss without choosing
+  anything and verify the chat stays unchanged.
