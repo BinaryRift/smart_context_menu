@@ -14,6 +14,7 @@ Give your Flutter app a context menu that feels native and
 surface and [make it your own](#appearance).
 Liquid Glass adapts to your device and settings, with Standard as a
 [built-in fallback](#liquid-glass).
+Six [AI Skills](#ai-skills) help your coding assistant build, style, or migrate menus.
 
 Open it with a right-click, a long press, or a call from anywhere in your code.
 With [drag-to-select](#features), users can slide across items and release on the one
@@ -99,6 +100,7 @@ styles and a lab of edge cases.
   - [Message menu](#message-menu)
   - [Widget parameters](#widget-parameters)
 - [Liquid Glass](#liquid-glass)
+- [AI Skills](#ai-skills)
 - [Advanced usage](#advanced-usage)
   - [Gestures and nested menus](#gestures-and-nested-menus)
   - [Browser context menu](#browser-context-menu)
@@ -353,6 +355,57 @@ to animate the panel's backdrop effects with the header.
 *In the dark theme, the stripes scroll behind the pinned reactions bar, revealing the menu preview below.*
 
 See the [reactions bar in the example app](https://github.com/BinaryRift/smart_context_menu/blob/v1.2.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
+
+[↑ Back to contents](#contents)
+
+## AI Skills
+
+Starting with `smart_context_menu` 1.3.0, the package includes six optional skills.
+Each gives your coding assistant instructions and Dart examples for a specific task.
+You can install any skill on its own or use several together.
+
+| Skill | Use it for | Example prompts |
+| --- | --- | --- |
+| [Setup](skills/smart-context-menu-setup/SKILL.md) | Adding a menu to a widget and [configuring its behavior](#configuration) | Add a menu to the article card. Open it only from the More button and keep long press for selection. |
+| [Items](skills/smart-context-menu-items/SKILL.md) | Choosing [item types](#item-types) and grouping actions into rows and submenus | Keep the menu open when I tap Download. Show progress in the same item, then change it to Remove Download.<br><br>Stack Reply, Forward, and Copy in a compact column with each icon above its label. |
+| [Styling](skills/smart-context-menu-styling/SKILL.md) | [Themes and surfaces](#appearance) | Match the menu in this screenshot and use my app’s colors in dark mode. |
+| [Slivers](skills/smart-context-menu-slivers/SKILL.md) | [Widgets above the preview](#header-slivers) | Pin the toolbar above the photo and let the caption scroll with the photo. |
+| [Chat](skills/smart-context-menu-chat/SKILL.md) | [Message menus](#message-menu), reactions, and views | Add a context menu and a reactions bar to a chat message.<br><br>For messages I sent, add an Activity submenu. Show who viewed the message and when. If someone reacted, put their emoji next to their name. |
+| [Migration](skills/smart-context-menu-migration/SKILL.md) | Replacing an existing menu | Replace `showMenu` with `smart_context_menu`. Keep the selected value and return `null` on cancellation. |
+
+### Install the skills
+
+After [adding the package](#getting-started), run one of the following commands
+from your Flutter app’s root. These examples use Codex.
+The [`dart run package@` syntax](https://dart.dev/tools/dart-run#run-an-executable-from-a-remote-package)
+requires Dart 3.12 or later.
+
+**All six skills**
+
+```sh
+dart run skills@1.1.0 get --agent codex --package smart_context_menu --all
+```
+
+**Items only**
+
+```sh
+dart run skills@1.1.0 get --agent codex --package smart_context_menu --skill smart-context-menu-items
+```
+
+To install a different skill, replace `smart-context-menu-items` with the `name` from
+its linked `SKILL.md`. For another assistant, replace `codex` with its
+[agent name](https://pub.dev/packages/skills#supported-agents), such as `claude` or `cursor`.
+Rerun the same command after upgrading the package to update the skills.
+
+### Try a prompt
+
+Start a new session in your app, point your assistant to the widget, and try a prompt
+from the table. You can also name the skill explicitly.
+
+> Use `smart-context-menu-items` in `file_tile.dart`. Add a “Move to” submenu that
+> loads folders when it opens and disables the file’s current folder.
+
+[See the “Move to” submenu in action](#async-submenu).
 
 [↑ Back to contents](#contents)
 
@@ -1831,7 +1884,6 @@ Planned for the next versions:
   rows and submenus, and announcements of loading and errors.
 - `SmartContextMenuItem.listenableSubmenu`: a submenu that rebuilds from the state of your app
   while it is open, for example the people who liked a post, updated as new likes come in.
-- **AI Skills** to help coding assistants add and customize the menu in Flutter apps.
 
 `listenableSubmenu` will be a new item type. Keep a `_` case when you switch on items,
 as described in [Item types](#item-types).
