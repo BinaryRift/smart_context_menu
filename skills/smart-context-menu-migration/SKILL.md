@@ -2,8 +2,9 @@
 name: smart-context-menu-migration
 description: >-
   Use when asked to replace an existing Flutter menu such as
-  CupertinoContextMenu, showMenu or PopupMenuButton with smart_context_menu
-  while preserving gestures, selection, cancellation and navigation.
+  CupertinoContextMenu, showMenu, PopupMenuButton, MenuAnchor, a custom
+  OverlayEntry menu or a third-party menu with smart_context_menu.
+  Check compatibility and preserve gestures, selection and cancellation.
   Skip version upgrades and edits to existing smart_context_menu menus.
 ---
 
@@ -25,6 +26,11 @@ If the wrapper serves several screens, identify which uses should change.
 - **Exit.** Trace selection and cancellation separately. Which route
   closes, who receives a result and who starts the next action? Keep
   one owner for each side effect.
+
+For `MenuAnchor`, a custom overlay or a third-party menu, check
+[placement, keyboard access and dismissal](references/compatibility.md)
+before choosing a replacement. If a required interaction has no
+equivalent, keep it working while you agree on an alternative.
 
 ## Decide which tile actions to include
 
