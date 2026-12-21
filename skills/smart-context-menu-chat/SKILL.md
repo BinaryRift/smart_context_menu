@@ -2,9 +2,9 @@
 name: smart-context-menu-chat
 description: >-
   Use when building a chat message menu in a Flutter app using
-  smart_context_menu. Combine emoji reactions with per-message actions
-  like Reply and Copy, or open a photo from both the chat bubble and
-  its menu preview with a Hero transition.
+  smart_context_menu. Combine emoji reactions with Reply and Copy,
+  pin or unpin a message without closing the menu, or open a photo
+  from both the chat bubble and its menu preview with a Hero transition.
 ---
 
 # Smart Context Menu — Chat
@@ -21,8 +21,12 @@ determine which commands are available. Capture the message ID when
 building the row, e.g. `onReply: canReply ? () => reply(id) : null`.
 A new message can change list indices while the menu is open.
 
-For a photo message, see [Open a photo from the chat or its preview](references/photo-message.md)
-to share the viewer callback and start the Hero flight from the bubble.
+Add only the features the message needs.
+
+- [Open a photo from the chat or its preview](references/photo-message.md)
+  to share the viewer callback and start the Hero flight from the bubble.
+- [Pin or unpin a message](references/pin-message.md) to update the
+  action in the open menu when the chat's pin state changes.
 
 ## Organize the message menu
 
