@@ -16,6 +16,11 @@ existing alignment. Keep the avatar, space beside the bubble and any
 separate footer outside the snapshot. A full-width row can center the
 preview even when the bubble sits on the right.
 
+When extending a menu, keep its `config`, `controller` and opening
+gesture or button. A menu in `manual` mode still needs its call to
+`open()`. Pass an existing controller through to that message only.
+Its owner handles disposal.
+
 Use the app's permissions for each message. Authorship alone doesn't
 determine which commands are available. Capture the message ID when
 building the row, e.g. `onReply: canReply ? () => reply(id) : null`.
@@ -67,6 +72,8 @@ Widget textMessageMenu({
   required VoidCallback? onReply,
   required VoidCallback? onCopy,
   required List<({String emoji, String label, VoidCallback select})> reactions,
+  SmartContextMenuConfig? config,
+  SmartContextMenuController? controller,
 }) {
   final items = <SmartContextMenuItem>[
     if (onReply != null)
@@ -76,10 +83,21 @@ Widget textMessageMenu({
   ];
   if (items.isEmpty) return bubble;
 
-  List<Widget> buildReactions(
-    BuildContext context,
-    SmartContextMenuHeaderDetails header,
-  ) {
+  return SmartContextMenu(
+    config: config,
+    controller: controller,
+    items: items,
+    headerSliversBuilder: reactionHeader(reactions),
+    fadeHeaderSlivers: false,
+    child: bubble,
+  );
+}
+
+SmartContextMenuHeaderBuilder? reactionHeader(
+  List<({String emoji, String label, VoidCallback select})> reactions,
+) {
+  if (reactions.isEmpty) return null;
+  return (context, header) {
     return [
       PinnedHeaderSliver(
         child: Align(
@@ -110,14 +128,7 @@ Widget textMessageMenu({
       ),
       const SliverToBoxAdapter(child: SizedBox(height: 8)),
     ];
-  }
-
-  return SmartContextMenu(
-    items: items,
-    headerSliversBuilder: reactions.isEmpty ? null : buildReactions,
-    fadeHeaderSlivers: false,
-    child: bubble,
-  );
+  };
 }
 ```
 
@@ -139,8 +150,9 @@ Show the updated reaction on the original message.
 
 ## Check the result
 
-- Long-press incoming and outgoing bubbles. Check the preview bounds,
-  reaction bar alignment and available actions on each side.
+- Open the menu on incoming and outgoing messages with the app's usual
+  trigger. Check preview bounds, reaction bar alignment and available
+  actions on each side.
 - Scroll a long message, pick a reaction and reopen. Only that message
   should change, exactly once. Try a narrow screen and a rapid second tap.
 - Check the reply target and copied text. Dismiss without choosing

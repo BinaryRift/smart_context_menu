@@ -34,22 +34,20 @@ equivalent, keep it working while you agree on an alternative.
 
 ## Decide which tile actions to include
 
-Separate the tile's main tap from its other controls and the existing
-menu commands. Preserve all actions on the original tile and keep the
-existing menu commands by default. Avoid duplicating an action that's
-already in the menu.
+Check the original tile, open preview and menu commands separately.
+Follow the user's requested changes and preserve the remaining behavior
+without asking for confirmation. If Favorite worked only on the closed
+tile, keep it there. If it was already a menu command, keep it once.
+Map an existing whole-preview tap to `onPreviewTap`.
 
-If the tile or preview has additional controls and the request leaves
-their role in the open menu unclear, ask before editing. Name the
-actual actions and offer a choice for each.
+The new preview is a snapshot with a single tap target. Ask only when
+the migration leaves a meaningful choice unresolved, such as where to
+move a separate preview control. Explain the specific limitation and
+offer options that preserve the action.
 
-> Should tapping the preview just open the photo, or should Favorite
-> and Download also be available while the menu is open? Each can go
-> in the action list or above the preview.
-
-Skip the question when there are no extra controls or the user has
-already specified what to do. Flag any behavior you can't preserve
-before replacing the menu.
+> The preview currently opens the photo and has a separate Favorite
+> button. The snapshot can still open the photo. Should Favorite go
+> above the preview or in the action list?
 
 For a `CupertinoContextMenu.builder` with separate tap targets, see
 [Migrate an interactive photo preview](references/interactive-preview.md).
