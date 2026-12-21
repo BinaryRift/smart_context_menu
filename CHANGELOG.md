@@ -1,3 +1,10 @@
+## 1.3.0 (unreleased)
+
+* Add six optional AI Skills for coding assistants. Setup, Items, Styling, Slivers,
+  Chat and Migration each include instructions and Dart examples. Install them
+  individually or together. See the [README](README.md#ai-skills) for installation
+  commands and example prompts.
+
 ## 1.2.1 (unreleased)
 
 * The Liquid Glass rim picks up colors from nearby objects outside the panel and beneath
