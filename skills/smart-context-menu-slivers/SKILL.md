@@ -3,8 +3,8 @@ name: smart-context-menu-slivers
 description: >-
   Use when adding or fixing widgets above the menu preview in Flutter
   apps using smart_context_menu. Pin a file label picker, scroll a
-  caption with a photo, or keep a toolbar visible while the menu scrolls
-  using headerSliversBuilder.
+  caption with a photo, or pin and animate a toolbar that matches the
+  menu surface using headerSliversBuilder.
 ---
 
 # Smart Context Menu — Slivers
@@ -28,15 +28,32 @@ the scroll view, horizontal padding and movement during a drag.
 - Put `Align(alignment: header.alignment, child: ...)` **inside** the
   sliver to follow the preview's left edge, center or right edge.
 
-For a toolbar that stays visible while a caption scrolls with the photo,
-see [Photo toolbar and caption](references/photo-toolbar.md). It also
-shows how to open the photo from the preview after the menu closes.
+## Match the menu surface
+
+Use `SmartContextMenuPanel` by default for toolbars and other floating
+panels above the preview. Omit `style` to share the open menu's style
+and its choice of Liquid Glass or Standard, including fallback. A panel
+with an explicit style resolves its surface independently. Use a different
+surface when requested or when the app's design calls for it. Plain text
+and images can stand on their own.
+
+Pass `opacity: header.animation` to the panel so its contents and backdrop
+effects animate together. Set `fadeHeaderSlivers: false` on the menu to
+avoid fading the panel twice. This turns off the default fade for **all**
+header slivers. Give other visible content such as a caption its own
+`FadeTransition(opacity: header.animation, child: ...)`. For a header of
+ordinary widgets with no custom fade, keep the default.
+
+For a pinned toolbar that scales in while the caption scrolls with the
+photo, see [Photo toolbar and caption](references/photo-toolbar.md).
+It also shows how to open the photo after the preview returns.
 
 ## Pin a file label picker
 
-This Material example applies each choice immediately. Done only closes
-the menu. Dismissing it another way also keeps the last choice. If the
-app requires confirmation, edit a draft and commit it only on Done.
+This example uses Material buttons and applies each choice immediately.
+Done only closes the menu. Dismissing it another way also keeps the
+last choice. If the app requires confirmation, edit a draft and commit
+it only on Done.
 
 The app supplies the file widget, its nonempty action list, colors and
 localized names, and the localized Done label. Bind `selectedId` to the
@@ -59,9 +76,10 @@ Widget fileMenu({
 }) {
   return SmartContextMenu(
     items: items,
+    fadeHeaderSlivers: false,
     headerSliversBuilder: (context, header) {
-      final picker = Material(
-        borderRadius: BorderRadius.circular(16),
+      final picker = SmartContextMenuPanel(
+        opacity: header.animation,
         child: ValueListenableBuilder<String?>(
           valueListenable: selectedId,
           builder: (context, current, _) => Wrap(
@@ -105,8 +123,22 @@ it. `await header.close()` resumes **75% through** the closing animation.
 For a tap on the whole preview that should open a file after the preview
 returns to its place, use the menu's `onPreviewTap`.
 
+## Time the header
+
+`header.animation` runs from 0 to 1 as the header appears and back to 0
+as it hides. To start later, set the menu's `headerSliversDelay`, for
+example `const Duration(milliseconds: 150)`. The delay counts from the
+start of opening, so 150 ms is midway through the usual 300 ms opening.
+
+If the content scrolls on opening, the header also waits until the
+preview is nearly in place. Both conditions must be met. If the content
+is still scrolled when closing starts, the header hides immediately.
+Use the supplied animation for those cases instead of a separate timer.
+
 ## Check the result
 
+- Compare the panel and menu with the app's own style. Watch the first
+  and last frames for a flash of text or a backdrop that appears late.
 - Pick a color, switch colors and tap the selected color to clear it.
   Check the mark and the file's state after each tap. Choose again, tap
   Done and reopen. Only that file should have the new label.

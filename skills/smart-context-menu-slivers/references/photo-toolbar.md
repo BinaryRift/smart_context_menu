@@ -23,6 +23,21 @@ the photo's width. Here the gallery already knows the displayed width
 of each tile. Pass that width in logical pixels as `photoWidth` so
 long captions wrap within the photo's edges.
 
+## Animate the toolbar and caption together
+
+The toolbar shares the menu surface. Its panel handles opacity, so
+disable the menu's header fade and fade the plain caption separately.
+Check the text against the app's backdrop. If it needs a panel for
+contrast, replace its `FadeTransition` with a `SmartContextMenuPanel`
+using the same `opacity`.
+
+For an optional scale effect, grow the toolbar from its bottom edge
+on the side chosen by `header.alignment`. Use `header.animation.drive`
+for the scale. Creating a `CurvedAnimation` inside the builder would
+leave one to dispose on every rebuild. Keep the original animation
+for opacity because the scale curve can overshoot 1. For a simple
+fade, remove the `ScaleTransition` and keep the panel inside `Align`.
+
 ```dart
 import 'package:flutter/material.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
@@ -38,13 +53,20 @@ Widget photoMenu({
   return SmartContextMenu(
     items: items,
     onPreviewTap: openPhoto,
+    fadeHeaderSlivers: false,
     headerSliversBuilder: (context, header) => [
       PinnedHeaderSliver(
         child: Align(
           alignment: header.alignment,
-          child: Material(
-            borderRadius: BorderRadius.circular(16),
-            child: Wrap(children: tools),
+          child: ScaleTransition(
+            alignment: Alignment(header.alignment.x, 1),
+            scale: header.animation.drive(
+              CurveTween(curve: Curves.easeOutBack),
+            ),
+            child: SmartContextMenuPanel(
+              opacity: header.animation,
+              child: Wrap(children: tools),
+            ),
           ),
         ),
       ),
@@ -56,8 +78,8 @@ Widget photoMenu({
             child: Container(
               margin: const EdgeInsets.only(bottom: 8),
               constraints: BoxConstraints(maxWidth: photoWidth),
-              child: Material(
-                borderRadius: BorderRadius.circular(12),
+              child: FadeTransition(
+                opacity: header.animation,
                 child: Padding(
                   padding: const EdgeInsets.all(8),
                   child: Text(caption),
