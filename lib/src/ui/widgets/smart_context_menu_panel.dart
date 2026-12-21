@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 import '../../domain/smart_context_menu_style.dart';
 import '../../domain/smart_context_menu_surface.dart';
 import '../state/smart_context_menu_glass_shader.dart';
+import '../state/web_glass_backdrop.dart';
 import '../theme/smart_context_menu_theme.dart';
 import 'smart_context_menu_blur_box.dart';
 import 'smart_context_menu_glass_surface.dart';
@@ -115,6 +116,7 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
       width: widget.width,
       child: SmartContextMenuGlassSurface(
         program: glass.program,
+        webBackdrop: _menu?.webBackdrop,
         opacity: widget.opacity,
         borderRadius: radius,
         shadows: _style.menuShadows,
@@ -219,11 +221,13 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
 final class SmartContextMenuPanelScope extends InheritedWidget {
   final SmartContextMenuStyle style;
   final SmartContextMenuResolvedGlass? glass;
+  final WebGlassBackdrop? webBackdrop;
 
   const SmartContextMenuPanelScope({
     super.key,
     required this.style,
     required this.glass,
+    this.webBackdrop,
     required super.child,
   });
 
@@ -232,5 +236,7 @@ final class SmartContextMenuPanelScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(SmartContextMenuPanelScope oldWidget) =>
-      style != oldWidget.style || glass != oldWidget.glass;
+      style != oldWidget.style ||
+      glass != oldWidget.glass ||
+      webBackdrop != oldWidget.webBackdrop;
 }

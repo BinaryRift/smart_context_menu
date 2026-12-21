@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart'
     show CupertinoLocalizations, DefaultCupertinoLocalizations;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart' show HapticFeedback;
@@ -17,6 +18,7 @@ import '../../domain/smart_context_menu_surface.dart';
 import '../routes/smart_context_menu_route.dart';
 import '../state/smart_context_menu_glass_shader.dart';
 import '../state/smart_context_menu_session.dart';
+import '../state/web_glass_backdrop.dart';
 import '../theme/smart_context_menu_theme.dart';
 import '../widgets/smart_context_menu_anchor.dart';
 import '../widgets/smart_context_menu_press_detector.dart';
@@ -189,7 +191,13 @@ final class SmartContextMenu extends StatefulWidget {
 }
 
 final class _SmartContextMenuState extends State<SmartContextMenu> {
-  static final _glassShader = SmartContextMenuGlassShader.shared;
+  static final _webExperiment =
+      kIsWeb &&
+      const bool.fromEnvironment('SCM_WEB_GLASS') &&
+      !ui.ImageFilter.isShaderFilterSupported;
+  static final _glassShader = _webExperiment
+      ? SmartContextMenuGlassShader(isSupported: () => true)
+      : SmartContextMenuGlassShader.shared;
 
   final GlobalKey _previewKey = GlobalKey();
   final GlobalKey _persistentKey = GlobalKey();
@@ -340,6 +348,11 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
           const DefaultCupertinoLocalizations();
       final barrierLabel = localizations.modalBarrierDismissLabel;
 
+      // Overlapping headers need their own composition in the next experiment.
+      final page =
+          _webExperiment && glass != null && widget.headerSliversBuilder == null
+          ? webGlassPage(context, navigator)
+          : null;
       final image = await _captureSnapshot();
       if (!_session.canContinueOpening(sessionId, mounted: mounted) ||
           image == null) {
@@ -360,7 +373,8 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         heroTag: _heroTag,
         items: widget.items,
         config: config,
-        glass: glass,
+        glass: _webExperiment && page == null ? null : glass,
+        webPage: page,
         onPreviewTap: widget.onPreviewTap,
         headerSliversBuilder: widget.headerSliversBuilder,
         fadeHeaderSlivers: widget.fadeHeaderSlivers,

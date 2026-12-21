@@ -18,6 +18,7 @@ final class LiquidGlassPage extends StatefulWidget {
 }
 
 final class _LiquidGlassPageState extends State<LiquidGlassPage> {
+  static const _webExperiment = kIsWeb && bool.fromEnvironment('SCM_WEB_GLASS');
   static const _standardDimming = SmartContextMenuDefaults.backgroundColor;
   static final _halfDimming = CupertinoDynamicColor.withBrightness(
     color: _standardDimming.color.withValues(
@@ -33,7 +34,7 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
   var _settings = defaultSurfacePreviewSettings;
 
   SmartContextMenuSurface get _settingsSurface =>
-      kIsWeb ? SmartContextMenuSurface.standard : _surface;
+      kIsWeb && !_webExperiment ? SmartContextMenuSurface.standard : _surface;
 
   Future<void> _editSurface() async {
     final surface = _settingsSurface;
@@ -126,7 +127,11 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
   Widget _buildOptions() {
     return CupertinoListSection.insetGrouped(
       header: const Text('Options'),
-      footer: kIsWeb
+      footer: _webExperiment
+          ? const Text(
+              'Open menu tests a page snapshot. Shader test uses a fixed image.',
+            )
+          : kIsWeb
           ? const Text(
               'Web menus use Standard. '
               'Shader test uses a fixed image.',

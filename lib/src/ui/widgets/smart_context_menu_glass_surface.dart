@@ -5,11 +5,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_glass_style.dart';
+import '../state/web_glass_backdrop.dart';
 import 'smart_context_menu_shadow_box.dart';
 
 /// Clips the shared surface for the entire level switcher.
 final class SmartContextMenuGlassSurface extends StatelessWidget {
   final ui.FragmentProgram program;
+  final WebGlassBackdrop? webBackdrop;
   final Animation<double> opacity;
   final BorderRadiusGeometry borderRadius;
   final List<BoxShadow> shadows;
@@ -19,6 +21,7 @@ final class SmartContextMenuGlassSurface extends StatelessWidget {
   const SmartContextMenuGlassSurface({
     super.key,
     required this.program,
+    this.webBackdrop,
     required this.opacity,
     required this.borderRadius,
     required this.shadows,
@@ -46,6 +49,7 @@ final class SmartContextMenuGlassSurface extends StatelessWidget {
         ),
         _GlassBackdrop(
           program: program,
+          webBackdrop: webBackdrop,
           opacity: opacity,
           clipper: clipper,
           style: style,
@@ -199,6 +203,7 @@ RRect glassBackdropClip(
 
 final class _GlassBackdrop extends SingleChildRenderObjectWidget {
   final ui.FragmentProgram program;
+  final WebGlassBackdrop? webBackdrop;
   final Animation<double> opacity;
   final SmartContextMenuGlassClipper clipper;
   final SmartContextMenuGlassStyle style;
@@ -206,6 +211,7 @@ final class _GlassBackdrop extends SingleChildRenderObjectWidget {
 
   const _GlassBackdrop({
     required this.program,
+    this.webBackdrop,
     required this.opacity,
     required this.clipper,
     required this.style,
@@ -259,14 +265,7 @@ final class _RenderGlassBackdrop extends RenderProxyBox {
   @override
   Rect describeApproximatePaintClip(RenderObject child) => Offset.zero & size;
 
-  ui.ImageFilter? _filter(
-    double opacity,
-    Offset origin,
-    Offset scale,
-    RRect clip,
-  ) {
-    if (!ui.ImageFilter.isShaderFilterSupported) return null;
-
+  void _setUniforms(double opacity, Offset origin, Offset scale, RRect clip) {
     final style = _settings.style;
     final tint = style.color;
     final light = glassShaderLightDirection(style.lightDirection);
@@ -295,7 +294,6 @@ final class _RenderGlassBackdrop extends RenderProxyBox {
       ..setFloat(20, glassShaderNonnegativeFloat(style.bevelWidth))
       ..setFloat(21, light.dx)
       ..setFloat(22, light.dy);
-    return ui.ImageFilter.shader(_shader);
   }
 
   @override
@@ -310,7 +308,44 @@ final class _GlassLayer extends ContainerLayer {
   ui.BackdropFilterEngineLayer? _blurEngineLayer;
   ui.BackdropFilterEngineLayer? _shaderEngineLayer;
 
+  ui.Picture? _webPicture;
+
   _GlassLayer(this.backdrop);
+
+  void _drawWeb(
+    ui.SceneBuilder builder,
+    WebGlassBackdrop source,
+    double opacity,
+    Offset origin,
+    Offset scale,
+    RRect clip,
+  ) {
+    final sigma = backdrop._settings.style.blur.sigmaX * opacity;
+    final texture = source.texture(scale, sigma);
+    final shader = backdrop._shader;
+    backdrop._setUniforms(opacity, origin, scale, clip);
+    shader
+      ..setFloat(0, texture.width.toDouble())
+      ..setFloat(1, texture.height.toDouble())
+      // CanvasKit needs the cached image rebound on every draw.
+      ..setImageSampler(0, texture);
+
+    // FlutterFragCoord must be in page texture pixels. Undo the panel
+    // transform only for the shader, keeping clip and children local.
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)
+      ..scale(1 / scale.dx, 1 / scale.dy)
+      ..translate(-origin.dx, -origin.dy);
+    canvas.drawRect(
+      origin &
+          Size(backdrop.size.width * scale.dx, backdrop.size.height * scale.dy),
+      Paint()..shader = shader,
+    );
+    final picture = recorder.endRecording();
+    _webPicture?.dispose();
+    _webPicture = picture;
+    builder.addPicture(backdrop._paintOffset, picture);
+  }
 
   @override
   bool get alwaysNeedsAddToScene => true;
@@ -326,13 +361,11 @@ final class _GlassLayer extends ContainerLayer {
     final mapping = glassBackdropMapping(
       backdrop.getTransformTo(null),
       backdrop.size,
-      settings.pixelRatio,
+      settings.webBackdrop?.pixelRatio ?? settings.pixelRatio,
     );
     final clip = settings.clipper.getClip(backdrop.size);
-    final filter = mapping == null
-        ? null
-        : backdrop._filter(opacity, mapping.origin, mapping.scale, clip);
-    final captureClip = mapping == null
+    final web = settings.webBackdrop;
+    final captureClip = web != null || mapping == null
         ? clip
         : glassBackdropClip(clip, origin: mapping.origin, scale: mapping.scale);
     engineLayer = builder.pushClipRRect(
@@ -341,6 +374,22 @@ final class _GlassLayer extends ContainerLayer {
       oldLayer: engineLayer as ui.ClipRRectEngineLayer?,
     );
 
+    if (web != null && mapping != null) {
+      try {
+        _drawWeb(builder, web, opacity, mapping.origin, mapping.scale, clip);
+      } catch (error) {
+        debugPrint('Web Glass composition failed: $error');
+        web.onFailure();
+      }
+      addChildrenToScene(builder);
+      builder.pop();
+      return;
+    }
+    ui.ImageFilter? filter;
+    if (mapping != null && ui.ImageFilter.isShaderFilterSupported) {
+      backdrop._setUniforms(opacity, mapping.origin, mapping.scale, clip);
+      filter = ui.ImageFilter.shader(backdrop._shader);
+    }
     if (filter == null) {
       // Keep the content visible and resume the glass on a later frame.
       _blurEngineLayer?.dispose();
@@ -382,6 +431,7 @@ final class _GlassLayer extends ContainerLayer {
 
   @override
   void dispose() {
+    _webPicture?.dispose();
     _blurEngineLayer?.dispose();
     _shaderEngineLayer?.dispose();
     super.dispose();

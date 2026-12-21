@@ -26,6 +26,13 @@ final class SmartContextMenuBackground extends StatefulWidget {
     this.blur,
   });
 
+  static CurvedAnimation curveFor(Animation<double> animation) =>
+      CurvedAnimation(
+        parent: animation,
+        curve: MotionCurves.quartOut,
+        reverseCurve: MotionCurves.quartIn,
+      );
+
   @override
   State<SmartContextMenuBackground> createState() =>
       _SmartContextMenuBackgroundState();
@@ -39,11 +46,7 @@ final class _SmartContextMenuBackgroundState
   @override
   void initState() {
     super.initState();
-    _curve = CurvedAnimation(
-      parent: widget.animation,
-      curve: MotionCurves.quartOut,
-      reverseCurve: MotionCurves.quartIn,
-    );
+    _curve = SmartContextMenuBackground.curveFor(widget.animation);
     _opacity = Tween<double>(
       begin: MotionOpacity.hidden.value,
       end: MotionOpacity.visible.value,

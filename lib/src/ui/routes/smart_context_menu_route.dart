@@ -1,5 +1,6 @@
 import 'dart:async' show FutureOr;
 import 'dart:ui' as ui show Image;
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart'
     show
         PageRoute,
@@ -24,6 +25,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
   final List<SmartContextMenuItem> items;
   final SmartContextMenuConfig config;
   final SmartContextMenuResolvedGlass? glass;
+  final RenderRepaintBoundary? webPage;
   final FutureOr<void> Function()? onPreviewTap;
   final SmartContextMenuHeaderBuilder? headerSliversBuilder;
   final bool fadeHeaderSlivers;
@@ -39,6 +41,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     required this.items,
     required this.config,
     this.glass,
+    this.webPage,
     this.onPreviewTap,
     this.headerSliversBuilder,
     this.fadeHeaderSlivers = true,
@@ -81,6 +84,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
       items: items,
       config: config,
       glass: glass,
+      webPage: webPage,
       snapshot: snapshot,
       onPreviewTap: onPreviewTap,
       headerSliversBuilder: headerSliversBuilder,
