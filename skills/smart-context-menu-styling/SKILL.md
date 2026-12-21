@@ -2,15 +2,15 @@
 name: smart-context-menu-styling
 description: >-
   Use when styling smart_context_menu in Flutter. Match a design or
-  screenshot, theme menus across the app, adjust width, typography or
-  spacing, style rows, status items and customBuilder states, configure
-  Liquid Glass and Standard, reuse SmartContextMenuPanel, or troubleshoot
-  lost styles and local overrides.
+  screenshot, theme menus, adjust typography, width or the gap below
+  the preview, style rows, icons, status items and customBuilder states,
+  tune Liquid Glass and Standard, or build standalone panels and toolbars
+  with SmartContextMenuPanel. Diagnose lost styles and overrides.
 ---
 
 # Smart Context Menu — Styling
 
-Find the target `SmartContextMenu`, its current `config` and the nearest
+Find the target menu or panel, its local overrides and the nearest
 `SmartContextMenuTheme`. Check where the app gets its colors, type and
 spacing. Reuse those values and change only the requested properties.
 Use the public import `package:smart_context_menu/smart_context_menu.dart`.
@@ -24,8 +24,8 @@ For surface styling, unexpected Standard fallback or a toolbar that
 should look like the menu, read
 [Glass, Standard and standalone panels](references/surfaces-and-panels.md).
 
-For touch target sizes, row spacing, dividers, status indicators, the
-Back button or custom content that responds to hover and press, read
+For touch target sizes, row spacing, dividers, icons, status indicators,
+disabled items, Back or custom content that responds to hover and press, read
 [Item styles and states](references/item-styles-and-states.md).
 
 ## Choose the theme scope
@@ -85,8 +85,13 @@ return SmartContextMenu(
 );
 ```
 
-Width and placement belong to `SmartContextMenuConfig`. The available
-screen width and `screenPadding` can constrain the result.
+For other spacing changes, identify the two edges in the design first.
+
+| Space to change | Where to adjust it |
+| --- | --- |
+| Preview to panel | `base.copyWith(menuGap: 8)` leaves 8 logical pixels below the snapshot. Padding inside `child` is part of the snapshot. |
+| Panel to screen edge | `base.screenPadding` adds to the safe area and can limit the rendered width. |
+| Panel edge to item content | `base.style.itemPadding` for list items or `base.style.rowStyle.padding` around a row. Check local overrides first. |
 
 ## Give a section its own typography
 

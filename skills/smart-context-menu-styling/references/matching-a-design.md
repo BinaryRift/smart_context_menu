@@ -30,6 +30,12 @@ gives **12 + 28 + 12 = 52**. A fixed indent works because every item
 reserves the same leading space. Check for item-level `childrenGap`
 overrides or missing tiles if only some titles line up.
 
+The `colorfulStyle` helper below inherits `base.titleStyle` and
+`base.titleMaxLines`. If the app's typography differs from the reference,
+copy the title style with `fontSize: 17` and `fontWeight: FontWeight.w400`.
+Set `titleMaxLines: 1` only if labels must stay on one line. Check the
+longest translation for truncation.
+
 For a panel with white labels and matching icons, use
 `titleStyle: base.titleStyle.copyWith(color: CupertinoColors.white)` in
 `base.copyWith(...)`. Leave the color off ordinary `Icon` widgets so they

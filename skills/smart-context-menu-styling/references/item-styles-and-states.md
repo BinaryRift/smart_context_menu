@@ -81,6 +81,19 @@ children before editing the theme.
   `separatorColor` fills it. A supplied `child` replaces the band.
   Automatic dividers skip the edges next to a separator.
 
+## Style navigation icons and disabled items
+
+- Replace the submenu arrow with `style.submenuIcon` and the Back arrow
+  with `style.backButtonStyle.icon`. The default arrows follow the reading
+  direction. Check custom replacements in RTL.
+- `style.defaultIconColor` colors the submenu and Back arrows. The Back
+  button's `foregroundColor` takes precedence. A disabled submenu arrow
+  uses `style.disabledForegroundColor`. To recolor an app-supplied icon,
+  check the item's foreground and the icon's own `color`.
+- Use `style.disabledBackgroundColor` for a fill behind disabled items,
+  including tinted ones. By default they have no fill. Compare a disabled
+  action with a hovered enabled action so the two remain distinguishable.
+
 ## Status items and Back
 
 Keep the app's translated strings in `config.labels`. For example, change

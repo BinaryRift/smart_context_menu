@@ -61,14 +61,28 @@ SmartContextMenuConfig menuSurfaces(
 - For a softer backdrop **inside** the panel, adjust `glassStyle.blur`
   or `standardStyle.blur`. To blur the **screen behind the menu**, use
   `style.backgroundBlur`. A standalone panel has no screen overlay.
-- To reduce the bright rim on Glass, adjust `glassStyle.edgeHighlight`.
-  To reduce distortion, adjust `glassStyle.refraction`. An opaque tint
-  can hide backdrop details even when Glass is active.
 - If Standard ignores the fill, inspect `standardStyle.decoration`. It
   replaces the built-in fill, border and highlight and clips the content.
   Edit that decoration or construct a new `SmartContextMenuStandardStyle`
   with the settings to retain. Passing `decoration: null` to `copyWith`
   keeps the existing decoration.
+
+## Tune the edges and lighting
+
+Check which surface is visible first. On Glass, use a translucent tint
+over a patterned background to see how each adjustment affects the edge.
+
+| Design change | Setting |
+| --- | --- |
+| Dim the bright edge on Glass | Lower `glassStyle.edgeHighlight`. An explicit value replaces the automatic light and dark strengths. |
+| Narrow the reflected strip on Glass | Reduce `glassStyle.rimWidth` in logical pixels. Zero hides the rim reflection. |
+| Confine distortion to a thinner edge | Reduce `glassStyle.bevelWidth` in logical pixels. The panel geometry limits its actual width. At zero, the center can still magnify. |
+| Flatten the whole pane | Set `glassStyle.refraction` to 0 to remove displacement and magnification. Blur and edge highlights have separate controls. |
+| Move the light source | Set `lightDirection` separately on `glassStyle` and `standardStyle`. For light from the upper right, use `const Offset(1, -1)`. |
+
+On Standard, the direction affects the built-in edge highlight. The
+example above turns it off. To see the effect, set `showEdgeHighlight`
+to true and check that a custom `decoration` isn't replacing the edge.
 
 ## Reuse the theme for a floating selection toolbar
 
