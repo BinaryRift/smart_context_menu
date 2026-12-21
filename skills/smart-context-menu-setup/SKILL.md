@@ -1,11 +1,11 @@
 ---
 name: smart-context-menu-setup
 description: >-
-  Use when adding smart_context_menu to an existing Flutter widget or
-  fixing how it opens. Keep a card tappable, choose what appears in the
-  preview, handle long presses and right-clicks, open from a button or
-  controller, nest menus, localize built-in labels, or extract a menu
-  widget while preserving gestures and controller ownership.
+  Use when attaching smart_context_menu to a Flutter widget or adjusting
+  how the menu opens, fits on screen or closes. Keep a card tappable,
+  handle long presses and right-clicks, open from a button or controller,
+  adjust preview placement and spacing, disable haptics or outside
+  dismissal, nest menus, localize labels or extract a reusable menu widget.
 ---
 
 # Smart Context Menu — Setup
@@ -36,6 +36,10 @@ the **whole preview** should open the article, pass `onPreviewTap: openArticle`
 to the menu. It runs once the menu closes and the preview returns to
 its place. The original card still needs its own tap handler.
 
+For a menu that shifts, shrinks or scrolls, see
+[Position the menu and preview](references/positioning.md). It covers
+alignment, the gap below the preview and limits on menu height.
+
 ## Keep the card tappable
 
 Suppose the app already builds an `ArticleCard` with a tappable `photo`.
@@ -63,6 +67,27 @@ Right-click opens the menu on pointer down. A child's pointer-down
 listener can also run, but a secondary tap waiting for release can be
 canceled. If the app must finish handling the click before opening the
 menu, use `manual` and call `open()` from that handler.
+
+## Adjust feedback and dismissal
+
+To turn off vibration and keep one menu open on outside taps, pass the
+following `config` to that menu. Here `localConfig` is its existing
+nullable config. For an inherited menu, start directly from the theme.
+
+```dart
+final base = localConfig ?? SmartContextMenuTheme.of(context);
+final config = base.copyWith(enableHaptics: false, barrierDismissible: false);
+```
+
+Both settings default to true. Change only the ones requested.
+`enableHaptics` controls the menu's own feedback, including long press
+and item selection. App callbacks can still produce feedback.
+
+With `barrierDismissible: false`, tapping outside leaves the menu open
+and blocks the tap from reaching the page. Check how users can still
+cancel, for example with an existing Cancel item or a call to
+`controller.close()`. A change in screen size still dismisses the menu
+without a selection, for example when rotating the device.
 
 ## Check right-click on the web
 
