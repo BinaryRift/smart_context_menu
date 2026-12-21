@@ -1,0 +1,80 @@
+# Open a photo from the chat or its preview
+
+If the bubble already opens a viewer, keep its tap handler and pass
+the same callback to `SmartContextMenu.onPreviewTap`. Keep any existing
+`Hero` inside the bubble. The menu takes care of moving its own snapshot.
+
+The snapshot has one tap target. If a message contains several photos
+or a tappable caption, decide what tapping the whole preview should do.
+For independent photo previews, wrap each photo in its own menu.
+
+## Start the flight from the bubble
+
+The original tap opens the viewer directly. A preview tap closes the
+menu first. `onPreviewTap` runs once the snapshot has returned to the
+bubble. Let the menu handle dismissal. Calling `Navigator.pop` again
+can close the chat, and awaiting `header.close()` from a header button
+would start the flight while the preview is still moving.
+
+This Material example adds both taps to a plain thumbnail. Supply the
+chat's build context, the thumbnail and full photo widgets, and the
+actions allowed for this photo. If the message has a reaction panel,
+pass its header builder as `buildReactions`. The panel handles its own
+opacity with `header.animation`.
+
+Use the same stable `photoTag` on both routes, unique to this attachment
+on the chat route. For example, pass `('chat-photo', message.id, photo.id)`.
+Two messages can share an image URL. Keep the destination `Hero` in the
+viewer's first frame even if the full image is still loading.
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:smart_context_menu/smart_context_menu.dart';
+
+Widget photoMessageMenu(
+  BuildContext context, {
+  required Object photoTag,
+  required Widget thumbnail,
+  required Widget fullPhoto,
+  required List<SmartContextMenuItem> items,
+  SmartContextMenuHeaderBuilder? buildReactions,
+}) {
+  Future<void> openPhoto() async {
+    if (!context.mounted) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: Hero(tag: photoTag, child: fullPhoto),
+          ),
+        ),
+      ),
+    );
+  }
+
+  final bubble = GestureDetector(
+    onTap: openPhoto,
+    child: Hero(tag: photoTag, child: thumbnail),
+  );
+  if (items.isEmpty) return bubble;
+
+  return SmartContextMenu(
+    items: items,
+    onPreviewTap: openPhoto,
+    headerSliversBuilder: buildReactions,
+    fadeHeaderSlivers: false,
+    child: bubble,
+  );
+}
+```
+
+## Check both paths
+
+- Tap the photo, go back, then long-press it and tap the preview.
+  Each path should open the same photo once. Check that the flight
+  starts at the bubble and returns there on Back.
+- Show the same image in two messages. Open each one and check which
+  bubble the image flies from.
+- Scroll a tall preview, pick a reaction or dismiss the menu.
+  None of these gestures should open the viewer.
