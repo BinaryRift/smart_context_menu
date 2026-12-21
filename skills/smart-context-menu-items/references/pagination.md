@@ -109,6 +109,15 @@ keeps the previous cursor and can cause the same page to load repeatedly.
 If the service can return an empty batch with a continuation token, handle
 that in the app loader. The menu treats any empty list as the end.
 
+## Pass additional parameters
+
+Use `SmartContextMenuPagingMetadata.extra` for API-specific parameters
+such as a snapshot ID or a second continuation token. Set any starting
+values in `initialMetadata` and read `metadata.extra` in `asyncPagingChildren`.
+When preparing the next page, `copyWith` preserves `extra` if omitted.
+Supplying `extra` replaces the whole map, so include any entries you
+still need. Fixed values can stay in the loader's closure.
+
 ## Check retries and the end of the list
 
 - Let request failures propagate. On failure or timeout, earlier items stay

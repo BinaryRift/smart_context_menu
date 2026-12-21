@@ -2,8 +2,8 @@
 name: smart-context-menu-chat
 description: >-
   Use when building a chat message menu in a Flutter app using
-  smart_context_menu. Combine reactions with Reply and Copy, toggle
-  Pin without closing the menu, load recipients when Forward opens,
+  smart_context_menu. Add a reaction bar, show who reacted, combine
+  Reply and Copy with a live Pin toggle, load recipients on Forward,
   or open a photo from the bubble and its preview with a Hero transition.
 ---
 
@@ -29,6 +29,9 @@ Add only the features the message needs.
   action in the open menu when the chat's pin state changes.
 - [Forward a message](references/forward-message.md) to load recipient
   chats on demand and pass the selection to the app.
+- [Show who reacted](references/message-reactions.md) for a count
+  and a paginated list of people and their emoji. To let users add
+  reactions, use the bar above the preview.
 
 ## Organize the message menu
 
