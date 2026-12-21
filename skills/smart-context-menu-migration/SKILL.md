@@ -2,9 +2,9 @@
 name: smart-context-menu-migration
 description: >-
   Use when asked to replace an existing Flutter menu such as
-  CupertinoContextMenu with smart_context_menu while preserving its
-  gestures, actions, dismissal and navigation. Skip package version
-  upgrades and changes to a menu already using smart_context_menu.
+  CupertinoContextMenu, showMenu or PopupMenuButton with smart_context_menu
+  while preserving gestures, selection, cancellation and navigation.
+  Skip version upgrades and edits to existing smart_context_menu menus.
 ---
 
 # Smart Context Menu — Migration
@@ -55,6 +55,11 @@ above the snapshot.
 For a long-press menu with manual dismissal, see
 [Replace CupertinoContextMenu](references/cupertino.md). The example
 keeps page navigation and a guarded delete action.
+
+For `showMenu<T>` or `PopupMenuButton<T>`, see
+[Preserve a Material menu result](references/material-results.md).
+Use [FileMenuButton](references/file_menu_button.dart) for a complete
+example that returns the choice to one caller after dismissal.
 
 Import `package:smart_context_menu/smart_context_menu.dart`. Wrap the
 original preview target with `SmartContextMenu` and map ordinary actions
