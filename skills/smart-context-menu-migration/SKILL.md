@@ -94,3 +94,7 @@ Test the original tile's controls and each agreed action in the open menu.
 Check the callback count and record ID, the visible page and focus after
 each exit. Reopen on another record and exercise an unchanged menu if
 it shares the original wrapper.
+
+Compare both menus over real screen content. Check whether text behind
+the panel competes with command labels and whether disabled actions
+remain distinguishable.

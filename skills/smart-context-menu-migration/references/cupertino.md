@@ -98,6 +98,12 @@ return SmartContextMenu(
   for conflicts with the tile's existing gestures. If the app must
   control the trigger, use `SmartContextMenuActivationMode.manual` and
   call an attached `SmartContextMenuController.open()` from its handler.
+- If the app relied on Cupertino's background blur and nearby text
+  now shows through the panel, try restoring the blur for this menu.
+  With `base = SmartContextMenuTheme.of(context)`, pass
+  `style: base.style.copyWith(backgroundBlur: SmartContextMenuBlur.medium)`
+  to `base.copyWith` alongside the existing overrides. This blurs the
+  screen behind the menu. Check the effect before keeping it.
 
 ## Verify the route stack
 
