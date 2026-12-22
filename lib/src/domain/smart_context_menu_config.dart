@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart' show EdgeInsets;
 
 import '../core/ui/styles/smart_context_menu_defaults.dart';
 import 'smart_context_menu_activation_mode.dart';
+import 'smart_context_menu_frame_rate.dart';
 import 'smart_context_menu_labels.dart';
 import 'smart_context_menu_style.dart';
 
@@ -93,6 +94,17 @@ final class SmartContextMenuConfig {
   /// the back item, the parent menu starts where the back item was.
   final bool moveBackDown;
 
+  /// How often Liquid Glass on the web updates its image of the page.
+  ///
+  /// All glass panels in one menu share the same image. The page stays
+  /// live. This setting only limits page captures inside the glass.
+  /// Ignored on other platforms and when using the standard surface.
+  ///
+  /// Defaults to [SmartContextMenuFrameRate.auto]. Use
+  /// `SmartContextMenuFrameRate.limit(30)` for up to 30 updates per second
+  /// or [SmartContextMenuFrameRate.once] for one image per opening.
+  final SmartContextMenuFrameRate webGlassFrameRate;
+
   /// The appearance of the menu.
   ///
   /// Defaults to `const SmartContextMenuStyle()`.
@@ -110,6 +122,7 @@ final class SmartContextMenuConfig {
     this.screenPadding = SmartContextMenuDefaults.screenPadding,
     this.menuGap = SmartContextMenuDefaults.menuGap,
     this.moveBackDown = false,
+    this.webGlassFrameRate = SmartContextMenuFrameRate.auto,
     this.style = const SmartContextMenuStyle(),
   });
 
@@ -131,6 +144,7 @@ final class SmartContextMenuConfig {
     EdgeInsets? screenPadding,
     double? menuGap,
     bool? moveBackDown,
+    SmartContextMenuFrameRate? webGlassFrameRate,
     SmartContextMenuStyle? style,
   }) {
     return SmartContextMenuConfig(
@@ -144,6 +158,7 @@ final class SmartContextMenuConfig {
       screenPadding: screenPadding ?? this.screenPadding,
       menuGap: menuGap ?? this.menuGap,
       moveBackDown: moveBackDown ?? this.moveBackDown,
+      webGlassFrameRate: webGlassFrameRate ?? this.webGlassFrameRate,
       style: style ?? this.style,
     );
   }

@@ -146,10 +146,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
       page: widget.webPage!,
       size: media.size,
       pixelRatio: 1,
-      refreshRate: const int.fromEnvironment(
-        'SCM_WEB_GLASS_FPS',
-        defaultValue: -1,
-      ),
+      frameRate: _config.webGlassFrameRate,
       dim: CupertinoDynamicColor.resolve(style.backgroundColor, context),
       blur: style.backgroundBlur,
       strength: _webStrength!,

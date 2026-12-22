@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_blur.dart';
+import '../../domain/smart_context_menu_frame_rate.dart';
 
 /// Locate the page before pushing the menu onto the root navigator.
 /// A tab's own route can cover just part of the window.
@@ -34,7 +35,7 @@ RenderRepaintBoundary? webGlassPage(BuildContext anchor, NavigatorState root) {
 final class WebGlassBackdrop {
   final RenderRepaintBoundary _source;
   final Size _size;
-  final int _refreshRate;
+  final SmartContextMenuFrameRate _frameRate;
   ui.Image _page;
   Duration _lastFrame = SchedulerBinding.instance.currentSystemFrameTimeStamp;
   Timer? _trailingFrame;
@@ -49,7 +50,7 @@ final class WebGlassBackdrop {
   WebGlassBackdrop._(
     this._source,
     this._size,
-    this._refreshRate,
+    this._frameRate,
     this._page,
     this.pixelRatio,
     this.dim,
@@ -73,7 +74,7 @@ final class WebGlassBackdrop {
     required SmartContextMenuBlur? blur,
     required Animation<double> strength,
     required VoidCallback onFailure,
-    int refreshRate = 0,
+    required SmartContextMenuFrameRate frameRate,
   }) {
     if (!_canCapture(page, size)) return null;
     try {
@@ -81,7 +82,7 @@ final class WebGlassBackdrop {
       return WebGlassBackdrop._(
         page,
         size,
-        refreshRate,
+        frameRate,
         image,
         pixelRatio,
         dim,
@@ -96,24 +97,22 @@ final class WebGlassBackdrop {
   }
 
   /// The page has already painted when the first glass layer is composited.
-  /// Zero keeps the opening snapshot, a negative rate follows Flutter frames.
   void refresh() {
-    if (_refreshRate == 0) return;
+    if (_frameRate == SmartContextMenuFrameRate.once) return;
     final scheduler = SchedulerBinding.instance;
     final frame = scheduler.currentSystemFrameTimeStamp;
     if (frame == _lastFrame) return;
     final previous = _lastFrame;
     _lastFrame = frame;
-    if (_refreshRate > 0) {
+    final limit = _frameRate.maxFramesPerSecond;
+    if (limit != null && limit > 0) {
       // Use fixed time slots so 24 Hz can alternate between two and three
       // display frames at 60 Hz. A skipped last update must still be shown.
       const second = Duration.microsecondsPerSecond;
-      final time = frame.inMicroseconds * _refreshRate;
-      if (time ~/ second == previous.inMicroseconds * _refreshRate ~/ second) {
+      final time = frame.inMicroseconds * limit;
+      if (time ~/ second == previous.inMicroseconds * limit ~/ second) {
         _trailingFrame ??= Timer(
-          Duration(
-            microseconds: ((second - time % second) / _refreshRate).ceil(),
-          ),
+          Duration(microseconds: ((second - time % second) / limit).ceil()),
           () {
             _trailingFrame = null;
             scheduler.scheduleFrame();

@@ -17,13 +17,13 @@ Widget _background(GlobalKey key, Color color) => RepaintBoundary(
   child: ColoredBox(color: color),
 );
 
-WebGlassBackdrop _capture(GlobalKey key, int rate) {
+WebGlassBackdrop _capture(GlobalKey key, SmartContextMenuFrameRate rate) {
   final page = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   final source = WebGlassBackdrop.capture(
     page: page,
     size: page.size,
     pixelRatio: 1,
-    refreshRate: rate,
+    frameRate: rate,
     dim: CupertinoColors.transparent,
     blur: null,
     strength: const AlwaysStoppedAnimation(1),
@@ -42,9 +42,9 @@ void main() {
       addTearDown(tester.view.reset);
       final page = GlobalKey();
       await tester.pumpWidget(_background(page, const Color(0xFF000000)));
-      final live = _capture(page, -1);
-      final once = _capture(page, 0);
-      final limited = _capture(page, 24);
+      final live = _capture(page, SmartContextMenuFrameRate.auto);
+      final once = _capture(page, SmartContextMenuFrameRate.once);
+      final limited = _capture(page, const SmartContextMenuFrameRate.limit(24));
       ui.Image texture(WebGlassBackdrop page) =>
           page.texture(const Offset(1, 1), 0);
       final original = texture(live);
@@ -86,10 +86,10 @@ void main() {
     addTearDown(tester.view.reset);
     final page = GlobalKey();
     await tester.pumpWidget(_background(page, const Color(0xFF000000)));
-    final live = _capture(page, -1);
-    final at60 = _capture(page, 60);
-    final at120 = _capture(page, 120);
-    final once = _capture(page, 0);
+    final live = _capture(page, SmartContextMenuFrameRate.auto);
+    final at60 = _capture(page, const SmartContextMenuFrameRate.limit(60));
+    final at120 = _capture(page, const SmartContextMenuFrameRate.limit(120));
+    final once = _capture(page, SmartContextMenuFrameRate.once);
 
     // Each phase lasts 100 ms. Round frame timestamps to avoid accumulating
     // fractional microseconds when advancing the test clock.
@@ -153,7 +153,7 @@ void main() {
       page: page.currentContext!.findRenderObject()! as RenderRepaintBoundary,
       size: const Size(320, 400),
       pixelRatio: 2,
-      refreshRate: -1,
+      frameRate: SmartContextMenuFrameRate.auto,
       dim: CupertinoColors.transparent,
       blur: null,
       strength: const AlwaysStoppedAnimation(1),
@@ -324,8 +324,10 @@ void main() {
     await tester.pumpAndSettle();
     final root = key.currentState!;
     final page = webGlassPage(small.currentContext!, root)!;
-    void open(RenderRepaintBoundary source) {
-      const config = SmartContextMenuConfig();
+    void open(
+      RenderRepaintBoundary source, {
+      SmartContextMenuConfig config = const SmartContextMenuConfig(),
+    }) {
       root.push(
         SmartContextMenuRoute(
           anchorRect: tester.getRect(find.text('Anchor')),
@@ -352,9 +354,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Copy'), findsNothing);
 
-    open(page);
+    open(
+      page,
+      config: const SmartContextMenuConfig(
+        webGlassFrameRate: SmartContextMenuFrameRate.once,
+      ),
+    );
     await tester.pumpAndSettle();
     final first = backdrop()!;
+    expect(first.revision, 0);
     expect(first.pixelRatio, 1);
     expect(find.byType(SmartContextMenuGlassSurface), findsOneWidget);
     final image = first.texture(const Offset(1, 1), 1);
@@ -364,6 +372,12 @@ void main() {
     root.pop();
     await tester.pumpAndSettle();
     expect(changed.debugDisposed, isTrue);
+
+    open(page);
+    await tester.pumpAndSettle();
+    expect(backdrop()!.revision, greaterThan(0));
+    root.pop();
+    await tester.pumpAndSettle();
 
     // An undersized boundary cannot supply the screen. The menu must still work.
     open(small.currentContext!.findRenderObject()! as RenderRepaintBoundary);

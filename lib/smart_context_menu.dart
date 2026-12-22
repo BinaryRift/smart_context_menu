@@ -21,6 +21,7 @@
 ///
 /// * [SmartContextMenuLabels] holds the strings shown by the menu itself.
 /// * [SmartContextMenuBlur] sets the strength of the blurs.
+/// * [SmartContextMenuFrameRate] controls page updates inside Web Glass.
 /// * [SmartContextMenuSurface] selects Liquid Glass or the standard panel.
 ///   [SmartContextMenuGlassStyle] and [SmartContextMenuStandardStyle] set
 ///   the appearance of the two surfaces.
@@ -50,6 +51,7 @@ export 'src/domain/smart_context_menu_activation_mode.dart';
 export 'src/domain/smart_context_menu_back_button_style.dart';
 export 'src/domain/smart_context_menu_blur.dart';
 export 'src/domain/smart_context_menu_config.dart';
+export 'src/domain/smart_context_menu_frame_rate.dart';
 export 'src/domain/smart_context_menu_glass_style.dart';
 export 'src/domain/smart_context_menu_header_details.dart';
 export 'src/domain/smart_context_menu_item.dart';

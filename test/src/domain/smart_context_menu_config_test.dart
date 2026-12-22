@@ -16,7 +16,36 @@ void main() {
     expect(config.screenPadding, SmartContextMenuDefaults.screenPadding);
     expect(config.menuGap, SmartContextMenuDefaults.menuGap);
     expect(config.moveBackDown, isFalse);
+    expect(config.webGlassFrameRate, SmartContextMenuFrameRate.auto);
     expect(config.style, same(const SmartContextMenuStyle()));
+  });
+
+  test('can switch from a limit to one snapshot and back to auto', () {
+    const config = SmartContextMenuConfig(
+      webGlassFrameRate: SmartContextMenuFrameRate.limit(60),
+    );
+    final once = config.copyWith(
+      webGlassFrameRate: SmartContextMenuFrameRate.once,
+    );
+    final live = once.copyWith(
+      webGlassFrameRate: SmartContextMenuFrameRate.auto,
+    );
+
+    expect(config.webGlassFrameRate.maxFramesPerSecond, 60);
+    expect(once.webGlassFrameRate.maxFramesPerSecond, 0);
+    expect(live.webGlassFrameRate.maxFramesPerSecond, isNull);
+  });
+
+  test('frame rates compare by value', () {
+    final rate = SmartContextMenuFrameRate.limit(30);
+    expect(rate, const SmartContextMenuFrameRate.limit(30));
+    expect(rate.hashCode, const SmartContextMenuFrameRate.limit(30).hashCode);
+    expect(rate, isNot(const SmartContextMenuFrameRate.limit(60)));
+  });
+
+  test('frame rate limits must be positive', () {
+    expect(() => SmartContextMenuFrameRate.limit(0), throwsAssertionError);
+    expect(() => SmartContextMenuFrameRate.limit(-1), throwsAssertionError);
   });
 
   group('copyWith', () {
@@ -31,6 +60,7 @@ void main() {
       screenPadding: EdgeInsets.all(8),
       menuGap: 4,
       moveBackDown: true,
+      webGlassFrameRate: SmartContextMenuFrameRate.limit(30),
       style: SmartContextMenuStyle(
         standardStyle: SmartContextMenuStandardStyle(
           blur: SmartContextMenuBlur.small,
@@ -49,6 +79,7 @@ void main() {
       'screenPadding': (c) => c.screenPadding,
       'menuGap': (c) => c.menuGap,
       'moveBackDown': (c) => c.moveBackDown,
+      'webGlassFrameRate': (c) => c.webGlassFrameRate,
       'style': (c) => c.style,
     };
 
@@ -80,6 +111,12 @@ void main() {
       ),
       'menuGap': (20.0, () => original.copyWith(menuGap: 20)),
       'moveBackDown': (false, () => original.copyWith(moveBackDown: false)),
+      'webGlassFrameRate': (
+        SmartContextMenuFrameRate.auto,
+        () => original.copyWith(
+          webGlassFrameRate: SmartContextMenuFrameRate.auto,
+        ),
+      ),
       'style': (style, () => original.copyWith(style: style)),
     };
 
