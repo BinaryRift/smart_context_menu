@@ -19,7 +19,6 @@ final class LiquidGlassPage extends StatefulWidget {
 
 final class _LiquidGlassPageState extends State<LiquidGlassPage>
     with SingleTickerProviderStateMixin {
-  static const _webExperiment = kIsWeb && bool.fromEnvironment('SCM_WEB_GLASS');
   static const _standardDimming = SmartContextMenuDefaults.backgroundColor;
   static final _halfDimming = CupertinoDynamicColor.withBrightness(
     color: _standardDimming.color.withValues(
@@ -55,15 +54,11 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
     super.dispose();
   }
 
-  SmartContextMenuSurface get _settingsSurface =>
-      kIsWeb && !_webExperiment ? SmartContextMenuSurface.standard : _surface;
-
   Future<void> _editSurface() async {
-    final surface = _settingsSurface;
     final settings = await showCupertinoModalPopup<SurfacePreviewSettings>(
       context: context,
       builder: (_) =>
-          SurfaceSettingsSheet(surface: surface, settings: _settings),
+          SurfaceSettingsSheet(surface: _surface, settings: _settings),
     );
     if (mounted && settings != null) {
       setState(() => _settings = settings);
@@ -149,15 +144,10 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
   Widget _buildOptions() {
     return CupertinoListSection.insetGrouped(
       header: const Text('Options'),
-      footer: _webExperiment
+      footer: kIsWeb
           ? const Text(
               'Use Open menu to compare the moving stripes inside and outside '
               'the glass. Shader test uses a fixed image.',
-            )
-          : kIsWeb
-          ? const Text(
-              'Web menus use Standard. '
-              'Shader test uses a fixed image.',
             )
           : null,
       children: [
@@ -175,7 +165,7 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
           ),
         ),
         CupertinoListTile.notched(
-          title: Text(SurfaceSettingsSheet.titleFor(_settingsSurface)),
+          title: Text(SurfaceSettingsSheet.titleFor(_surface)),
           trailing: const CupertinoListTileChevron(),
           onTap: _editSurface,
         ),
@@ -186,14 +176,13 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
             onChanged: (value) => setState(() => _useSoftBackground = value),
           ),
         ),
-        if (_webExperiment)
-          CupertinoListTile.notched(
-            title: const Text('Animate stripes'),
-            trailing: CupertinoSwitch(
-              value: _motion?.isAnimating ?? false,
-              onChanged: _animateStripes,
-            ),
+        CupertinoListTile.notched(
+          title: const Text('Animate stripes'),
+          trailing: CupertinoSwitch(
+            value: _motion?.isAnimating ?? false,
+            onChanged: _animateStripes,
           ),
+        ),
       ],
     );
   }

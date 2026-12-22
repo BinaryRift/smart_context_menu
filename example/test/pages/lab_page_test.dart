@@ -10,7 +10,6 @@ import 'package:flutter/cupertino.dart'
         CupertinoSlider,
         CupertinoSwitch,
         CupertinoTextField;
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
@@ -52,9 +51,12 @@ void main() {
         widget.foregroundPainter is SmartContextMenuHighlightPainter,
   );
 
-  testWidgets('Glass falls back to Standard with a scrollable submenu', (
+  testWidgets('high contrast uses Standard for the menu and submenu', (
     tester,
   ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(highContrast: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.pumpPhoneApp();
     await tester.tap(find.text('Lab'));
     await tester.pumpAndSettle();
@@ -89,6 +91,7 @@ void main() {
     expect(appStyle.backgroundBlur, SmartContextMenuBlur.medium);
     expect(menu.config!.style.surface, SmartContextMenuSurface.glass);
     expect(menu.config!.style.backgroundBlur, isNull);
+    expect(MediaQuery.highContrastOf(preview), isTrue);
 
     await tester.tap(find.text('Open menu'));
     await tester.settleMenu();
@@ -107,6 +110,8 @@ void main() {
 
     Navigator.of(surface).pop();
     await tester.pumpAndSettle();
+    tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Standard'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Open menu'));
@@ -114,6 +119,31 @@ void main() {
     expect(find.text('Browse folders'), findsOneWidget);
     expect(glass, findsNothing);
     expect(highlight, findsOneWidget);
+  });
+
+  testWidgets('Animate stripes starts and stops the preview animation', (
+    tester,
+  ) async {
+    await tester.pumpPhoneApp();
+    await tester.tap(find.text('Lab'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Liquid Glass'));
+    await tester.pumpAndSettle();
+
+    final stripes = find.descendant(
+      of: find.widgetWithText(CupertinoListTile, 'Animate stripes'),
+      matching: find.byType(CupertinoSwitch),
+    );
+    expect(tester.widget<CupertinoSwitch>(stripes).value, isFalse);
+    await tester.tap(stripes);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.widget<CupertinoSwitch>(stripes).value, isTrue);
+    expect(tester.binding.hasScheduledFrame, isTrue);
+
+    await tester.tap(stripes);
+    await tester.pumpAndSettle();
+    expect(tester.widget<CupertinoSwitch>(stripes).value, isFalse);
   });
 
   testWidgets('Standard settings apply to the preview and both menu levels', (
@@ -130,15 +160,12 @@ void main() {
       matching: find.byType(CupertinoSwitch),
     );
     expect(toggle, findsNothing);
-    final options = find.byType(CupertinoListTile);
-    expect(options, findsNWidgets(3));
-    expect(
-      find.text(kIsWeb ? 'Standard settings' : 'Glass settings'),
-      findsOneWidget,
-    );
+    expect(find.text('Glass settings'), findsOneWidget);
+    expect(find.text('Standard settings'), findsNothing);
     await tester.tap(find.text('Standard'));
     await tester.pumpAndSettle();
-    expect(options, findsNWidgets(3));
+    expect(find.text('Standard settings'), findsOneWidget);
+    expect(find.text('Glass settings'), findsNothing);
     expect(toggle, findsNothing);
 
     Future<void> openSettings() async {

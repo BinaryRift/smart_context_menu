@@ -191,11 +191,9 @@ final class SmartContextMenu extends StatefulWidget {
 }
 
 final class _SmartContextMenuState extends State<SmartContextMenu> {
-  static final _webExperiment =
-      kIsWeb &&
-      const bool.fromEnvironment('SCM_WEB_GLASS') &&
-      !ui.ImageFilter.isShaderFilterSupported;
-  static final _glassShader = _webExperiment
+  static final _useWebBackdrop =
+      kIsWeb && !ui.ImageFilter.isShaderFilterSupported;
+  static final _glassShader = _useWebBackdrop
       ? SmartContextMenuGlassShader(isSupported: () => true)
       : SmartContextMenuGlassShader.shared;
 
@@ -348,7 +346,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
           const DefaultCupertinoLocalizations();
       final barrierLabel = localizations.modalBarrierDismissLabel;
 
-      final page = _webExperiment && glass != null
+      final page = _useWebBackdrop && glass != null
           ? webGlassPage(context, navigator)
           : null;
       final image = await _captureSnapshot();
@@ -371,7 +369,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         heroTag: _heroTag,
         items: widget.items,
         config: config,
-        glass: _webExperiment && page == null ? null : glass,
+        glass: _useWebBackdrop && page == null ? null : glass,
         webPage: page,
         onPreviewTap: widget.onPreviewTap,
         headerSliversBuilder: widget.headerSliversBuilder,
