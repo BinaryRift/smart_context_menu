@@ -12,6 +12,27 @@ import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_highlight.d
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_panel.dart';
 import 'package:smart_context_menu/src/ui/widgets/web_glass_sliver.dart';
 
+Widget _background(GlobalKey key, Color color) => RepaintBoundary(
+  key: key,
+  child: ColoredBox(color: color),
+);
+
+WebGlassBackdrop _capture(GlobalKey key, int rate) {
+  final page = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final source = WebGlassBackdrop.capture(
+    page: page,
+    size: page.size,
+    pixelRatio: 1,
+    refreshRate: rate,
+    dim: CupertinoColors.transparent,
+    blur: null,
+    strength: const AlwaysStoppedAnimation(1),
+    onFailure: () => fail('Unexpected fallback'),
+  )!;
+  addTearDown(source.dispose);
+  return source;
+}
+
 void main() {
   testWidgets(
     'shares the current page across panels and flushes a skipped frame',
@@ -20,27 +41,10 @@ void main() {
       tester.view.physicalSize = const Size(300, 240);
       addTearDown(tester.view.reset);
       final page = GlobalKey();
-      Widget background(Color color) => RepaintBoundary(
-        key: page,
-        child: ColoredBox(color: color),
-      );
-      await tester.pumpWidget(background(const Color(0xFF000000)));
-      WebGlassBackdrop capture(int rate) => WebGlassBackdrop.capture(
-        page: page.currentContext!.findRenderObject()! as RenderRepaintBoundary,
-        size: const Size(100, 80),
-        pixelRatio: 1,
-        refreshRate: rate,
-        dim: CupertinoColors.transparent,
-        blur: null,
-        strength: const AlwaysStoppedAnimation(1),
-        onFailure: () => fail('Unexpected fallback'),
-      )!;
-      final live = capture(-1);
-      final once = capture(0);
-      final limited = capture(24);
-      addTearDown(live.dispose);
-      addTearDown(once.dispose);
-      addTearDown(limited.dispose);
+      await tester.pumpWidget(_background(page, const Color(0xFF000000)));
+      final live = _capture(page, -1);
+      final once = _capture(page, 0);
+      final limited = _capture(page, 24);
       ui.Image texture(WebGlassBackdrop page) =>
           page.texture(const Offset(1, 1), 0);
       final original = texture(live);
@@ -48,7 +52,7 @@ void main() {
       expect(original.height, 80);
 
       await tester.pumpWidget(
-        background(const Color(0xFFFF0000)),
+        _background(page, const Color(0xFFFF0000)),
         duration: const Duration(milliseconds: 5),
       );
       live.refresh();
@@ -74,6 +78,44 @@ void main() {
       expect(tester.binding.hasScheduledFrame, isFalse);
     },
   );
+
+  testWidgets('adapts to Flutter changing from 60 to 120 fps and back', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(120, 120);
+    addTearDown(tester.view.reset);
+    final page = GlobalKey();
+    await tester.pumpWidget(_background(page, const Color(0xFF000000)));
+    final live = _capture(page, -1);
+    final at60 = _capture(page, 60);
+    final at120 = _capture(page, 120);
+    final once = _capture(page, 0);
+
+    // Each phase lasts 100 ms. Round frame timestamps to avoid accumulating
+    // fractional microseconds when advancing the test clock.
+    for (final fps in [60, 120, 60]) {
+      final start = live.revision;
+      final start60 = at60.revision;
+      var previous = Duration.zero;
+      for (var frame = 1; frame <= fps ~/ 10; frame++) {
+        final time = Duration(
+          microseconds: (frame * Duration.microsecondsPerSecond / fps).ceil(),
+        );
+        await tester.pumpWidget(
+          _background(page, Color(0xFF000000 + frame)),
+          duration: time - previous,
+        );
+        previous = time;
+        for (final source in [live, at60, at120, once]) {
+          source.refresh();
+        }
+        expect(live.revision, start + frame);
+        expect(at120.revision, start + frame);
+        expect(at60.revision, start60 + (fps == 120 ? frame ~/ 2 : frame));
+        expect(once.revision, 0);
+      }
+    }
+  });
 
   testWidgets('pinned glass samples the moving slivers in paint order', (
     tester,
