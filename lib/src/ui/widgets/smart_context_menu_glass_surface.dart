@@ -312,7 +312,7 @@ final class _GlassLayer extends ContainerLayer {
 
   ui.Picture? _webPicture;
   ui.Image? _localImage;
-  (WebGlassBackdrop, Rect, Offset, double)? _localKey;
+  (WebGlassBackdrop, int, Rect, Offset, double)? _localKey;
   List<ui.EngineLayer>? _lowerLayers;
 
   void _clearLocalImage() {
@@ -341,6 +341,7 @@ final class _GlassLayer extends ContainerLayer {
       _clearLocalImage();
       return;
     }
+    source.refresh();
     final lower = lowerWebGlassLayers(
       this,
       Rect.fromPoints(
@@ -354,7 +355,7 @@ final class _GlassLayer extends ContainerLayer {
       texture = source.texture(scale, sigma);
     } else {
       final blur = scale * sigma;
-      final key = (source, area, blur, source.strength.value);
+      final key = (source, source.revision, area, blur, source.strength.value);
       if (key != _localKey || !listEquals(lower, _lowerLayers)) {
         final next = source.compose(area, blur, lower);
         _localImage?.dispose();

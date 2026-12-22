@@ -92,6 +92,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
 
   /// The size of the screen when the menu opened.
   Size? _openedScreenSize;
+  double? _openedDevicePixelRatio;
 
   SmartContextMenuConfig get _config => widget.config;
 
@@ -144,7 +145,11 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     final backdrop = WebGlassBackdrop.capture(
       page: widget.webPage!,
       size: media.size,
-      pixelRatio: media.devicePixelRatio,
+      pixelRatio: 1,
+      refreshRate: const int.fromEnvironment(
+        'SCM_WEB_GLASS_FPS',
+        defaultValue: -1,
+      ),
       dim: CupertinoDynamicColor.resolve(style.backgroundColor, context),
       blur: style.backgroundBlur,
       strength: _webStrength!,
@@ -173,9 +178,10 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     // are out of date after the screen turns or the window is resized:
     // the menu closes, keeping its layout, as the system menu of iOS does.
     final openedScreenSize = _openedScreenSize ??= media.size;
+    _openedDevicePixelRatio ??= media.devicePixelRatio;
     if (media.size != openedScreenSize ||
-        (_backdrop != null &&
-            _backdrop!.pixelRatio != media.devicePixelRatio)) {
+        (widget.webPage != null &&
+            _openedDevicePixelRatio != media.devicePixelRatio)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _close();
       });

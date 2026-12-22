@@ -1,6 +1,8 @@
+import 'dart:async' show Timer;
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_blur.dart';
@@ -28,10 +30,16 @@ RenderRepaintBoundary? webGlassPage(BuildContext anchor, NavigatorState root) {
   return null;
 }
 
-/// One immutable page image per opening. The filtered image can change
-/// during the route animation without repainting or recapturing the page.
+/// One page image shared by all glass surfaces in the open menu.
 final class WebGlassBackdrop {
-  final ui.Image _page;
+  final RenderRepaintBoundary _source;
+  final Size _size;
+  final int _refreshRate;
+  ui.Image _page;
+  Duration _lastFrame = SchedulerBinding.instance.currentSystemFrameTimeStamp;
+  Timer? _trailingFrame;
+  int _revision = 0;
+  int get revision => _revision;
   final double pixelRatio;
   final Color dim;
   final SmartContextMenuBlur? blur;
@@ -39,6 +47,9 @@ final class WebGlassBackdrop {
   final VoidCallback onFailure;
 
   WebGlassBackdrop._(
+    this._source,
+    this._size,
+    this._refreshRate,
     this._page,
     this.pixelRatio,
     this.dim,
@@ -46,6 +57,13 @@ final class WebGlassBackdrop {
     this.strength,
     this.onFailure,
   );
+
+  static bool _canCapture(RenderRepaintBoundary page, Size size) =>
+      page.attached &&
+      page.hasSize &&
+      page.size == size &&
+      !size.isEmpty &&
+      MatrixUtils.isIdentity(page.getTransformTo(null));
 
   static WebGlassBackdrop? capture({
     required RenderRepaintBoundary page,
@@ -55,17 +73,15 @@ final class WebGlassBackdrop {
     required SmartContextMenuBlur? blur,
     required Animation<double> strength,
     required VoidCallback onFailure,
+    int refreshRate = 0,
   }) {
-    if (!page.attached ||
-        !page.hasSize ||
-        page.size != size ||
-        size.isEmpty ||
-        !MatrixUtils.isIdentity(page.getTransformTo(null))) {
-      return null;
-    }
+    if (!_canCapture(page, size)) return null;
     try {
       final image = page.toImageSync(pixelRatio: pixelRatio);
       return WebGlassBackdrop._(
+        page,
+        size,
+        refreshRate,
         image,
         pixelRatio,
         dim,
@@ -77,6 +93,45 @@ final class WebGlassBackdrop {
       debugPrint('Web Glass page capture failed: $error');
       return null;
     }
+  }
+
+  /// The page has already painted when the first glass layer is composited.
+  /// Zero keeps the opening snapshot, a negative rate follows Flutter frames.
+  void refresh() {
+    if (_refreshRate == 0) return;
+    final scheduler = SchedulerBinding.instance;
+    final frame = scheduler.currentSystemFrameTimeStamp;
+    if (frame == _lastFrame) return;
+    final previous = _lastFrame;
+    _lastFrame = frame;
+    if (_refreshRate > 0) {
+      // Use fixed time slots so 24 Hz can alternate between two and three
+      // display frames at 60 Hz. A skipped last update must still be shown.
+      const second = Duration.microsecondsPerSecond;
+      final time = frame.inMicroseconds * _refreshRate;
+      if (time ~/ second == previous.inMicroseconds * _refreshRate ~/ second) {
+        _trailingFrame ??= Timer(
+          Duration(
+            microseconds: ((second - time % second) / _refreshRate).ceil(),
+          ),
+          () {
+            _trailingFrame = null;
+            scheduler.scheduleFrame();
+          },
+        );
+        return;
+      }
+      _trailingFrame?.cancel();
+      _trailingFrame = null;
+    }
+    if (!_canCapture(_source, _size)) {
+      throw StateError('Web Glass page is no longer available');
+    }
+    final next = _source.toImageSync(pixelRatio: pixelRatio);
+    _page.dispose();
+    _page = next;
+    _parameters = null;
+    _revision++;
   }
 
   ui.Image? _texture;
@@ -200,6 +255,7 @@ final class WebGlassBackdrop {
   }
 
   void dispose() {
+    _trailingFrame?.cancel();
     _texture?.dispose();
     _page.dispose();
   }

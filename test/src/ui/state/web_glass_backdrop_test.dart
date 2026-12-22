@@ -13,6 +13,68 @@ import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_panel.dart'
 import 'package:smart_context_menu/src/ui/widgets/web_glass_sliver.dart';
 
 void main() {
+  testWidgets(
+    'shares the current page across panels and flushes a skipped frame',
+    (tester) async {
+      tester.view.devicePixelRatio = 3;
+      tester.view.physicalSize = const Size(300, 240);
+      addTearDown(tester.view.reset);
+      final page = GlobalKey();
+      Widget background(Color color) => RepaintBoundary(
+        key: page,
+        child: ColoredBox(color: color),
+      );
+      await tester.pumpWidget(background(const Color(0xFF000000)));
+      WebGlassBackdrop capture(int rate) => WebGlassBackdrop.capture(
+        page: page.currentContext!.findRenderObject()! as RenderRepaintBoundary,
+        size: const Size(100, 80),
+        pixelRatio: 1,
+        refreshRate: rate,
+        dim: CupertinoColors.transparent,
+        blur: null,
+        strength: const AlwaysStoppedAnimation(1),
+        onFailure: () => fail('Unexpected fallback'),
+      )!;
+      final live = capture(-1);
+      final once = capture(0);
+      final limited = capture(24);
+      addTearDown(live.dispose);
+      addTearDown(once.dispose);
+      addTearDown(limited.dispose);
+      ui.Image texture(WebGlassBackdrop page) =>
+          page.texture(const Offset(1, 1), 0);
+      final original = texture(live);
+      expect(original.width, 100);
+      expect(original.height, 80);
+
+      await tester.pumpWidget(
+        background(const Color(0xFFFF0000)),
+        duration: const Duration(milliseconds: 5),
+      );
+      live.refresh();
+      final updated = texture(live);
+      expect(original.debugDisposed, isTrue);
+      live.refresh();
+      expect(texture(live), same(updated));
+      expect(live.revision, 1);
+      once.refresh();
+      limited.refresh();
+      expect(once.revision, 0);
+      expect(limited.revision, 0);
+      expect(tester.binding.hasScheduledFrame, isFalse);
+
+      await tester.pump(const Duration(milliseconds: 50));
+      limited.refresh();
+      expect(limited.revision, 1);
+      for (final source in [live, limited, once]) {
+        final bytes = await tester.runAsync(() => texture(source).toByteData());
+        expect(bytes!.getUint8(0), source == once ? 0 : 255);
+      }
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.binding.hasScheduledFrame, isFalse);
+    },
+  );
+
   testWidgets('pinned glass samples the moving slivers in paint order', (
     tester,
   ) async {
@@ -32,15 +94,24 @@ void main() {
     const red = Color(0xFFFF0000);
     const green = Color(0xFF00FF00);
     const blue = Color(0xFF0000FF);
+    final photo = ValueNotifier<ui.Image?>(null);
+    addTearDown(photo.dispose);
     final background = RepaintBoundary(
       key: page,
-      child: const ColoredBox(color: black),
+      child: ColoredBox(
+        color: black,
+        child: ValueListenableBuilder(
+          valueListenable: photo,
+          builder: (_, image, _) => RawImage(image: image, fit: BoxFit.fill),
+        ),
+      ),
     );
     await tester.pumpWidget(background);
     final source = WebGlassBackdrop.capture(
       page: page.currentContext!.findRenderObject()! as RenderRepaintBoundary,
       size: const Size(320, 400),
       pixelRatio: 2,
+      refreshRate: -1,
       dim: CupertinoColors.transparent,
       blur: null,
       strength: const AlwaysStoppedAnimation(1),
@@ -60,54 +131,56 @@ void main() {
       ),
       menuShadows: [],
     );
-    await tester.pumpWidget(
-      Directionality(
-        textDirection: TextDirection.ltr,
-        child: SmartContextMenuPanelScope(
-          style: style,
-          glass: (program: program!, style: style.glassStyle),
-          webBackdrop: source,
-          child: RepaintBoundary(
-            key: overlay,
-            child: CustomScrollView(
-              controller: controller,
-              slivers: const [
-                WebGlassSliver(
-                  sliver: PinnedHeaderSliver(
-                    child: Center(
-                      child: SmartContextMenuPanel(
-                        width: 120,
-                        style: tinted,
-                        child: SizedBox(width: double.infinity, height: 60),
-                      ),
-                    ),
-                  ),
-                ),
-                WebGlassSliver(
-                  sliver: SliverToBoxAdapter(
-                    child: ColoredBox(color: red, child: SizedBox(height: 100)),
-                  ),
-                ),
-                WebGlassSliver(
-                  sliver: SliverToBoxAdapter(
-                    child: ColoredBox(
-                      color: green,
-                      child: SizedBox(height: 100),
-                    ),
-                  ),
-                ),
-                WebGlassSliver(
-                  sliver: SliverToBoxAdapter(
+    final menu = Directionality(
+      textDirection: TextDirection.ltr,
+      child: SmartContextMenuPanelScope(
+        style: style,
+        glass: (program: program!, style: style.glassStyle),
+        webBackdrop: source,
+        child: RepaintBoundary(
+          key: overlay,
+          child: CustomScrollView(
+            controller: controller,
+            slivers: const [
+              WebGlassSliver(
+                sliver: PinnedHeaderSliver(
+                  child: Center(
                     child: SmartContextMenuPanel(
-                      child: SizedBox(width: double.infinity, height: 100),
+                      width: 120,
+                      style: tinted,
+                      child: SizedBox(width: double.infinity, height: 60),
                     ),
                   ),
                 ),
-                SliverToBoxAdapter(child: SizedBox(height: 400)),
-              ],
-            ),
+              ),
+              WebGlassSliver(
+                sliver: SliverToBoxAdapter(
+                  child: ColoredBox(color: red, child: SizedBox(height: 100)),
+                ),
+              ),
+              WebGlassSliver(
+                sliver: SliverToBoxAdapter(
+                  child: ColoredBox(color: green, child: SizedBox(height: 100)),
+                ),
+              ),
+              WebGlassSliver(
+                sliver: SliverToBoxAdapter(
+                  child: SmartContextMenuPanel(
+                    child: SizedBox(width: double.infinity, height: 100),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(child: SizedBox(height: 400)),
+            ],
           ),
         ),
+      ),
+    );
+    await tester.pumpWidget(
+      Stack(
+        alignment: Alignment.center,
+        fit: StackFit.expand,
+        children: [background, menu],
       ),
     );
     expect(find.byType(SmartContextMenuGlassSurface), findsNWidgets(2));
@@ -140,7 +213,21 @@ void main() {
     await check(265, const Color(0xFF00007F));
     await check(165, const Color(0xFF007F00));
     await check(0, black);
+
+    // Both panels must see a late image in this frame, even when the
+    // overlapping slivers and their relative positions haven't changed.
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawColor(red, BlendMode.src);
+    final picture = recorder.endRecording();
+    photo.value = picture.toImageSync(2, 2);
+    picture.dispose();
+    final revision = source.revision;
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(source.revision, revision + 1);
+    await check(0, const Color(0xFF7F0000));
+    expect(source.revision, revision + 1);
     await tester.pumpWidget(const SizedBox.shrink());
+    photo.value!.dispose();
   });
 
   testWidgets('uses the root page for a tab and rejects a popup', (
@@ -226,6 +313,7 @@ void main() {
     open(page);
     await tester.pumpAndSettle();
     final first = backdrop()!;
+    expect(first.pixelRatio, 1);
     expect(find.byType(SmartContextMenuGlassSurface), findsOneWidget);
     final image = first.texture(const Offset(1, 1), 1);
     expect(first.texture(const Offset(1, 1), 1), same(image));

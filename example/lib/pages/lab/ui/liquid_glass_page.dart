@@ -17,7 +17,8 @@ final class LiquidGlassPage extends StatefulWidget {
   State<LiquidGlassPage> createState() => _LiquidGlassPageState();
 }
 
-final class _LiquidGlassPageState extends State<LiquidGlassPage> {
+final class _LiquidGlassPageState extends State<LiquidGlassPage>
+    with SingleTickerProviderStateMixin {
   static const _webExperiment = kIsWeb && bool.fromEnvironment('SCM_WEB_GLASS');
   static const _standardDimming = SmartContextMenuDefaults.backgroundColor;
   static final _halfDimming = CupertinoDynamicColor.withBrightness(
@@ -31,7 +32,28 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
 
   var _surface = SmartContextMenuSurface.glass;
   bool _useSoftBackground = false;
+  AnimationController? _motion;
   var _settings = defaultSurfacePreviewSettings;
+
+  void _animateStripes(bool enabled) {
+    final controller = _motion ??= AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1250),
+    );
+    setState(() {
+      if (enabled) {
+        controller.repeat(reverse: true);
+      } else {
+        controller.reset();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _motion?.dispose();
+    super.dispose();
+  }
 
   SmartContextMenuSurface get _settingsSurface =>
       kIsWeb && !_webExperiment ? SmartContextMenuSurface.standard : _surface;
@@ -108,7 +130,7 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: CustomPaint(
-          painter: const _ContrastPattern(),
+          painter: _ContrastPattern(motion: _motion),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 320),
             child: Padding(
@@ -129,7 +151,8 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
       header: const Text('Options'),
       footer: _webExperiment
           ? const Text(
-              'Open menu tests a page snapshot. Shader test uses a fixed image.',
+              'Use Open menu to compare the moving stripes inside and outside '
+              'the glass. Shader test uses a fixed image.',
             )
           : kIsWeb
           ? const Text(
@@ -163,6 +186,14 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
             onChanged: (value) => setState(() => _useSoftBackground = value),
           ),
         ),
+        if (_webExperiment)
+          CupertinoListTile.notched(
+            title: const Text('Animate stripes'),
+            trailing: CupertinoSwitch(
+              value: _motion?.isAnimating ?? false,
+              onChanged: _animateStripes,
+            ),
+          ),
       ],
     );
   }
@@ -223,7 +254,9 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage> {
 /// The diagonal stripes make small edge displacements easy to see. Different
 /// colors and grid marks above and below the menu expose a flipped texture.
 final class _ContrastPattern extends CustomPainter {
-  const _ContrastPattern();
+  final Animation<double>? motion;
+
+  const _ContrastPattern({this.motion}) : super(repaint: motion);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -247,7 +280,7 @@ final class _ContrastPattern extends CustomPainter {
     ];
     final stripe = Paint()..strokeWidth = 23;
     for (var i = 0; i < bands.length; i++) {
-      final y = size.height * (0.24 + i * 0.145);
+      final y = size.height * (0.24 + i * 0.145) - 96 * (motion?.value ?? 0);
       canvas.drawLine(
         Offset(0, y + size.width * 0.25),
         Offset(size.width, y),
@@ -267,5 +300,6 @@ final class _ContrastPattern extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ContrastPattern oldDelegate) => false;
+  bool shouldRepaint(_ContrastPattern oldDelegate) =>
+      oldDelegate.motion != motion;
 }
