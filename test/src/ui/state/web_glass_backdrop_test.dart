@@ -2,7 +2,8 @@ import 'dart:ui' as ui;
 
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
+import 'package:flutter/rendering.dart'
+    show PaintingContext, PlatformViewLayer, RenderBox, RenderRepaintBoundary;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/routes/smart_context_menu_route.dart';
@@ -11,6 +12,27 @@ import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_glass_surfa
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_highlight.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_panel.dart';
 import 'package:smart_context_menu/src/ui/widgets/web_glass_sliver.dart';
+
+// Contribute a platform view layer without registering a native view.
+class _PlatformView extends LeafRenderObjectWidget {
+  const _PlatformView();
+
+  @override
+  RenderBox createRenderObject(BuildContext context) => _RenderPlatformView();
+}
+
+class _RenderPlatformView extends RenderBox {
+  @override
+  bool get alwaysNeedsCompositing => true;
+
+  @override
+  void performLayout() => size = constraints.biggest;
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    context.addLayer(PlatformViewLayer(rect: offset & size, viewId: 1));
+  }
+}
 
 Widget _background(GlobalKey key, Color color) => RepaintBoundary(
   key: key,
@@ -197,7 +219,21 @@ void main() {
               ),
               WebGlassSliver(
                 sliver: SliverToBoxAdapter(
-                  child: ColoredBox(color: red, child: SizedBox(height: 100)),
+                  // A platform view in the corner must not suppress the red
+                  // pixels under the pinned panel in the middle.
+                  child: ColoredBox(
+                    color: red,
+                    child: SizedBox(
+                      height: 100,
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        child: SizedBox.square(
+                          dimension: 10,
+                          child: _PlatformView(),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
               WebGlassSliver(

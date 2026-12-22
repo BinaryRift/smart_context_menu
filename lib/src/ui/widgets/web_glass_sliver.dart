@@ -46,9 +46,8 @@ List<ui.EngineLayer> lowerWebGlassLayers(Layer panel, Rect area) {
         !lower.sliver.paintBounds.shift(lower.offset).overlaps(area)) {
       continue;
     }
-    if (!lower.supportsRasterization()) {
-      throw UnsupportedError('Cannot rasterize a lower menu sliver');
-    }
+    // A platform view can be missing from the image while the rest of the
+    // sliver is usable. Let the actual composition decide whether it succeeds.
     result.add(lower.retained);
   }
   return result.reversed.toList(growable: false);

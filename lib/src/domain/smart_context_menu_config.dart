@@ -100,6 +100,10 @@ final class SmartContextMenuConfig {
   /// live. This setting only limits page captures inside the glass.
   /// Ignored on other platforms and when using the standard surface.
   ///
+  /// The image comes from the underlying Flutter page. Platform views,
+  /// external textures and separate overlay entries may be missing from
+  /// the glass even when visible on screen.
+  ///
   /// Defaults to [SmartContextMenuFrameRate.auto]. Use
   /// `SmartContextMenuFrameRate.limit(30)` for up to 30 updates per second
   /// or [SmartContextMenuFrameRate.once] for one image per opening.
