@@ -134,7 +134,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   }
 
   void _capturePage(Duration _) {
-    if (!mounted) return;
+    if (!mounted || !_pending) return;
     if (widget.routeAnimation.status == AnimationStatus.reverse ||
         ModalRoute.of(context)?.isCurrent != true) {
       setState(() => _pending = false);
@@ -179,6 +179,11 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     if (media.size != openedScreenSize ||
         (widget.webPage != null &&
             _openedDevicePixelRatio != media.devicePixelRatio)) {
+      // The page will paint at its new size before the route can close.
+      // Use Standard for the exit instead of sampling an outdated backdrop.
+      _pending = false;
+      _backdrop?.dispose();
+      _backdrop = null;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _close();
       });

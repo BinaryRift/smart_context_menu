@@ -412,8 +412,16 @@ void main() {
     open(page);
     await tester.pumpAndSettle();
     expect(backdrop()!.revision, greaterThan(0));
-    root.pop();
+    final beforeResize = backdrop()!.texture(const Offset(1, 1), 1);
+    // Drop the stale source before compositing the first resized frame.
+    addTearDown(tester.view.resetPhysicalSize);
+    final size = tester.view.physicalSize;
+    tester.view.physicalSize = Size(size.width - 60, size.height);
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(backdrop(), isNull);
+    expect(beforeResize.debugDisposed, isTrue);
     await tester.pumpAndSettle();
+    expect(find.text('Copy'), findsNothing);
 
     // An undersized boundary cannot supply the screen. The menu must still work.
     open(small.currentContext!.findRenderObject()! as RenderRepaintBoundary);
