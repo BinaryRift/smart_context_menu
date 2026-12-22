@@ -1,12 +1,14 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_glass_style.dart';
 import '../state/web_glass_backdrop.dart';
 import 'smart_context_menu_shadow_box.dart';
+import 'web_glass_sliver.dart';
 
 /// Clips the shared surface for the entire level switcher.
 final class SmartContextMenuGlassSurface extends StatelessWidget {
@@ -309,6 +311,16 @@ final class _GlassLayer extends ContainerLayer {
   ui.BackdropFilterEngineLayer? _shaderEngineLayer;
 
   ui.Picture? _webPicture;
+  ui.Image? _localImage;
+  (WebGlassBackdrop, Rect, Offset, double)? _localKey;
+  List<ui.EngineLayer>? _lowerLayers;
+
+  void _clearLocalImage() {
+    _localImage?.dispose();
+    _localImage = null;
+    _localKey = null;
+    _lowerLayers = null;
+  }
 
   _GlassLayer(this.backdrop);
 
@@ -321,7 +333,38 @@ final class _GlassLayer extends ContainerLayer {
     RRect clip,
   ) {
     final sigma = backdrop._settings.style.blur.sigmaX * opacity;
-    final texture = source.texture(scale, sigma);
+    final panel =
+        origin &
+        Size(backdrop.size.width * scale.dx, backdrop.size.height * scale.dy);
+    final area = source.sampleBounds(panel, scale, sigma);
+    if (area.isEmpty) {
+      _clearLocalImage();
+      return;
+    }
+    final lower = lowerWebGlassLayers(
+      this,
+      Rect.fromPoints(
+        area.topLeft / source.pixelRatio,
+        area.bottomRight / source.pixelRatio,
+      ),
+    );
+    final ui.Image texture;
+    if (lower.isEmpty) {
+      _clearLocalImage();
+      texture = source.texture(scale, sigma);
+    } else {
+      final blur = scale * sigma;
+      final key = (source, area, blur, source.strength.value);
+      if (key != _localKey || !listEquals(lower, _lowerLayers)) {
+        final next = source.compose(area, blur, lower);
+        _localImage?.dispose();
+        _localImage = next;
+        _localKey = key;
+        _lowerLayers = lower;
+      }
+      texture = _localImage!;
+      origin -= area.topLeft;
+    }
     final shader = backdrop._shader;
     backdrop._setUniforms(opacity, origin, scale, clip);
     shader
@@ -431,6 +474,7 @@ final class _GlassLayer extends ContainerLayer {
 
   @override
   void dispose() {
+    _clearLocalImage();
     _webPicture?.dispose();
     _blurEngineLayer?.dispose();
     _shaderEngineLayer?.dispose();

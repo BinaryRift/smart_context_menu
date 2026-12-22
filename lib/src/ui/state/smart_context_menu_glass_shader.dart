@@ -65,6 +65,14 @@ final class SmartContextMenuGlassShader {
     final readyProgram = program;
     if (readyProgram == null) return null;
 
+    return resolve(readyProgram, style, context);
+  }
+
+  static SmartContextMenuResolvedGlass resolve(
+    ui.FragmentProgram readyProgram,
+    SmartContextMenuGlassStyle style,
+    BuildContext context,
+  ) {
     final color = _resolveColor(style.color, context);
     final brightness =
         CupertinoTheme.maybeBrightnessOf(context) ?? ui.Brightness.light;

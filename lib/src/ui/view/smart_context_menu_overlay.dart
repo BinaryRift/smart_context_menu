@@ -27,6 +27,7 @@ import '../widgets/smart_context_menu_background.dart';
 import '../widgets/smart_context_menu_header.dart';
 import '../widgets/smart_context_menu_panel.dart';
 import '../widgets/smart_context_menu_preview.dart';
+import '../widgets/web_glass_sliver.dart';
 import 'smart_context_menu_view.dart';
 
 final class SmartContextMenuOverlay extends StatefulWidget {
@@ -291,32 +292,44 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
           },
         ),
 
-        ..._buildHeader(),
+        for (final header in _buildHeader())
+          _webSliver(
+            widget.webPage == null
+                ? header
+                : SliverOpacity(opacity: _pending ? 0 : 1, sliver: header),
+          ),
 
-        SliverPersistentHeader(
-          pinned: false,
-          delegate: FixedExtentHeaderDelegate(
-            height: widget.anchorRect.height,
-            child: SmartContextMenuPreview(
-              snapshot: widget.snapshot,
-              size: widget.anchorRect.size,
-              heroTag: widget.heroTag,
-              layout: _horizontalLayout,
-              motion: _previewMotion,
-              snapshotKey: _previewKey,
-              onTap: widget.onPreviewTap == null ? null : _onPreviewTap,
+        _webSliver(
+          SliverPersistentHeader(
+            pinned: false,
+            delegate: FixedExtentHeaderDelegate(
+              height: widget.anchorRect.height,
+              child: SmartContextMenuPreview(
+                snapshot: widget.snapshot,
+                size: widget.anchorRect.size,
+                heroTag: widget.heroTag,
+                layout: _horizontalLayout,
+                motion: _previewMotion,
+                snapshotKey: _previewKey,
+                onTap: widget.onPreviewTap == null ? null : _onPreviewTap,
+              ),
             ),
           ),
         ),
 
         SliverPadding(padding: EdgeInsets.only(top: _config.menuGap)),
 
-        SliverToBoxAdapter(child: _buildMenu()),
+        _webSliver(SliverToBoxAdapter(child: _buildMenu())),
 
         SliverPadding(padding: EdgeInsets.only(bottom: bottomSafe)),
       ],
     );
   }
+
+  Widget _webSliver(Widget sliver) =>
+      widget.webPage != null && widget.headerSliversBuilder != null
+      ? WebGlassSliver(sliver: sliver)
+      : sliver;
 
   List<Widget> _buildHeader() {
     final builder = widget.headerSliversBuilder;

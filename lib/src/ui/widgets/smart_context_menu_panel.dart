@@ -75,9 +75,9 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
   }
 
   void _resolveStyle() {
-    _menu = widget.style == null
-        ? SmartContextMenuPanelScope.maybeOf(context)
-        : null;
+    final scope = SmartContextMenuPanelScope.maybeOf(context);
+    // An explicit Web style still samples the menu's isolated page.
+    _menu = widget.style == null || scope?.webBackdrop != null ? scope : null;
     _style =
         widget.style ?? _menu?.style ?? SmartContextMenuTheme.of(context).style;
     final loadGlass =
@@ -92,7 +92,21 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
   Widget build(BuildContext context) {
     // Keep the child's state when the panel switches rendering paths.
     final child = KeyedSubtree(key: _childKey, child: widget.child);
-    if (!_loadGlass) return _buildSurface(context, _menu?.glass, child);
+    if (!_loadGlass) {
+      var glass = _menu?.glass;
+      if (glass != null && widget.style != null) {
+        glass =
+            _style.surface == SmartContextMenuSurface.glass &&
+                !(MediaQuery.maybeHighContrastOf(context) ?? false)
+            ? SmartContextMenuGlassShader.resolve(
+                glass.program,
+                _style.glassStyle,
+                context,
+              )
+            : null;
+      }
+      return _buildSurface(context, glass, child);
+    }
 
     return StreamBuilder<void>(
       stream: _shader.ready,

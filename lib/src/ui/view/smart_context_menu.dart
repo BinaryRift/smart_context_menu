@@ -348,9 +348,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
           const DefaultCupertinoLocalizations();
       final barrierLabel = localizations.modalBarrierDismissLabel;
 
-      // Overlapping headers need their own composition in the next experiment.
-      final page =
-          _webExperiment && glass != null && widget.headerSliversBuilder == null
+      final page = _webExperiment && glass != null
           ? webGlassPage(context, navigator)
           : null;
       final image = await _captureSnapshot();
