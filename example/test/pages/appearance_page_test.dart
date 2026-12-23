@@ -224,6 +224,25 @@ void main() {
     expect(iconAt(3), CupertinoIcons.circle_fill);
   });
 
+  testWidgets('Vertical toolbar stacks icon-only actions', (tester) async {
+    await openAppearance(tester);
+    await openPreset(tester, 'Vertical toolbar');
+
+    final bold = tester.getCenter(find.byIcon(CupertinoIcons.bold));
+    final italic = tester.getCenter(find.byIcon(CupertinoIcons.italic));
+    final copy = find.byIcon(CupertinoIcons.doc_on_doc);
+    expect(find.text('Bold'), findsNothing);
+    expect(find.text('Copy'), findsNothing);
+    expect(italic.dx, bold.dx);
+    expect(italic.dy - bold.dy, greaterThanOrEqualTo(44));
+    expect(tester.getCenter(copy).dx, bold.dx);
+    expect(tester.getCenter(copy).dy, greaterThan(italic.dy));
+
+    await tester.tap(copy);
+    await tester.settleMenu();
+    expect(find.text('Copy (demo only)'), findsOneWidget);
+  });
+
   testWidgets('Wide row keeps its cells wider than 44 on a narrow phone', (
     tester,
   ) async {

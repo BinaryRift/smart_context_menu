@@ -114,6 +114,12 @@ final class _AppearancePageState extends State<AppearancePage> {
               items: onlyRowItems(),
             ),
             _buildPreset(
+              title: 'Vertical toolbar',
+              subtitle: 'One icon per row in a narrow menu',
+              config: (app) => app.copyWith(menuWidth: 56),
+              items: verticalToolbarItems(),
+            ),
+            _buildPreset(
               title: 'Wide row',
               subtitle: 'Seven small cells in a wider menu',
               config: (app) => app.copyWith(menuWidth: wideRowMenuWidth),

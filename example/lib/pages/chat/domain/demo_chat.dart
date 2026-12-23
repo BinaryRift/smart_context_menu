@@ -3,6 +3,30 @@ import 'chat_message.dart';
 
 /// The messages of the chat, oldest first.
 List<ChatMessage> demoMessages() => [
+  ChatMessage(
+    author: 'Anna',
+    verticalMenu: true,
+    text:
+        'Saturday hike 🥾\n'
+        'Lake trail · 12 km · 450 m climb\n\n'
+        '08:00  Meet for coffee\n'
+        '08:15  Train to Pine Valley\n'
+        '09:00  Follow the river trail\n'
+        '11:30  Photos at the lookout\n'
+        '12:30  Lunch by the waterfall\n'
+        '14:00  Walk back via the lake\n'
+        '16:20  Train home\n\n'
+        'What to bring\n'
+        '• Hiking boots and a rain jacket\n'
+        '• Water and a packed lunch\n'
+        '• A warm layer for the summit\n'
+        '• A hat and sunscreen\n'
+        '• A spare pair of socks\n'
+        '• Your train pass\n\n'
+        'I’ll bring a paper map. Download the route before we leave, '
+        'as there’s no signal past the bridge.',
+    reactions: {'👍': 5, '❤️': 2},
+  ),
   ChatMessage(author: 'Anna', text: 'Who is coming on Saturday?'),
   ChatMessage(
     text: 'Me! Where do we meet?',

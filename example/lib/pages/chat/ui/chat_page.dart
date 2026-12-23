@@ -107,9 +107,8 @@ final class _ChatPageState extends State<ChatPage> {
                 if (index == 1) return _buildMenuHint();
                 final messages = _chat.messages;
                 final messageIndex = index > 1 ? index - 1 : index;
-                return _buildMessage(
-                  messages[messages.length - 1 - messageIndex],
-                );
+                final message = messages[messages.length - 1 - messageIndex];
+                return _buildMessage(context, message);
               },
             ),
           ),
@@ -154,7 +153,7 @@ final class _ChatPageState extends State<ChatPage> {
   }
 
   /// Builds a message with a double-tap target beside its context menu.
-  Widget _buildMessage(ChatMessage message) {
+  Widget _buildMessage(BuildContext context, ChatMessage message) {
     final menu = _messageMenus[message]!;
 
     return Stack(
@@ -169,13 +168,14 @@ final class _ChatPageState extends State<ChatPage> {
         ),
         SizedBox(
           width: double.infinity,
-          child: _buildMessageContent(message, menu),
+          child: _buildMessageContent(context, message, menu),
         ),
       ],
     );
   }
 
   Widget _buildMessageContent(
+    BuildContext context,
     ChatMessage message,
     SmartContextMenuController menu,
   ) {
@@ -202,6 +202,7 @@ final class _ChatPageState extends State<ChatPage> {
             ),
           SmartContextMenu(
             controller: menu,
+            config: message.verticalMenu ? _verticalMenuConfig(context) : null,
             items: _menuItems(message),
             headerSliversBuilder: _reactionsBar(message),
             fadeHeaderSlivers: false,
@@ -249,21 +250,49 @@ final class _ChatPageState extends State<ChatPage> {
     ];
   }
 
-  List<SmartContextMenuItem> _menuItems(ChatMessage message) => [
-    _action('Reply', CupertinoIcons.reply),
-    if (message.image == null)
-      _action('Copy', CupertinoIcons.doc_on_doc)
-    else
-      _action('Save', CupertinoIcons.arrow_down_to_line),
-    _forwardItem(),
-    _pinItem(message),
-    if (message.isMine)
-      _activityItem(message)
-    else if (message.reactionCount > 0)
-      _reactionsItem(message),
-    SmartContextMenuItem.separator(),
-    _action('Delete', CupertinoIcons.delete, isDestructive: true),
-  ];
+  /// The submenus share the toolbar width. Leave room for chat and viewer names.
+  SmartContextMenuConfig _verticalMenuConfig(BuildContext context) {
+    final theme = SmartContextMenuTheme.of(context);
+    return theme.copyWith(
+      menuWidth: 96,
+      style: theme.style.copyWith(
+        itemPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+        itemChildrenGap: 4,
+        titleStyle: theme.style.titleStyle.copyWith(fontSize: 14),
+      ),
+    );
+  }
+
+  List<SmartContextMenuItem> _menuItems(ChatMessage message) {
+    final items = <SmartContextMenuItem>[
+      _action('Reply', CupertinoIcons.reply),
+      if (message.image == null)
+        _action('Copy', CupertinoIcons.doc_on_doc)
+      else
+        _action('Save', CupertinoIcons.arrow_down_to_line),
+      _forwardItem(),
+      _pinItem(message),
+      if (message.isMine)
+        _activityItem(message)
+      else if (message.reactionCount > 0)
+        _reactionsItem(message),
+      SmartContextMenuItem.separator(),
+      _action('Delete', CupertinoIcons.delete, isDestructive: true),
+    ];
+    if (!message.verticalMenu) return items;
+
+    // Keep the separator between rows, and give each action its own row.
+    return [
+      for (final item in items)
+        switch (item) {
+          SmartContextMenuSeparatorItem() => item,
+          SmartContextMenuRowEntry cell => SmartContextMenuItem.row(
+            children: [cell],
+          ),
+          _ => item,
+        },
+    ];
+  }
 
   /// A submenu loaded when it opens.
   SmartContextMenuAsyncSubmenuItem _forwardItem() {
@@ -317,7 +346,9 @@ final class _ChatPageState extends State<ChatPage> {
           for (var i = first; i < last; i++)
             SmartContextMenuItem.simple(
               title: personName(i),
-              leading: PersonAvatar(name: personName(i)),
+              leading: message.verticalMenu
+                  ? null
+                  : PersonAvatar(name: personName(i)),
               trailing: Text(reactionAt(message, i)),
               onTap: () =>
                   _notice('${personName(i)} reacted ${reactionAt(message, i)}'),

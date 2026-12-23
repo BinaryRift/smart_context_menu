@@ -93,6 +93,8 @@ Basic menus on files in a grid and a list ([files_page.dart](lib/pages/files/ui/
 A group chat with messages of different sizes on both sides ([chat_page.dart](lib/pages/chat/ui/chat_page.dart)).
 
 - A reactions bar above every message, pinned to the top while a tall photo and its menu scroll.
+- Scroll to Anna’s hiking plan at the start of the chat. Each action has its own row
+  with an icon above its label. Scroll the preview to see the pinned reactions bar.
 - `Forward` loads the chats; `Pin` is a listenable item.
 - Open `Reactions` on the lake photo to scroll through 240 people.
 - On your own messages, `Seen by` loads the view count. If anyone reacted, it shows the
@@ -108,6 +110,9 @@ Cards with menus of different looks, each with its own `SmartContextMenuTheme` b
 the config of the app ([appearance_styles.dart](lib/pages/appearance/ui/appearance_styles.dart)):
 brand colors, an opaque menu, a compact menu, dividers between items, custom item content,
 the strings of the menu in Russian and custom loading, error and empty signs.
+
+Under Rows, open `Vertical toolbar` for the icon-only version. Each small row contains
+one formatting or clipboard action.
 
 ### Lab
 

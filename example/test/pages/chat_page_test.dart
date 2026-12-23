@@ -35,6 +35,71 @@ void main() {
     await tester.settleMenu();
   }
 
+  Future<void> openHikingPlan(WidgetTester tester) async {
+    await openChat(tester);
+    final plan = find.textContaining('Saturday hike');
+    await tester.dragUntilVisible(
+      plan,
+      find.byType(ListView),
+      const Offset(0, 300),
+    );
+    await tester.pumpAndSettle();
+    await tester.openMenu(plan);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'the hiking plan stacks the usual actions below a scrollable preview',
+    (tester) async {
+      await openHikingPlan(tester);
+      final labels = ['Reply', 'Copy', 'Forward', 'Pin', 'Reactions', 'Delete'];
+      final centers = [
+        for (final label in labels) tester.getCenter(find.text(label)),
+      ];
+      for (final (index, center) in centers.indexed.skip(1)) {
+        expect(center.dx, closeTo(centers.first.dx, 1));
+        expect(center.dy, greaterThan(centers[index - 1].dy));
+      }
+      expect(
+        tester.getCenter(find.byIcon(CupertinoIcons.reply)).dy,
+        lessThan(centers.first.dy),
+      );
+      await tester.tap(find.text('Pin'));
+      await tester.pumpAndSettle();
+      expect(find.text('Unpin'), findsOneWidget);
+
+      final bar = find.byType(ReactionsBar);
+      final top = tester.getTopLeft(bar).dy;
+      final before = tester.getTopLeft(find.text('Reply')).dy;
+      await tester.dragFrom(const Offset(140, 240), const Offset(0, 100));
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.text('Reply')).dy, greaterThan(before));
+      expect(tester.getTopLeft(bar).dy, closeTo(top, 1));
+      await tester.tap(find.text('😂'));
+      await tester.settleMenu();
+      expect(find.text('😂 1'), findsOneWidget);
+      expect(bar, findsNothing);
+    },
+  );
+
+  testWidgets('the vertical chat menu opens Forward and Reactions', (
+    tester,
+  ) async {
+    await openHikingPlan(tester);
+    await tester.tap(find.text('Forward'));
+    await tester.pump(demoLoadDelay);
+    await tester.settleMenu();
+    expect(find.text('Running club'), findsOneWidget);
+    await tester.tap(find.text('Back').hitTestable());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reactions'));
+    await tester.pump(demoLoadDelay);
+    await tester.settleMenu();
+    await tester.tap(find.text(personName(0)));
+    await tester.settleMenu();
+    expect(find.text('${personName(0)} reacted 👍'), findsOneWidget);
+  });
+
   testWidgets('a double tap left of a message of the user opens its menu', (
     tester,
   ) async {

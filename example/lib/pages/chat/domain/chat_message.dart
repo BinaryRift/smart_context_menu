@@ -8,6 +8,9 @@ final class ChatMessage {
   final String? text;
   final AppImage? image;
 
+  /// Use one labeled cell per row for the hiking plan.
+  final bool verticalMenu;
+
   final int _initialViews;
 
   /// How many people left each reaction.
@@ -17,6 +20,7 @@ final class ChatMessage {
     this.author,
     this.text,
     this.image,
+    this.verticalMenu = false,
     int initialViews = 0,
     Map<String, int>? reactions,
   }) : assert(text != null || image != null),

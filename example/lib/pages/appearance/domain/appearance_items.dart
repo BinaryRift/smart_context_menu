@@ -222,6 +222,22 @@ List<SmartContextMenuItem> onlyRowItems() => [
   ),
 ];
 
+/// One icon per row, with the title kept for screen readers.
+List<SmartContextMenuItem> verticalToolbarItems() {
+  SmartContextMenuRowItem tool(AppearanceAction action) {
+    return SmartContextMenuItem.row(
+      size: SmartContextMenuRowSize.small,
+      children: [_action(action.title, action.icon)],
+    );
+  }
+
+  return [
+    for (final action in formattingActions) tool(action),
+    SmartContextMenuItem.separator(),
+    for (final action in clipboardActions) tool(action),
+  ];
+}
+
 const _tagColors = {
   'Red': CupertinoColors.systemRed,
   'Orange': CupertinoColors.systemOrange,
