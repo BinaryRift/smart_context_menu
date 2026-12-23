@@ -16,6 +16,7 @@ final class SmartContextMenuPreviewCapture {
   final VoidCallback onChanged;
 
   Brightness? _brightness;
+  Size? _openingSize;
   int _revision = 0;
   bool _refreshing = false;
 
@@ -41,9 +42,11 @@ final class SmartContextMenuPreviewCapture {
   }
 
   Future<ui.Image?> _capture(BuildContext context) async {
-    return _boundary?.toImage(
-      pixelRatio: MediaQuery.devicePixelRatioOf(context),
-    );
+    final boundary = _boundary;
+    if (boundary == null) return null;
+    // Reconstructing the size from the global rect can lose precision.
+    _openingSize ??= boundary.size;
+    return boundary.toImage(pixelRatio: MediaQuery.devicePixelRatioOf(context));
   }
 
   void updateTheme(BuildContext context) {
@@ -77,7 +80,7 @@ final class SmartContextMenuPreviewCapture {
     bool canReplace() =>
         !session.isClosing &&
         route.isCurrent &&
-        _boundary?.size == route.anchorRect.size;
+        _boundary?.size == _openingSize;
 
     if (!isCurrent()) return;
     // Hide the source again on the very next frame, even if toImage
@@ -104,5 +107,6 @@ final class SmartContextMenuPreviewCapture {
   void reset() {
     _refreshing = false;
     _brightness = null;
+    _openingSize = null;
   }
 }

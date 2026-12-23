@@ -150,6 +150,28 @@ void main() {
     },
   );
 
+  testWidgets('a theme switch refreshes a row with a fractional height', (
+    tester,
+  ) async {
+    // Computing the height from the centered row's global edges loses precision.
+    await open(
+      tester,
+      Builder(
+        builder: (context) => CustomPaint(
+          size: const Size(240, 52.4),
+          painter: _Swatch(CupertinoTheme.brightnessOf(context), () {}),
+        ),
+      ),
+    );
+    expect(await _pixel(tester, _preview(tester)), 0xff0000ff);
+
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await tester.settleMenu();
+    expect(await _pixel(tester, _preview(tester)), 0x0000ffff);
+    controller.close();
+    await tester.settleMenu();
+  });
+
   testWidgets(
     'a new snapshot includes current content only at the original size',
     (tester) async {
