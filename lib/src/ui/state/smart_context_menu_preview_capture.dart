@@ -1,4 +1,4 @@
-import 'dart:ui' as ui show Image;
+import 'dart:ui' as ui show Brightness, Image;
 
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart' show CupertinoTheme;
@@ -15,7 +15,7 @@ final class SmartContextMenuPreviewCapture {
   final SmartContextMenuSession session;
   final VoidCallback onChanged;
 
-  Brightness? _brightness;
+  ui.Brightness? _brightness;
   Size? _openingSize;
   int _revision = 0;
   bool _refreshing = false;

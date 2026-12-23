@@ -1,3 +1,5 @@
+import 'dart:ui' as ui show Brightness;
+
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart'
     show CupertinoDynamicColor, CupertinoTheme;
@@ -15,7 +17,7 @@ final class SmartContextMenuOverlayGlass {
   final VoidCallback onChanged;
 
   SmartContextMenuResolvedGlass? _glass;
-  Brightness? _brightness;
+  ui.Brightness? _brightness;
   CurvedAnimation? _webStrength;
   WebGlassBackdrop? _backdrop;
   bool _pending = false;
