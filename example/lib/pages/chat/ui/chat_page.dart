@@ -14,6 +14,7 @@ import '../domain/chat_message.dart';
 import '../domain/demo_chat.dart';
 import 'chat_colors.dart';
 import 'widgets/chat_input_bar.dart';
+import 'widgets/message_activity.dart';
 import 'widgets/message_bubble.dart';
 import 'widgets/message_footer.dart';
 import 'widgets/person_avatar.dart';
@@ -256,8 +257,10 @@ final class _ChatPageState extends State<ChatPage> {
       _action('Save', CupertinoIcons.arrow_down_to_line),
     _forwardItem(),
     _pinItem(message),
-    if (message.reactionCount > 0) _reactionsItem(message),
-    if (message.isMine) _seenByItem(),
+    if (message.isMine)
+      _activityItem(message)
+    else if (message.reactionCount > 0)
+      _reactionsItem(message),
     SmartContextMenuItem.separator(),
     _action('Delete', CupertinoIcons.delete, isDestructive: true),
   ];
@@ -328,27 +331,58 @@ final class _ChatPageState extends State<ChatPage> {
     );
   }
 
-  /// An async item that turns into a submenu once loaded.
-  SmartContextMenuItem _seenByItem() {
+  /// Loads the totals with the menu and the viewers on entering the submenu.
+  SmartContextMenuItem _activityItem(ChatMessage message) {
+    final style = SmartContextMenuTheme.of(context).style;
+    final reacted = message.reactionCount;
+    final views = message.viewerCount;
+    final count = _count(views);
     return SmartContextMenuItem.async(
       loading: SmartContextMenuItem.loading(
         title: 'Seen by',
         leading: const Icon(CupertinoIcons.eye),
       ),
       asyncItem: () async {
-        await _loader.load('Seen by');
-        return SmartContextMenuItem.submenu(
-          title: 'Seen by',
-          trailing: _count(readers.length),
+        await _loader.load('Message activity');
+        final title = reacted == 0 ? 'Seen by' : '$reacted/$views reacted';
+        return SmartContextMenuItem.pagingSubmenu(
+          title: title,
           leading: const Icon(CupertinoIcons.eye),
-          children: [
-            for (final reader in readers)
-              SmartContextMenuItem.simple(
-                title: reader,
-                leading: PersonAvatar(name: reader),
-                onTap: () => _notice('Selected $reader (demo only)'),
-              ),
-          ],
+          trailing: count,
+          customBuilder: reacted == 0
+              ? null
+              : (context, state) => ReactionSummary(
+                  title: title,
+                  names: List.generate(min(3, reacted), viewerName),
+                  style: style,
+                  color: state.foregroundColor,
+                ),
+          initialMetadata: const SmartContextMenuPagingMetadata(
+            limit: _reactionsPageSize,
+          ),
+          asyncPagingChildren: (metadata) async {
+            await _loader.load('Viewers, page ${metadata.page}');
+            final first = (metadata.page - 1) * metadata.limit;
+            final last = min(first + metadata.limit, views);
+            return [
+              for (var i = first; i < last; i++)
+                SmartContextMenuItem.simple(
+                  title: viewerName(i),
+                  onTap: () => _notice('Selected ${viewerName(i)} (demo only)'),
+                  customBuilder: (context, state) => MessageViewerTile(
+                    name: viewerName(i),
+                    viewedAt: viewedAt(i),
+                    reaction: i < reacted ? reactionAt(message, i) : null,
+                    titleStyle: style.titleStyle.copyWith(
+                      color: state.foregroundColor,
+                    ),
+                  ),
+                  pagingMetadata: i == last - 1 && last < views
+                      ? metadata.copyWith(page: metadata.page + 1)
+                      : null,
+                ),
+            ];
+          },
         );
       },
     );

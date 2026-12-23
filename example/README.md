@@ -94,7 +94,10 @@ A group chat with messages of different sizes on both sides ([chat_page.dart](li
 
 - A reactions bar above every message, pinned to the top while a tall photo and its menu scroll.
 - `Forward` loads the chats; `Pin` is a listenable item.
-- `Reactions` lists 240 people page by page as you scroll; `Seen by` loads and turns into a submenu.
+- Open `Reactions` on the lake photo to scroll through 240 people.
+- On your own messages, `Seen by` loads the view count. If anyone reacted, it shows the
+  fraction who reacted and up to three avatars. Open the submenu to see each viewer's
+  name and viewing time, with people who reacted first and their emoji on the right.
 - A double tap next to a message opens its menu from code.
 - The photos have their own `Hero`: a tap on a photo or on its preview flies it to the photo page.
 - The last message is near the bottom edge, so the menu moves it up.

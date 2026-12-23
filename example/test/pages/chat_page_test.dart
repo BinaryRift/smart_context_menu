@@ -5,6 +5,8 @@ import 'package:smart_context_menu_example/core/data/demo_loader.dart';
 import 'package:smart_context_menu_example/core/ui/reactions_bar.dart';
 import 'package:smart_context_menu_example/main.dart';
 import 'package:smart_context_menu_example/pages/chat/domain/demo_chat.dart';
+import 'package:smart_context_menu_example/pages/chat/ui/widgets/message_activity.dart';
+import 'package:smart_context_menu_example/pages/chat/ui/widgets/person_avatar.dart';
 import 'package:smart_context_menu_example/pages/detail/ui/detail_page.dart';
 import 'package:smart_context_menu_example/resources/assets/app_images.dart';
 
@@ -102,11 +104,82 @@ void main() {
 
     await tester.pump(demoLoadDelay);
     await tester.settleMenu();
-    expect(find.text('${readers.length}'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
     await tester.tap(find.text('Seen by'));
     await tester.settleMenu();
 
-    expect(find.text(readers.last), findsOneWidget);
+    expect(find.byType(MessageViewerTile), findsNothing);
+    await tester.pump(demoLoadDelay);
+    await tester.settleMenu();
+    expect(find.byType(MessageViewerTile), findsNWidgets(4));
+    expect(find.text('Diana'), findsOneWidget);
+    expect(find.text('Today at 10:56'), findsOneWidget);
+
+    await tester.tap(find.text('Diana'));
+    await tester.settleMenu();
+    expect(find.byType(ReactionsBar), findsNothing);
+    expect(find.text('Selected Diana (demo only)'), findsOneWidget);
+  });
+
+  testWidgets('a new reaction updates activity on reopening the message', (
+    tester,
+  ) async {
+    await openChat(tester);
+    await tester.openMenu(myMessage);
+    await tester.tap(find.text('❤️'));
+    await tester.settleMenu();
+    await tester.openMenu(myMessage);
+    await tester.pump(demoLoadDelay);
+    await tester.settleMenu();
+    expect(find.text('1/4 reacted'), findsOneWidget);
+    expect(find.text('Reactions'), findsNothing);
+    expect(find.text('Seen by'), findsNothing);
+  });
+
+  testWidgets('activity shows reactors first and pages through all viewers', (
+    tester,
+  ) async {
+    await openChat(tester);
+    final message = find.text('Me! Where do we meet?');
+    await tester.dragUntilVisible(
+      message,
+      find.byType(ListView),
+      const Offset(0, 300),
+    );
+    await tester.pumpAndSettle();
+    await tester.openMenu(message);
+    await tester.pump(demoLoadDelay);
+    await tester.settleMenu();
+    expect(find.text('3/24 reacted'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ReactionSummary),
+        matching: find.byType(PersonAvatar),
+      ),
+      findsNWidgets(3),
+    );
+    await tester.tap(find.text('3/24 reacted'));
+    await tester.settleMenu();
+    await tester.pump(demoLoadDelay);
+    await tester.settleMenu();
+    final tiles = find.byType(MessageViewerTile);
+    final first = tester.widgetList<MessageViewerTile>(tiles).take(4);
+    expect(first.map((tile) => tile.name), ['Anna', 'Boris', 'Chris', 'Diana']);
+    expect(first.map((tile) => tile.reaction), ['👍', '👍', '❤️', null]);
+    final lastViewer = find.text(viewerName(23));
+    await tester.dragUntilVisible(
+      lastViewer,
+      find.ancestor(of: tiles.first, matching: find.byType(Scrollable)).first,
+      const Offset(0, -320),
+      duration: const Duration(milliseconds: 300),
+    );
+    await tester.settleMenu();
+    expect(lastViewer.hitTestable(), findsOneWidget);
+
+    await tester.tap(lastViewer);
+    await tester.settleMenu();
+    expect(tiles, findsNothing);
+    expect(find.text('Selected ${viewerName(23)} (demo only)'), findsOneWidget);
   });
 
   testWidgets('Pin pins the message without closing the menu', (tester) async {
@@ -134,6 +207,7 @@ void main() {
     await tester.openMenu(lake);
 
     expect(find.text('240'), findsOneWidget);
+    expect(find.text('Seen by'), findsNothing);
     await tester.tap(find.text('Reactions'));
     await tester.pump(demoLoadDelay);
     await tester.settleMenu();

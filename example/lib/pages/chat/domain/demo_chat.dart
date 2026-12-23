@@ -4,7 +4,11 @@ import 'chat_message.dart';
 /// The messages of the chat, oldest first.
 List<ChatMessage> demoMessages() => [
   ChatMessage(author: 'Anna', text: 'Who is coming on Saturday?'),
-  ChatMessage(text: 'Me! Where do we meet?', reactions: {'👍': 2}),
+  ChatMessage(
+    text: 'Me! Where do we meet?',
+    initialViews: 24,
+    reactions: {'👍': 2, '❤️': 1},
+  ),
   ChatMessage(
     author: 'Boris',
     text: 'At the station at 8. This is where we are going:',
@@ -27,14 +31,25 @@ List<ChatMessage> demoMessages() => [
     image: AppImages.waterfall,
     reactions: {'😮': 12},
   ),
-  ChatMessage(text: 'I am in. I will bring snacks for everyone'),
+  ChatMessage(
+    text: 'I am in. I will bring snacks for everyone',
+    initialViews: 4,
+  ),
 ];
 
 /// The chats a message can be forwarded to.
 const chats = ['Family', 'Work', 'Running club', 'Anna', 'Boris'];
 
-/// The members who have seen the messages of the user.
-const readers = ['Anna', 'Boris', 'Chris', 'Diana'];
+/// The demo assigns each reaction to a different viewer, reactions first.
+String viewerName(int index) {
+  if (index < _firstNames.length) return _firstNames[index];
+  return personName(index);
+}
+
+String viewedAt(int index) {
+  final minute = (59 - index % 60).toString().padLeft(2, '0');
+  return 'Today at 10:$minute';
+}
 
 const _firstNames = ['Anna', 'Boris', 'Chris', 'Diana', 'Emma', 'Felix'];
 const _lastNames = ['Adams', 'Brown', 'Clark', 'Davis', 'Evans', 'Ford'];

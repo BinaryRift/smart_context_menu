@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../../../resources/assets/app_images.dart';
 
 final class ChatMessage {
@@ -6,14 +8,25 @@ final class ChatMessage {
   final String? text;
   final AppImage? image;
 
+  final int _initialViews;
+
   /// How many people left each reaction.
   final Map<String, int> reactions;
 
-  ChatMessage({this.author, this.text, this.image, Map<String, int>? reactions})
-    : assert(text != null || image != null),
-      reactions = reactions ?? {};
+  ChatMessage({
+    this.author,
+    this.text,
+    this.image,
+    int initialViews = 0,
+    Map<String, int>? reactions,
+  }) : assert(text != null || image != null),
+       _initialViews = initialViews,
+       reactions = reactions ?? {};
 
   bool get isMine => author == null;
+
+  /// Each new reaction in the demo comes from a different viewer.
+  int get viewerCount => max(_initialViews, reactionCount);
 
   int get reactionCount =>
       reactions.values.fold(0, (sum, count) => sum + count);
