@@ -42,7 +42,8 @@ final class WebGlassBackdrop {
   int _revision = 0;
   int get revision => _revision;
   final double pixelRatio;
-  final Color dim;
+  Color _dim;
+  Color get dim => _dim;
   final SmartContextMenuBlur? blur;
   final Animation<double> strength;
   final VoidCallback onFailure;
@@ -53,7 +54,7 @@ final class WebGlassBackdrop {
     this._frameRate,
     this._page,
     this.pixelRatio,
-    this.dim,
+    this._dim,
     this.blur,
     this.strength,
     this.onFailure,
@@ -135,6 +136,15 @@ final class WebGlassBackdrop {
 
   ui.Image? _texture;
   (double, double, double)? _parameters;
+
+  /// Invalidate the filtered page and local panel images without recapturing
+  /// the page, even when the frame rate is set to once.
+  void updateDim(Color color) {
+    if (_dim == color) return;
+    _dim = color;
+    _parameters = null;
+    _revision++;
+  }
 
   Rect get _pageBounds =>
       Rect.fromLTWH(0, 0, _page.width.toDouble(), _page.height.toDouble());

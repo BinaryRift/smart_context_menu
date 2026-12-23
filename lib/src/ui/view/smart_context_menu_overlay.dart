@@ -1,7 +1,8 @@
 import 'dart:async' show FutureOr;
 import 'dart:ui' as ui show Image;
 // ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
+import 'package:flutter/cupertino.dart'
+    show CupertinoDynamicColor, CupertinoTheme;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' show Material, MaterialType;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
@@ -78,8 +79,12 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   CurvedAnimation? _webStrength;
   WebGlassBackdrop? _backdrop;
   bool _pending = false;
+  Brightness? _brightness;
+  SmartContextMenuResolvedGlass? _themedGlass;
   SmartContextMenuResolvedGlass? get _glass =>
-      widget.webPage == null || _backdrop != null ? widget.glass : null;
+      widget.webPage == null || _backdrop != null
+      ? _themedGlass ?? widget.glass
+      : null;
 
   late final CurvedAnimation _menuAnimation;
   late final SmartContextMenuHeaderAnimation _headerAnimation;
@@ -188,6 +193,24 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
         if (mounted) _close();
       });
       return;
+    }
+
+    final glass = widget.glass;
+    if (glass != null) {
+      // Keep the anchor's initial style. When the menu theme changes, resolve
+      // the original dynamic colors and defaults for both panels together.
+      final brightness = CupertinoTheme.brightnessOf(context);
+      if (_brightness != null && _brightness != brightness) {
+        _themedGlass = SmartContextMenuGlassShader.resolve(
+          glass.program,
+          _config.style.glassStyle,
+          context,
+        );
+      }
+      _brightness = brightness;
+      _backdrop?.updateDim(
+        CupertinoDynamicColor.resolve(_config.style.backgroundColor, context),
+      );
     }
 
     final screenPadding = _config.screenPadding;

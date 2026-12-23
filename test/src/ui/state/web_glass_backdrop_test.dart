@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/routes/smart_context_menu_route.dart';
+import 'package:smart_context_menu/src/ui/state/smart_context_menu_glass_shader.dart';
 import 'package:smart_context_menu/src/ui/state/web_glass_backdrop.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_glass_surface.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_highlight.dart';
@@ -96,6 +97,14 @@ void main() {
         final bytes = await tester.runAsync(() => texture(source).toByteData());
         expect(bytes!.getUint8(0), source == once ? 0 : 255);
       }
+      // Changing the dim updates the texture while the once snapshot stays black.
+      final cached = texture(once);
+      once.updateDim(const Color(0x800000FF));
+      final tinted = await tester.runAsync(() => texture(once).toByteData());
+      expect(cached.debugDisposed, isTrue);
+      expect(tinted!.getUint8(0), 0);
+      expect(tinted.getUint8(2), 128);
+
       await tester.pump(const Duration(milliseconds: 100));
       expect(tester.binding.hasScheduledFrame, isFalse);
     },
@@ -338,6 +347,100 @@ void main() {
     await tester.pumpAndSettle();
     expect(webGlassPage(tab, root), same(page));
   });
+
+  for (final web in [false, true]) {
+    testWidgets(
+      'updates open menu and header glass with the theme (web: $web)',
+      (tester) async {
+        final program = await tester.runAsync(
+          () => ui.FragmentProgram.fromAsset(
+            'lib/src/ui/shaders/smart_context_menu_glass.frag',
+          ),
+        );
+        final dispatcher = tester.platformDispatcher;
+        addTearDown(dispatcher.clearPlatformBrightnessTestValue);
+        dispatcher.platformBrightnessTestValue = Brightness.light;
+        await tester.pumpWidget(
+          const CupertinoApp(home: Center(child: Text('Anchor'))),
+        );
+        await tester.pumpAndSettle();
+        final anchor = tester.element(find.text('Anchor'));
+        final root = Navigator.of(anchor);
+        const config = SmartContextMenuConfig(
+          webGlassFrameRate: SmartContextMenuFrameRate.once,
+          style: SmartContextMenuStyle(
+            glassStyle: SmartContextMenuGlassStyle(
+              border: BorderSide(color: CupertinoColors.label),
+            ),
+          ),
+        );
+        root.push(
+          SmartContextMenuRoute(
+            anchorRect: tester.getRect(find.text('Anchor')),
+            snapshot: null,
+            heroTag: 'theme',
+            items: [
+              SmartContextMenuItem.submenu(
+                title: 'Move',
+                children: [SmartContextMenuItem.simple(title: 'Archive')],
+              ),
+            ],
+            headerSliversBuilder: (_, _) => [
+              const PinnedHeaderSliver(
+                child: SmartContextMenuPanel(child: SizedBox(height: 40)),
+              ),
+            ],
+            config: config,
+            glass: SmartContextMenuGlassShader.resolve(
+              program!,
+              config.style.glassStyle,
+              anchor,
+            ),
+            webPage: web ? webGlassPage(anchor, root)! : null,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Move'));
+        await tester.pumpAndSettle();
+        final surfaces = find.byType(SmartContextMenuGlassSurface);
+        Iterable<SmartContextMenuGlassSurface> panels() =>
+            tester.widgetList<SmartContextMenuGlassSurface>(surfaces);
+        final source = panels().first.webBackdrop;
+        if (web) expect(source, isNotNull);
+        for (final brightness in [
+          Brightness.light,
+          Brightness.dark,
+          Brightness.light,
+        ]) {
+          dispatcher.platformBrightnessTestValue = brightness;
+          await tester.pumpAndSettle();
+          expect(find.text('Archive').hitTestable(), findsOneWidget);
+          expect(surfaces, findsNWidgets(2));
+          final expected = SmartContextMenuGlassShader.resolve(
+            program,
+            config.style.glassStyle,
+            anchor,
+          );
+          for (final panel in panels()) {
+            expect(panel.program, same(program));
+            expect(panel.style, expected.style);
+            expect(panel.webBackdrop, same(source));
+          }
+          if (web) {
+            expect(
+              source!.dim,
+              CupertinoDynamicColor.resolve(
+                config.style.backgroundColor,
+                anchor,
+              ),
+            );
+          }
+        }
+        root.pop();
+        await tester.pumpAndSettle();
+      },
+    );
+  }
 
   testWidgets('cancels before capture, reopens and reuses the filtered page', (
     tester,
