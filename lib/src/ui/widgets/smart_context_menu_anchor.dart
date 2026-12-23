@@ -30,6 +30,9 @@ final class SmartContextMenuAnchor extends StatelessWidget {
   /// Whether the menu is open or closing.
   final bool isMenuVisible;
 
+  /// Paint the hidden child for one frame to capture its new appearance.
+  final bool refreshing;
+
   final Widget child;
 
   const SmartContextMenuAnchor({
@@ -40,6 +43,7 @@ final class SmartContextMenuAnchor extends StatelessWidget {
     required this.snapshot,
     required this.isMenuActive,
     required this.isMenuVisible,
+    this.refreshing = false,
     required this.child,
   });
 
@@ -52,14 +56,26 @@ final class SmartContextMenuAnchor extends StatelessWidget {
   }
 
   Widget _buildSourceContent() {
-    return RepaintBoundary(
-      key: previewKey,
-      child: Visibility(
-        visible: !isMenuVisible,
-        maintainState: true,
-        maintainAnimation: true,
-        maintainSize: true,
-        child: KeyedSubtree(key: contentKey, child: child),
+    // Clip outside the boundary so toImage sees the child but the page
+    // (including the glass backdrop) does not. Keep it inaccessible too.
+    return ExcludeFocus(
+      excluding: isMenuVisible,
+      child: ExcludeSemantics(
+        excluding: isMenuVisible,
+        child: ClipRect(
+          clipBehavior: refreshing ? Clip.hardEdge : Clip.none,
+          clipper: refreshing ? const _EmptyClip() : null,
+          child: RepaintBoundary(
+            key: previewKey,
+            child: Visibility(
+              visible: !isMenuVisible || refreshing,
+              maintainState: true,
+              maintainAnimation: true,
+              maintainSize: true,
+              child: KeyedSubtree(key: contentKey, child: child),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -97,4 +113,14 @@ final class SmartContextMenuAnchor extends StatelessWidget {
         ? RawImage(image: image, fit: BoxFit.fill)
         : const SizedBox.shrink();
   }
+}
+
+class _EmptyClip extends CustomClipper<Rect> {
+  const _EmptyClip();
+
+  @override
+  Rect getClip(Size size) => Rect.zero;
+
+  @override
+  bool shouldReclip(_EmptyClip oldClipper) => false;
 }

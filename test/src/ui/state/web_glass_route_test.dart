@@ -71,7 +71,7 @@ void main() {
       root.push(
         SmartContextMenuRoute(
           anchorRect: tester.getRect(find.text('Anchor')),
-          snapshot: null,
+          snapshot: const AlwaysStoppedAnimation(null),
           heroTag: 'test',
           items: [SmartContextMenuItem.simple(title: 'Copy')],
           config: config,

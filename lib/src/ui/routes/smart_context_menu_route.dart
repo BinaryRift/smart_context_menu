@@ -1,5 +1,6 @@
 import 'dart:async' show FutureOr;
 import 'dart:ui' as ui show Image;
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart'
     show
@@ -20,7 +21,7 @@ import '../view/smart_context_menu_overlay.dart';
 
 final class SmartContextMenuRoute extends PageRoute<void> {
   final Rect anchorRect;
-  final ui.Image? snapshot;
+  final ValueListenable<ui.Image?> snapshot;
   final String heroTag;
   final List<SmartContextMenuItem> items;
   final SmartContextMenuConfig config;

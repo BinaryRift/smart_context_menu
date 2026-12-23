@@ -1,5 +1,6 @@
 import 'dart:async' show FutureOr;
 import 'dart:ui' as ui show Image;
+import 'package:flutter/foundation.dart' show ValueListenable;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' show Material, MaterialType;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
@@ -30,7 +31,7 @@ import 'smart_context_menu_view.dart';
 final class SmartContextMenuOverlay extends StatefulWidget {
   final Animation<double> routeAnimation;
   final Rect anchorRect;
-  final ui.Image? snapshot;
+  final ValueListenable<ui.Image?> snapshot;
   final String heroTag;
   final List<SmartContextMenuItem> items;
   final SmartContextMenuConfig config;

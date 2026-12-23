@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+import 'package:flutter/foundation.dart' show ValueListenable, ValueNotifier;
 import 'package:flutter/widgets.dart' show NavigatorState, RawImage;
 import '../routes/smart_context_menu_route.dart';
 
@@ -7,7 +8,7 @@ enum _SmartContextMenuLifecycleState { idle, opening, open, closing }
 final class SmartContextMenuSession {
   SmartContextMenuRoute? _activeRoute;
   NavigatorState? _activeNavigator;
-  ui.Image? _snapshot;
+  ValueNotifier<ui.Image>? _preview;
   int? _activeSessionId;
   int _nextSessionId = 0;
   Future<void>? _sessionFuture;
@@ -16,7 +17,7 @@ final class SmartContextMenuSession {
 
   SmartContextMenuRoute? get activeRoute => _activeRoute;
   NavigatorState? get activeNavigator => _activeNavigator;
-  ui.Image? get snapshot => _snapshot;
+  ui.Image? get snapshot => _preview?.value;
   Future<void>? get sessionFuture => _sessionFuture;
 
   bool get hasActiveSession =>
@@ -41,11 +42,17 @@ final class SmartContextMenuSession {
     _sessionFuture = future;
   }
 
-  /// Takes ownership of [snapshot]: it is disposed when the session ends.
+  /// The first snapshot creates the preview shared for this opening.
+  /// The session owns [snapshot] until it is replaced or the session ends.
   /// [RawImage] keeps its own clone, so the preview stays valid.
-  void setSnapshot(ui.Image snapshot) {
-    _snapshot?.dispose();
-    _snapshot = snapshot;
+  ValueListenable<ui.Image> setSnapshot(ui.Image snapshot) {
+    final preview = _preview ??= ValueNotifier(snapshot);
+    final previous = preview.value;
+    if (!identical(previous, snapshot)) {
+      preview.value = snapshot;
+      previous.dispose();
+    }
+    return preview;
   }
 
   bool canContinueOpening(int sessionId, {required bool mounted}) {
@@ -102,8 +109,9 @@ final class SmartContextMenuSession {
     _activeRoute = null;
     _activeNavigator = null;
     _activeSessionId = null;
-    _snapshot?.dispose();
-    _snapshot = null;
+    _preview?.value.dispose();
+    _preview?.dispose();
+    _preview = null;
     _sessionFuture = null;
     _lifecycleState = _SmartContextMenuLifecycleState.idle;
   }

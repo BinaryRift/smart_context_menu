@@ -1,5 +1,6 @@
 import 'dart:ui' as ui show Image;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
 
 import '../../core/ui/gestures/gesture_thresholds.dart';
@@ -12,7 +13,7 @@ import 'smart_context_menu_motion.dart';
 /// Follows [motion] and writes to it while dragged, with resistance and up
 /// to a small distance, so the preview feels attached to its place.
 final class SmartContextMenuPreview extends StatefulWidget {
-  final ui.Image? snapshot;
+  final ValueListenable<ui.Image?> snapshot;
   final Size size;
   final String heroTag;
   final SmartContextMenuHorizontalLayout layout;
@@ -65,7 +66,11 @@ final class _SmartContextMenuPreviewState
                 key: widget.snapshotKey,
                 child: Hero(
                   tag: widget.heroTag,
-                  child: RawImage(image: widget.snapshot, fit: BoxFit.fill),
+                  child: ValueListenableBuilder(
+                    valueListenable: widget.snapshot,
+                    builder: (_, image, _) =>
+                        RawImage(image: image, fit: BoxFit.fill),
+                  ),
                 ),
               ),
             ),

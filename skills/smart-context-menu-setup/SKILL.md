@@ -30,8 +30,9 @@ cards outside. Keep layout widgets such as `Expanded` in their original
 parent and wrap their content. A menu around just the “…” button lifts
 only that button.
 
-The preview is a snapshot taken when the menu opens. Its contents stay
-fixed and the controls in the snapshot don't receive taps. If tapping
+The preview is a snapshot taken when the menu opens. Switching between
+light and dark themes captures the current content again if the child
+still has its original size. Controls in the snapshot don't receive taps. If tapping
 the **whole preview** should open the article, pass `onPreviewTap: openArticle`
 to the menu. It runs once the menu closes and the preview returns to
 its place. The original card still needs its own tap handler.

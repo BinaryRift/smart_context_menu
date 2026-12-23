@@ -122,7 +122,7 @@ class _FailingNavigatorState extends NavigatorState {
   @override
   Future<T?> push<T extends Object?>(Route<T> route) {
     if (fail && route is SmartContextMenuRoute) {
-      failedSnapshot = (route as SmartContextMenuRoute).snapshot;
+      failedSnapshot = (route as SmartContextMenuRoute).snapshot.value;
       throw StateError('Cannot push menu route');
     }
     return super.push(route);

@@ -17,6 +17,8 @@ void main() {
     WidgetTester tester, {
     bool isMenuActive = false,
     bool isMenuVisible = false,
+    bool refreshing = false,
+    Widget child = const SizedBox(key: target, width: 100, height: 50),
   }) {
     return tester.pumpWidget(
       Directionality(
@@ -29,7 +31,8 @@ void main() {
             snapshot: () => snapshot,
             isMenuActive: isMenuActive,
             isMenuVisible: isMenuVisible,
-            child: const SizedBox(key: target, width: 100, height: 50),
+            refreshing: refreshing,
+            child: child,
           ),
         ),
       ),
@@ -84,6 +87,39 @@ void main() {
       const Size(100, 50),
     );
     expect(tester.widget<RawImage>(find.byType(RawImage)).image, same(image));
+  });
+
+  testWidgets('a capture keeps focus, semantics and taps off the source', (
+    tester,
+  ) async {
+    final node = FocusNode();
+    addTearDown(node.dispose);
+    final child = Focus(
+      focusNode: node,
+      child: Semantics(
+        label: 'Source',
+        child: const ColoredBox(
+          key: target,
+          color: Color(0xff000000),
+          child: SizedBox(width: 100, height: 50),
+        ),
+      ),
+    );
+    await pumpAnchor(
+      tester,
+      isMenuActive: true,
+      isMenuVisible: true,
+      refreshing: true,
+      child: child,
+    );
+    expect(node.canRequestFocus, isFalse);
+    expect(find.semantics.byLabel('Source'), findsNothing);
+    expect(find.byKey(target).hitTestable(), findsNothing);
+
+    await pumpAnchor(tester, child: child);
+    expect(node.canRequestFocus, isTrue);
+    expect(find.semantics.byLabel('Source'), findsOne);
+    expect(find.byKey(target).hitTestable(), findsOneWidget);
   });
 
   testWidgets('the flight shows the snapshot set after the last build', (

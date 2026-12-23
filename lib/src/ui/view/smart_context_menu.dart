@@ -1,12 +1,9 @@
 import 'dart:async' show FutureOr, unawaited;
-import 'dart:ui' as ui;
 
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart'
     show CupertinoLocalizations, DefaultCupertinoLocalizations;
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
-import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../../controllers/smart_context_menu_controller.dart';
@@ -14,11 +11,10 @@ import '../../domain/smart_context_menu_activation_mode.dart';
 import '../../domain/smart_context_menu_config.dart';
 import '../../domain/smart_context_menu_header_details.dart';
 import '../../domain/smart_context_menu_item.dart';
-import '../../domain/smart_context_menu_surface.dart';
 import '../routes/smart_context_menu_route.dart';
-import '../state/smart_context_menu_glass_shader.dart';
+import '../state/smart_context_menu_anchor_glass.dart';
+import '../state/smart_context_menu_preview_capture.dart';
 import '../state/smart_context_menu_session.dart';
-import '../state/web_glass_backdrop.dart';
 import '../theme/smart_context_menu_theme.dart';
 import '../widgets/smart_context_menu_anchor.dart';
 import '../widgets/smart_context_menu_press_detector.dart';
@@ -27,10 +23,12 @@ import '../widgets/smart_context_menu_press_detector.dart';
 ///
 /// During a long press, [child] shrinks slightly. When the menu opens, [child]
 /// is lifted above the dimmed screen and the menu with [items] appears
-/// next to it. The preview is a snapshot of [child] taken at the moment
-/// of opening, so it does not update while the menu is open. If the screen
-/// size changes, for example when the device turns, the menu closes without
-/// an action, as the system menu of iOS does.
+/// next to it. The preview is a snapshot of [child] taken when the menu
+/// opens. Switching between light and dark themes captures the current
+/// contents of [child] again. If its size changed or capture fails, the
+/// previous snapshot stays in place. If the screen size changes, for
+/// example when the device turns, the menu closes without an action,
+/// as the system menu of iOS does.
 ///
 /// A button inside [child] opens the menu with
 /// `SmartContextMenu.of(context).open()`. To open the menu from outside
@@ -191,19 +189,12 @@ final class SmartContextMenu extends StatefulWidget {
 }
 
 final class _SmartContextMenuState extends State<SmartContextMenu> {
-  static final _useWebBackdrop =
-      kIsWeb && !ui.ImageFilter.isShaderFilterSupported;
-  static final _glassShader = _useWebBackdrop
-      ? SmartContextMenuGlassShader(isSupported: () => true)
-      : SmartContextMenuGlassShader.shared;
-
-  final GlobalKey _previewKey = GlobalKey();
   final GlobalKey _persistentKey = GlobalKey();
+  final _session = SmartContextMenuSession();
+  final _glass = SmartContextMenuAnchorGlass();
+  late final SmartContextMenuPreviewCapture _preview;
   late final String _heroTag;
-
-  late final SmartContextMenuSession _session;
   late SmartContextMenuConfig _config;
-  bool _canPreloadGlass = false;
 
   /// Used when [SmartContextMenu.controller] is null.
   SmartContextMenuController? _ownController;
@@ -219,7 +210,10 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
   void initState() {
     super.initState();
     _heroTag = "menu_hero_${identityHashCode(widget)}";
-    _session = SmartContextMenuSession();
+    _preview = SmartContextMenuPreviewCapture(
+      session: _session,
+      onChanged: () => setState(() {}),
+    );
     _bindController();
   }
 
@@ -227,6 +221,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _resolveConfig();
+    _preview.updateTheme(context);
   }
 
   @override
@@ -261,12 +256,13 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
       onLongPress: _handleLongPress,
       onSecondaryClick: _handleSecondaryClick,
       child: SmartContextMenuAnchor(
-        previewKey: _previewKey,
+        previewKey: _preview.boundaryKey,
         contentKey: _persistentKey,
         heroTag: _heroTag,
         snapshot: () => _session.snapshot,
         isMenuActive: _session.hasActiveSession,
         isMenuVisible: _session.isMenuVisible,
+        refreshing: _preview.refreshing,
         child: _SmartContextMenuScope(
           controller: _controller,
           child: widget.child,
@@ -277,13 +273,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
 
   void _resolveConfig() {
     _config = widget.config ?? SmartContextMenuTheme.of(context);
-    final canPreloadGlass =
-        _config.style.surface == SmartContextMenuSurface.glass &&
-        !(MediaQuery.maybeHighContrastOf(context) ?? false);
-    if (canPreloadGlass && !_canPreloadGlass) {
-      unawaited(_glassShader.prepare());
-    }
-    _canPreloadGlass = canPreloadGlass;
+    _glass.updateStyle(context, _config.style);
   }
 
   void _bindController() {
@@ -331,11 +321,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
       final navigator = Navigator.of(context, rootNavigator: true);
       // Capture one config and surface for this opening, before the preview.
       final config = _config;
-      final glass = _glassShader.select(
-        config.style,
-        context,
-        highContrast: MediaQuery.maybeHighContrastOf(context) ?? false,
-      );
+      final surface = _glass.select(context, config.style, navigator);
       // An app without Cupertino localizations, such as a bare WidgetsApp,
       // gets the English label.
       final localizations =
@@ -346,18 +332,15 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
           const DefaultCupertinoLocalizations();
       final barrierLabel = localizations.modalBarrierDismissLabel;
 
-      final page = _useWebBackdrop && glass != null
-          ? webGlassPage(context, navigator)
-          : null;
-      final image = await _captureSnapshot();
+      final image = await _preview.captureForOpening(context);
       if (!_session.canContinueOpening(sessionId, mounted: mounted) ||
           image == null) {
         image?.dispose();
         return;
       }
-      _session.setSnapshot(image);
+      final preview = _session.setSnapshot(image);
 
-      final anchorRect = _calculateAnchorRect();
+      final anchorRect = _preview.anchorRect;
       if (!_session.canContinueOpening(sessionId, mounted: mounted) ||
           anchorRect == Rect.zero) {
         return;
@@ -365,12 +348,12 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
 
       final route = SmartContextMenuRoute(
         anchorRect: anchorRect,
-        snapshot: _session.snapshot,
+        snapshot: preview,
         heroTag: _heroTag,
         items: widget.items,
         config: config,
-        glass: _useWebBackdrop && page == null ? null : glass,
-        webPage: page,
+        glass: surface.glass,
+        webPage: surface.webPage,
         onPreviewTap: widget.onPreviewTap,
         headerSliversBuilder: widget.headerSliversBuilder,
         fadeHeaderSlivers: widget.fadeHeaderSlivers,
@@ -413,34 +396,20 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
     await sessionFuture;
   }
 
-  Future<ui.Image?> _captureSnapshot() async {
-    final boundary =
-        _previewKey.currentContext?.findRenderObject()
-            as RenderRepaintBoundary?;
-    if (boundary == null) return null;
-
-    return await boundary.toImage(
-      pixelRatio: MediaQuery.of(context).devicePixelRatio,
-    );
-  }
-
-  Rect _calculateAnchorRect() {
-    final contextRef = _previewKey.currentContext;
-    if (contextRef == null || !contextRef.mounted) return Rect.zero;
-
-    final box = contextRef.findRenderObject() as RenderBox;
-    final offset = box.localToGlobal(Offset.zero);
-    return offset & box.size;
-  }
-
   void _scheduleRouteOpened(int sessionId) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_session.markOpen(sessionId)) _refreshSessionState();
+      if (!_session.markOpen(sessionId)) return;
+      // The theme may have changed during the initial capture.
+      _preview.updateTheme(context);
+      _refreshSessionState();
     });
   }
 
   void _finishSession(int sessionId) {
-    if (_session.finishIfCurrent(sessionId)) _refreshSessionState();
+    if (_session.finishIfCurrent(sessionId)) {
+      _preview.reset();
+      _refreshSessionState();
+    }
   }
 
   void _dismissRouteIfNeeded(SmartContextMenuRoute route) {

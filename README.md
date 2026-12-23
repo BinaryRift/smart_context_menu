@@ -477,7 +477,14 @@ The menu [configuration](#configuration) also takes two parameters specifying sp
   safe area (like the status bar or landscape notch)
 - `menuGap` specifies the distance between the widget and the menu.
 
-When the menu is opened, the positions of the widget and the snapshot are stored. If the screen size changes while the menu is open (for instance because the phone is turned or the window is resized), the menu will close, without triggering an action. This is consistent with how the system menu in iOS works.
+When the menu opens, it records the widget's position and takes a snapshot for the
+preview. Switching between light and dark themes takes a new snapshot, including
+any changes to the widget's content. If the widget has changed size or the capture
+fails, the previous preview stays in place.
+
+If the screen size changes while the menu is open, for example when the phone
+rotates or the window is resized, the menu closes without triggering an action,
+just like the system menu on iOS.
 
 [↑ Back to contents](#contents)
 
