@@ -37,8 +37,6 @@ Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)
 
 **[Try the live demo in your browser →](https://thenothingworks.dev/demo/smart-context-menu/)**
 
-The web demo uses Standard. Liquid Glass for the web is in development.
-
 ## Features
 
 **Interaction and motion**
@@ -56,7 +54,8 @@ The web demo uses Standard. Liquid Glass for the web is in development.
 
 - **[Liquid Glass and Standard](#liquid-glass).** Choose either
   surface for your menu.
-- **Light and dark themes.** Both surfaces adapt to your app’s light or dark theme.
+- **Light and dark themes.** The open menu and its preview update when your app
+  switches between light and dark themes.
 - **[Make it your own](#appearance).** Set colors, corners, blur,
   shadows, text, and icons through a shared theme or per menu. You can also
   style individual items.
@@ -249,10 +248,10 @@ for gestures, item types, and configuration.
 
 ## Liquid Glass
 
-Liquid Glass is the default menu surface. It blurs and refracts the live backdrop inside the
-panel on Impeller renderers that support shader filters. The menu uses Standard while the shader
-loads, if loading fails, if shader filters are unavailable, or when high contrast is enabled at
-the menu anchor. The chosen surface stays in place until the menu closes.
+Liquid Glass is the default menu surface. It blurs and refracts the backdrop inside
+the panel. If the shader is still loading or failed to load, the menu uses
+Standard until it closes. The same applies when the anchor requests high contrast
+(`MediaQuery.highContrastOf(context)`). The menu checks again on each opening.
 
 <img src="doc/media/surface-comparison.webp" width="600" alt="Liquid Glass on the left and Standard on the right, with the same submenu over diagonal stripes. Light theme above, dark theme below">
 
@@ -260,20 +259,45 @@ the menu anchor. The chosen surface stays in place until the menu closes.
 
 ### Platform support
 
-The package requires Flutter 3.32.0 or later. Liquid Glass requires Impeller with shader
-filter support (`ImageFilter.isShaderFilterSupported`). The desktop versions in the
-table show when Flutter made that renderer the default.
+The package requires Flutter 3.32.0 or later. In native apps, Liquid Glass requires
+Impeller with shader filter support (`ImageFilter.isShaderFilterSupported`).
+The menu uses Standard without that support. The desktop versions in the table
+show when Flutter made Impeller the default.
 [Flutter's Impeller availability matrix](https://github.com/flutter/flutter/blob/3.50.1/engine/src/flutter/impeller/README.md#availability-matrix) · [Impeller defaults](https://docs.flutter.dev/perf/impeller)
 
 | Surface | iOS | Android | macOS | Windows | Linux | Web |
 | --- | --- | --- | --- | --- | --- | --- |
-| Liquid Glass | ✅ 3.32+ | ✅ 3.32+ | ✅ 3.47+ | ✅ 3.47+ | ✅ 3.47+ | 🚧 In development |
+| Liquid Glass | ✅ 3.32+ | ✅ 3.32+ | ✅ 3.47+ | ✅ 3.47+ | ✅ 3.47+ | ✅ CanvasKit / Skwasm |
 | Standard | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ CanvasKit / Skwasm |
 
 The example's Glass surface was checked on the iOS Simulator and an Android OpenGLES emulator
 with Flutter 3.32.0 and 3.47.7. The Glass prototype was checked on macOS with 3.47.7.
-Web builds passed on 3.32.0 and 3.50.1, and the Standard fallback was checked in Chromium
-with 3.47.7.
+The example built for the web on Flutter 3.32.0 and 3.47.7.
+
+### Liquid Glass on the web
+
+Starting with 1.3.0, menus support Glass on CanvasKit and Skwasm without an extra
+wrapper. We recommend **Skwasm** for smoother animation. On CanvasKit, a moving
+backdrop can lower the frame rate.
+
+The menu and its header panels share one image of the Flutter page. By default,
+the image updates on every Flutter frame (`SmartContextMenuFrameRate.auto`).
+To reduce the workload, you can limit the capture rate. This example caps it at 30 fps.
+
+```dart
+const config = SmartContextMenuConfig(
+  webGlassFrameRate: SmartContextMenuFrameRate.limit(30),
+);
+```
+
+For a static backdrop, use `SmartContextMenuFrameRate.once` to capture the page
+only when the menu opens. The page stays live, but a photo that loads later
+appears only outside the glass. This setting leaves the widget preview and menu
+animations unchanged.
+
+The page image may omit HTML elements, video or maps drawn with external textures,
+and separate entries in the root `Overlay`. Glass refracts the available content.
+The menu falls back to Standard if it cannot capture the page or draw the glass.
 
 ### Configure Glass and Standard
 
@@ -333,8 +357,9 @@ Use `standardStyle.color`, `border` (a `BorderSide`), `decoration` and `blur` to
 
 Use `SmartContextMenuPanel` to apply the same surface, corner radius and shadows to a widget.
 Pass the style from the example above or omit `style` to use `SmartContextMenuTheme`.
-A standalone panel set to Glass starts on Standard while the shader loads and switches to Glass
-when it is ready.
+On CanvasKit and Skwasm, a standalone panel outside a menu uses Standard.
+In native apps with shader filter support, it can switch from Standard to Glass
+as soon as the shader is ready.
 
 ```dart
 SmartContextMenuPanel(
@@ -346,9 +371,10 @@ SmartContextMenuPanel(
 )
 ```
 
-In a menu header, omit `style` to share the surface selected for that opening. Pass
-`header.animation` as the panel's `opacity` and set `fadeHeaderSlivers: false` on the menu
-to animate the panel's backdrop effects with the header.
+In a menu header, omit `style` to share the menu's surface, including Liquid Glass
+on the web. Pass `header.animation` as the panel's `opacity` and set
+`fadeHeaderSlivers: false` on the menu to animate the panel's backdrop effects
+with the header.
 
 <img src="doc/media/panel-reactions.gif" width="400" alt="Colored stripes scroll behind the pinned Liquid Glass reactions bar and reveal the menu preview below in the dark theme">
 
@@ -1298,6 +1324,7 @@ const menuConfig = SmartContextMenuConfig(
 | `screenPadding` | The distance to the screen edges, on top of the safe area. | 16 |
 | `menuGap` | The distance between the widget and the menu. | 12 |
 | `moveBackDown` | Moves the widget back down when the menu gets shorter. | `false` |
+| `webGlassFrameRate` | How often [Liquid Glass on the web](#liquid-glass-on-the-web) captures the page. Choose `auto`, `limit(fps)` with `fps > 0`, or `once`. | `SmartContextMenuFrameRate.auto` |
 | `labels` | The strings the menu shows itself, see [Localization](#localization). | English |
 | `style` | The look of the menu, see [Appearance](#appearance). | |
 
@@ -1886,7 +1913,6 @@ macOS. The iOS Simulator runs debug builds only.
 
 Planned for the next versions:
 
-- Liquid Glass support for the web.
 - A full accessibility pass with VoiceOver and TalkBack: opening the menu, every item type,
   rows and submenus, and announcements of loading and errors.
 - `SmartContextMenuItem.listenableSubmenu`: a submenu that rebuilds from the state of your app
@@ -1900,8 +1926,6 @@ as described in [Item types](#item-types).
 ## Additional information
 
 **[Try the live demo in your browser →](https://thenothingworks.dev/demo/smart-context-menu/)**
-
-The web demo uses Standard. Liquid Glass for the web is in development.
 
 See the [changelog](CHANGELOG.md) for the changes in each version and the
 [API reference](https://pub.dev/documentation/smart_context_menu/latest/) for all classes

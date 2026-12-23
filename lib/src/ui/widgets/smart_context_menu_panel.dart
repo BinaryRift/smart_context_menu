@@ -21,8 +21,9 @@ import 'smart_context_menu_shadow_box.dart';
 /// A standalone panel starts on Standard while Glass loads and updates when
 /// the shader is ready. It uses Standard when shader filters are unavailable,
 /// loading fails, or the surrounding [MediaQueryData.highContrast] is enabled.
-/// With no explicit [style], a panel inside an open menu uses the surface
-/// selected for that opening.
+/// On CanvasKit and Skwasm, a standalone panel uses Standard. A panel
+/// in a menu header can use the menu's web backdrop. Omit [style] to
+/// share the surface selected for that opening.
 final class SmartContextMenuPanel extends StatefulWidget {
   /// The surface, radius and shadows to use. When omitted, the panel uses
   /// the active menu's style or the nearest [SmartContextMenuTheme].

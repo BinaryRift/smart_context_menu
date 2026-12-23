@@ -13,15 +13,40 @@ for a consistent Standard appearance while keeping both styles available.
 
 | With Glass requested | What appears |
 | --- | --- |
-| High contrast is enabled at the menu anchor or standalone panel | Standard, even with a ready shader |
-| Shader filters are unsupported or loading fails | Standard. A later opening can retry a failed load. |
+| `MediaQuery.highContrastOf(context)` is true at the menu anchor or standalone panel | Standard, even with a ready shader |
+| Shader loading fails | Standard. A later opening can retry the load. |
 | The shader is still loading when the menu opens | Standard until the menu closes. Reopen to use a ready shader. |
-| The shader is still loading for a standalone panel | Standard initially. The panel switches to Glass when ready. |
-| Shader filters are supported, the shader is ready and high contrast is off | Glass |
+| A native app lacks shader filter support | Standard for menus and standalone panels |
+| A native standalone panel supports shader filters and the shader is loading | Standard initially. The panel switches to Glass when ready. |
+| A standalone panel outside a menu uses CanvasKit or Skwasm | Standard |
+| A web menu cannot capture the page or compose the glass | Standard for the rest of that opening |
+| The shader and backdrop are available and high contrast is off | Glass |
 
-On Web, expect Standard where `ImageFilter.isShaderFilterSupported` is
-false. Let the package check renderer support. A platform check such as
-`kIsWeb` cannot tell whether the shader is ready or high contrast is on.
+## Configure Glass on the web
+
+Starting with 1.3.0, menus on CanvasKit and Skwasm can use Glass even
+when `ImageFilter.isShaderFilterSupported` is false. Let the package
+select the rendering path. Avoid forcing Standard based on `kIsWeb`.
+
+The menu and its header panels share an image of the underlying Flutter
+page. Set `webGlassFrameRate` on the menu config. Preserve the app's other
+settings when changing the capture rate.
+
+```dart
+final config = base.copyWith(
+  webGlassFrameRate: const SmartContextMenuFrameRate.limit(30),
+);
+```
+
+Use `SmartContextMenuFrameRate.auto` (the default) for each Flutter frame,
+`limit(fps)` with a positive integer for a cap, or `once` for one capture
+per opening. With `once`, later changes to the page only appear outside
+the glass. The setting leaves menu animations and the widget preview alone.
+Prefer Skwasm for animated backdrops. CanvasKit can be slower when the page moves.
+
+HTML elements, external video or map textures and separate root overlay
+entries may be missing from the image. Glass still uses the available
+pixels. If matching those elements matters, offer Standard for that menu.
 
 ## Style both paths
 
@@ -109,7 +134,8 @@ To match a menu with a local config outside the shared theme, pass
 `style: config.style` to the panel.
 
 In a menu header, omit `style` to share the surface selected for that
-opening. An explicit style makes the panel resolve its surface independently.
+opening. A panel with its own style can still use the menu's web backdrop
+when Web Glass is active.
 For an animated header, pass `opacity: header.animation` to the panel
 and set `fadeHeaderSlivers: false` on the menu to avoid fading it twice.
 

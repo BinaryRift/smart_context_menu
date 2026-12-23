@@ -1,5 +1,13 @@
 ## 1.3.0 (unreleased)
 
+* Support Liquid Glass on CanvasKit and Skwasm for menus and their header panels.
+  Standalone panels on the web use Standard. Set `SmartContextMenuConfig.webGlassFrameRate`
+  to capture the page on each Flutter frame (the default), cap the rate with
+  `SmartContextMenuFrameRate.limit(30)`, or capture once per opening with
+  `SmartContextMenuFrameRate.once`.
+* Update the open menu, its header panels and the widget preview when switching
+  between light and dark themes. Keep the previous preview if the widget changes
+  size or the new capture fails.
 * Add six optional AI Skills for coding assistants. Setup, Items, Styling, Slivers,
   Chat and Migration each include instructions and Dart examples. Install them
   individually or together. See the [README](README.md#ai-skills) for installation
