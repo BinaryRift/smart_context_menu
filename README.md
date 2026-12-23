@@ -43,8 +43,9 @@ Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)
 
 - **Drag-to-select and hover.** Slide across list items and action rows to pick
   one on release. On desktop and web, items highlight under the pointer.
-- **Alive under the finger.** The menu stretches towards your finger and the
-  preview follows. Both spring back when you lift your finger.
+- **Alive under your finger.** The menu grows slightly when you press it.
+  As you drag, it stretches toward your finger and the preview follows.
+  Both spring back on release.
 - **Swipe back.** Drag a submenu back with your finger while the menu smoothly
   takes the height of its parent.
 - **Fluid resizing.** The menu smoothly changes height as submenus open or items
@@ -52,19 +53,26 @@ Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)
 
 **Appearance**
 
-- **[Liquid Glass and Standard](#liquid-glass).** Choose either
-  surface for your menu.
-- **Light and dark themes.** The open menu and its preview update when your app
-  switches between light and dark themes.
+- **[Liquid Glass and Standard](#liquid-glass).** Liquid Glass blurs and
+  refracts the backdrop, including [on the web](#liquid-glass-on-the-web)
+  with CanvasKit or Skwasm. Choose Standard directly or let the menu switch
+  to it automatically when Glass is unavailable.
+- **Light and dark themes.** When your app switches themes, the open menu,
+  its header panels, and the widget preview update together. If the widget
+  changes size or a new capture fails, the menu keeps the previous preview.
+- **[SmartContextMenuPanel](#reuse-the-surface-with-smartcontextmenupanel).**
+  Give your own widgets the menu’s surface, corners, and shadows. For example,
+  place a matching reactions bar above a chat message.
 - **[Make it your own](#appearance).** Set colors, corners, blur,
   shadows, text, and icons through a shared theme or per menu. You can also
   style individual items.
 
 **Content**
 
-- **Lists and [action rows](#row).** Start with a simple list or group
-  your most-used actions in a compact row. Mix rows with regular items, section
-  titles, and dividers. Actions can be tinted, destructive, or disabled.
+- **Lists and [action rows](#row).** Arrange actions side by side or stack
+  them in a vertical toolbar, with or without labels. Mix rows
+  with list items, section titles, and dividers. Actions can be tinted,
+  destructive, or disabled.
 - **[Submenus](#submenu).** Use static, async and paginated submenus
   to show a fixed list, load it on demand, or fetch more items as you scroll.
 - **RTL support.** Submenu transitions, swipe back, navigation chevrons, and the
@@ -86,8 +94,13 @@ Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)
 - **Lifted preview with [Hero support](#hero-widgets).** A tap on the
   preview can run its main action, such as opening a photo with a Hero transition.
 
-The [example app](example/) shows all of the above: a files app, a chat, a gallery of
-styles and a lab of edge cases.
+**Examples and tools**
+
+- **[Example app](example/).** Try the file and chat menus, explore styles
+  in Appearance, or test edge cases in Lab.
+- **[AI Skills](#ai-skills).** Choose from six optional skills with instructions
+  and Dart examples for your coding assistant. For example, use Chat to add
+  reactions to a message or Migration to replace an existing menu.
 
 **[Get started →](#getting-started)**
 
