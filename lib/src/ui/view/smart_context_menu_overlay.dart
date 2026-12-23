@@ -1,14 +1,10 @@
 import 'dart:async' show FutureOr;
 import 'dart:ui' as ui show Image;
 // ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart'
-    show CupertinoDynamicColor, CupertinoTheme;
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart' show Material, MaterialType;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
-import '../../core/ui/gestures/gesture_thresholds.dart';
 import '../../core/ui/motion/tokens/motion_curves.dart';
 import '../../core/ui/motion/tokens/motion_timing.dart';
 import '../../domain/smart_context_menu_config.dart';
@@ -18,12 +14,12 @@ import '../components/fixed_extent_header_delegate.dart';
 import '../components/smart_menu_reactive_physics.dart';
 import '../components/smart_context_menu_scroll_controller.dart';
 import '../extensions/animation_ext.dart';
-import '../extensions/render_object_ext.dart';
 import '../layout/smart_context_menu_horizontal_layout.dart';
 import '../layout/smart_context_menu_vertical_layout.dart';
+import '../state/smart_context_menu_barrier.dart';
 import '../state/smart_context_menu_glass_shader.dart';
 import '../state/smart_context_menu_header_animation.dart';
-import '../state/web_glass_backdrop.dart';
+import '../state/smart_context_menu_overlay_glass.dart';
 import '../widgets/smart_context_menu_background.dart';
 import '../widgets/smart_context_menu_header.dart';
 import '../widgets/smart_context_menu_panel.dart';
@@ -68,31 +64,18 @@ final class SmartContextMenuOverlay extends StatefulWidget {
 
 final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     with SingleTickerProviderStateMixin {
+  final _barrier = SmartContextMenuBarrier();
+  late final SmartContextMenuOverlayGlass _glass;
   final _scrollController = SmartContextMenuScrollController();
-  final GlobalKey _menuKey = GlobalKey();
-  final GlobalKey _previewKey = GlobalKey();
-  final List<GlobalKey> _headerKeys = [];
   final List<double> _headerExtents = [];
   final ValueNotifier<double> _currentMenuHeight = ValueNotifier(0.0);
   final ValueNotifier<Offset> _previewMotion = ValueNotifier(Offset.zero);
-
-  CurvedAnimation? _webStrength;
-  WebGlassBackdrop? _backdrop;
-  bool _pending = false;
-  Brightness? _brightness;
-  SmartContextMenuResolvedGlass? _themedGlass;
-  SmartContextMenuResolvedGlass? get _glass =>
-      widget.webPage == null || _backdrop != null
-      ? _themedGlass ?? widget.glass
-      : null;
 
   late final CurvedAnimation _menuAnimation;
   late final SmartContextMenuHeaderAnimation _headerAnimation;
 
   late SmartContextMenuHorizontalLayout _horizontalLayout;
   late final SmartContextMenuVerticalLayout _verticalLayout;
-  Offset? _pointerDownPos;
-  bool _isScrolling = false;
   Future<void>? _closing;
 
   /// The size of the screen when the menu opened.
@@ -104,14 +87,14 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   @override
   void initState() {
     super.initState();
-    if (widget.webPage != null) {
-      _pending = true;
-      _webStrength = SmartContextMenuBackground.curveFor(widget.routeAnimation);
-      // The first post-frame callback marks the route open. Wait for the
-      // resulting paint with the anchor hidden and Hero in the overlay.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) WidgetsBinding.instance.addPostFrameCallback(_capturePage);
-      });
+    _glass = SmartContextMenuOverlayGlass(
+      config: _config,
+      glass: widget.glass,
+      onChanged: () => setState(() {}),
+    );
+    final page = widget.webPage;
+    if (page != null) {
+      _glass.captureAfterOpening(context, page, widget.routeAnimation);
     }
     _verticalLayout = SmartContextMenuVerticalLayout(
       anchorTop: widget.anchorRect.top,
@@ -138,39 +121,6 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     }
   }
 
-  void _capturePage(Duration _) {
-    if (!mounted || !_pending) return;
-    if (widget.routeAnimation.status == AnimationStatus.reverse ||
-        ModalRoute.of(context)?.isCurrent != true) {
-      setState(() => _pending = false);
-      return;
-    }
-    final media = MediaQuery.of(context);
-    final style = _config.style;
-    final backdrop = WebGlassBackdrop.capture(
-      page: widget.webPage!,
-      size: media.size,
-      pixelRatio: 1,
-      frameRate: _config.webGlassFrameRate,
-      dim: CupertinoDynamicColor.resolve(style.backgroundColor, context),
-      blur: style.backgroundBlur,
-      strength: _webStrength!,
-      onFailure: _useStandard,
-    );
-    setState(() {
-      _pending = false;
-      _backdrop = backdrop;
-    });
-  }
-
-  void _useStandard() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _backdrop == null) return;
-      _backdrop!.dispose();
-      setState(() => _backdrop = null);
-    });
-  }
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -186,33 +136,14 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
             _openedDevicePixelRatio != media.devicePixelRatio)) {
       // The page will paint at its new size before the route can close.
       // Use Standard for the exit instead of sampling an outdated backdrop.
-      _pending = false;
-      _backdrop?.dispose();
-      _backdrop = null;
+      _glass.releaseBackdrop();
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _close();
       });
       return;
     }
 
-    final glass = widget.glass;
-    if (glass != null) {
-      // Keep the anchor's initial style. When the menu theme changes, resolve
-      // the original dynamic colors and defaults for both panels together.
-      final brightness = CupertinoTheme.brightnessOf(context);
-      if (_brightness != null && _brightness != brightness) {
-        _themedGlass = SmartContextMenuGlassShader.resolve(
-          glass.program,
-          _config.style.glassStyle,
-          context,
-        );
-      }
-      _brightness = brightness;
-      _backdrop?.updateDim(
-        CupertinoDynamicColor.resolve(_config.style.backgroundColor, context),
-      );
-    }
-
+    _glass.updateTheme(context);
     final screenPadding = _config.screenPadding;
     _horizontalLayout = SmartContextMenuHorizontalLayout(
       anchorRect: widget.anchorRect,
@@ -227,8 +158,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
 
   @override
   void dispose() {
-    _backdrop?.dispose();
-    _webStrength?.dispose();
+    _glass.dispose();
     _currentMenuHeight.dispose();
     _previewMotion.dispose();
     _menuAnimation.dispose();
@@ -242,8 +172,16 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     return Material(
       type: MaterialType.transparency,
       child: Listener(
-        onPointerDown: _handlePointerDown,
-        onPointerUp: _handlePointerUp,
+        onPointerDown: _barrier.handlePointerDown,
+        onPointerUp: (event) {
+          if (_barrier.shouldDismiss(
+            context,
+            event,
+            dismissible: _config.barrierDismissible,
+          )) {
+            Navigator.of(context).pop();
+          }
+        },
         child: Stack(
           children: [
             Positioned.fill(
@@ -255,11 +193,11 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
             ),
             Positioned.fill(
               child: NotificationListener<ScrollNotification>(
-                onNotification: _handleScrollNotification,
+                onNotification: _barrier.handleScrollNotification,
                 child: SmartContextMenuPanelScope(
                   style: _config.style,
-                  glass: _glass,
-                  webBackdrop: _backdrop,
+                  glass: _glass.resolved,
+                  webBackdrop: _glass.backdrop,
                   child: _buildContent(),
                 ),
               ),
@@ -327,7 +265,10 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
           _webSliver(
             widget.webPage == null
                 ? header
-                : SliverOpacity(opacity: _pending ? 0 : 1, sliver: header),
+                : SliverOpacity(
+                    opacity: _glass.pending ? 0 : 1,
+                    sliver: header,
+                  ),
           ),
 
         _webSliver(
@@ -341,7 +282,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
                 heroTag: widget.heroTag,
                 layout: _horizontalLayout,
                 motion: _previewMotion,
-                snapshotKey: _previewKey,
+                snapshotKey: _barrier.previewKey,
                 onTap: widget.onPreviewTap == null ? null : _onPreviewTap,
               ),
             ),
@@ -374,7 +315,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
       motion: _previewMotion,
       close: _close,
       onExtentChanged: _onHeaderExtentChanged,
-      keyOf: _headerKeyOf,
+      keyOf: _barrier.headerKeyOf,
     ).build(context);
 
     if (_headerExtents.length > slivers.length) {
@@ -385,18 +326,17 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   }
 
   Widget _buildMenu() {
-    final glass = _glass;
     final menu = Padding(
       padding: _horizontalLayout.menuPadding,
       child: GestureDetector(
         onVerticalDragStart: (_) {},
         child: SmartContextMenuView(
-          key: _menuKey,
+          key: _barrier.menuKey,
           config: _config,
           initialItems: widget.items,
           heightNotifier: _currentMenuHeight,
           previewMotionNotifier: _previewMotion,
-          glass: glass,
+          glass: _glass.resolved,
           opacity: widget.routeAnimation,
         ),
       ),
@@ -408,56 +348,9 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
         scale: _menuAnimation,
         child: widget.webPage == null
             ? menu
-            : Opacity(opacity: _pending ? 0 : 1, child: menu),
+            : Opacity(opacity: _glass.pending ? 0 : 1, child: menu),
       ),
     );
-  }
-
-  /// Whether [position] is on the menu, the preview or a widget in the
-  /// header slivers, so a tap there does not close the menu.
-  bool _isOnContent(Offset position) {
-    RenderObject? find(GlobalKey key) => key.currentContext?.findRenderObject();
-
-    final menu = find(_menuKey);
-    final preview = find(_previewKey);
-    final header = [for (final key in _headerKeys) ?find(key)];
-    return (menu is RenderBox && menu.containsGlobal(position)) ||
-        (preview is RenderBox && preview.containsGlobal(position)) ||
-        header.anyHitAt(position, viewId: View.of(context).viewId);
-  }
-
-  void _handlePointerDown(PointerDownEvent event) {
-    _pointerDownPos = event.position;
-  }
-
-  void _handlePointerUp(PointerUpEvent event) {
-    if (_pointerDownPos == null) return;
-    if (!_config.barrierDismissible) {
-      _pointerDownPos = null;
-      return;
-    }
-
-    if (_isScrolling) {
-      _isScrolling = false;
-      return;
-    }
-
-    // Ignore tiny finger movements: treat as a tap only within tap slop.
-    final double distance = (event.position - _pointerDownPos!).distance;
-    _pointerDownPos = null;
-    if (distance > GestureThresholds.tapSlop) return;
-
-    if (!_isOnContent(event.position)) {
-      Navigator.of(context).pop();
-    }
-  }
-
-  bool _handleScrollNotification(ScrollNotification notification) {
-    if (notification is ScrollUpdateNotification &&
-        notification.dragDetails != null) {
-      _isScrolling = true;
-    }
-    return false;
   }
 
   /// Aligns the menu during layout when the preview is flying to its slot.
@@ -484,13 +377,6 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
 
   bool _isOverflowing() =>
       _verticalLayout.isOverflowing(_currentMenuHeight.value);
-
-  GlobalKey _headerKeyOf(int index) {
-    while (_headerKeys.length <= index) {
-      _headerKeys.add(GlobalKey());
-    }
-    return _headerKeys[index];
-  }
 
   void _onHeaderExtentChanged(int index, double extent) {
     while (_headerExtents.length <= index) {
