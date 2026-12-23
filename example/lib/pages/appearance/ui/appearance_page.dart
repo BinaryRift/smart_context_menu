@@ -5,9 +5,10 @@ import 'package:smart_context_menu/smart_context_menu.dart';
 import '../../../core/data/demo_loader.dart';
 import '../../../core/ui/demo_card.dart';
 import '../../settings/ui/widgets/settings_button.dart';
-import '../domain/appearance_items.dart';
+import '../domain/customization_items.dart';
+import '../domain/row_items.dart';
 import '../domain/row_theme_items.dart';
-import '../domain/theme_items.dart';
+import '../domain/style_items.dart';
 import 'appearance_styles.dart';
 import 'theme_styles.dart';
 

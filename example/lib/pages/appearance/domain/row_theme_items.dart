@@ -4,7 +4,7 @@ import 'package:smart_context_menu/smart_context_menu.dart';
 
 import '../../../core/ui/demo_notice.dart';
 import '../ui/theme_styles.dart';
-import 'appearance_items.dart';
+import 'appearance_actions.dart';
 
 const _clipboardColors = [
   CupertinoDynamicColor.withBrightness(
