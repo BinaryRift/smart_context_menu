@@ -36,6 +36,8 @@
 
 **[Начать →](#начало-работы)** · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/) · [Все возможности →](#возможности) · [Содержание →](#содержание)
 
+Требуется Flutter 3.32 или новее (Dart 3.8).
+
 ❤️ Если вам нравится пакет, поддержите его лайком 👍
 на [pub.dev](https://pub.dev/packages/smart_context_menu) и звездой ⭐️
 на [GitHub](https://github.com/BinaryRift/smart_context_menu).

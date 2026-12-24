@@ -34,6 +34,8 @@ We even have a [dedicated skill for chat apps](skills/smart-context-menu-chat/SK
 
 **[Get started →](#getting-started)** · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/) · [All features →](#features) · [Contents →](#contents)
 
+Requires Flutter 3.32 or later (Dart 3.8)
+
 ❤️ If you like the package, give it a thumbs-up 👍 on [pub.dev](https://pub.dev/packages/smart_context_menu)
 and a star ⭐️ on [GitHub](https://github.com/BinaryRift/smart_context_menu).
 I’d love to hear your feedback and ideas.
