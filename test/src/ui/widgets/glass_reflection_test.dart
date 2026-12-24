@@ -153,6 +153,40 @@ void main() {
     },
   );
 
+  test(
+    'a bright outside glint fades into the glass and around the corner',
+    () async {
+      for (final dark in [true, false]) {
+        final menu = await render(
+          const ui.Color(0xFF007AFF),
+          sourceRect: const ui.Rect.fromLTRB(0, 0, 96, 16),
+          radius: 16,
+          lightDirection: const ui.Offset(-0.6, -0.8),
+          edgeHighlight: dark ? 0.45 : 1,
+          backdropColor: dark ? background : const ui.Color(0xFFF9F9F9),
+          tint: dark ? const ui.Color(0x862C2D30) : const ui.Color(0x85F7FAFF),
+        );
+        int blue(int x, int y) {
+          final rgb = pixel(menu, y, x: x);
+          return rgb[2] - rgb[0];
+        }
+
+        // The blue source ends 12 logical pixels above the panel. Keep a
+        // distinct glint at the edge, with much less color one pixel inside.
+        final edge = blue(48, 28);
+        expect(edge, greaterThan(60));
+        expect(blue(48, 29), lessThan(edge * 0.40));
+
+        // Follow the lit upper-left arc as the source leaves the reflection.
+        final middle = blue(37, 30);
+        final tail = blue(35, 31);
+        expect(middle, inExclusiveRange(20, edge));
+        expect(tail, inExclusiveRange(10, middle));
+        expect(blue(33, 32), lessThan(tail / 2));
+      }
+    },
+  );
+
   test('the rim reflects nearby colors on either side of the edge', () async {
     double luma(List<int> pixel) =>
         0.2126 * pixel[0] + 0.7152 * pixel[1] + 0.0722 * pixel[2];

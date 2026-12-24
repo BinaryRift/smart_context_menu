@@ -57,6 +57,7 @@ const float kShoulderDark = 0.045;
 
 // Reflection samples cover the space from just outside the rim to this limit.
 const float kReflectionReach = 21.0;
+const vec3 kFarWeights = vec3(0.95, 0.80, 0.65);
 
 // Uses the same texture orientation for refraction and reflected color.
 vec2 backdropUV(vec2 pixel, float flipY) {
@@ -244,17 +245,23 @@ void main() {
         1.65 * weightedReflectionSample(firstSample, 2.2 * tangent, flipY) +
         1.35 * weightedReflectionSample(firstSample + stepOutwards, 0.6 * tangent, flipY) +
         1.15 * weightedReflectionSample(firstSample + 2.0 * stepOutwards, 1.5 * tangent, flipY);
+    // Rays diverge around a corner. Widen the existing sample pairs there
+    // so the last glimpse of a distant object fades over several pixels.
+    float turn = smoothstep(0.0, 0.35, abs(normal.x * normal.y));
+    float fan = turn * smoothstep(0.0, 0.55, facing);
+    vec3 widths = vec3(0.25, 1.1, 1.8) + 2.5 * fan;
     vec4 farSamples =
-        0.95 * weightedReflectionSample(firstSample + 3.0 * stepOutwards, 0.25 * tangent, flipY) +
-        0.80 * weightedReflectionSample(firstSample + 4.0 * stepOutwards, 1.1 * tangent, flipY) +
-        0.65 * weightedReflectionSample(firstSample + 5.0 * stepOutwards, 1.8 * tangent, flipY);
+        kFarWeights.x * weightedReflectionSample(firstSample + 3.0 * stepOutwards, widths.x * tangent, flipY) +
+        kFarWeights.y * weightedReflectionSample(firstSample + 4.0 * stepOutwards, widths.y * tangent, flipY) +
+        kFarWeights.z * weightedReflectionSample(firstSample + 5.0 * stepOutwards, widths.z * tangent, flipY);
     // A colored object touching the panel obscures more distant stripes.
     float nearby = smoothstep(0.02, 0.22, colorRange(nearSamples.rgb / nearSamples.a));
     vec4 reflectedSamples = nearSamples + (1.0 - nearby) * farSamples;
     vec3 reflected = reflectedSamples.rgb / reflectedSamples.a;
     // Let objects just under the glass catch the rim when the outside is
     // neutral. Keep a distinct outside reflection free of interior colors.
-    float outside = smoothstep(0.02, 0.18, colorRange(reflected));
+    float outsideChroma = colorRange(reflected);
+    float outside = smoothstep(0.02, 0.18, outsideChroma);
     if (outside < 1.0) {
       vec4 inside = weightedReflectionSample(edge - 3.0 * outward, 1.5 * tangent, flipY)
                   + weightedReflectionSample(edge - 8.5 * outward, 0.6 * tangent, flipY);
@@ -286,8 +293,21 @@ void main() {
     float floorValue = min(min(colored.r, colored.g), colored.b);
     vec3 spread = colored - floorValue;
     float range = max(max(spread.r, spread.g), spread.b);
-    glass = spread / max(1.0, range) +
-            vec3(clamp(floorValue, 0.0, max(1.0 - range, 0.0)));
+    vec3 glint = spread / max(1.0, range) +
+                 vec3(clamp(floorValue, 0.0, max(1.0 - range, 0.0)));
+
+    // A single saturated sample can carry the full hue as a distant object
+    // leaves the rim. Use the accumulated chroma before normalization to
+    // fade its contribution on the directly lit edge.
+    float fullWeight = dot(kFarWeights, vec3(1.0)) * max(0.02, outsideChroma);
+    float extent = smoothstep(0.0, fullWeight, farSamples.a);
+    // Keep the color closer to the outer edge without narrowing the white
+    // highlight or changing reflections from under the glass.
+    float direct = smoothstep(0.45, 0.8, facing);
+    float focus = mix(0.50, 0.78, rim);
+    float strength = mix(1.0, focus, direct) * mix(1.0, extent, fan);
+    float distant = outside * (1.0 - nearby);
+    glass = mix(glass, glint, mix(1.0, strength, distant));
   }
 
   // The external clip defines coverage. Scale both RGB and alpha.
