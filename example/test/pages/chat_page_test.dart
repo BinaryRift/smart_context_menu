@@ -141,6 +141,122 @@ void main() {
     await tester.pump(demoLoadDelay);
   });
 
+  testWidgets(
+    'the arrow opens and closes more reactions without closing the menu',
+    (tester) async {
+      await openChat(tester);
+      await tester.openMenu(myMessage);
+      await tester.pumpAndSettle();
+      final bar = find.byType(ReactionsBar);
+      final arrow = find.descendant(
+        of: bar,
+        matching: find.byIcon(CupertinoIcons.chevron_down),
+      );
+      final compact = tester.getRect(bar);
+      expect(find.text('🔥'), findsNothing);
+      await tester.tap(arrow);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      final halfway = tester.getSize(bar).height;
+      await tester.pumpAndSettle();
+      final expanded = tester.getRect(bar);
+      expect(halfway, inExclusiveRange(compact.height, expanded.height));
+      expect(expanded.width, compact.width);
+      expect(expanded.bottom, closeTo(compact.bottom, 1));
+      expect(find.text('🔥').hitTestable(), findsOneWidget);
+      expect(find.text('💔').hitTestable(), findsOneWidget);
+
+      await tester.tap(arrow);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(bar), compact);
+      expect(find.text('🔥'), findsNothing);
+      expect(find.text('Reply'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a swipe opens more reactions and selection resets the next menu',
+    (tester) async {
+      await openChat(tester);
+      await tester.openMenu(myMessage);
+      await tester.drag(find.text('❤️'), const Offset(0, 80));
+      await tester.pumpAndSettle();
+      expect(find.text('🔥'), findsOneWidget);
+      expect(find.text('Selected reaction ❤️'), findsNothing);
+
+      await tester.tap(find.text('🔥'));
+      await tester.settleMenu();
+      expect(find.byType(ReactionsBar), findsNothing);
+      expect(find.text('🔥 1'), findsOneWidget);
+      await tester.openMenu(myMessage);
+      await tester.pump(demoLoadDelay);
+      await tester.settleMenu();
+      expect(find.text('🔥'), findsNothing);
+      expect(find.text('1/4 reacted'), findsOneWidget);
+    },
+  );
+
+  testWidgets('the pinned picker expands and collapses over the hiking plan', (
+    tester,
+  ) async {
+    await openHikingPlan(tester);
+    final bar = find.byType(ReactionsBar);
+    final compact = tester.getRect(bar);
+    await tester.drag(bar, const Offset(0, 80));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(bar).top, closeTo(compact.top, 1));
+    expect(find.text('🚀').hitTestable(), findsOneWidget);
+    expect(find.text('Delete').hitTestable(), findsOneWidget);
+
+    await tester.drag(find.text('🚀'), const Offset(0, -80));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(bar), compact);
+    expect(find.text('🚀'), findsNothing);
+    expect(find.text('Reply').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('a narrow screen moves the last quick reaction into the grid', (
+    tester,
+  ) async {
+    await openChat(tester);
+    tester.view.physicalSize = const Size(320, 568) * 3;
+    await tester.pumpAndSettle();
+    await tester.openMenu(myMessage);
+    await tester.pumpAndSettle();
+    expect(find.text('🙏'), findsNothing);
+    await tester.tap(find.byIcon(CupertinoIcons.chevron_down));
+    await tester.pumpAndSettle();
+    final bar = tester.getRect(find.byType(ReactionsBar));
+    expect(bar.left, greaterThanOrEqualTo(0));
+    expect(bar.right, lessThanOrEqualTo(320));
+    expect(find.text('🙏').hitTestable(), findsOneWidget);
+    await tester.tap(find.text('🙏'));
+    await tester.settleMenu();
+    expect(find.text('🙏 1'), findsOneWidget);
+  });
+
+  testWidgets('the grid scrolls on a short screen and the top row stays put', (
+    tester,
+  ) async {
+    await openChat(tester);
+    tester.view.physicalSize = const Size(640, 320) * 3;
+    await tester.pumpAndSettle();
+    await tester.openMenu(myMessage);
+    await tester.pumpAndSettle();
+    final arrow = find.byIcon(CupertinoIcons.chevron_down);
+    await tester.tap(arrow);
+    await tester.pumpAndSettle();
+    final top = tester.getCenter(arrow);
+    expect(find.text('💔').hitTestable(), findsNothing);
+    await tester.drag(find.text('🔥'), const Offset(0, -100));
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(arrow), top);
+    expect(find.text('💔').hitTestable(), findsOneWidget);
+    await tester.tap(find.text('💔'));
+    await tester.settleMenu();
+    expect(find.text('💔 1'), findsOneWidget);
+  });
+
   testWidgets('a reaction closes the menu and shows under the message', (
     tester,
   ) async {

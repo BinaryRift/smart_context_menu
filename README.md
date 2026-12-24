@@ -402,7 +402,9 @@ with the header.
 
 *In the dark theme, the stripes scroll behind the pinned reactions bar, revealing the menu preview below.*
 
-See the [reactions bar in the example app](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/core/ui/reactions_bar.dart#L7-L40).
+The [reactions bar in the example app](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/core/ui/reactions_bar.dart)
+shows one row in Lab. In Chat, tap the arrow or swipe down on the row to see
+more reactions. Tap the arrow again or swipe up on the row to collapse the panel.
 
 [↑ Back to contents](#contents)
 

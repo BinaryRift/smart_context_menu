@@ -233,9 +233,9 @@ final class _ChatPageState extends State<ChatPage> {
             scale: header.animation.drive(
               CurveTween(curve: Curves.easeOutBack),
             ),
-            // Grows from the bottom edge, next to the message.
             alignment: Alignment(header.alignment.x, 1),
             child: ReactionsBar(
+              expandable: true,
               opacity: header.animation,
               onSelected: (reaction) async {
                 _notice('Selected reaction $reaction');
