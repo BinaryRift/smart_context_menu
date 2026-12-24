@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/state/web_glass_backdrop.dart';
+import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_content.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_glass_surface.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_panel.dart';
 import 'package:smart_context_menu/src/ui/widgets/web_glass_sliver.dart';
@@ -99,50 +100,60 @@ void main() {
           key: overlay,
           child: CustomScrollView(
             controller: controller,
-            slivers: const [
-              WebGlassSliver(
-                sliver: PinnedHeaderSliver(
-                  child: Center(
-                    child: SmartContextMenuPanel(
-                      width: 120,
-                      style: tinted,
-                      child: SizedBox(width: double.infinity, height: 60),
-                    ),
-                  ),
-                ),
-              ),
-              WebGlassSliver(
-                sliver: SliverToBoxAdapter(
-                  // A platform view in the corner must not suppress the red
-                  // pixels under the pinned panel in the middle.
-                  child: ColoredBox(
-                    color: red,
-                    child: SizedBox(
-                      height: 100,
-                      child: Align(
-                        alignment: Alignment.topLeft,
-                        child: SizedBox.square(
-                          dimension: 10,
-                          child: _PlatformView(),
+            slivers: [
+              SmartContextMenuContent(
+                headerCount: 1,
+                initialTop: 0,
+                topPadding: (_) => 0,
+                slivers: const [
+                  WebGlassSliver(
+                    sliver: PinnedHeaderSliver(
+                      child: Center(
+                        child: SmartContextMenuPanel(
+                          width: 120,
+                          style: tinted,
+                          child: SizedBox(width: double.infinity, height: 60),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ),
-              WebGlassSliver(
-                sliver: SliverToBoxAdapter(
-                  child: ColoredBox(color: green, child: SizedBox(height: 100)),
-                ),
-              ),
-              WebGlassSliver(
-                sliver: SliverToBoxAdapter(
-                  child: SmartContextMenuPanel(
-                    child: SizedBox(width: double.infinity, height: 100),
+                  WebGlassSliver(
+                    sliver: SliverToBoxAdapter(
+                      // A platform view in the corner must not suppress the red
+                      // pixels under the pinned panel in the middle.
+                      child: ColoredBox(
+                        color: red,
+                        child: SizedBox(
+                          height: 100,
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: SizedBox.square(
+                              dimension: 10,
+                              child: _PlatformView(),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                  WebGlassSliver(
+                    sliver: SliverToBoxAdapter(
+                      child: ColoredBox(
+                        color: green,
+                        child: SizedBox(height: 100),
+                      ),
+                    ),
+                  ),
+                  WebGlassSliver(
+                    sliver: SliverToBoxAdapter(
+                      child: SmartContextMenuPanel(
+                        child: SizedBox(width: double.infinity, height: 100),
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(child: SizedBox(height: 400)),
+                ],
               ),
-              SliverToBoxAdapter(child: SizedBox(height: 400)),
             ],
           ),
         ),

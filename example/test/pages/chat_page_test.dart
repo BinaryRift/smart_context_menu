@@ -153,12 +153,25 @@ void main() {
         matching: find.byIcon(CupertinoIcons.chevron_down),
       );
       final compact = tester.getRect(bar);
+      final reply = find.text('Reply');
+      final menuTop = tester.getTopLeft(reply).dy;
+
+      Future<double> toggle() async {
+        await tester.tap(arrow);
+        await tester.pump();
+        var halfway = 0.0;
+        for (var frame = 0; frame < 16; frame++) {
+          await tester.pump(const Duration(milliseconds: 16));
+          if (frame == 6) halfway = tester.getSize(bar).height;
+          expect(tester.getRect(bar).bottom, closeTo(compact.bottom, 0.01));
+          expect(tester.getTopLeft(reply).dy, closeTo(menuTop, 0.01));
+        }
+        await tester.pumpAndSettle();
+        return halfway;
+      }
+
       expect(find.text('🔥'), findsNothing);
-      await tester.tap(arrow);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
-      final halfway = tester.getSize(bar).height;
-      await tester.pumpAndSettle();
+      final halfway = await toggle();
       final expanded = tester.getRect(bar);
       expect(halfway, inExclusiveRange(compact.height, expanded.height));
       expect(expanded.width, compact.width);
@@ -166,8 +179,7 @@ void main() {
       expect(find.text('🔥').hitTestable(), findsOneWidget);
       expect(find.text('💔').hitTestable(), findsOneWidget);
 
-      await tester.tap(arrow);
-      await tester.pumpAndSettle();
+      await toggle();
       expect(tester.getRect(bar), compact);
       expect(find.text('🔥'), findsNothing);
       expect(find.text('Reply'), findsOneWidget);
@@ -214,6 +226,45 @@ void main() {
     expect(find.text('🚀'), findsNothing);
     expect(find.text('Reply').hitTestable(), findsOneWidget);
   });
+
+  testWidgets(
+    'the waterfall and Reply stay put under the expanding bar mid-scroll',
+    (tester) async {
+      await openChat(tester);
+      tester.view.physicalSize = const Size(542, 617) * 2;
+      tester.view.devicePixelRatio = 2;
+      await tester.pumpAndSettle();
+      await tester.openMenu(photo(AppImages.waterfall));
+      await tester.pumpAndSettle();
+      final bar = find.byType(ReactionsBar);
+      final position = Scrollable.of(tester.element(bar)).position;
+      final middle = position.maxScrollExtent / 2;
+      expect(middle, greaterThan(0));
+      position.jumpTo(middle);
+      await tester.pumpAndSettle();
+
+      final preview = find.byType(RawImage).last;
+      final reply = find.text('Reply');
+      final photoTop = tester.getTopLeft(preview).dy;
+      final replyTop = tester.getTopLeft(reply).dy;
+      final arrow = find.descendant(
+        of: bar,
+        matching: find.byIcon(CupertinoIcons.chevron_down),
+      );
+      for (final expanded in [true, false]) {
+        await tester.tap(arrow);
+        await tester.pump();
+        for (var frame = 0; frame < 16; frame++) {
+          await tester.pump(const Duration(milliseconds: 16));
+          expect(tester.getTopLeft(preview).dy, closeTo(photoTop, 0.01));
+          expect(tester.getTopLeft(reply).dy, closeTo(replyTop, 0.01));
+        }
+        await tester.pumpAndSettle();
+        expect(find.text('🔥'), expanded ? findsOneWidget : findsNothing);
+      }
+      expect(position.pixels, closeTo(middle, 0.01));
+    },
+  );
 
   testWidgets('a narrow screen moves the last quick reaction into the grid', (
     tester,

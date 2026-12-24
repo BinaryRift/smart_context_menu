@@ -22,6 +22,7 @@ import '../state/smart_context_menu_glass_shader.dart';
 import '../state/smart_context_menu_header_animation.dart';
 import '../state/smart_context_menu_overlay_glass.dart';
 import '../widgets/smart_context_menu_background.dart';
+import '../widgets/smart_context_menu_content.dart';
 import '../widgets/smart_context_menu_header.dart';
 import '../widgets/smart_context_menu_panel.dart';
 import '../widgets/smart_context_menu_preview.dart';
@@ -68,7 +69,6 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   final _barrier = SmartContextMenuBarrier();
   late final SmartContextMenuOverlayGlass _glass;
   final _scrollController = SmartContextMenuScrollController();
-  final List<double> _headerExtents = [];
   final ValueNotifier<double> _currentMenuHeight = ValueNotifier(0.0);
   final ValueNotifier<Offset> _previewMotion = ValueNotifier(Offset.zero);
 
@@ -227,6 +227,40 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
       bottomSafe: bottomSafe,
     );
 
+    final headers = _buildHeader();
+    final content = <Widget>[
+      for (final header in headers)
+        _webSliver(
+          widget.webPage == null
+              ? header
+              : SliverOpacity(opacity: _glass.pending ? 0 : 1, sliver: header),
+        ),
+
+      _webSliver(
+        SliverPersistentHeader(
+          pinned: false,
+          delegate: FixedExtentHeaderDelegate(
+            height: widget.anchorRect.height,
+            child: SmartContextMenuPreview(
+              snapshot: widget.snapshot,
+              size: widget.anchorRect.size,
+              heroTag: widget.heroTag,
+              layout: _horizontalLayout,
+              motion: _previewMotion,
+              snapshotKey: _barrier.previewKey,
+              onTap: widget.onPreviewTap == null ? null : _onPreviewTap,
+            ),
+          ),
+        ),
+      ),
+
+      SliverPadding(padding: EdgeInsets.only(top: _config.menuGap)),
+
+      _webSliver(SliverToBoxAdapter(child: _buildMenu())),
+
+      SliverPadding(padding: EdgeInsets.only(bottom: bottomSafe)),
+    ];
+
     return CustomScrollView(
       controller: _scrollController,
       physics: SmartMenuReactivePhysics(
@@ -255,49 +289,41 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
               );
             }
 
-            return SliverPadding(
-              padding: EdgeInsets.only(
-                top: _verticalLayout.topPadding - statusBarHeight,
-              ),
+            if (widget.headerSliversBuilder == null) {
+              return SliverPadding(
+                padding: EdgeInsets.only(top: _verticalLayout.topPadding),
+              );
+            }
+            return SmartContextMenuContent(
+              headerCount: headers.length,
+              initialTop: _verticalLayout.topPadding - statusBarHeight,
+              slivers: content,
+              topPadding: (extent) =>
+                  _headerPadding(extent, topSafe, statusBarHeight),
             );
           },
         ),
-
-        for (final header in _buildHeader())
-          _webSliver(
-            widget.webPage == null
-                ? header
-                : SliverOpacity(
-                    opacity: _glass.pending ? 0 : 1,
-                    sliver: header,
-                  ),
-          ),
-
-        _webSliver(
-          SliverPersistentHeader(
-            pinned: false,
-            delegate: FixedExtentHeaderDelegate(
-              height: widget.anchorRect.height,
-              child: SmartContextMenuPreview(
-                snapshot: widget.snapshot,
-                size: widget.anchorRect.size,
-                heroTag: widget.heroTag,
-                layout: _horizontalLayout,
-                motion: _previewMotion,
-                snapshotKey: _barrier.previewKey,
-                onTap: widget.onPreviewTap == null ? null : _onPreviewTap,
-              ),
-            ),
-          ),
-        ),
-
-        SliverPadding(padding: EdgeInsets.only(top: _config.menuGap)),
-
-        _webSliver(SliverToBoxAdapter(child: _buildMenu())),
-
-        SliverPadding(padding: EdgeInsets.only(bottom: bottomSafe)),
+        if (widget.headerSliversBuilder == null) ...content,
       ],
     );
+  }
+
+  double _headerPadding(double extent, double topSafe, double statusBarHeight) {
+    if (extent != _verticalLayout.headerExtent) {
+      final previousTop = _verticalLayout.previewTop;
+      _verticalLayout.headerExtent = extent;
+      _verticalLayout.update(_currentMenuHeight.value);
+      if (_scrollController.position.hasContentDimensions) {
+        _scrollController.headerResizedOnLayout(
+          _verticalLayout.previewTop - previousTop,
+        );
+      } else {
+        _scrollController.scrollToBottomOnLayout(
+          extraTopPadding: _verticalLayout.topPadding - topSafe,
+        );
+      }
+    }
+    return _verticalLayout.topPadding - statusBarHeight;
   }
 
   Widget _webSliver(Widget sliver) =>
@@ -309,22 +335,15 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     final builder = widget.headerSliversBuilder;
     if (builder == null) return const [];
 
-    final slivers = SmartContextMenuHeader(
+    return SmartContextMenuHeader(
       builder: builder,
       layout: _horizontalLayout,
       animation: _headerAnimation.animation,
       fade: widget.fadeHeaderSlivers,
       motion: _previewMotion,
       close: _close,
-      onExtentChanged: _onHeaderExtentChanged,
       keyOf: _barrier.headerKeyOf,
     ).build(context);
-
-    if (_headerExtents.length > slivers.length) {
-      _headerExtents.length = slivers.length;
-      _verticalLayout.headerExtent = _totalHeaderExtent();
-    }
-    return slivers;
   }
 
   Widget _buildMenu() {
@@ -379,24 +398,6 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
 
   bool _isOverflowing() =>
       _verticalLayout.isOverflowing(_currentMenuHeight.value);
-
-  void _onHeaderExtentChanged(int index, double extent) {
-    while (_headerExtents.length <= index) {
-      _headerExtents.add(0);
-    }
-    _headerExtents[index] = extent;
-
-    final total = _totalHeaderExtent();
-    if (total != _verticalLayout.headerExtent) {
-      setState(() => _verticalLayout.headerExtent = total);
-    }
-  }
-
-  double _totalHeaderExtent() {
-    return _headerExtents
-        .fold(0.0, (sum, extent) => sum + extent)
-        .roundToDouble();
-  }
 
   /// Closes the menu and calls [SmartContextMenuOverlay.onPreviewTap] once
   /// it has closed and the preview is back in place.
