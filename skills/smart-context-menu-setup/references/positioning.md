@@ -6,10 +6,17 @@ The menu measures the wrapped widget when it opens. A button can open
 the menu for a whole card. Right-clicking either end of that card uses
 the same bounds. The controller takes no pointer coordinates.
 
-The widget's center determines whether the menu lines up with its left
+By default the widget's center determines whether the menu lines up with its left
 edge, center or right edge. If a right-aligned bubble gets a centered
 menu, check for a full-width row inside `child`. Put the menu around the
 bubble inside the row. Near a screen edge the panel can shift inward.
+
+To align only the menu, set `menuAlignment` on `SmartContextMenuConfig`.
+For example, `base.copyWith(menuAlignment: SmartContextMenuAlignment.center)`
+centers a narrow menu under the preview. Use `SmartContextMenuAlignment.left`
+or `SmartContextMenuAlignment.right` for a physical edge, or
+`SmartContextMenuAlignment.auto` to restore automatic positioning.
+The preview and `header.alignment` keep following the widget.
 
 ## Change the spacing or size
 

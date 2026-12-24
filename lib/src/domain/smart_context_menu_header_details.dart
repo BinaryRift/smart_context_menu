@@ -30,9 +30,10 @@ typedef SmartContextMenuHeaderBuilder =
 ///
 /// Passed to [SmartContextMenuHeaderBuilder].
 final class SmartContextMenuHeaderDetails {
-  /// How the preview and the menu are aligned horizontally:
+  /// How the preview is aligned horizontally:
   /// [Alignment.topLeft], [Alignment.topCenter] or [Alignment.topRight],
-  /// depending on where the widget is on the screen.
+  /// depending on where the widget is on the screen. Changing
+  /// [SmartContextMenuConfig.menuAlignment] leaves this value unchanged.
   ///
   /// The slivers have the same horizontal padding as the preview, so
   /// `Align(alignment: alignment)` puts a widget at the edge of the preview.

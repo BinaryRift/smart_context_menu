@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/view/smart_context_menu_view.dart';
 
+import '../../helpers/header_slivers_tester.dart';
 import '../../helpers/menu_tester.dart';
 
 const _back = SmartContextMenuLabels();
@@ -113,12 +114,14 @@ void main() {
   });
 
   group('horizontally', () {
-    /// Opens the menu of a 20-wide widget at [left] on a [screenWidth]-wide
+    /// Opens the menu of a widget at [left] on a [screenWidth]-wide
     /// screen and returns the menu bounds.
     Future<Rect> openMenuAt(
       WidgetTester tester, {
       required double left,
       double screenWidth = 390,
+      double targetWidth = 20,
+      SmartContextMenuConfig config = const SmartContextMenuConfig(),
       FakeViewPadding padding = FakeViewPadding.zero,
     }) async {
       tester.view.physicalSize = Size(screenWidth, 800);
@@ -134,11 +137,12 @@ void main() {
                 left: left,
                 top: 100,
                 child: SmartContextMenu(
+                  config: config,
                   items: [SmartContextMenuItem.simple(title: 'Copy')],
-                  child: const SizedBox(
-                    width: 20,
+                  child: SizedBox(
+                    width: targetWidth,
                     height: 40,
-                    child: Text(menuTargetText),
+                    child: const Text(menuTargetText),
                   ),
                 ),
               ),
@@ -152,6 +156,162 @@ void main() {
 
     const menuWidth = 250.0;
     const padding = 16.0;
+
+    for (final (alignment, left, expected) in [
+      (SmartContextMenuAlignment.left, 180.0, 180.0),
+      (SmartContextMenuAlignment.center, 30.0, 62.0),
+      (SmartContextMenuAlignment.right, 30.0, 94.0),
+    ]) {
+      testWidgets('lines up a narrow menu with the preview using $alignment', (
+        tester,
+      ) async {
+        final menu = await openMenuAt(
+          tester,
+          left: left,
+          targetWidth: 160,
+          config: SmartContextMenuConfig(
+            menuWidth: 96,
+            menuAlignment: alignment,
+          ),
+        );
+
+        expect(menu.left, moreOrLessEquals(expected));
+        expect(menu.width, moreOrLessEquals(96));
+        expect(tester.getRect(previewFinder).left, left);
+      });
+    }
+
+    testWidgets(
+      'aligns to the centered preview even if the widget is slightly off center',
+      (tester) async {
+        final menu = await openMenuAt(
+          tester,
+          left: 120,
+          targetWidth: 160,
+          config: const SmartContextMenuConfig(
+            menuWidth: 96,
+            menuAlignment: SmartContextMenuAlignment.right,
+          ),
+        );
+        expect(menu.right, moreOrLessEquals(275));
+        expect(tester.getRect(previewFinder).center.dx, 195);
+      },
+    );
+
+    testWidgets(
+      'changing the menu edge leaves the header at the preview edge',
+      (tester) async {
+        await tester.pumpWidget(
+          headerMenu(
+            alignment: Alignment.centerLeft,
+            config: const SmartContextMenuConfig(
+              menuWidth: 96,
+              menuAlignment: SmartContextMenuAlignment.right,
+            ),
+          ),
+        );
+        await tester.openMenu();
+
+        final preview = tester.getRect(previewFinder);
+        expect(preview.left, 30);
+        expect(tester.getRect(headerFinder).left, preview.left);
+        expect(
+          tester.getRect(find.byType(SmartContextMenuView)).right,
+          moreOrLessEquals(preview.right),
+        );
+      },
+    );
+
+    testWidgets('a narrow menu scales in place under a preview on the right', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        headerMenu(
+          alignment: Alignment.centerRight,
+          config: const SmartContextMenuConfig(
+            menuWidth: 96,
+            menuAlignment: SmartContextMenuAlignment.center,
+          ),
+        ),
+      );
+      await tester.openMenu();
+      await tester.pumpAndSettle();
+
+      final menu = find.byType(SmartContextMenuView);
+      final center = tester.getCenter(previewFinder).dx;
+      final route = ModalRoute.of(tester.element(menu))!;
+      route.navigator!.pop();
+      await tester.pump();
+      await tester.pump(route.reverseTransitionDuration ~/ 4);
+
+      final width = tester.getTopRight(menu).dx - tester.getTopLeft(menu).dx;
+      final menuCenter = tester.getCenter(menu).dx;
+      await tester.pumpAndSettle();
+      expect(width, inExclusiveRange(0, 96));
+      expect(menuCenter, moreOrLessEquals(center));
+    });
+
+    testWidgets('uses the preview after it moves inside the screen padding', (
+      tester,
+    ) async {
+      final menu = await openMenuAt(
+        tester,
+        left: 0,
+        targetWidth: 160,
+        config: const SmartContextMenuConfig(
+          menuWidth: 96,
+          menuAlignment: SmartContextMenuAlignment.right,
+        ),
+      );
+      expect(menu.right, moreOrLessEquals(padding + 160));
+    });
+
+    for (final (alignment, center) in [
+      (SmartContextMenuAlignment.auto, 215.0),
+      (SmartContextMenuAlignment.center, 195.0),
+    ]) {
+      testWidgets('handles asymmetric safe areas with $alignment', (
+        tester,
+      ) async {
+        final menu = await openMenuAt(
+          tester,
+          left: 185,
+          padding: const FakeViewPadding(left: 40),
+          config: SmartContextMenuConfig(menuAlignment: alignment),
+        );
+        expect(menu.center.dx, moreOrLessEquals(center));
+      });
+    }
+
+    testWidgets('moves a right-aligned menu inside the left safe area', (
+      tester,
+    ) async {
+      final menu = await openMenuAt(
+        tester,
+        left: 70,
+        padding: const FakeViewPadding(left: 47),
+        config: const SmartContextMenuConfig(
+          menuAlignment: SmartContextMenuAlignment.right,
+        ),
+      );
+      expect(menu.left, 47 + padding);
+      expect(menu.width, menuWidth);
+    });
+
+    testWidgets('keeps a centered menu inside the right safe area', (
+      tester,
+    ) async {
+      final menu = await openMenuAt(
+        tester,
+        left: 300,
+        padding: const FakeViewPadding(right: 47),
+        config: const SmartContextMenuConfig(
+          menuAlignment: SmartContextMenuAlignment.center,
+        ),
+      );
+      expect(menu.right, 390 - 47 - padding);
+      expect(menu.width, menuWidth);
+    });
 
     testWidgets('lines up with the widget edge when the menu fits', (
       tester,

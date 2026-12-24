@@ -501,8 +501,23 @@ Future<void> main() async {
 
 The menu will be shown directly below the pressed widget, which stays in place.
 The widget moves up only if the menu and the widget together take up too much space. The widget is moved up by the smallest distance required to fit the menu. 
-In the horizontal direction, the menu will be positioned to the left or right edge of the widget, or centered below the widget, depending on where the widget is on the screen. If there is no room for the menu to the left or right edge of the widget, the menu will be moved towards the middle of the screen.
-If the screen is not wide enough to show the full menu, the menu will be made narrower. [Header slivers](#header-slivers) will be positioned directly above the widget preview. If there is no room for them, the widget (and its menu) is moved down. If the widget, the menu and the slivers together take up too much space, the widget and the menu have priority and the slivers scroll away at the top of the screen.
+
+By default, the widget's position on the screen determines whether the menu lines up
+with the left edge, center or right edge of the preview. To center a narrow menu
+under the preview wherever the widget is, set `menuAlignment` in `SmartContextMenuConfig`.
+
+```dart
+const config = SmartContextMenuConfig(
+  menuWidth: 96,
+  menuAlignment: SmartContextMenuAlignment.center,
+);
+```
+
+Use `SmartContextMenuAlignment.left` or `.right` to choose a physical edge. Only the
+menu moves. In every mode the menu shifts inward to respect the safe area and
+`screenPadding`, then narrows if it still doesn't fit.
+
+[Header slivers](#header-slivers) will be positioned directly above the widget preview. If there is no room for them, the widget (and its menu) is moved down. If the widget, the menu and the slivers together take up too much space, the widget and the menu have priority and the slivers scroll away at the top of the screen.
 
 
 - **Shorter menus.** If the menu is shorter than before (for instance when leaving a
@@ -1204,7 +1219,7 @@ To show your own content above the widget while the menu is open, pass `headerSl
 It returns a list of slivers, which fade in and out with the menu and move with the widget
 when it is dragged or the menu is stretched. The builder gets `SmartContextMenuHeaderDetails`:
 
-- `alignment` tells how the widget and the menu are aligned horizontally. The slivers have
+- `alignment` follows the preview, independently of `menuAlignment`. The slivers have
   the same horizontal padding as the widget, so `Align(alignment: header.alignment)` puts
   your content at the edge of the widget.
 - `animation` runs from 0 to 1 as the slivers appear and back as they hide, to animate
@@ -1341,6 +1356,7 @@ const menuConfig = SmartContextMenuConfig(
 | `enableHaptics` | Plays haptic feedback when the menu opens on long press, an item is highlighted or tapped, the preview is tapped, and a submenu opens or closes. | `true` |
 | `barrierDismissible` | Closes the menu on a tap outside the menu, the widget and the [header slivers](#header-slivers). When `false`, the menu closes only from an item, the preview, the header slivers or the controller. | `true` |
 | `enableSwipeBack` | Returns from a submenu on a swipe right in LTR or left in RTL, see [Submenu](#submenu). | `true` |
+| `menuAlignment` | Horizontal [position](#positioning) of the menu below the preview. Choose `auto`, `left`, `center` or `right`. | `SmartContextMenuAlignment.auto` |
 | `menuWidth` | The width of the menu. On a narrower screen, the menu gets narrower. | 250 |
 | `menuHeightFactor` | The maximum height of the menu as a part of the screen height, see [Positioning](#positioning). | 0.6 |
 | `screenPadding` | The distance to the screen edges, on top of the safe area. | 16 |

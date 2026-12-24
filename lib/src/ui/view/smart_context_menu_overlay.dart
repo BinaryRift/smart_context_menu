@@ -154,6 +154,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
         right: screenPadding.right + media.padding.right,
       ),
       menuWidth: _config.menuWidth,
+      menuAlignment: _config.menuAlignment,
     );
   }
 
@@ -343,7 +344,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
       ),
     );
     return Align(
-      alignment: _horizontalLayout.alignment,
+      alignment: _horizontalLayout.menuAlignment,
       child: ScaleTransition(
         alignment: Alignment.center,
         scale: _menuAnimation,

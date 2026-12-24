@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart' show EdgeInsets;
 
 import '../core/ui/styles/smart_context_menu_defaults.dart';
 import 'smart_context_menu_activation_mode.dart';
+import 'smart_context_menu_alignment.dart';
 import 'smart_context_menu_frame_rate.dart';
 import 'smart_context_menu_labels.dart';
 import 'smart_context_menu_style.dart';
@@ -59,6 +60,13 @@ final class SmartContextMenuConfig {
   /// code, see [SmartContextMenu.of] and [SmartContextMenu.controller].
   /// Defaults to [SmartContextMenuActivationMode.longPress].
   final SmartContextMenuActivationMode activationMode;
+
+  /// How the menu lines up horizontally below the preview.
+  ///
+  /// Defaults to [SmartContextMenuAlignment.auto]. Choosing an edge or
+  /// the center leaves the preview and header slivers in place. The menu
+  /// shifts inward when needed to keep [screenPadding] and the safe area.
+  final SmartContextMenuAlignment menuAlignment;
 
   /// The width of the menu.
   ///
@@ -121,6 +129,7 @@ final class SmartContextMenuConfig {
     this.enableSwipeBack = true,
     this.barrierDismissible = true,
     this.activationMode = SmartContextMenuActivationMode.longPress,
+    this.menuAlignment = SmartContextMenuAlignment.auto,
     this.menuWidth = SmartContextMenuDefaults.menuWidth,
     this.menuHeightFactor = SmartContextMenuDefaults.menuHeightFactor,
     this.screenPadding = SmartContextMenuDefaults.screenPadding,
@@ -143,6 +152,7 @@ final class SmartContextMenuConfig {
     bool? enableSwipeBack,
     bool? barrierDismissible,
     SmartContextMenuActivationMode? activationMode,
+    SmartContextMenuAlignment? menuAlignment,
     double? menuWidth,
     double? menuHeightFactor,
     EdgeInsets? screenPadding,
@@ -157,6 +167,7 @@ final class SmartContextMenuConfig {
       enableSwipeBack: enableSwipeBack ?? this.enableSwipeBack,
       barrierDismissible: barrierDismissible ?? this.barrierDismissible,
       activationMode: activationMode ?? this.activationMode,
+      menuAlignment: menuAlignment ?? this.menuAlignment,
       menuWidth: menuWidth ?? this.menuWidth,
       menuHeightFactor: menuHeightFactor ?? this.menuHeightFactor,
       screenPadding: screenPadding ?? this.screenPadding,

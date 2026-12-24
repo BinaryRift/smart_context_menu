@@ -11,6 +11,7 @@ void main() {
     expect(config.enableSwipeBack, isTrue);
     expect(config.barrierDismissible, isTrue);
     expect(config.activationMode, SmartContextMenuActivationMode.longPress);
+    expect(config.menuAlignment, SmartContextMenuAlignment.auto);
     expect(config.menuWidth, 250);
     expect(config.menuHeightFactor, 0.6);
     expect(config.screenPadding, SmartContextMenuDefaults.screenPadding);
@@ -55,6 +56,7 @@ void main() {
       enableSwipeBack: false,
       barrierDismissible: false,
       activationMode: SmartContextMenuActivationMode.manual,
+      menuAlignment: SmartContextMenuAlignment.right,
       menuWidth: 200,
       menuHeightFactor: 0.5,
       screenPadding: EdgeInsets.all(8),
@@ -74,6 +76,7 @@ void main() {
       'enableSwipeBack': (c) => c.enableSwipeBack,
       'barrierDismissible': (c) => c.barrierDismissible,
       'activationMode': (c) => c.activationMode,
+      'menuAlignment': (c) => c.menuAlignment,
       'menuWidth': (c) => c.menuWidth,
       'menuHeightFactor': (c) => c.menuHeightFactor,
       'screenPadding': (c) => c.screenPadding,
@@ -102,6 +105,10 @@ void main() {
         () => original.copyWith(
           activationMode: SmartContextMenuActivationMode.longPress,
         ),
+      ),
+      'menuAlignment': (
+        SmartContextMenuAlignment.auto,
+        () => original.copyWith(menuAlignment: SmartContextMenuAlignment.auto),
       ),
       'menuWidth': (300.0, () => original.copyWith(menuWidth: 300)),
       'menuHeightFactor': (0.8, () => original.copyWith(menuHeightFactor: 0.8)),

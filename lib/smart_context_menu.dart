@@ -20,6 +20,7 @@
 /// Supporting types:
 ///
 /// * [SmartContextMenuLabels] holds the strings shown by the menu itself.
+/// * [SmartContextMenuAlignment] positions the menu below the preview.
 /// * [SmartContextMenuBlur] sets the strength of the blurs.
 /// * [SmartContextMenuFrameRate] controls page updates inside Web Glass.
 /// * [SmartContextMenuSurface] selects Liquid Glass or the standard panel.
@@ -48,6 +49,7 @@ library;
 export 'src/controllers/smart_context_menu_controller.dart';
 export 'src/core/ui/styles/smart_context_menu_defaults.dart';
 export 'src/domain/smart_context_menu_activation_mode.dart';
+export 'src/domain/smart_context_menu_alignment.dart';
 export 'src/domain/smart_context_menu_back_button_style.dart';
 export 'src/domain/smart_context_menu_blur.dart';
 export 'src/domain/smart_context_menu_config.dart';

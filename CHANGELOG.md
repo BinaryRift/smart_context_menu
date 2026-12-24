@@ -1,5 +1,8 @@
 ## 1.3.0 (unreleased)
 
+* Set `SmartContextMenuConfig.menuAlignment` to `SmartContextMenuAlignment.left`,
+  `.center` or `.right` to align the menu under the preview without moving the
+  preview or its header. The default `auto` keeps the existing positioning.
 * Support Liquid Glass on CanvasKit and Skwasm for menus and their header panels.
   Standalone panels on the web use Standard. Set `SmartContextMenuConfig.webGlassFrameRate`
   to capture the page on each Flutter frame (the default), cap the rate with
