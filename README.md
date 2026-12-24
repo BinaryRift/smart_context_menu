@@ -9,33 +9,40 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![live demo](https://img.shields.io/badge/demo-live-8b5cf6)](https://thenothingworks.dev/demo/smart-context-menu/)
 
-Give your Flutter app a context menu that feels native and
-[comes alive under your finger](#animations). Choose a Liquid Glass or Standard
-surface and [make it your own](#appearance).
-Liquid Glass adapts to your device and settings, with Standard as a
-[built-in fallback](#liquid-glass).
-Six [AI Skills](#ai-skills) help your coding assistant build, style, or migrate menus.
+Give your Flutter app a context menu that feels native,
+[comes alive under your finger](#animations), and looks exactly the way you want.
+Built in pure Flutter for mobile, desktop, and the web.
 
-Open it with a right-click, a long press, or a call from anywhere in your code.
-With [drag-to-select](#features), users can slide across items and release on the one
-they want. It takes your own widgets as menu items and above the preview,
-like a reactions bar over a chat message.
+**Easy to customize, down to the last detail.** You have two surfaces at your disposal
+— adaptive [Liquid Glass](#liquid-glass) and classic Standard. Both support theming.
+You can [style the entire menu or individual items](#appearance) to match your app.
+With [`SmartContextMenuPanel`](#reuse-the-surface-with-smartcontextmenupanel),
+you can apply the same styling to any widget of your own,
+such as a reactions bar above a message.
 
-You can build it in many ways: a simple list of items, a compact row of the most used actions,
-or a complex mix of rows, dynamic submenus and live items.
-Give your own widgets the same look as the menu with
-[`SmartContextMenuPanel`](#reuse-the-surface-with-smartcontextmenupanel).
+**Menus of any complexity.** Mix and match [built-in items](#item-types) with your own widgets
+to create just about any menu. From a simple list of actions
+or a compact toolbar to a chat menu like the ones in Telegram and WeChat,
+with an interactive reactions bar, paginated submenus, and live updates.
+You get smooth animations and drag-to-select throughout.
 
-The menu works out of the box on mobile, desktop, and web.
-Requires Flutter 3.32 or later (Dart 3.8). **[Get started →](#getting-started)**
+**A simple API and ready-to-use [AI Skills](#ai-skills)** make it quick and easy
+to build and style a menu or migrate an existing one. To get started,
+just wrap your widget in [`SmartContextMenu`](#getting-started) and add a few actions.
+Or ask your AI assistant to do it for you.
+We even have a [dedicated skill for chat apps](skills/smart-context-menu-chat/SKILL.md) 😉
+
+**[Get started →](#getting-started)** · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/) · [All features →](#features) · [Contents →](#contents)
+
+❤️ If you like the package, give it a thumbs-up 👍 on [pub.dev](https://pub.dev/packages/smart_context_menu)
+and a star ⭐️ on [GitHub](https://github.com/BinaryRift/smart_context_menu).
+I’d love to hear your feedback and ideas.
+[Bug reports](https://github.com/BinaryRift/smart_context_menu/issues) are always welcome, too!
+Sending good vibes your way!
 
 <img src="doc/media/open_and_select_themes.gif" width="600" alt="A file menu opens on light Android and a chat menu with reactions opens on dark iOS. A finger drags across the file action row and down the items in both menus">
 
 <img src="doc/media/wide_row.gif" width="600" alt="A menu of one row of seven tools, its left half in the light theme and its right half in the dark theme; Shapes opens a submenu of one row of shapes, and Back returns to the tools">
-
-<br>
-
-**[Try the live demo in your browser →](https://thenothingworks.dev/demo/smart-context-menu/)**
 
 ## Features
 
@@ -169,6 +176,8 @@ This package keeps the long press and adds what apps usually need:
 [↑ Back to contents](#contents)
 
 ## Getting started
+
+Requires Flutter 3.32 or later (Dart 3.8).
 
 Add the package:
 
