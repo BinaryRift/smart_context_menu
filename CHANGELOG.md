@@ -5,6 +5,8 @@
   preview or its header. The default `auto` keeps the existing positioning.
 * Keep the preview and menu steady while header slivers expand or collapse.
   The preview moves down only when the header runs out of space above it.
+* Reflect the preview's colors along the top edge of a nearby Liquid Glass menu,
+  with or without header slivers.
 * Support Liquid Glass on CanvasKit and Skwasm for menus and their header panels.
   Standalone panels on the web use Standard. Set `SmartContextMenuConfig.webGlassFrameRate`
   to capture the page on each Flutter frame (the default), cap the rate with

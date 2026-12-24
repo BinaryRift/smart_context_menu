@@ -117,39 +117,46 @@ void main() {
                       ),
                     ),
                   ),
-                  WebGlassSliver(
-                    sliver: SliverToBoxAdapter(
-                      // A platform view in the corner must not suppress the red
-                      // pixels under the pinned panel in the middle.
-                      child: ColoredBox(
-                        color: red,
-                        child: SizedBox(
-                          height: 100,
-                          child: Align(
-                            alignment: Alignment.topLeft,
-                            child: SizedBox.square(
-                              dimension: 10,
-                              child: _PlatformView(),
+                  SmartContextMenuGlassBody(
+                    slivers: [
+                      WebGlassSliver(
+                        sliver: SliverToBoxAdapter(
+                          // A platform view in the corner must not suppress the red
+                          // pixels under the pinned panel in the middle.
+                          child: ColoredBox(
+                            color: red,
+                            child: SizedBox(
+                              height: 100,
+                              child: Align(
+                                alignment: Alignment.topLeft,
+                                child: SizedBox.square(
+                                  dimension: 10,
+                                  child: _PlatformView(),
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ),
-                  WebGlassSliver(
-                    sliver: SliverToBoxAdapter(
-                      child: ColoredBox(
-                        color: green,
-                        child: SizedBox(height: 100),
+                      WebGlassSliver(
+                        sliver: SliverToBoxAdapter(
+                          child: ColoredBox(
+                            color: green,
+                            child: SizedBox(height: 100),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  WebGlassSliver(
-                    sliver: SliverToBoxAdapter(
-                      child: SmartContextMenuPanel(
-                        child: SizedBox(width: double.infinity, height: 100),
+                      WebGlassSliver(
+                        sliver: SliverToBoxAdapter(
+                          child: SmartContextMenuPanel(
+                            child: SizedBox(
+                              width: double.infinity,
+                              height: 100,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
                   SliverToBoxAdapter(child: SizedBox(height: 400)),
                 ],

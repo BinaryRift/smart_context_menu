@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-/// Isolates one sliver without grouping pinned headers with their neighbours.
+/// Gives each sliver its own layer for glass panels painted after it.
 final class WebGlassSliver extends SingleChildRenderObjectWidget {
   const WebGlassSliver({super.key, required Widget sliver})
     : super(child: sliver);
@@ -28,8 +28,8 @@ final class _SliverLayer extends OffsetLayer {
   ui.EngineLayer get retained => engineLayer!;
 }
 
-/// The full-screen menu viewport paints its slivers back to front. Only
-/// earlier siblings have finished compositing. Reuse those engine layers in
+/// The preview paints first, followed by the menu, then the headers.
+/// Only earlier siblings have finished compositing. Reuse their layers in
 /// a separate scene, without re-entering any glass panel's addToScene.
 List<ui.EngineLayer> lowerWebGlassLayers(Layer panel, Rect area) {
   Layer? layer = panel.parent;

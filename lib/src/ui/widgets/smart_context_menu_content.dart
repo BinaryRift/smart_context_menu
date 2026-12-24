@@ -1,6 +1,29 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
+/// Paint the preview before the menu so the glass can sample it. The
+/// pinned headers remain outside this group and paint over both.
+final class SmartContextMenuGlassBody extends SliverMainAxisGroup {
+  const SmartContextMenuGlassBody({super.key, required super.slivers});
+
+  @override
+  RenderSliverMainAxisGroup createRenderObject(BuildContext context) =>
+      _RenderGlassBody();
+}
+
+final class _RenderGlassBody extends RenderSliverMainAxisGroup {
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    // The preview, gap and menu occupy disjoint layout extents, so their
+    // scroll geometry and hit testing can stay in layout order.
+    for (var child = firstChild; child != null; child = childAfter(child)) {
+      if (!child.geometry!.visible) continue;
+      final data = child.parentData! as SliverPhysicalParentData;
+      context.paintChild(child, offset + data.paintOffset);
+    }
+  }
+}
+
 /// Measures the headers and applies the space above them in the same frame.
 /// The group includes the preview and menu so a pinned header stays pinned
 /// until the entire menu scrolls out of view.

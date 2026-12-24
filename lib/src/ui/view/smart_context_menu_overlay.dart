@@ -228,14 +228,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     );
 
     final headers = _buildHeader();
-    final content = <Widget>[
-      for (final header in headers)
-        _webSliver(
-          widget.webPage == null
-              ? header
-              : SliverOpacity(opacity: _glass.pending ? 0 : 1, sliver: header),
-        ),
-
+    final body = <Widget>[
       _webSliver(
         SliverPersistentHeader(
           pinned: false,
@@ -257,7 +250,19 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
       SliverPadding(padding: EdgeInsets.only(top: _config.menuGap)),
 
       _webSliver(SliverToBoxAdapter(child: _buildMenu())),
+    ];
+    final content = <Widget>[
+      for (final header in headers)
+        _webSliver(
+          widget.webPage == null
+              ? header
+              : SliverOpacity(opacity: _glass.pending ? 0 : 1, sliver: header),
+        ),
 
+      if (widget.glass == null)
+        ...body
+      else
+        SmartContextMenuGlassBody(slivers: body),
       SliverPadding(padding: EdgeInsets.only(bottom: bottomSafe)),
     ];
 
@@ -327,9 +332,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   }
 
   Widget _webSliver(Widget sliver) =>
-      widget.webPage != null && widget.headerSliversBuilder != null
-      ? WebGlassSliver(sliver: sliver)
-      : sliver;
+      widget.webPage == null ? sliver : WebGlassSliver(sliver: sliver);
 
   List<Widget> _buildHeader() {
     final builder = widget.headerSliversBuilder;
