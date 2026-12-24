@@ -1,5 +1,5 @@
 name: smart_context_menu
-description: "Flutter context menu with Liquid Glass, custom styling and drag-to-select. From a simple list to a chat message menu with a reactions bar. Mix action rows, submenus and live items."
+description: "Flutter context menu with Liquid Glass, custom styling, drag-to-select and AI Skills. From a simple list to a chat message menu with a reactions bar, submenus and live updates."
 version: 1.2.0
 repository: https://github.com/BinaryRift/smart_context_menu
 issue_tracker: https://github.com/BinaryRift/smart_context_menu/issues
