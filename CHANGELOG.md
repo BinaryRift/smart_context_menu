@@ -20,9 +20,6 @@
   Chat and Migration each include instructions and Dart examples. Install them
   individually or together. See the [README](README.md#ai-skills) for installation
   commands and example prompts.
-
-## 1.2.1 (unreleased)
-
 * The Liquid Glass rim picks up colors from nearby objects outside the panel and beneath
   the glass. The default `glassStyle.rimWidth` is now 4.6 logical pixels, down from 5.8.
 * The glass bevel mirrors nearby backdrop details just inside the rim. Set
