@@ -90,18 +90,22 @@ Basic menus on files in a grid and a list ([files_page.dart](lib/pages/files/ui/
 
 ### Chat
 
-A group chat with messages of different sizes on both sides ([chat_page.dart](lib/pages/chat/ui/chat_page.dart)).
+The [chat page](lib/pages/chat/ui/chat_page.dart) shows messages of different sizes
+on both sides. See [MessageRow](lib/pages/chat/ui/widgets/message_row.dart) for the
+menu and reactions bar and [MessageMenuItems](lib/pages/chat/ui/message_menu_items.dart)
+for the actions and submenus.
 
 - A reactions bar above every message, pinned to the top while a tall photo and its menu scroll.
-- Scroll to Anna’s hiking plan at the start of the chat. Each action has its own row
-  with an icon above its label. Scroll the preview to see the pinned reactions bar.
+- Scroll to Anna’s hiking plan at the start of the chat. `menuAlignment` centers the
+  narrow menu below the preview. Each action has its own row with an icon above its
+  label. Scroll the preview to see the pinned reactions bar.
 - `Forward` loads the chats; `Pin` is a listenable item.
 - Open `Reactions` on the lake photo to scroll through 240 people.
 - On your own messages, `Seen by` loads the view count. If anyone reacted, it shows the
   fraction who reacted and up to three avatars. Open the submenu to see each viewer's
   name and viewing time, with people who reacted first and their emoji on the right.
 - A double tap next to a message opens its menu from code.
-- The photos have their own `Hero`: a tap on a photo or on its preview flies it to the photo page.
+- Tap a photo or its preview to open it with a [Hero transition](lib/pages/chat/ui/chat_photo.dart).
 - The last message is near the bottom edge, so the menu moves it up.
 
 ### Appearance

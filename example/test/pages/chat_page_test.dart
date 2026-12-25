@@ -56,6 +56,9 @@ void main() {
       final centers = [
         for (final label in labels) tester.getCenter(find.text(label)),
       ];
+      // The narrow toolbar is centered on the lifted message.
+      final preview = tester.getRect(find.byType(RawImage).last);
+      expect(centers.first.dx, closeTo(preview.center.dx, 1));
       for (final (index, center) in centers.indexed.skip(1)) {
         expect(center.dx, closeTo(centers.first.dx, 1));
         expect(center.dy, greaterThan(centers[index - 1].dy));

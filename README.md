@@ -97,7 +97,10 @@ Sending good vibes your way!
 
 **Positioning and preview**
 
-- **[Fits the available space](#positioning).** The preview stays put
+- **[Automatic positioning](#positioning).** By default, the menu aligns with
+  the preview based on the widget’s position on screen. Use `menuAlignment`
+  to choose the left edge, center or right edge of the preview.
+- **Fits the available space.** The preview stays put
   when there’s room and moves only as far as needed. Long menus scroll within
   the available space, and tall previews can scroll together with the menu.
 - **Lifted preview with [Hero support](#hero-widgets).** A tap on the
@@ -249,7 +252,7 @@ SmartContextMenu(
 )
 ```
 
-The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L203-L218)
+The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L92)
 uses `onPreviewTap` to open a photo.
 
 ### Widget parameters
@@ -680,7 +683,7 @@ SmartContextMenuItem.asyncSubmenu(
 <img src="doc/media/paginated_submenu.gif" width="300" alt="The Reactions submenu loads the first page of people, then the next page when it scrolls to the end, in the light theme">
 
 *In the light theme: Reactions loads the first page of people when it opens and the next page
-when it scrolls to the end. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L330-L363).*
+when it scrolls to the end. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L88-L125).*
 
 The first page is loaded with `initialMetadata`. The last item of each page, a `simple` item,
 a separator or a [row](#row), carries the metadata of the next page in `pagingMetadata`; the next
@@ -723,7 +726,7 @@ SmartContextMenuItem.pagingSubmenu(
 *In the light theme: Seen by is an async item whose loader returns a regular submenu. Unlike an
 async submenu, it loads as the menu opens, before a tap, so the count is seen at once; after
 going back, the loaded item stays. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L365-L420).*
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L127-L186).*
 
 The placeholder loads its item as soon as it appears. While loading, it shows `loading`,
 a `SmartContextMenuItem.loading` with the loading label by default. If loading fails or takes
@@ -1217,7 +1220,7 @@ Dispose a controller you create when it is no longer needed; the menu disposes i
 
 *In the dark theme, the reactions bar stays visible above the photo while the menu scrolls.
 Tapping a reaction closes the menu.
-[Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L225-L251).*
+[Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133).*
 
 To show your own content above the widget while the menu is open, pass `headerSliversBuilder`.
 It returns a list of slivers, which fade in and out with the menu and move with the widget
@@ -1311,7 +1314,7 @@ SmartContextMenu(
 
 *In the light theme: a double tap next to the photo opens the menu from code; a tap on the
 preview opens the photo with its own `Hero`. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L203-L218).*
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L92).*
 
 The widget can have its own `Hero`, for example a photo in a chat that opens full screen.
 The menu flies the preview with a `Hero` too, but never puts it around your widget: it adds
@@ -1910,7 +1913,7 @@ with you:
 
 *In the light theme, close up: as the finger slides over the items and past the edges,
 the menu stretches towards it, and the message and the reactions bar drift after it. [Code
-in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L155-L251).*
+in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L30-L133).*
 
 The menu and the preview move as one. Nothing appears, resizes or moves without an animation,
 and while a finger is on the menu, both respond to every movement of it.

@@ -99,7 +99,11 @@
 
 **Позиционирование и превью**
 
-- **[Меню помещается в доступное пространство](#позиционирование).** Превью
+- **[Автоматическое позиционирование](#позиционирование).** По умолчанию
+  выравнивание меню зависит от положения виджета на экране. С помощью
+  `menuAlignment` можно вручную выровнять меню по левому или правому краю
+  превью либо по центру.
+- **Меню помещается в доступное пространство.** Превью
   остаётся на месте, пока хватает пространства, и сдвигается ровно настолько,
   насколько нужно. Длинное меню прокручивается внутри, а высокое превью может
   прокручиваться вместе с ним.
@@ -253,7 +257,7 @@ SmartContextMenu(
 )
 ```
 
-В [примере чата](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L203-L218)
+В [примере чата](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L92)
 `onPreviewTap` открывает фото.
 
 ### Параметры виджета
@@ -686,7 +690,7 @@ SmartContextMenuItem.asyncSubmenu(
 <img src="doc/media/paginated_submenu.gif" width="300" alt="Подменю Reactions загружает первую страницу людей, а следующую — когда список докручен до конца, в светлой теме">
 
 *В светлой теме: Reactions загружает первую страницу людей при открытии, а следующую — когда
-список докрутили до конца. [Код в примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L330-L363).*
+список докрутили до конца. [Код в примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L88-L125).*
 
 Первая страница загружается с `initialMetadata`. Последний пункт каждой страницы — обычный
 пункт, разделитель или [ряд](#ряд) — несёт в `pagingMetadata` метаданные следующей страницы,
@@ -730,7 +734,7 @@ SmartContextMenuItem.pagingSubmenu(
 *В светлой теме: Seen by — асинхронный пункт, загрузчик которого возвращает обычное подменю. В
 отличие от подменю с асинхронной загрузкой, он грузится сразу при открытии меню, ещё до тапа,
 поэтому счётчик виден сразу; после возврата загруженный пункт остаётся. [Код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L365-L420).*
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L127-L186).*
 
 Заглушка начинает загрузку, как только появляется на экране. Пока идёт загрузка, она
 показывает `loading` — по умолчанию `SmartContextMenuItem.loading` со стандартной подписью.
@@ -1227,7 +1231,7 @@ GestureDetector(
 
 *В тёмной теме панель реакций остаётся видимой над фото при прокрутке меню. Тап по реакции
 закрывает меню. [Код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L225-L251).*
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133).*
 
 Чтобы показать свой контент над виджетом, пока меню открыто, передайте `headerSliversBuilder`.
 Он возвращает список слайверов: они плавно появляются и исчезают вместе с меню и двигаются
@@ -1321,7 +1325,7 @@ SmartContextMenu(
 <img src="doc/media/hero.gif" width="300" alt="Тап по превью открывает фото на весь экран с его собственным Hero, в светлой теме">
 
 *В светлой теме: двойной тап рядом с фото открывает меню из кода, а тап по превью открывает
-фото с его собственным `Hero`. [Код в примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L203-L218).*
+фото с его собственным `Hero`. [Код в примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L92).*
 
 У виджета может быть свой `Hero`, например у фото в чате, которое открывается на весь экран.
 Меню тоже анимирует превью через `Hero`, но не оборачивает в него ваш виджет: оно добавляет
@@ -1919,7 +1923,7 @@ SmartContextMenuItem.simple(
 
 *В светлой теме, крупным планом: палец скользит по пунктам и за края меню, меню тянется
 к нему, а сообщение и панель реакций плывут следом. [Код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_page.dart#L155-L251).*
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L30-L133).*
 
 Меню и превью двигаются как одно целое. Ничего не появляется, не меняет размер
 и не сдвигается без анимации, а пока палец на меню, оба отзываются на каждое его движение.
