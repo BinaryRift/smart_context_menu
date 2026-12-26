@@ -1,5 +1,5 @@
 import 'dart:async' show unawaited;
-import 'dart:ui' show ImageFilter;
+import 'dart:ui' show FragmentProgram, ImageFilter;
 
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
@@ -7,6 +7,8 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_blur_box.dart';
+import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_glass_surface.dart';
+import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_panel.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_shadow_box.dart';
 
 import '../../../helpers/appearance_tester.dart';
@@ -24,6 +26,62 @@ void main() {
     );
     return (container.decoration! as BoxDecoration).boxShadow;
   }
+
+  testWidgets('uses the shadow of the active surface during fallback', (
+    tester,
+  ) async {
+    final program = await tester.runAsync(
+      () => FragmentProgram.fromAsset(
+        'lib/src/ui/shaders/smart_context_menu_glass.frag',
+      ),
+    );
+    const style = SmartContextMenuStyle();
+    expect(style.menuShadows, isEmpty);
+    final glass = (program: program!, style: style.glassStyle);
+    final shadow = find.byType(SmartContextMenuShadowBox);
+    final surface = find.byType(SmartContextMenuGlassSurface);
+    Future<void> pumpPanel(
+      SmartContextMenuStyle style, {
+      bool fallback = false,
+    }) => tester.pumpWidget(
+      CupertinoApp(
+        home: Center(
+          child: SmartContextMenuPanelScope(
+            style: style,
+            glass: fallback ? null : glass,
+            child: const SmartContextMenuPanel(
+              child: SizedBox(width: 200, height: 100),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await pumpPanel(style);
+    expect(surface, findsOneWidget);
+    expect(shadow, findsNothing);
+
+    await pumpPanel(style, fallback: true);
+    expect(surface, findsNothing);
+    expect(
+      tester.widget<SmartContextMenuShadowBox>(shadow).shadows,
+      kIsWeb ? isNull : SmartContextMenuDefaults.menuShadows,
+    );
+
+    const shadows = [BoxShadow(blurRadius: 3)];
+    final custom = style.copyWith(menuShadows: shadows);
+    await pumpPanel(custom);
+    expect(surface, findsOneWidget);
+    expect(shadowsOf(tester), shadows);
+    await pumpPanel(custom, fallback: true);
+    expect(shadowsOf(tester), shadows);
+
+    final empty = custom.copyWith(menuShadows: const []);
+    await pumpPanel(empty);
+    expect(shadow, findsNothing);
+    await pumpPanel(empty, fallback: true);
+    expect(tester.widget<SmartContextMenuShadowBox>(shadow).shadows, isEmpty);
+  });
 
   testWidgets('keeps the platform shadow when copying a default style', (
     tester,

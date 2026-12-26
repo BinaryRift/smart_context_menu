@@ -97,16 +97,22 @@ final class SmartContextMenuStyle {
   @Deprecated('Use standardStyle.blur instead.')
   SmartContextMenuBlur? get menuBlur => standardStyle.blur;
 
-  /// The shadows under the menu.
+  /// The shadows for the requested [surface].
   ///
-  /// Defaults to [SmartContextMenuDefaults.menuShadows]. On the web, the
-  /// built-in shadow is drawn with a single canvas operation. Pass a list
-  /// explicitly to draw those exact shadows, or an empty list to remove them.
-  /// Also applies with a custom [SmartContextMenuStandardStyle.decoration].
+  /// Liquid Glass has no shadow by default. Standard uses
+  /// [SmartContextMenuDefaults.menuShadows], with a lighter built-in shadow
+  /// on the web. These defaults also apply when Glass falls back to Standard.
+  ///
+  /// An explicit list applies to both surfaces, including a custom
+  /// [SmartContextMenuStandardStyle.decoration]. Pass an empty list to
+  /// disable shadows even during fallback.
   List<BoxShadow> get menuShadows =>
-      customMenuShadows ?? SmartContextMenuDefaults.menuShadows;
+      customMenuShadows ??
+      (surface == SmartContextMenuSurface.glass
+          ? const []
+          : SmartContextMenuDefaults.menuShadows);
 
-  /// Keeps an explicit list distinct from the built-in shadow on the web.
+  /// Keeps explicit shadows distinct from the defaults of the active surface.
   @internal
   final List<BoxShadow>? customMenuShadows;
 

@@ -16,7 +16,7 @@ final class SmartContextMenuGlassSurface extends StatelessWidget {
   final WebGlassBackdrop? webBackdrop;
   final Animation<double> opacity;
   final BorderRadiusGeometry borderRadius;
-  final List<BoxShadow>? shadows;
+  final List<BoxShadow> shadows;
   final SmartContextMenuGlassStyle style;
   final Widget child;
 
@@ -39,16 +39,17 @@ final class SmartContextMenuGlassSurface extends StatelessWidget {
     final border = style.border;
     return Stack(
       children: [
-        Positioned.fill(
-          child: LayoutBuilder(
-            builder: (context, constraints) => SmartContextMenuShadowBox(
-              borderRadius: clipper.radiusFor(constraints.biggest),
-              shadows: shadows,
-              opacity: opacity,
-              child: const SizedBox.expand(),
+        if (shadows.isNotEmpty)
+          Positioned.fill(
+            child: LayoutBuilder(
+              builder: (context, constraints) => SmartContextMenuShadowBox(
+                borderRadius: clipper.radiusFor(constraints.biggest),
+                shadows: shadows,
+                opacity: opacity,
+                child: const SizedBox.expand(),
+              ),
             ),
           ),
-        ),
         _GlassBackdrop(
           program: program,
           webBackdrop: webBackdrop,

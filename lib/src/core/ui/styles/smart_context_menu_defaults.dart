@@ -220,8 +220,8 @@ abstract final class SmartContextMenuDefaults {
 
   // Shadows
 
-  /// The default shadows on native platforms. Pass this list to
-  /// [SmartContextMenuStyle.menuShadows] to use them on the web too.
+  /// The default Standard shadows on native platforms. Pass this list to
+  /// [SmartContextMenuStyle.menuShadows] to use them on Glass or the web too.
   static const List<BoxShadow> menuShadows = [
     // Main soft shadow.
     BoxShadow(

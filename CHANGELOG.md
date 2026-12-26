@@ -1,9 +1,10 @@
 ## 1.3.0 (unreleased)
 
-* Draw a lighter default shadow with `Canvas.drawShadow` on the web to reduce
-  the number of WebGL programs needed during menu transitions. Both Standard
-  and Liquid Glass still honor explicit `menuShadows` lists. Pass
-  `SmartContextMenuDefaults.menuShadows` to restore the previous web shadows.
+* Remove the default shadow from Liquid Glass panels on all platforms. Standard
+  panels, including those shown when Glass is unavailable, keep both shadows on
+  native platforms and use `Canvas.drawShadow` for a lighter shadow on the web.
+  Both surfaces honor explicit `menuShadows` lists. Pass
+  `SmartContextMenuDefaults.menuShadows` to restore the original two shadows.
 * Set `SmartContextMenuConfig.menuAlignment` to `SmartContextMenuAlignment.left`,
   `.center` or `.right` to align the menu under the preview without moving the
   preview or its header. The default `auto` keeps the existing positioning.

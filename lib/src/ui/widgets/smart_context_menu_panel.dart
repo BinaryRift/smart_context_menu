@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart'
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 
+import '../../core/ui/styles/smart_context_menu_defaults.dart';
 import '../../domain/smart_context_menu_style.dart';
 import '../../domain/smart_context_menu_surface.dart';
 import '../state/smart_context_menu_glass_shader.dart';
@@ -120,9 +121,6 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
     );
   }
 
-  List<BoxShadow>? get _shadows =>
-      kIsWeb ? _style.customMenuShadows : _style.menuShadows;
-
   Widget _buildSurface(
     BuildContext context,
     SmartContextMenuResolvedGlass? glass,
@@ -138,7 +136,7 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
         webBackdrop: _menu?.webBackdrop,
         opacity: widget.opacity,
         borderRadius: radius,
-        shadows: _shadows,
+        shadows: _style.customMenuShadows ?? const [],
         style: glass.style,
         child: child,
       ),
@@ -151,6 +149,10 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
     Widget child,
   ) {
     final standard = _style.standardStyle;
+    // The requested surface can still be Glass during fallback.
+    final shadows =
+        _style.customMenuShadows ??
+        (kIsWeb ? null : SmartContextMenuDefaults.menuShadows);
     final decoration = standard.decoration;
     final blur = standard.blur;
     Widget surface = Container(
@@ -201,7 +203,7 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
         opacity: opacity,
         child: SmartContextMenuShadowBox(
           borderRadius: radius,
-          shadows: _shadows,
+          shadows: shadows,
           child: surface,
         ),
       );
@@ -213,7 +215,7 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
         Positioned.fill(
           child: SmartContextMenuShadowBox(
             borderRadius: radius,
-            shadows: _shadows,
+            shadows: shadows,
             opacity: opacity,
             child: const SizedBox.expand(),
           ),

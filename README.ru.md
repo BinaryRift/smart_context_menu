@@ -1570,10 +1570,13 @@ const menuStyle = SmartContextMenuStyle(
 выше настройки фона взяты из пресета **Half dimming + blur** в Lab. Чтобы вернуть размытие
 как в 1.1.x, задайте `backgroundBlur: SmartContextMenuBlur.medium`.
 
-На Web у панелей Standard и Liquid Glass по умолчанию более лёгкая тень, которую рисует
-`Canvas.drawShadow`. Чтобы вернуть те же две тени, что и на нативных платформах, задайте
-`menuShadows: SmartContextMenuDefaults.menuShadows`. Можно передать свой список `BoxShadow`
-или убрать тени с помощью `menuShadows: []`.
+У панелей Liquid Glass по умолчанию нет тени. У Standard на нативных платформах две тени,
+а на Web — одна более лёгкая, которую рисует `Canvas.drawShadow`. Если вместо Liquid Glass
+отображается Standard, у панели появляются штатные тени Standard.
+
+Явно заданный список `menuShadows` действует на обеих поверхностях. Можно передать свои
+`BoxShadow`, вернуть две исходные тени через `menuShadows: SmartContextMenuDefaults.menuShadows`
+или отключить тени даже при переходе на Standard через `menuShadows: []`.
 
 `standardStyle.decoration` заменяет штатную заливку, рамку и блик Standard. Форма декорации
 обрезает содержимое панели. У закреплённого пункта «Назад» свой стиль.
