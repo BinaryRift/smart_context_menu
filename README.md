@@ -1560,7 +1560,10 @@ By default, `backgroundColor` dims the screen and `backgroundBlur` is `null`. Th
 above uses the backdrop settings from the Lab's **Half dimming + blur** preset. Set
 `backgroundBlur: SmartContextMenuBlur.medium` to use the same blur as in 1.1.x.
 
-`menuShadows` replaces the default shadows under the menu; pass an empty list to remove them.
+On the web, Standard and Liquid Glass panels use a lighter shadow drawn with
+`Canvas.drawShadow` by default. To use the same two shadows as on native platforms,
+set `menuShadows: SmartContextMenuDefaults.menuShadows`. You can also supply your own
+list of `BoxShadow` values or set `menuShadows: []` to remove shadows.
 
 `standardStyle.decoration` replaces the standard panel's default fill, border and edge highlight.
 It also clips the panel contents. The pinned Back item has its own style. On Standard, its

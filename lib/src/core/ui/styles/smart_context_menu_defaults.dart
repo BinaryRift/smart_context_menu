@@ -220,8 +220,8 @@ abstract final class SmartContextMenuDefaults {
 
   // Shadows
 
-  /// The shadow under the menu, the default of
-  /// [SmartContextMenuStyle.menuShadows].
+  /// The default shadows on native platforms. Pass this list to
+  /// [SmartContextMenuStyle.menuShadows] to use them on the web too.
   static const List<BoxShadow> menuShadows = [
     // Main soft shadow.
     BoxShadow(

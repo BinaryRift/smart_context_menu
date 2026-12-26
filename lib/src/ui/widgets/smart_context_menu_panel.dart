@@ -3,6 +3,7 @@ import 'dart:async' show unawaited;
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart'
     show CupertinoDynamicColor, CupertinoTheme;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_style.dart';
@@ -119,6 +120,9 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
     );
   }
 
+  List<BoxShadow>? get _shadows =>
+      kIsWeb ? _style.customMenuShadows : _style.menuShadows;
+
   Widget _buildSurface(
     BuildContext context,
     SmartContextMenuResolvedGlass? glass,
@@ -134,7 +138,7 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
         webBackdrop: _menu?.webBackdrop,
         opacity: widget.opacity,
         borderRadius: radius,
-        shadows: _style.menuShadows,
+        shadows: _shadows,
         style: glass.style,
         child: child,
       ),
@@ -197,7 +201,7 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
         opacity: opacity,
         child: SmartContextMenuShadowBox(
           borderRadius: radius,
-          shadows: _style.menuShadows,
+          shadows: _shadows,
           child: surface,
         ),
       );
@@ -209,7 +213,7 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
         Positioned.fill(
           child: SmartContextMenuShadowBox(
             borderRadius: radius,
-            shadows: _style.menuShadows,
+            shadows: _shadows,
             opacity: opacity,
             child: const SizedBox.expand(),
           ),

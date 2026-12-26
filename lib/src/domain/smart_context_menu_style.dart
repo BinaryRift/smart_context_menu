@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart'
         TextAlign,
         TextStyle,
         Widget;
+import 'package:meta/meta.dart' show internal;
 
 import '../core/ui/styles/smart_context_menu_defaults.dart';
 import 'smart_context_menu_back_button_style.dart';
@@ -98,10 +99,16 @@ final class SmartContextMenuStyle {
 
   /// The shadows under the menu.
   ///
-  /// Drawn with a custom [SmartContextMenuStandardStyle.decoration] too.
-  /// Pass an empty list to remove them. Defaults to
-  /// [SmartContextMenuDefaults.menuShadows].
-  final List<BoxShadow> menuShadows;
+  /// Defaults to [SmartContextMenuDefaults.menuShadows]. On the web, the
+  /// built-in shadow is drawn with a single canvas operation. Pass a list
+  /// explicitly to draw those exact shadows, or an empty list to remove them.
+  /// Also applies with a custom [SmartContextMenuStandardStyle.decoration].
+  List<BoxShadow> get menuShadows =>
+      customMenuShadows ?? SmartContextMenuDefaults.menuShadows;
+
+  /// Keeps an explicit list distinct from the built-in shadow on the web.
+  @internal
+  final List<BoxShadow>? customMenuShadows;
 
   // Background
 
@@ -372,7 +379,7 @@ final class SmartContextMenuStyle {
     Decoration? menuDecoration,
     @Deprecated('Use standardStyle.blur instead.')
     SmartContextMenuBlur? menuBlur,
-    this.menuShadows = SmartContextMenuDefaults.menuShadows,
+    List<BoxShadow>? menuShadows,
     this.backgroundColor = SmartContextMenuDefaults.backgroundColor,
     this.backgroundBlur,
     SmartContextMenuBackButtonStyle? backButtonStyle,
@@ -470,6 +477,7 @@ final class SmartContextMenuStyle {
        _borderColor = borderColor,
        _menuDecoration = menuDecoration,
        _menuBlur = menuBlur,
+       customMenuShadows = menuShadows,
        _backButtonStyle = backButtonStyle,
        _backButtonBlur = backButtonBlur,
        _backButtonBorderRadius = backButtonBorderRadius,
@@ -604,7 +612,7 @@ final class SmartContextMenuStyle {
       glassStyle: glassStyle ?? this.glassStyle,
       standardStyle: standardStyle ?? currentStandard,
       borderRadius: borderRadius ?? this.borderRadius,
-      menuShadows: menuShadows ?? this.menuShadows,
+      menuShadows: menuShadows ?? customMenuShadows,
       backgroundColor: backgroundColor ?? this.backgroundColor,
       backgroundBlur: backgroundBlur ?? this.backgroundBlur,
       backButtonStyle:

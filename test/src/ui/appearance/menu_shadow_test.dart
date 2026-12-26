@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_blur_box.dart';
@@ -24,11 +25,87 @@ void main() {
     return (container.decoration! as BoxDecoration).boxShadow;
   }
 
-  testWidgets('uses the default shadows', (tester) async {
-    await tester.pumpMenu(items: appearanceItems());
+  testWidgets('keeps the platform shadow when copying a default style', (
+    tester,
+  ) async {
+    final style = const SmartContextMenuStyle().copyWith(
+      surface: SmartContextMenuSurface.standard,
+    );
+    expect(style.menuShadows, SmartContextMenuDefaults.menuShadows);
+    expect(style.customMenuShadows, isNull);
+    await tester.pumpMenu(
+      items: appearanceItems(),
+      config: SmartContextMenuConfig(style: style),
+    );
+    await tester.openMenu();
+
+    if (kIsWeb) {
+      expect(find.byType(SmartContextMenuShadowBox), paints..shadow());
+    } else {
+      expect(shadowsOf(tester), SmartContextMenuDefaults.menuShadows);
+    }
+  });
+
+  testWidgets('honors an explicit list even when it is the default list', (
+    tester,
+  ) async {
+    const style = SmartContextMenuStyle(
+      menuShadows: SmartContextMenuDefaults.menuShadows,
+    );
+    expect(
+      style.copyWith().customMenuShadows,
+      SmartContextMenuDefaults.menuShadows,
+    );
+    await tester.pumpMenu(
+      items: appearanceItems(),
+      config: SmartContextMenuConfig(style: style.copyWith()),
+    );
     await tester.openMenu();
 
     expect(shadowsOf(tester), SmartContextMenuDefaults.menuShadows);
+  });
+
+  testWidgets('the web shadow follows the resolved panel outline', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.rtl,
+        child: Center(
+          child: SmartContextMenuShadowBox(
+            borderRadius: BorderRadiusDirectional.only(
+              topStart: Radius.circular(20),
+            ),
+            shadows: null,
+            child: SizedBox(width: 100, height: 50),
+          ),
+        ),
+      ),
+    );
+    expect(
+      find.byType(SmartContextMenuShadowBox),
+      paints..shadow(
+        includes: const [Offset(1, 1), Offset(50, 25)],
+        excludes: const [Offset(99, 1)],
+        color: const Color(0xB3000000),
+        elevation: 14,
+        transparentOccluder: true,
+      ),
+    );
+  });
+
+  testWidgets('an empty list skips the shadow opacity layer', (tester) async {
+    await tester.pumpWidget(
+      const SmartContextMenuShadowBox(
+        borderRadius: BorderRadius.zero,
+        shadows: [],
+        opacity: AlwaysStoppedAnimation(0.5),
+        child: SizedBox.expand(),
+      ),
+    );
+    expect(find.byType(ColorFiltered), findsNothing);
+    expect(find.byType(Container), findsNothing);
+    expect(find.byType(CustomPaint), findsNothing);
   });
 
   testWidgets('applies the style shadows', (tester) async {
@@ -103,7 +180,9 @@ void main() {
     );
     await tester.openMenu();
 
-    expect(shadowsOf(tester), isEmpty);
+    final box = find.byType(SmartContextMenuShadowBox);
+    expect(tester.widget<SmartContextMenuShadowBox>(box).shadows, isEmpty);
+    expect(find.text('Enabled'), findsOneWidget);
   });
 
   testWidgets('fades Standard shadows without fading the backdrop layer', (
