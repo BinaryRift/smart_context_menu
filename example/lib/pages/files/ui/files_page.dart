@@ -7,6 +7,8 @@ import 'package:smart_context_menu/smart_context_menu.dart';
 
 import '../../../core/data/demo_loader.dart';
 import '../../../core/ui/demo_notice.dart';
+import '../../../core/ui/menu_warm_up.dart'
+    if (dart.library.js_interop) '../../../core/ui/menu_warm_up_web.dart';
 import '../../detail/ui/detail_page.dart';
 import '../../settings/ui/widgets/settings_button.dart';
 import '../domain/demo_file.dart';
@@ -37,9 +39,11 @@ final class _FilesPageState extends State<FilesPage> {
   final _loader = DemoLoader();
   final _favorites = FileFavorites();
   final _downloads = FileDownloads();
+  final _warmUpController = createWarmUpController();
 
   @override
   void dispose() {
+    _warmUpController?.dispose();
     _favorites.dispose();
     _downloads.dispose();
     super.dispose();
@@ -102,6 +106,7 @@ final class _FilesPageState extends State<FilesPage> {
         for (final file in documents.take(columns * 2))
           _buildMenu(
             file,
+            controller: file == documents.first ? _warmUpController : null,
             child: FileTile(file: file, favorites: _favorites),
           ),
       ],
@@ -138,8 +143,13 @@ final class _FilesPageState extends State<FilesPage> {
 
   /// A tap on [child] opens [file]; a long press or secondary click opens
   /// its menu.
-  Widget _buildMenu(DemoFile file, {required Widget child}) {
+  Widget _buildMenu(
+    DemoFile file, {
+    SmartContextMenuController? controller,
+    required Widget child,
+  }) {
     return SmartContextMenu(
+      controller: controller,
       items: _menuItems(file),
       // A tap on the lifted file opens it, like a tap on the file itself.
       onPreviewTap: () => _open(file),
