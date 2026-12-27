@@ -66,3 +66,6 @@ keystore.properties
 # Local planning docs and their archive
 /0_docs/
 /0_old_docs/
+
+# Local tooling for recording the example on simulators.
+/example/tool/readme/
