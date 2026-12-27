@@ -44,7 +44,7 @@ Sending good vibes your way!
 
 <img src="doc/media/open_and_select_themes.gif" width="600" alt="A file menu opens on light Android and a chat menu with reactions opens on dark iOS. A finger drags across the file action row and down the items in both menus">
 
-<img src="doc/media/wide_row.gif" width="600" alt="A menu of one row of seven tools, its left half in the light theme and its right half in the dark theme; Shapes opens a submenu of one row of shapes, and Back returns to the tools">
+<img src="doc/media/wide_row.gif" width="600" alt="On the left, pinned reactions expand and collapse as a long chat message scrolls to reveal a vertical menu. On the right, a drawing toolbar opens the Shapes submenu and a text formatting menu toggles italics and changes alignment.">
 
 ## Features
 
