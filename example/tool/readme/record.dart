@@ -8,8 +8,10 @@ import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:smart_context_menu_example/core/settings/settings_scope.dart';
 import 'package:smart_context_menu_example/main.dart';
+import 'package:smart_context_menu_example/pages/chat/ui/widgets/message_bubble.dart';
 import 'package:smart_context_menu_example/pages/files/ui/widgets/file_row.dart';
 import 'package:smart_context_menu_example/pages/files/ui/widgets/file_tile.dart';
+import 'package:smart_context_menu_example/resources/assets/app_images.dart';
 
 final binding = WidgetsFlutterBinding.ensureInitialized();
 final clock = Stopwatch()..start();
@@ -43,10 +45,14 @@ Future<void> main() async {
     await pause(900);
     mark('READY $id ${target.dx},${target.dy}');
     await pause(2000);
-    await tap(target, hold: 800);
-    await pause(460);
-    if (Platform.isAndroid) await waitFor('Delete');
-    await perform(id);
+    if (id == 'V11') {
+      await openPhotoFromPreview(target);
+    } else {
+      await tap(target, hold: 800);
+      await pause(460);
+      if (Platform.isAndroid) await waitFor('Delete');
+      await perform(id);
+    }
     if (id == 'V4' || id == 'V5') {
       // Keep a clean edit point before the closing animation.
       await pause(1000);
@@ -74,9 +80,38 @@ Future<void> dismiss(String id) async {
   }
 }
 
+bool isLake(Widget w) =>
+    w is MessageBubble && w.message.image == AppImages.lake;
+
+// The double tap belongs to the row outside the photo. Let the first
+// touch fade before the second one, then tap the preview itself.
+Future<void> openPhotoFromPreview(Offset photo) async {
+  final bubble = find(isLake);
+  final right = photo.dx + bubble.size!.width / 2;
+  final beside = Offset(
+    (right + MediaQuery.sizeOf(bubble).width) / 2,
+    photo.dy,
+  );
+  await tap(beside, hold: 60);
+  await pause(245);
+  await tap(beside.translate(5, 1), hold: 112);
+  await waitFor('Delete');
+  await pause(1160);
+  await tap(photo, hold: 140);
+  await waitFor('Photo');
+}
+
 // Warm up glass and the gestures that load extra UI before recording.
 Future<void> rehearse(String id, Offset target) async {
   await pause(600);
+  if (id == 'V11') {
+    await openPhotoFromPreview(target);
+    await pause(1000);
+    Navigator.of(find(label('Photo'))).pop();
+    await pause(1000);
+    await waitFor('Hiking club');
+    return;
+  }
   await tap(target, hold: 900);
   await waitFor(menuMarker(id));
   await pause(1100);
@@ -176,7 +211,7 @@ Future<Offset> prepare(String id) async {
   final size = view.physicalSize / view.devicePixelRatio;
   final tab = switch (id) {
     'V1' || 'V8' || 'V9' => 0,
-    'V2' || 'V3' || 'V6' || 'V7' => 1,
+    'V2' || 'V3' || 'V6' || 'V7' || 'V11' => 1,
     'V4' || 'V5' => 2,
     'V10' => 3,
     _ => throw ArgumentError(id),
@@ -188,6 +223,8 @@ Future<Offset> prepare(String id) async {
     await pause(500);
   }
   switch (id) {
+    case 'V11':
+      return position(isLake, 395);
     case 'V1':
       return center(
         find((w) => w is FileTile && w.file.name == 'Contract.pdf'),

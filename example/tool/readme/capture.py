@@ -15,7 +15,7 @@ ACTIVITY = 'com.example.smart_context_menu_example'
 ANDROID = ACTIVITY + '.readme'
 SCENES = {
     'ios': ['V2', 'V3', 'V4', 'V5', 'V8', 'V10'],
-    'android': ['V1', 'V6', 'V7', 'V9'],
+    'android': ['V1', 'V6', 'V7', 'V9', 'V11'],
 }
 
 
