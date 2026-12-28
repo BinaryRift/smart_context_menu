@@ -11,7 +11,7 @@ topics:
   - chat-context-menu
 screenshots:
   - description: "Drag-to-select in file and chat menus"
-    path: doc/media/open_and_select_themes.gif
+    path: doc/media/open_and_select_themes.webp
   - description: "Liquid Glass vs Standard"
     path: doc/media/cover/carousel_cover.webp
   - description: "Custom items and reactions bar"
