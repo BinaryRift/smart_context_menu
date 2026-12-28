@@ -301,9 +301,9 @@ the panel. If the shader is still loading or failed to load, the menu uses
 Standard until it closes. The same applies when the anchor requests high contrast
 (`MediaQuery.highContrastOf(context)`). The menu checks again on each opening.
 
-<img src="doc/media/surface-comparison.webp" width="600" alt="Liquid Glass on the left and Standard on the right, with the same submenu over diagonal stripes. Light theme above, dark theme below">
+<img src="doc/media/surface-comparison.webp" width="600" alt="Liquid Glass on the left and Standard on the right, with the same menu over diagonal stripes. Light theme above, dark theme below">
 
-*The same submenu in the light and dark themes. The stripes bend along the rim of Liquid Glass.*
+*The same menu in the light and dark themes. The stripes bend along the rim of Liquid Glass.*
 
 ### Platform support
 
