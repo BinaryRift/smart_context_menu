@@ -73,7 +73,11 @@ String menuMarker(String id) => switch (id) {
 
 Future<void> dismiss(String id) async {
   // Outside the Appearance crops and the pinned Chat reactions.
-  await tap(Platform.isIOS ? const Offset(388, 164) : const Offset(35, 91));
+  final outside = switch (id) {
+    'V12' => const Offset(364, 236),
+    _ => Platform.isIOS ? const Offset(388, 164) : const Offset(35, 91),
+  };
+  await tap(outside);
   await pause(850);
   if (lookup(label(menuMarker(id))) != null) {
     throw StateError('Menu still open');
@@ -127,6 +131,10 @@ Future<void> rehearse(String id, Offset target) async {
       await perform(id);
     case 'V9':
       await perform(id);
+      await press('Back', 560);
+    case 'V12':
+      await press('Reactions', 1400);
+      await waitFor('Anna Adams');
       await press('Back', 560);
   }
   await waitFor(menuMarker(id));
@@ -211,7 +219,7 @@ Future<Offset> prepare(String id) async {
   final size = view.physicalSize / view.devicePixelRatio;
   final tab = switch (id) {
     'V1' || 'V8' || 'V9' => 0,
-    'V2' || 'V3' || 'V6' || 'V7' || 'V11' => 1,
+    'V2' || 'V3' || 'V6' || 'V7' || 'V11' || 'V12' => 1,
     'V4' || 'V5' => 2,
     'V10' => 3,
     _ => throw ArgumentError(id),
@@ -225,6 +233,8 @@ Future<Offset> prepare(String id) async {
   switch (id) {
     case 'V11':
       return position(isLake, 395);
+    case 'V12':
+      return position(isLake, 165);
     case 'V1':
       return center(
         find((w) => w is FileTile && w.file.name == 'Contract.pdf'),
@@ -291,13 +301,18 @@ Future<void> tap(Offset at, {int hold = 105}) async {
   up();
 }
 
-Future<void> move(Offset to, int ms) async {
+Future<void> move(Offset to, int ms, {bool flick = false}) async {
   final from = finger;
   final watch = Stopwatch()..start();
   while (true) {
     await binding.endOfFrame;
-    final t = (watch.elapsedMicroseconds / (ms * 1000)).clamp(0.0, 1.0);
-    final next = Offset.lerp(from, to, Curves.easeInOutSine.transform(t))!;
+    final t = watch.elapsedMicroseconds / (ms * 1000);
+    // Keep the release velocity even when the last frame arrives late.
+    final next = Offset.lerp(
+      from,
+      to,
+      flick ? t : Curves.easeInOutSine.transform(t.clamp(0.0, 1.0)),
+    )!;
     binding.handlePointerEvent(
       PointerMoveEvent(
         pointer: pointer,
@@ -307,7 +322,7 @@ Future<void> move(Offset to, int ms) async {
       ),
     );
     finger = next;
-    if (t == 1) break;
+    if (t >= 1) break;
   }
 }
 
@@ -442,5 +457,20 @@ Future<void> perform(String id) async {
       await pause(510);
       await drag(const Offset(306, 185), const Offset(306, 408), 1900);
       await pause(330);
+    case 'V12':
+      await pause(480);
+      point('240');
+      await press('Reactions', 1550);
+      point('Anna Adams');
+      const start = Offset(203, 720);
+      // Release while moving so the first flick reaches the page loader.
+      down(start);
+      await move(const Offset(203, 220), 235, flick: true);
+      up();
+      await waitFor('Chris Davis');
+      await pause(600);
+      await drag(start, const Offset(203, 430), 710);
+      await pause(450);
+      point('Today at 10:39');
   }
 }

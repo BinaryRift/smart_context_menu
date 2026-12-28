@@ -70,9 +70,11 @@ String viewerName(int index) {
   return personName(index);
 }
 
-String viewedAt(int index) {
+/// Views and reactions in the demo are one minute apart, newest first.
+String activityTime(int index) {
+  final hour = (10 - index ~/ 60).toString().padLeft(2, '0');
   final minute = (59 - index % 60).toString().padLeft(2, '0');
-  return 'Today at 10:$minute';
+  return 'Today at $hour:$minute';
 }
 
 const _firstNames = ['Anna', 'Boris', 'Chris', 'Diana', 'Emma', 'Felix'];

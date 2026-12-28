@@ -10,7 +10,6 @@ import '../domain/chat.dart';
 import '../domain/chat_message.dart';
 import '../domain/demo_chat.dart';
 import 'widgets/message_activity.dart';
-import 'widgets/person_avatar.dart';
 
 const _reactionsPageSize = 20;
 
@@ -91,6 +90,7 @@ final class MessageMenuItems {
     BuildContext context,
     ChatMessage message,
   ) {
+    final style = SmartContextMenuTheme.of(context).style;
     final count = message.reactionCount;
     return SmartContextMenuItem.pagingSubmenu(
       title: 'Reactions',
@@ -107,10 +107,20 @@ final class MessageMenuItems {
           for (var i = first; i < last; i++)
             SmartContextMenuItem.simple(
               title: personName(i),
-              leading: message.verticalMenu
+              // The vertical toolbar shares its narrow width with its submenus.
+              trailing: message.verticalMenu
+                  ? Text(reactionAt(message, i))
+                  : null,
+              customBuilder: message.verticalMenu
                   ? null
-                  : PersonAvatar(name: personName(i)),
-              trailing: Text(reactionAt(message, i)),
+                  : (context, state) => MessageActivityTile(
+                      name: personName(i),
+                      time: activityTime(i),
+                      reaction: reactionAt(message, i),
+                      titleStyle: style.titleStyle.copyWith(
+                        color: state.foregroundColor,
+                      ),
+                    ),
               onTap: () => DemoNotice.show(
                 '${personName(i)} reacted ${reactionAt(message, i)}',
               ),
@@ -166,9 +176,9 @@ final class MessageMenuItems {
                   title: viewerName(i),
                   onTap: () =>
                       DemoNotice.show('Selected ${viewerName(i)} (demo only)'),
-                  customBuilder: (context, state) => MessageViewerTile(
+                  customBuilder: (context, state) => MessageActivityTile(
                     name: viewerName(i),
-                    viewedAt: viewedAt(i),
+                    time: activityTime(i),
                     reaction: i < reacted ? reactionAt(message, i) : null,
                     titleStyle: style.titleStyle.copyWith(
                       color: state.foregroundColor,

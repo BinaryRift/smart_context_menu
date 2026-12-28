@@ -45,17 +45,17 @@ final class ReactionSummary extends StatelessWidget {
   }
 }
 
-/// One viewer, including people who did not react.
-final class MessageViewerTile extends StatelessWidget {
+/// A view or reaction, with its time below the name.
+final class MessageActivityTile extends StatelessWidget {
   final String name;
-  final String viewedAt;
+  final String time;
   final String? reaction;
   final TextStyle titleStyle;
 
-  const MessageViewerTile({
+  const MessageActivityTile({
     super.key,
     required this.name,
-    required this.viewedAt,
+    required this.time,
     required this.reaction,
     required this.titleStyle,
   });
@@ -81,7 +81,7 @@ final class MessageViewerTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              Text(viewedAt, style: detail),
+              Text(time, style: detail),
             ],
           ),
         ),

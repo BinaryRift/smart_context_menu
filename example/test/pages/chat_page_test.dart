@@ -98,6 +98,7 @@ void main() {
     await tester.tap(find.text('Reactions'));
     await tester.pump(demoLoadDelay);
     await tester.settleMenu();
+    expect(find.byType(MessageActivityTile), findsNothing);
     await tester.tap(find.text(personName(0)));
     await tester.settleMenu();
     expect(find.text('${personName(0)} reacted 👍'), findsOneWidget);
@@ -343,10 +344,10 @@ void main() {
     await tester.tap(find.text('Seen by'));
     await tester.settleMenu();
 
-    expect(find.byType(MessageViewerTile), findsNothing);
+    expect(find.byType(MessageActivityTile), findsNothing);
     await tester.pump(demoLoadDelay);
     await tester.settleMenu();
-    expect(find.byType(MessageViewerTile), findsNWidgets(4));
+    expect(find.byType(MessageActivityTile), findsNWidgets(4));
     expect(find.text('Diana'), findsOneWidget);
     expect(find.text('Today at 10:56'), findsOneWidget);
 
@@ -397,8 +398,8 @@ void main() {
     await tester.settleMenu();
     await tester.pump(demoLoadDelay);
     await tester.settleMenu();
-    final tiles = find.byType(MessageViewerTile);
-    final first = tester.widgetList<MessageViewerTile>(tiles).take(4);
+    final tiles = find.byType(MessageActivityTile);
+    final first = tester.widgetList<MessageActivityTile>(tiles).take(4);
     expect(first.map((tile) => tile.name), ['Anna', 'Boris', 'Chris', 'Diana']);
     expect(first.map((tile) => tile.reaction), ['👍', '👍', '❤️', null]);
     final lastViewer = find.text(viewerName(23));
@@ -447,10 +448,29 @@ void main() {
     await tester.pump(demoLoadDelay);
     await tester.settleMenu();
 
-    expect(find.text(personName(0)), findsOneWidget);
-    await tester.tap(find.text(personName(0)));
+    final tiles = find.byType(MessageActivityTile);
+    final first = tester.widget<MessageActivityTile>(tiles.first);
+    expect(first.name, personName(0));
+    expect(first.time, 'Today at 10:59');
+    expect(first.reaction, '👍');
+
+    final nextPage = find.text(personName(20));
+    expect(nextPage, findsNothing);
+    await tester.dragUntilVisible(
+      nextPage,
+      find.ancestor(of: tiles.first, matching: find.byType(Scrollable)).first,
+      const Offset(0, -320),
+      duration: const Duration(milliseconds: 300),
+    );
     await tester.settleMenu();
-    expect(find.text('${personName(0)} reacted 👍'), findsOneWidget);
+    // Keep the row clear of the pinned reaction bar.
+    await Scrollable.ensureVisible(tester.element(nextPage), alignment: 0.5);
+    await tester.pumpAndSettle();
+    expect(nextPage.hitTestable(), findsOneWidget);
+    expect(find.text('Today at 10:39'), findsOneWidget);
+    await tester.tap(nextPage);
+    await tester.settleMenu();
+    expect(find.text('${personName(20)} reacted 👍'), findsOneWidget);
   });
 
   testWidgets('a tap on a photo opens it', (tester) async {

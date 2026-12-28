@@ -732,7 +732,7 @@ SmartContextMenuItem.asyncSubmenu(
     <td width="50%" valign="middle">
       <p><b>Load more reactions</b></p>
       <p>Scroll to the end of Reactions to load the next page.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L88-L125">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L87-L135">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -781,7 +781,7 @@ SmartContextMenuItem.pagingSubmenu(
     <td width="50%" valign="middle">
       <p><b>Message activity</b></p>
       <p>Seen by updates automatically. Tap the summary to see view times and reactions.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L127-L186">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L137-L196">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1180,7 +1180,7 @@ For a vertical menu, put one action in each row and set `menuWidth` in the menu 
       <img src="doc/media/vertical_labels.webp" width="260" alt="Reply, Copy, Forward, Pin, Reactions and Delete form a single column below a chat message.">
       <p><b>Icons with labels</b></p>
       <p>With <code>medium</code>, each label appears below its icon.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L40-L53">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L39-L52">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>

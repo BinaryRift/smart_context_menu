@@ -739,7 +739,7 @@ SmartContextMenuItem.asyncSubmenu(
     <td width="50%" valign="middle">
       <p><b>Реакции по страницам</b></p>
       <p>Прокрутите Reactions до конца, чтобы загрузить ещё одну страницу.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L88-L125">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L87-L135">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -789,7 +789,7 @@ SmartContextMenuItem.pagingSubmenu(
     <td width="50%" valign="middle">
       <p><b>Просмотры и реакции</b></p>
       <p>Сводка Seen by обновляется сама. Нажмите на неё, чтобы увидеть время просмотра и реакции.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L127-L186">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L137-L196">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1192,7 +1192,7 @@ rows из примера восемь маленьких ячеек в двух 
       <img src="doc/media/vertical_labels.webp" width="260" alt="Под сообщением в столбец расположены Reply, Copy, Forward, Pin, Reactions и Delete.">
       <p><b>С подписями</b></p>
       <p>В режиме <code>medium</code> подписи видны под иконками.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L40-L53">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L39-L52">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
