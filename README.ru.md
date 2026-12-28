@@ -47,7 +47,7 @@
 <table>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="doc/media/open_and_select_themes.webp" width="600" alt="На Android в светлой теме открывается меню файла, на iOS в тёмной теме — меню сообщения с реакциями. Палец проходит по ряду действий файла и вниз по спискам обоих меню">
+      <img src="doc/media/open_and_select_themes.webp" width="600" alt="На Android подсветка проходит по ряду действий с файлом и спускается до Delete. На iOS под панелью реакций подсветка движется от Reply до Delete.">
       <p><b>Drag-to-select</b></p>
       <p>Проведите пальцем до нужного пункта и отпустите.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L164-L195">Меню файла с быстрыми действиями&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Меню в стиле Telegram с реакциями&nbsp;↗</a></p>
@@ -282,7 +282,7 @@ SmartContextMenu(
 )
 ```
 
-В [примере чата](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L92)
+В [примере чата](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L100)
 `onPreviewTap` открывает фото.
 
 ### Параметры виджета
@@ -311,7 +311,7 @@ Liquid Glass — поверхность меню по умолчанию. Она
 меню использует Standard до закрытия. При следующем открытии оно снова проверит
 доступность Glass.
 
-<img src="doc/media/surface-comparison.webp" width="600" alt="Одно и то же меню на фоне диагональных полос. Слева Liquid Glass, справа Standard. Сверху светлая тема, снизу тёмная">
+<img src="doc/media/surface-comparison.webp" width="600" alt="Одно и то же меню на фоне диагональных полос. Слева Liquid Glass, справа Standard. Сверху светлая тема, снизу тёмная.">
 
 *Одно и то же меню в светлой и тёмной темах. У кромки Liquid Glass полосы изгибаются.*
 
@@ -439,11 +439,11 @@ SmartContextMenuPanel(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/panel-reactions.webp" width="400" alt="В тёмной теме цветные полосы прокручиваются под закреплённой панелью реакций Liquid Glass, открывая превью меню ниже">
+      <img src="doc/media/panel-reactions.webp" width="400" alt="При прокрутке цветные полосы движутся под закреплённой панелью реакций Liquid Glass.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Панель реакций</b></p>
-      <p>Цветные полосы преломляются под панелью при прокрутке.</p>
+      <p>Под стеклом полосы изгибаются.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/core/ui/reactions_bar.dart#L23-L42">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
@@ -544,13 +544,12 @@ Future<void> main() async {
 
 ### Позиционирование
 
-<img src="doc/media/positioning.webp" width="600" alt="Меню, выровненные по левому краю, по центру и по правому краю файла, и строка файла, поднятая вверх, чтобы поместилось меню, в тёмной теме">
+<img src="doc/media/positioning.webp" width="600" alt="В первых трёх примерах меню выровнено по левому краю строки файла, по центру и по правому краю. В четвёртом строка поднялась, чтобы освободить место для меню.">
 
-*В тёмной теме меню выравнивается по левому краю виджета, по центру или по правому краю, а
-виджет у нижнего края экрана поднимается ровно настолько, чтобы поместилось меню.*
+*Выравнивание слева, по центру и справа. В последнем примере файл находится у нижнего края экрана.*
 
-Меню открывается прямо под нажатым виджетом, а сам виджет остаётся на месте. Он поднимается,
-только если вместе с меню не помещается ниже, и ровно настолько, насколько нужно.
+Меню открывается прямо под виджетом. Если места внизу не хватает, превью поднимается
+ровно настолько, чтобы меню поместилось.
 
 По умолчанию меню выравнивается по левому или правому краю превью либо по центру
 в зависимости от положения виджета на экране. Чтобы узкое меню всегда открывалось
@@ -568,23 +567,21 @@ const config = SmartContextMenuConfig(
 только меню. В любом режиме меню сдвигается внутрь экрана с учётом safe area
 и `screenPadding`. Если ширины всё равно не хватает, меню сужается.
 
-[Контент над виджетом](#контент-над-виджетом) показывается прямо над ним.
-Если места не хватает, виджет и меню сдвигаются вниз. Если всё
-вместе не помещается на экран, приоритет у виджета и меню, а контент над ними уезжает вверх.
+[Контент над виджетом](#контент-над-виджетом) появляется над превью. Если места
+не хватает, превью и меню сдвигаются вниз. Если места по-прежнему мало, приоритет
+у превью и меню. При прокрутке контент над ними может уйти за верхний край экрана.
 
-- **Меню стало короче.** Например, после возврата из подменю меню остаётся на месте,
-  то есть под пальцем: родительское меню начинается там, где был пункт «Назад». Чтобы виджет
-  в таких случаях возвращался вниз, задайте `moveBackDown: true` в `SmartContextMenuConfig`;
-  ниже своего исходного места он не опустится.
-- **Высокие виджеты.** Если виджет с меню не помещаются на экран даже после сдвига,
-  их можно прокручивать вместе, так что до любой части виджета и меню можно добраться.
-- **Длинные меню.** Меню не бывает выше доли экрана из `SmartContextMenuConfig.menuHeightFactor`
-  (по умолчанию 60%); остальные пункты прокручиваются внутри и строятся, только когда
-  попадают на экран.
+- **Меню стало короче.** При возврате из подменю родительское меню остаётся
+  под пальцем и начинается там, где был пункт «Назад». Задайте `moveBackDown: true`,
+  чтобы при уменьшении высоты меню превью опускалось, но не ниже исходного положения.
+- **Высокие виджеты.** Если даже после сдвига вверх превью и меню не помещаются
+  на экране, их можно прокручивать вместе.
+- **Длинные меню.** `menuHeightFactor` ограничивает высоту меню долей высоты экрана
+  (по умолчанию 60%). Пункты прокручиваются внутри меню и создаются по мере
+  появления на экране.
 
-`screenPadding` в `SmartContextMenuConfig` задаёт отступ от краёв экрана поверх safe area,
-то есть статус-бара или выреза в горизонтальной ориентации. `menuGap` — расстояние между
-виджетом и меню.
+В [`SmartContextMenuConfig`](#настройки) параметр `screenPadding` добавляет отступ
+внутри безопасной области экрана, а `menuGap` задаёт расстояние между превью и меню.
 
 При открытии меню запоминает положение виджета и делает снимок для превью.
 При переключении между светлой и тёмной темами меню делает новый снимок.
@@ -660,7 +657,7 @@ const config = SmartContextMenuConfig(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/submenu.webp" width="260" alt="Share открывает подменю с асинхронным подменю внутри, пункт «Назад» и свайп вправо возвращают назад, в тёмной теме">
+      <img src="doc/media/submenu.webp" width="260" alt="В подменю Share пункт Messages загружает контакты. Нажатие на Back возвращает в Share, а свайп вправо открывает исходное меню файла.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Вложенные подменю</b></p>
@@ -708,10 +705,11 @@ SmartContextMenuItem.submenu(
 
 Пункты загружаются при открытии подменю и кешируются до закрытия меню. Во время загрузки
 посередине подменю крутится индикатор; чтобы вместо него была строка с текстом, передайте
-[пункт загрузки](#загрузка) в `loading`. Если загрузка упала или заняла дольше `timeout`
-(по умолчанию 10 секунд), подменю показывает [ошибку](#ошибка), которая по тапу повторяет
-загрузку; свою можно передать в `error`. Если пунктов нет, показывается
-[пустое состояние](#пустое-состояние); своё можно передать в `empty`.
+[пункт загрузки](#загрузка) в `loading`. Если загрузка не удалась или заняла больше
+`timeout` (по умолчанию 10 секунд), в подменю появляется [ошибка](#ошибка).
+Нажмите на неё, чтобы повторить загрузку. Свой пункт ошибки можно передать в `error`.
+Если пунктов нет, подменю показывает [пустое состояние](#пустое-состояние).
+Его можно настроить через `empty`.
 
 ```dart
 SmartContextMenuItem.asyncSubmenu(
@@ -738,7 +736,7 @@ SmartContextMenuItem.asyncSubmenu(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/paginated_submenu.webp" width="260" alt="В конце списка Reactions появляется индикатор загрузки, затем новые имена и реакции.">
+      <img src="doc/media/paginated_submenu.webp" width="260" alt="В списке Reactions видны имена, время и эмодзи. При прокрутке внизу появляется индикатор загрузки, затем новые строки.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Реакции по страницам</b></p>
@@ -792,16 +790,16 @@ SmartContextMenuItem.pagingSubmenu(
     </td>
     <td width="50%" valign="middle">
       <p><b>Просмотры и реакции</b></p>
-      <p>Сводка Seen by обновляется сама. Нажмите на неё, чтобы увидеть время просмотра и реакции.</p>
+      <p>Нажмите на «3/24 reacted», чтобы увидеть время просмотра и реакции.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L137-L196">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
 
-Заглушка начинает загрузку, как только появляется на экране. Пока идёт загрузка, она
-показывает `loading` — по умолчанию `SmartContextMenuItem.loading` со стандартной подписью.
-Если загрузка упала или заняла дольше `timeout` (по умолчанию 10 секунд), показывается
-`error` — `SmartContextMenuItem.error`, и тап загружает пункт заново, см. [Ошибка](#ошибка).
+Пункт начинает загружаться при появлении на экране. Пока идёт загрузка, меню показывает
+`loading` — по умолчанию `SmartContextMenuItem.loading` со стандартной подписью.
+При сбое или превышении `timeout` (по умолчанию 10 секунд) появляется `error` —
+`SmartContextMenuItem.error`. Нажмите на [ошибку](#ошибка), чтобы повторить загрузку.
 
 Загрузчик возвращает пункт, который выполняет действие или открывает подменю, либо
 `loading`, `error` или `empty` — например, `SmartContextMenuItem.empty`, если показывать
@@ -857,11 +855,11 @@ SmartContextMenuItem.async(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/listenable_item.webp" width="260" alt="Download превращается в растущий прогресс прямо в открытом меню, а затем в Remove Download, в тёмной теме">
+      <img src="doc/media/listenable_item.webp" width="260" alt="Пункт Download показывает ход загрузки в процентах, а затем сменяется на Remove Download.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Ход загрузки</b></p>
-      <p>Пункт Download показывает ход загрузки, затем сменяется на Remove Download.</p>
+      <p>Начните загрузку и следите за ней прямо в открытом меню.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L279-L307">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
@@ -1000,13 +998,13 @@ SmartContextMenuItem.listenable(
     <td width="50%" align="center" valign="top">
       <img src="doc/media/error_item.webp" width="260" alt="В Shared files появляется ошибка Could not load files. После нажатия на строку загружаются три PDF.">
       <p><b>Повтор запроса</b></p>
-      <p>Нажмите на строку ошибки в Shared files, чтобы загрузить файлы ещё раз.</p>
+      <p>Нажмите на ошибку в Shared files, чтобы повторить запрос.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/lab/domain/lab_items.dart#L158-L185">Исходный код&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/empty_item.webp" width="260" alt="В Archive индикатор загрузки сменяется строкой No items.">
       <p><b>Пустая папка</b></p>
-      <p>Запрос к Archive выполнен. Строка No items означает, что папка пуста.</p>
+      <p>Если папка пуста, в Archive появится надпись «No items».</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/lab/domain/lab_items.dart#L150-L157">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
@@ -1069,11 +1067,11 @@ SmartContextMenuItem.asyncSubmenu(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/dividers-separators.webp" width="260" alt="Светлое меню с линиями с отступом между Reply, Copy и Pin, полосой над Share и заголовком Danger zone над Delete">
+      <img src="doc/media/dividers-separators.webp" width="260" alt="Тонкие линии отделяют Reply, Copy и Pin друг от друга. Над Share видна полоса, над Delete — заголовок Danger zone.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Группы действий</b></p>
-      <p>Линии разделяют действия, а полоса и заголовок Danger zone выделяют группы.</p>
+      <p>Линии разделяют действия, полоса и заголовок выделяют группы.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/style_items.dart#L53-L62">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
@@ -1115,7 +1113,7 @@ SmartContextMenuItem.asyncSubmenu(
 
 #### Ряд
 
-<img src="doc/media/rows.webp" width="800" alt="Quick actions, Only rows, Wide row и его подменю Shapes на iOS, сверху в светлой теме, снизу в тёмной">
+<img src="doc/media/rows.webp" width="800" alt="Quick actions, Only rows, Wide row и его подменю Shapes на iOS, сверху в светлой теме, снизу в тёмной.">
 
 *В примере на iOS показаны ряд над списком, меню только из рядов, семь инструментов в широком
 меню и его подменю Shapes из одного ряда. Сверху светлая тема, снизу тёмная. [Код в
@@ -1196,7 +1194,7 @@ rows из примера восемь маленьких ячеек в двух 
       <img src="doc/media/vertical_labels.webp" width="260" alt="Под сообщением в столбец расположены Reply, Copy, Forward, Pin, Reactions и Delete.">
       <p><b>С подписями</b></p>
       <p>В режиме <code>medium</code> подписи видны под иконками.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L39-L52">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L23-L52">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1286,7 +1284,7 @@ SmartContextMenuItem.row(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/row_drag_to_select.webp" width="260" alt="Палец ведёт по ячейкам ряда и дальше по пунктам списка под ним, в светлой теме">
+      <img src="doc/media/row_drag_to_select.webp" width="260" alt="Подсветка проходит по ряду быстрых действий и спускается к пунктам Pin и Select.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Из ряда в список</b></p>
@@ -1374,11 +1372,11 @@ GestureDetector(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/header_slivers.webp" width="260" alt="Панель реакций остаётся видимой над фото при прокрутке, затем тап по реакции закрывает меню. Тёмная тема">
+      <img src="doc/media/header_slivers.webp" width="260" alt="Фото водопада уходит под раскрытую панель реакций. Нажатие на сердце закрывает меню, и счётчик меняется с 1 на 2.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Закреплённые реакции</b></p>
-      <p>Реакции остаются над фото. Тап добавляет реакцию и закрывает меню.</p>
+      <p>Раскройте панель реакций и прокрутите фото. Панель останется наверху.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
@@ -1476,23 +1474,23 @@ SmartContextMenu(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/hero.webp" width="260" alt="Тап по превью открывает фото на весь экран с его собственным Hero, в светлой теме">
+      <img src="doc/media/hero.webp" width="260" alt="Двойное нажатие рядом с фото озера открывает меню. По нажатию на превью фото разворачивается на весь экран.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Из превью на весь экран</b></p>
-      <p>Дважды нажмите рядом с фото, затем на превью, чтобы запустить анимацию <code>Hero</code>.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L38-L92">Исходный код&nbsp;↗</a></p>
+      <p>Дважды нажмите рядом с фото. Тап по превью запустит анимацию <code>Hero</code>.</p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L39-L100">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
 
-У виджета может быть свой `Hero`, например у фото в чате, которое открывается на весь экран.
-Меню тоже анимирует превью через `Hero`, но не оборачивает в него ваш виджет: оно добавляет
-свой `Hero` рядом и только пока меню открыто. Поэтому `Hero` внутри `Hero` не получается,
-а ваш виджет, пока меню открыто, остаётся на своём месте — скрытым и с сохранённым состоянием.
+У фото в чате может быть свой `Hero`. Когда меню открывается, рядом с исходным виджетом
+появляется отдельный `Hero` для превью. Так два `Hero` не вкладываются друг в друга.
+Исходный виджет скрыт, но остаётся на месте и сохраняет состояние.
 
-Открывайте страницу из `onPreviewTap`: он вызывается, когда меню закрылось и превью вернулось
-на место, поэтому ваш `Hero` полетит с места виджета, как после обычного тапа по нему:
+Открывайте фото из `onPreviewTap`. Этот обработчик вызывается, когда меню уже закрылось
+и превью вернулось на место. Анимация `Hero` начинается там же, где и при нажатии
+на само фото.
 
 ```dart
 SmartContextMenu(
@@ -1508,7 +1506,8 @@ SmartContextMenu(
 )
 ```
 
-Здесь `openPhoto` открывает страницу с `Hero` с тем же тегом.
+Для [полноэкранного фото](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_photo.dart#L8-L23)
+задайте тот же тег `Hero`, что и для фото в чате.
 
 [↑ К содержанию](#содержание)
 
@@ -1691,12 +1690,12 @@ builder: (context, child) => CupertinoUiCompatibilityBridge(
 
 ### Внешний вид
 
-<img src="doc/media/custom_content.webp" width="800" alt="Default, панель реакций над превью фото, Custom content и Styled rows на iOS. Сверху светлая тема, снизу тёмная">
+<img src="doc/media/custom_content.webp" width="800" alt="Default, панель реакций над превью фото, Custom content и Styled rows на iOS. Сверху светлая тема, снизу тёмная.">
 
 *В примере на iOS показаны оформление по умолчанию, панель реакций над превью фото, пункты со
 своим контентом и ряды в своём стиле с бейджем и выбором цвета. Сверху светлая тема, снизу тёмная.*
 
-<img src="doc/media/themes.webp" width="800" alt="Восемь меню на iOS с чередованием тёмной и светлой тем. Сверху Terminal, Compact, Glow и Editing rows. Снизу Paper, Colorful, Brand и Drawing toolbar">
+<img src="doc/media/themes.webp" width="800" alt="Восемь меню на iOS с чередованием тёмной и светлой тем. Сверху Terminal, Compact, Glow и Editing rows. Снизу Paper, Colorful, Brand и Drawing toolbar.">
 
 *Восемь пресетов на iOS с чередованием тёмной и светлой тем. Сверху Terminal с моноширинным
 шрифтом, узкое меню Compact, Glow с бирюзовым свечением и Editing rows с командами
@@ -2087,7 +2086,7 @@ SmartContextMenuItem.simple(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/liquid_stretch.webp" width="400" alt="Крупный план меню сообщения в чате: меню тянется к пальцу, а сообщение и панель реакций плывут следом, в светлой теме">
+      <img src="doc/media/liquid_stretch.webp" width="400" alt="Сначала превью и панель реакций движутся при неподвижном меню. Затем пользователь тянет меню, и все три элемента движутся вместе.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Растяжение меню</b></p>
@@ -2121,15 +2120,15 @@ SmartContextMenuItem.simple(
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="doc/media/make_room.webp" width="260" alt="Файл внизу экрана поднимается вместе с меню, освобождая место, затем подменю и пункт «Назад» плавно меняют высоту меню, в тёмной теме">
+      <img src="doc/media/make_room.webp" width="260" alt="При открытии меню файл Backup.zip поднимается. Высота меню плавно меняется при переходе в Share и обратно.">
       <p><b>Место для меню</b></p>
-      <p>Файл Backup.zip поднимается, чтобы меню поместилось. При открытии Share меню меняет высоту.</p>
+      <p>Backup.zip поднимается. При открытии Share меню меняет высоту.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L146-L162">Исходный код&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="doc/media/swipe_back.webp" width="260" alt="Подменю Messages идёт за пальцем при свайпе вправо, а высота меню плавно перетекает к Share, в светлой теме">
+      <img src="doc/media/swipe_back.webp" width="260" alt="После первого жеста Messages возвращается на место. После второго открывается Share, и меню плавно меняет высоту.">
       <p><b>Свайп назад</b></p>
-      <p>Короткий свайп оставит Messages открытым. Проведите дальше середины, чтобы вернуться в Share.</p>
+      <p>Плавно сдвиньте Messages за середину, чтобы вернуться в Share.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L197-L235">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>

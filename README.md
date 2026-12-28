@@ -45,7 +45,7 @@ Sending good vibes your way!
 <table>
   <tr>
     <td colspan="2" align="center" valign="top">
-      <img src="doc/media/open_and_select_themes.webp" width="600" alt="A file menu opens on light Android and a chat menu with reactions opens on dark iOS. A finger drags across the file action row and down the items in both menus">
+      <img src="doc/media/open_and_select_themes.webp" width="600" alt="On Android, the highlight moves across the file actions and down to Delete. On iOS, it moves from Reply to Delete below the reactions bar.">
       <p><b>Drag-to-select</b></p>
       <p>Drag to an action and release to select it.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L164-L195">File menu with quick actions&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Telegram-style menu with reactions&nbsp;↗</a></p>
@@ -277,7 +277,7 @@ SmartContextMenu(
 )
 ```
 
-The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L92)
+The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L100)
 uses `onPreviewTap` to open a photo.
 
 ### Widget parameters
@@ -305,7 +305,7 @@ the panel. If the shader is still loading or failed to load, the menu uses
 Standard until it closes. The same applies when the anchor requests high contrast
 (`MediaQuery.highContrastOf(context)`). The menu checks again on each opening.
 
-<img src="doc/media/surface-comparison.webp" width="600" alt="Liquid Glass on the left and Standard on the right, with the same menu over diagonal stripes. Light theme above, dark theme below">
+<img src="doc/media/surface-comparison.webp" width="600" alt="Liquid Glass on the left and Standard on the right, with the same menu over diagonal stripes. Light theme above, dark theme below.">
 
 *The same menu in the light and dark themes. The stripes bend along the rim of Liquid Glass.*
 
@@ -431,11 +431,11 @@ with the header.
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/panel-reactions.webp" width="400" alt="Colored stripes scroll behind the pinned Liquid Glass reactions bar and reveal the menu preview below in the dark theme">
+      <img src="doc/media/panel-reactions.webp" width="400" alt="A Liquid Glass reactions bar stays pinned as colored stripes scroll behind it.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Liquid Glass reactions bar</b></p>
-      <p>Watch the stripes bend as they pass behind the pinned bar.</p>
+      <p>Watch the stripes bend behind the glass.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/core/ui/reactions_bar.dart#L23-L42">Source code&nbsp;↗</a></p>
     </td>
   </tr>
@@ -535,12 +535,12 @@ Future<void> main() async {
 
 ### Positioning
 
-<img src="doc/media/positioning.webp" width="600" alt="Menus lined up with the left edge, the center and the right edge of a file, and a file row moved up to fit its menu, in the dark theme">
+<img src="doc/media/positioning.webp" width="600" alt="Three menus align with the left edge, center, and right edge of a file row. In the fourth example, the row moves up to make room for the menu.">
 
-*In the dark theme, the menu is positioned to the left, center or right of the widget. If the widget is low on the screen, it moves up just enough to fit the menu.*
+*Left, center, and right alignment. The last example shows a file near the bottom of the screen.*
 
-The menu will be shown directly below the pressed widget, which stays in place.
-The widget moves up only if the menu and the widget together take up too much space. The widget is moved up by the smallest distance required to fit the menu. 
+The menu opens directly below the widget. If there isn’t enough room, the preview moves
+up just far enough to fit the menu.
 
 By default, the widget's position on the screen determines whether the menu lines up
 with the left edge, center or right edge of the preview. To center a narrow menu
@@ -557,28 +557,21 @@ Use `SmartContextMenuAlignment.left` or `.right` to choose a physical edge. Only
 menu moves. In every mode the menu shifts inward to respect the safe area and
 `screenPadding`, then narrows if it still doesn't fit.
 
-[Header slivers](#header-slivers) will be positioned directly above the widget preview. If there is no room for them, the widget (and its menu) is moved down. If the widget, the menu and the slivers together take up too much space, the widget and the menu have priority and the slivers scroll away at the top of the screen.
+[Header slivers](#header-slivers) appear above the preview. If they need more room,
+the preview and menu move down. If all three still don’t fit, the preview and menu
+take priority and the header can scroll off the top of the screen.
 
+- **Shorter menus.** When you return from a submenu, the parent menu starts where
+  the Back item was, keeping it under your finger. Set `moveBackDown: true` to let
+  the preview move down as the menu shrinks. It stops at its original position.
+- **Tall widgets.** If the preview and menu still don’t fit after moving up, scroll
+  them together to reach the rest of the content.
+- **Long menus.** `menuHeightFactor` limits the menu height to a fraction of the
+  screen height (60% by default). Items scroll inside the menu and are built
+  lazily as they come into view.
 
-- **Shorter menus.** If the menu is shorter than before (for instance when leaving a
-  submenu), it won't be moved upward but it will stay under the finger, with the parent
-  menu starting where the back item was before. You can configure the menu to move back
-  down, but not below the original position of the widget using `moveBackDown: true` in
-  the [configuration](#configuration) `SmartContextMenuConfig`.
-
-- **Tall widgets.** If the widget and the menu together, even after being moved, are 
-  still too tall to fit on the screen, it is possible to scroll both of them together.
-  That way, the full content of both the widget and the menu is always reachable.
-
-- **Long menus.** The height of the menu is restricted to a certain fraction of the
-  screen (`SmartContextMenuConfig.menuHeightFactor`, default value: 60%), look at [configuration](#configuration).
-  The rest of the menu items that do not fit on the screen are scrolled inside the menu.
-  Menu items are lazily created when they appear in the visible area.
-
-The menu [configuration](#configuration) also takes two parameters specifying spacing:
-- `screenPadding` specifies the distance to the edges of the screen. This adds to the
-  safe area (like the status bar or landscape notch)
-- `menuGap` specifies the distance between the widget and the menu.
+In [`SmartContextMenuConfig`](#configuration), `screenPadding` adds space inside the
+safe area, and `menuGap` sets the distance between the preview and the menu.
 
 When the menu opens, it records the widget's position and takes a snapshot for the
 preview. Switching between light and dark themes takes a new snapshot, including
@@ -653,7 +646,7 @@ returning from a submenu, and the submenu loads again when it opens again.
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/submenu.webp" width="260" alt="Share opens a submenu with an async submenu inside, the back item and a swipe right go back, in the dark theme">
+      <img src="doc/media/submenu.webp" width="260" alt="Messages loads contacts inside Share. Tapping Back returns to Share, then a swipe right returns to the file menu.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Nested submenus</b></p>
@@ -731,7 +724,7 @@ SmartContextMenuItem.asyncSubmenu(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/paginated_submenu.webp" width="260" alt="A loading indicator appears at the end of the Reactions list, followed by more names and reactions.">
+      <img src="doc/media/paginated_submenu.webp" width="260" alt="Reactions lists names, times, and emoji. At the bottom, a spinner appears while the next page loads.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Load more reactions</b></p>
@@ -784,7 +777,7 @@ SmartContextMenuItem.pagingSubmenu(
     </td>
     <td width="50%" valign="middle">
       <p><b>Message activity</b></p>
-      <p>Seen by updates automatically. Tap the summary to see view times and reactions.</p>
+      <p>Tap “3/24 reacted” to see view times and reactions.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L137-L196">Source code&nbsp;↗</a></p>
     </td>
   </tr>
@@ -848,11 +841,11 @@ SmartContextMenuItem.async(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/listenable_item.webp" width="260" alt="Download turns into a progress that grows in the open menu, then into Remove Download, in the dark theme">
+      <img src="doc/media/listenable_item.webp" width="260" alt="The Download row shows a rising percentage, then changes to Remove Download.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Download progress</b></p>
-      <p>Download shows progress, then changes to Remove Download.</p>
+      <p>Track the download without closing the menu.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L279-L307">Source code&nbsp;↗</a></p>
     </td>
   </tr>
@@ -992,13 +985,13 @@ SmartContextMenuItem.listenable(
     <td width="50%" align="center" valign="top">
       <img src="doc/media/error_item.webp" width="260" alt="Shared files shows Could not load files. Tapping the row loads three PDFs.">
       <p><b>Retry a failed request</b></p>
-      <p>Tap the error in Shared files to try loading the files again.</p>
+      <p>Tap the error in Shared files to retry.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/lab/domain/lab_items.dart#L158-L185">Source code&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/empty_item.webp" width="260" alt="In Archive, the loading indicator gives way to No items.">
       <p><b>An empty result</b></p>
-      <p>Archive loads successfully. No items means the folder is empty.</p>
+      <p>Archive shows “No items” when the folder is empty.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/lab/domain/lab_items.dart#L150-L157">Source code&nbsp;↗</a></p>
     </td>
   </tr>
@@ -1059,7 +1052,7 @@ SmartContextMenuItem.asyncSubmenu(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/dividers-separators.webp" width="260" alt="A light menu with inset dividers between Reply, Copy, and Pin, a band above Share, and a Danger zone heading above Delete">
+      <img src="doc/media/dividers-separators.webp" width="260" alt="A light menu with inset dividers between Reply, Copy, and Pin, a band above Share, and a Danger zone heading above Delete.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Dividers and groups</b></p>
@@ -1105,7 +1098,7 @@ For a thin line instead of a band, set a small `separatorThickness` and the
 
 #### Row
 
-<img src="doc/media/rows.webp" width="800" alt="Quick actions, Only rows, Wide row, and its Shapes submenu on iOS, in the light theme above and the dark theme below">
+<img src="doc/media/rows.webp" width="800" alt="Quick actions, Only rows, Wide row, and its Shapes submenu on iOS, in the light theme above and the dark theme below.">
 
 *The iOS example shows a row above the list, a menu of rows only, seven tools in a wider menu,
 and its single-row Shapes submenu. The light theme is above the dark theme. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L9-L91).*
@@ -1184,7 +1177,7 @@ For a vertical menu, put one action in each row and set `menuWidth` in the menu 
       <img src="doc/media/vertical_labels.webp" width="260" alt="Reply, Copy, Forward, Pin, Reactions and Delete form a single column below a chat message.">
       <p><b>Icons with labels</b></p>
       <p>With <code>medium</code>, each label appears below its icon.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L39-L52">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L23-L52">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1275,7 +1268,7 @@ The look of all rows is set by the [row style](#row-style).
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/row_drag_to_select.webp" width="260" alt="A finger slides across the cells of a row and on into the items of the list below, in the light theme">
+      <img src="doc/media/row_drag_to_select.webp" width="260" alt="The highlight moves across the row of quick actions and down to Pin and Select.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Drag from a row into a list</b></p>
@@ -1361,11 +1354,11 @@ Dispose a controller you create when it is no longer needed; the menu disposes i
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/header_slivers.webp" width="260" alt="A reactions bar stays visible above a photo as the menu scrolls, then a tap on a reaction closes the menu, in the dark theme">
+      <img src="doc/media/header_slivers.webp" width="260" alt="The waterfall photo scrolls under the expanded reactions bar. Tapping the heart closes the menu and raises the count from one to two.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Pinned reactions</b></p>
-      <p>Scroll the menu. Tap a reaction above the photo to add it and close the menu.</p>
+      <p>Expand the reactions bar and scroll the photo. The bar stays pinned.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Source code&nbsp;↗</a></p>
     </td>
   </tr>
@@ -1462,25 +1455,23 @@ SmartContextMenu(
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/hero.webp" width="260" alt="A tap on the preview opens the photo full screen with its own Hero, in the light theme">
+      <img src="doc/media/hero.webp" width="260" alt="A double tap beside the lake photo opens the menu. Tapping the preview expands the photo to full screen.">
     </td>
     <td width="50%" valign="middle">
       <p><b>From preview to full screen</b></p>
       <p>Double-tap next to the photo. Tap its preview to start the <code>Hero</code> animation.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L38-L92">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L39-L100">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
 
-The widget can have its own `Hero`, for example a photo in a chat that opens full screen.
-The menu flies the preview with a `Hero` too, but never puts it around your widget: it adds
-it next to the widget, and only while the menu is open. So there is no `Hero` inside
-a `Hero`, and while the menu is open, your widget stays in its place, hidden, with its
-state kept.
+A chat photo can have its own `Hero`. When the menu opens, it adds a separate `Hero`
+for the preview alongside the original widget. This avoids nesting the two `Hero` widgets.
+The original widget stays hidden in place and keeps its state.
 
-Open the page from `onPreviewTap`: it is called once the menu has closed and the preview
-is back in place, so your `Hero` flies from the place of the widget, as it does after a tap
-on the widget itself:
+Use `onPreviewTap` to open the photo. The callback runs after the menu closes and the
+preview returns to its original position. The `Hero` animation starts from the same
+spot as when you tap the photo directly.
 
 ```dart
 SmartContextMenu(
@@ -1496,7 +1487,8 @@ SmartContextMenu(
 )
 ```
 
-Here `openPhoto` pushes a page with a `Hero` of the same tag.
+Use the same `Hero` tag on the [full-screen photo](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_photo.dart#L8-L23)
+as on the photo in the chat.
 
 [↑ Back to contents](#contents)
 
@@ -1679,12 +1671,12 @@ use. Version 2.0.0 of this package moves to `cupertino_ui`, and the bridge will 
 
 ### Appearance
 
-<img src="doc/media/custom_content.webp" width="800" alt="Default, a reactions bar above a photo preview, Custom content, and Styled rows on iOS. Light theme above, dark theme below">
+<img src="doc/media/custom_content.webp" width="800" alt="Default, a reactions bar above a photo preview, Custom content, and Styled rows on iOS. Light theme above, dark theme below.">
 
 *The iOS example shows the default style, a reactions bar above a photo preview, items with custom
 content, and styled rows with a badge and color choices. The light theme is above the dark theme.*
 
-<img src="doc/media/themes.webp" width="800" alt="Eight iOS menus in alternating dark and light themes, with Terminal, Compact, Glow, and Editing rows above Paper, Colorful, Brand, and Drawing toolbar">
+<img src="doc/media/themes.webp" width="800" alt="Eight iOS menus in alternating dark and light themes, with Terminal, Compact, Glow, and Editing rows above Paper, Colorful, Brand, and Drawing toolbar.">
 
 *Eight iOS presets in alternating dark and light themes. The top row shows monospaced
 Terminal, a narrow Compact menu, cyan Glow, and Editing rows with formatting and clipboard
@@ -2074,7 +2066,7 @@ with you:
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
-      <img src="doc/media/liquid_stretch.webp" width="400" alt="Close-up of the menu of a chat message that stretches towards the finger while the message and the reactions bar drift after it, in the light theme">
+      <img src="doc/media/liquid_stretch.webp" width="400" alt="First the preview and reactions bar move while the menu stays still. Then dragging the menu moves all three together.">
     </td>
     <td width="50%" valign="middle">
       <p><b>Liquid stretch</b></p>
@@ -2108,15 +2100,15 @@ and while a finger is on the menu, both respond to every movement of it.
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="doc/media/make_room.webp" width="260" alt="A file low on the screen glides up with its menu to make room, then a submenu and the back item resize the menu smoothly, in the dark theme">
+      <img src="doc/media/make_room.webp" width="260" alt="Backup.zip moves up as the menu opens. The menu changes height on Share and again on Back.">
       <p><b>Make room for the menu</b></p>
-      <p>Backup.zip slides up to fit the menu. Opening Share changes its height.</p>
+      <p>Backup.zip slides up. The menu resizes as Share opens.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L146-L162">Source code&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="doc/media/swipe_back.webp" width="260" alt="The Messages submenu follows a swipe right while the height of the menu flows towards Share, in the light theme">
+      <img src="doc/media/swipe_back.webp" width="260" alt="Messages slides back into place after the first drag. The second drag reveals Share and the menu adjusts to its height.">
       <p><b>Swipe back</b></p>
-      <p>A short swipe keeps Messages open. Swipe past the midpoint to return to Share.</p>
+      <p>Slowly drag Messages past halfway to return to Share.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L197-L235">Source code&nbsp;↗</a></p>
     </td>
   </tr>
