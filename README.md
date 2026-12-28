@@ -219,7 +219,7 @@ Or add it to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_context_menu: ^1.2.0
+  smart_context_menu: ^1.3.0
 ```
 
 Import the package, then wrap an existing widget in `SmartContextMenu` to give it an
@@ -845,7 +845,7 @@ SmartContextMenuItem.async(
     </td>
     <td width="50%" valign="middle">
       <p><b>Download progress</b></p>
-      <p>Track the download without closing the menu.</p>
+      <p>The app keeps track of the download even after you close the menu. Reopen it to see the current progress or the Remove Download action.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L279-L307">Source code&nbsp;↗</a></p>
     </td>
   </tr>
@@ -1670,6 +1670,10 @@ use. Version 2.0.0 of this package moves to `cupertino_ui`, and the bridge will 
 [↑ Back to contents](#contents)
 
 ### Appearance
+
+Set a style for the whole app, a screen, or a single menu, and override individual
+settings for [specific items](#item-style). See [Theme and config](#theme-and-config)
+for examples.
 
 <img src="doc/media/custom_content.webp" width="800" alt="Default, a reactions bar above a photo preview, Custom content, and Styled rows on iOS. Light theme above, dark theme below.">
 

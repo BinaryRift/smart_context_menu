@@ -224,7 +224,7 @@ flutter pub add smart_context_menu
 
 ```yaml
 dependencies:
-  smart_context_menu: ^1.2.0
+  smart_context_menu: ^1.3.0
 ```
 
 Импортируйте пакет и оберните существующий виджет в `SmartContextMenu`, чтобы добавить к нему
@@ -859,7 +859,7 @@ SmartContextMenuItem.async(
     </td>
     <td width="50%" valign="middle">
       <p><b>Ход загрузки</b></p>
-      <p>Начните загрузку и следите за ней прямо в открытом меню.</p>
+      <p>Приложение хранит состояние загрузки и после закрытия меню. Откройте меню снова, и вы увидите текущий прогресс или действие Remove Download.</p>
       <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L279-L307">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
@@ -1689,6 +1689,10 @@ builder: (context, child) => CupertinoUiCompatibilityBridge(
 [↑ К содержанию](#содержание)
 
 ### Внешний вид
+
+Задайте стиль для всего приложения, экрана или одного меню и переопределите
+нужные настройки для [отдельных пунктов](#стиль-пунктов). Примеры есть
+в разделе [«Тема и конфиг»](#тема-и-конфиг).
 
 <img src="doc/media/custom_content.webp" width="800" alt="Default, панель реакций над превью фото, Custom content и Styled rows на iOS. Сверху светлая тема, снизу тёмная.">
 

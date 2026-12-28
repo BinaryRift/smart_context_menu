@@ -1,4 +1,4 @@
-## 1.3.0 (unreleased)
+## 1.3.0
 
 * Remove the default shadow from Liquid Glass panels on all platforms. Standard
   panels, including those shown when Glass is unavailable, keep both shadows on
