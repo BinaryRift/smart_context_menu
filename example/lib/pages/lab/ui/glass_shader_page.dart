@@ -3,7 +3,11 @@ import 'dart:ui' as ui;
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/gestures.dart'
+    show DeviceGestureSettings, DragStartBehavior;
 import 'package:smart_context_menu/smart_context_menu.dart';
+
+import 'widgets/contrast_pattern.dart';
 
 const _size = Size.square(320);
 const _panel = Size(184, 128);
@@ -17,9 +21,10 @@ const _glass = SmartContextMenuGlassStyle(
 
 /// Compares an explicit Web sampler with the native backdrop on the same grid.
 final class GlassShaderPage extends StatefulWidget {
-  final CustomPainter pattern;
+  const GlassShaderPage({super.key});
 
-  const GlassShaderPage({super.key, required this.pattern});
+  static bool get isSupported =>
+      kIsWeb || ui.ImageFilter.isShaderFilterSupported;
 
   @override
   State<GlassShaderPage> createState() => _GlassShaderPageState();
@@ -48,6 +53,7 @@ final class _GlassShaderPageState extends State<GlassShaderPage> {
       navigationBar: const CupertinoNavigationBar(middle: Text('Shader test')),
       child: SafeArea(
         child: ListView(
+          primary: false,
           padding: const EdgeInsets.all(16),
           children: [
             Text(
@@ -57,21 +63,23 @@ final class _GlassShaderPageState extends State<GlassShaderPage> {
             const SizedBox(height: 12),
             FittedBox(
               fit: BoxFit.scaleDown,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onPanStart: (_) => _center = clamp(_center),
-                onPanUpdate: (event) =>
-                    setState(() => _center = clamp(_center + event.delta)),
-                child: SizedBox.fromSize(
-                  size: _size,
-                  child: kIsWeb
-                      ? _Sampler(
-                          key: ValueKey(dpr),
-                          dpr: dpr,
-                          rect: rect,
-                          pattern: widget.pattern,
-                        )
-                      : _nativeBackdrop(rect),
+              // Let the grid claim the first movement before the list starts scrolling.
+              child: MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  gestureSettings: const DeviceGestureSettings(touchSlop: 0),
+                ),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  dragStartBehavior: DragStartBehavior.down,
+                  onPanStart: (_) => _center = clamp(_center),
+                  onPanUpdate: (event) =>
+                      setState(() => _center = clamp(_center + event.delta)),
+                  child: SizedBox.fromSize(
+                    size: _size,
+                    child: kIsWeb
+                        ? _Sampler(key: ValueKey(dpr), dpr: dpr, rect: rect)
+                        : _nativeBackdrop(rect),
+                  ),
                 ),
               ),
             ),
@@ -94,7 +102,7 @@ final class _GlassShaderPageState extends State<GlassShaderPage> {
 
   Widget _nativeBackdrop(Rect rect) => ClipRect(
     child: CustomPaint(
-      painter: widget.pattern,
+      painter: const ContrastPattern(),
       child: Stack(
         children: [
           Positioned.fromRect(
@@ -136,13 +144,7 @@ final class _GlassShaderPageState extends State<GlassShaderPage> {
 final class _Sampler extends StatefulWidget {
   final double dpr;
   final Rect rect;
-  final CustomPainter pattern;
-  const _Sampler({
-    super.key,
-    required this.dpr,
-    required this.rect,
-    required this.pattern,
-  });
+  const _Sampler({super.key, required this.dpr, required this.rect});
 
   @override
   State<_Sampler> createState() => _SamplerState();
@@ -167,7 +169,7 @@ final class _SamplerState extends State<_Sampler> {
       if (!mounted) return;
       final pixels = (_size.width * widget.dpr).ceil();
       final recorder = ui.PictureRecorder();
-      widget.pattern.paint(
+      const ContrastPattern().paint(
         Canvas(recorder)..scale(pixels / _size.width),
         _size,
       );

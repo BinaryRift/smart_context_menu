@@ -9,6 +9,7 @@ import '../../../core/ui/reactions_bar.dart';
 import '../../../resources/assets/app_images.dart';
 import '../../settings/ui/widgets/settings_button.dart';
 import '../domain/lab_items.dart';
+import 'glass_shader_page.dart';
 import 'liquid_glass_page.dart';
 import 'widgets/tap_empty_area.dart';
 
@@ -80,21 +81,7 @@ final class _LabPageState extends State<LabPage> {
             Expanded(
               child: ListView(
                 children: [
-                  CupertinoListSection.insetGrouped(
-                    header: const Text('Rendering'),
-                    children: [
-                      CupertinoListTile.notched(
-                        title: const Text('Liquid Glass'),
-                        subtitle: const Text('Compare menu surfaces'),
-                        trailing: const CupertinoListTileChevron(),
-                        onTap: () => Navigator.of(context).push<void>(
-                          CupertinoPageRoute<void>(
-                            builder: (_) => const LiquidGlassPage(),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                  _buildRendering(),
                   _buildSettings(),
                   _buildMenu(
                     title: 'All submenu types',
@@ -172,6 +159,32 @@ final class _LabPageState extends State<LabPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildRendering() {
+    Widget tile(String title, String subtitle, Widget page) {
+      return CupertinoListTile.notched(
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: const CupertinoListTileChevron(),
+        onTap: () => Navigator.of(
+          context,
+        ).push<void>(CupertinoPageRoute<void>(builder: (_) => page)),
+      );
+    }
+
+    return CupertinoListSection.insetGrouped(
+      header: const Text('Rendering'),
+      children: [
+        tile('Liquid Glass', 'Compare menu surfaces', const LiquidGlassPage()),
+        if (GlassShaderPage.isSupported)
+          tile(
+            'Shader test',
+            'Move and scale the glass',
+            const GlassShaderPage(),
+          ),
+      ],
     );
   }
 

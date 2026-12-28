@@ -1,13 +1,11 @@
-import 'dart:ui' as ui;
-
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:smart_context_menu/smart_context_menu.dart';
 
 import '../../settings/ui/widgets/settings_button.dart';
-import 'glass_shader_page.dart';
 import 'surface_settings_sheet.dart';
+import 'widgets/contrast_pattern.dart';
 
 /// Compares the same menu and background in the real overlay.
 final class LiquidGlassPage extends StatefulWidget {
@@ -80,32 +78,22 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          'Preview',
-                          style: CupertinoTheme.of(
-                            context,
-                          ).textTheme.navTitleTextStyle,
-                        ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: kMinInteractiveDimensionCupertino,
+                  ),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        'Preview',
+                        style: CupertinoTheme.of(
+                          context,
+                        ).textTheme.navTitleTextStyle,
                       ),
                     ),
-                    if (kIsWeb || ui.ImageFilter.isShaderFilterSupported)
-                      CupertinoButton(
-                        padding: EdgeInsets.zero,
-                        onPressed: () => Navigator.of(context).push<void>(
-                          CupertinoPageRoute<void>(
-                            builder: (_) => const GlassShaderPage(
-                              pattern: _ContrastPattern(),
-                            ),
-                          ),
-                        ),
-                        child: const Text('Shader test'),
-                      ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -125,7 +113,7 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: CustomPaint(
-          painter: _ContrastPattern(motion: _motion),
+          painter: ContrastPattern(motion: _motion),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 320),
             child: Padding(
@@ -147,7 +135,7 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
       footer: kIsWeb
           ? const Text(
               'Use Open menu to compare the moving stripes inside and outside '
-              'the glass. Shader test uses a fixed image.',
+              'the glass.',
             )
           : null,
       children: [
@@ -238,57 +226,4 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
 
   SmartContextMenuItem _command(String title, IconData icon) =>
       SmartContextMenuItem.simple(title: title, leading: Icon(icon));
-}
-
-/// The diagonal stripes make small edge displacements easy to see. Different
-/// colors and grid marks above and below the menu expose a flipped texture.
-final class _ContrastPattern extends CustomPainter {
-  final Animation<double>? motion;
-
-  const _ContrastPattern({this.motion}) : super(repaint: motion);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bounds = Offset.zero & size;
-    canvas.drawRect(
-      bounds,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFEDF3F7), Color(0xFF499AB1), Color(0xFF232149)],
-        ).createShader(bounds),
-    );
-
-    const bands = [
-      Color(0xFFF2C35D),
-      Color(0xFF1A434D),
-      Color(0xFFE88C73),
-      Color(0xFF5B4EC0),
-      Color(0xFF8AD8CF),
-    ];
-    final stripe = Paint()..strokeWidth = 23;
-    for (var i = 0; i < bands.length; i++) {
-      final y = size.height * (0.24 + i * 0.145) - 96 * (motion?.value ?? 0);
-      canvas.drawLine(
-        Offset(0, y + size.width * 0.25),
-        Offset(size.width, y),
-        stripe..color = bands[i],
-      );
-    }
-
-    final grid = Paint()
-      ..color = const Color(0x8CEEF8FC)
-      ..strokeWidth = 1;
-    for (var x = 20.0; x < size.width; x += 24) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
-    }
-    for (var y = 20.0; y < size.height; y += 24) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ContrastPattern oldDelegate) =>
-      oldDelegate.motion != motion;
 }

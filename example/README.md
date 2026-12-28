@@ -120,6 +120,9 @@ one formatting or clipboard action.
 
 ### Lab
 
+Under Rendering, open `Liquid Glass` to compare menu surfaces. On the web and on devices
+that support shader filters, open `Shader test` to move and scale the glass over a fixed grid.
+
 Menus for checking edge cases ([lab_page.dart](lib/pages/lab/ui/lab_page.dart)): every kind of submenu,
 menus opened from code, listenable and status items, levels of different heights, a tall widget
 and a widget near the bottom edge. Options on the page add header slivers, pin them, delay them,

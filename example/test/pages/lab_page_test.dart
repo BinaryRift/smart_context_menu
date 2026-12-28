@@ -1,15 +1,17 @@
-import 'dart:ui' as ui show Brightness;
+import 'dart:ui' as ui show Brightness, ImageFilter;
 
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart'
     show
         CupertinoIcons,
         CupertinoDynamicColor,
+        CupertinoListSection,
         CupertinoListTile,
         CupertinoModalPopupRoute,
         CupertinoSlider,
         CupertinoSwitch,
         CupertinoTextField;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
@@ -50,6 +52,42 @@ void main() {
         widget is CustomPaint &&
         widget.foregroundPainter is SmartContextMenuHighlightPainter,
   );
+
+  testWidgets('Rendering links directly to the supported shader test', (
+    tester,
+  ) async {
+    await tester.pumpPhoneApp();
+    await tester.tap(find.text('Lab'));
+    await tester.pumpAndSettle();
+
+    final rendering = find.widgetWithText(CupertinoListSection, 'Rendering');
+    final tiles = find.descendant(
+      of: rendering,
+      matching: find.byType(CupertinoListTile),
+    );
+    final supported = kIsWeb || ui.ImageFilter.isShaderFilterSupported;
+    expect(
+      tester
+          .widgetList<CupertinoListTile>(tiles)
+          .map((tile) => (tile.title as Text).data),
+      ['Liquid Glass', if (supported) 'Shader test'],
+    );
+    if (supported) {
+      await tester.tap(find.text('Shader test'));
+      // The Web sampler loads the shader and captures its image asynchronously.
+      if (kIsWeb) await tester.settleMenu();
+      await tester.pumpAndSettle();
+      expect(find.text('Drag to move the glass'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(rendering, findsOneWidget);
+    }
+
+    await tester.tap(find.text('Liquid Glass'));
+    await tester.pumpAndSettle();
+    expect(find.text('Preview'), findsOneWidget);
+    expect(find.text('Shader test'), findsNothing);
+  });
 
   testWidgets('high contrast uses Standard for the menu and submenu', (
     tester,
