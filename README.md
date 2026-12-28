@@ -22,7 +22,7 @@ such as a reactions bar above a message.
 
 **Menus of any complexity.** Mix and match [built-in items](#item-types) with your own widgets
 to create just about any menu. From a simple list of actions
-or a compact toolbar to a chat menu like the ones in Telegram and WeChat,
+or a compact toolbar to a Telegram-style chat menu
 with an interactive reactions bar, paginated submenus, and live updates.
 You get smooth animations and drag-to-select throughout.
 
@@ -53,10 +53,10 @@ Sending good vibes your way!
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="doc/media/vertical_menu.webp" width="260" alt="The reactions bar expands and collapses as a long message scrolls to reveal a single column of actions.">
-      <p><b>WeChat-style vertical menu</b></p>
-      <p>Reactions stay pinned as you scroll through the message.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L24-L53">Menu code&nbsp;↗</a></p>
+      <img src="doc/media/vertical_menu.webp" width="260" alt="In the light theme, the reactions bar stays pinned as a long message scrolls to reveal a vertical menu.">
+      <p><b>Sticky reactions bar</b></p>
+      <p>The preview moves up as the bar collapses.</p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Source code&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/toolbars.webp" width="300" alt="The drawing toolbar opens the Shapes submenu. The formatting toolbar toggles italics and changes text alignment.">
@@ -1166,8 +1166,7 @@ The Only rows menu of the example has eight small cells in two rows and a row of
 ]
 ```
 
-For a vertical menu, put one cell in each row and set `menuWidth` on the menu.
-The example uses a width of 56 for icons alone and 96 for icons with labels.
+For a vertical menu, put one action in each row and set `menuWidth` in the menu config.
 
 <table>
   <tr>
@@ -1175,7 +1174,7 @@ The example uses a width of 56 for icons alone and 96 for icons with labels.
       <img src="doc/media/vertical_icons.webp" width="260" alt="A narrow vertical toolbar with four formatting icons above a separator and three clipboard icons below it.">
       <p><b>Icons only</b></p>
       <p>With <code>small</code>, labels stay available to screen readers.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L53-L68">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L53-L67">Source code&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/vertical_labels.webp" width="260" alt="Reply, Copy, Forward, Pin, Reactions and Delete form a single column below a chat message.">
@@ -1185,6 +1184,25 @@ The example uses a width of 56 for icons alone and 96 for icons with labels.
     </td>
   </tr>
 </table>
+
+Reuse the three clipboard actions from the previous example. Set `showLabels` to
+`true` to show the labels and widen the menu to fit them.
+
+```dart
+SmartContextMenu(
+  config: SmartContextMenuConfig(menuWidth: showLabels ? 96 : 56),
+  items: [
+    for (final action in [cut, copy, paste])
+      SmartContextMenuItem.row(
+        size: showLabels
+            ? SmartContextMenuRowSize.medium
+            : SmartContextMenuRowSize.small,
+        children: [action],
+      ),
+  ],
+  child: editor,
+)
+```
 
 Every kind of item works as a cell:
 

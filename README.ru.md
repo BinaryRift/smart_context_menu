@@ -24,7 +24,7 @@
 **Меню любой сложности.** Комбинируя [готовые элементы](#виды-пунктов)
 и собственные виджеты, можно собрать практически любое меню.
 От простого списка действий или компактной панели инструментов
-до сложных меню в стиле Telegram и WeChat с интерактивными панелями реакций,
+до меню в стиле Telegram с интерактивной панелью реакций,
 подменю с пагинацией и живым обновлением содержимого.
 При этом сохраняются плавные анимации и drag-to-select.
 
@@ -55,10 +55,10 @@
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="doc/media/vertical_menu.webp" width="260" alt="Панель реакций раскрывается и сворачивается. При прокрутке под длинным сообщением появляется колонка действий.">
-      <p><b>Вертикальное меню в стиле WeChat</b></p>
-      <p>При прокрутке сообщения реакции остаются сверху.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L24-L53">Код меню&nbsp;↗</a></p>
+      <img src="doc/media/vertical_menu.webp" width="260" alt="В чате со светлой темой панель реакций остаётся сверху. При прокрутке под длинным сообщением появляется вертикальное меню.">
+      <p><b>Закреплённая панель реакций</b></p>
+      <p>Когда панель сворачивается, превью поднимается.</p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Исходный код&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/toolbars.webp" width="300" alt="На панели рисования открывается подменю фигур. На панели форматирования меняются курсив и выравнивание текста.">
@@ -1177,8 +1177,8 @@ rows из примера восемь маленьких ячеек в двух 
 ]
 ```
 
-Чтобы собрать вертикальное меню, оставьте по одной ячейке в каждом ряду и задайте
-`menuWidth` для меню. В примере ширина панели с иконками равна 56, а с подписями — 96.
+Чтобы собрать вертикальное меню, поместите каждое действие в отдельный ряд
+и задайте `menuWidth` в настройках меню.
 
 <table>
   <tr>
@@ -1186,7 +1186,7 @@ rows из примера восемь маленьких ячеек в двух 
       <img src="doc/media/vertical_icons.webp" width="260" alt="В узкой панели над разделителем четыре иконки форматирования, под ним три действия с буфером обмена.">
       <p><b>Без подписей</b></p>
       <p>В режиме <code>small</code> подписи скрыты, но диктор их читает.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L53-L68">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L53-L67">Исходный код&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/vertical_labels.webp" width="260" alt="Под сообщением в столбец расположены Reply, Copy, Forward, Pin, Reactions и Delete.">
@@ -1196,6 +1196,25 @@ rows из примера восемь маленьких ячеек в двух 
     </td>
   </tr>
 </table>
+
+Возьмём три действия с буфером обмена из предыдущего примера. При `showLabels = true`
+под иконками появятся подписи, а меню станет шире, чтобы они поместились.
+
+```dart
+SmartContextMenu(
+  config: SmartContextMenuConfig(menuWidth: showLabels ? 96 : 56),
+  items: [
+    for (final action in [cut, copy, paste])
+      SmartContextMenuItem.row(
+        size: showLabels
+            ? SmartContextMenuRowSize.medium
+            : SmartContextMenuRowSize.small,
+        children: [action],
+      ),
+  ],
+  child: editor,
+)
+```
 
 Ячейкой может быть пункт любого вида:
 
