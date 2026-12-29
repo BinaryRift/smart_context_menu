@@ -103,7 +103,7 @@ SmartContextMenuHeaderBuilder? reactionHeader(
         child: Align(
           alignment: header.previewAlignment,
           child: SmartContextMenuPanel(
-            opacity: header.animation,
+            animation: header.animation,
             child: Wrap(
               alignment: WrapAlignment.center,
               children: [

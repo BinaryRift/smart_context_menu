@@ -7,6 +7,8 @@
   click or from code. The `manual` mode still opens it only from code.
 * **Breaking change.** Rename `SmartContextMenuHeaderDetails.alignment` to
   `previewAlignment`. It still follows the preview independently of `menuAlignment`.
+* **Breaking change.** Rename `SmartContextMenuPanel.opacity` to `animation`.
+  In a menu header, pass `animation: header.animation` to the panel.
 * **Breaking change.** Remove the deprecated Back and status fields from the
   `SmartContextMenuStyle` constructor, getters and `copyWith`. Use `backButtonStyle`
   and `statusStyle` instead. Both have been available since 1.1.0.

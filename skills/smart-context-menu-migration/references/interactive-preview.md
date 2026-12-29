@@ -97,7 +97,7 @@ return SmartContextMenu(
       child: Align(
         alignment: header.previewAlignment,
         child: SmartContextMenuPanel(
-          opacity: header.animation,
+          animation: header.animation,
           child: favoriteButton,
         ),
       ),

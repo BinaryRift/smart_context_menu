@@ -415,9 +415,9 @@ SmartContextMenuPanel(
 ```
 
 In a menu header, omit `style` to share the menu's surface, including Liquid Glass
-on the web. Pass `header.animation` as the panel's `opacity` and set
-`fadeHeaderSlivers: false` on the menu to animate the panel's backdrop effects
-with the header.
+on the web. Pass `animation: header.animation` to the panel so its contents and
+backdrop effects animate together. Set `fadeHeaderSlivers: false` on the menu
+to avoid fading the panel twice.
 
 <table>
   <tr>

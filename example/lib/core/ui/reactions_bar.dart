@@ -10,12 +10,12 @@ const _quickReactions = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 /// A simple row in Lab and an expandable picker in Chat.
 final class ReactionsBar extends StatelessWidget {
   final ValueChanged<String> onSelected;
-  final Animation<double> opacity;
+  final Animation<double> animation;
   final bool expandable;
 
   const ReactionsBar({
     super.key,
-    required this.opacity,
+    required this.animation,
     required this.onSelected,
     this.expandable = false,
   });
@@ -24,7 +24,7 @@ final class ReactionsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SmartContextMenuPanel(
       borderRadius: BorderRadius.circular(24),
-      opacity: opacity,
+      animation: animation,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 6),
         child: expandable

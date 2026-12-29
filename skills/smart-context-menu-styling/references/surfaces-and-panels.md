@@ -136,7 +136,7 @@ To match a menu with a local config outside the shared theme, pass
 In a menu header, omit `style` to share the surface selected for that
 opening. A panel with its own style can still use the menu's web backdrop
 when Web Glass is active.
-For an animated header, pass `opacity: header.animation` to the panel
+For an animated header, pass `animation: header.animation` to the panel
 and set `fadeHeaderSlivers: false` on the menu to avoid fading it twice.
 
 ## Check the result

@@ -45,7 +45,7 @@ void main() {
               heightNotifier: height,
               previewMotionNotifier: previewMotion,
               glass: glass,
-              opacity: const AlwaysStoppedAnimation(1),
+              animation: const AlwaysStoppedAnimation(1),
             ),
           ),
         ),

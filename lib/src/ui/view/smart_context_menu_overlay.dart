@@ -361,7 +361,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
           heightNotifier: _currentMenuHeight,
           previewMotionNotifier: _previewMotion,
           glass: _glass.resolved,
-          opacity: widget.routeAnimation,
+          animation: widget.routeAnimation,
         ),
       ),
     );

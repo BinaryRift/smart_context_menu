@@ -10,6 +10,10 @@
   `header.previewAlignment`, including reads of `.x` for animation origins.
   Keep Flutter's `Align(alignment: ...)` argument. The header follows the
   preview even when `menuAlignment` moves the menu to another edge.
+- On `SmartContextMenuPanel`, rename the `opacity` argument and property
+  to `animation`. For example, pass `animation: header.animation` and
+  keep `fadeHeaderSlivers: false` on the menu. Flutter's `FadeTransition`
+  still takes `opacity`.
 
 ## Style fields
 

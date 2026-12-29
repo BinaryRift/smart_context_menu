@@ -52,6 +52,7 @@ void main() {
     final previousPainter = painter(tester, panel);
     expect(previousPainter.lightDirection, left);
     expect(tester.getSize(panel).width, 180);
+    expect(tester.widget<SmartContextMenuPanel>(panel).animation.value, 1);
 
     // Request Glass so the standalone loader and fallback path are exercised.
     await tester.pumpWidget(
@@ -70,7 +71,7 @@ void main() {
     expect(tester.widget<EditableText>(editor).controller.text, 'Draft');
   });
 
-  testWidgets('header and menu panels share the style of the opening', (
+  testWidgets('header and menu panels share a style but animate separately', (
     tester,
   ) async {
     const headerKey = ValueKey('header panel');
@@ -86,7 +87,7 @@ void main() {
                 child: Center(
                   child: SmartContextMenuPanel(
                     key: headerKey,
-                    opacity: header.animation,
+                    animation: header.animation,
                     child: const Text('Header'),
                   ),
                 ),
@@ -110,6 +111,24 @@ void main() {
       ),
       [left, left],
     );
-    expect(find.byKey(headerKey), findsOneWidget);
+    final header = find.byKey(headerKey);
+    final menu = find.ancestor(of: find.text('Copy'), matching: panels);
+    final routeAnimation = ModalRoute.of(tester.element(menu))!.animation!;
+    final headerAnimation = tester
+        .widget<SmartContextMenuPanel>(header)
+        .animation;
+    expect(
+      tester.widget<SmartContextMenuPanel>(menu).animation,
+      same(routeAnimation),
+    );
+    expect(headerAnimation, isNot(same(routeAnimation)));
+    final headerFade = find.descendant(
+      of: header,
+      matching: find.byType(FadeTransition),
+    );
+    expect(
+      tester.widget<FadeTransition>(headerFade).opacity,
+      same(headerAnimation),
+    );
   });
 }

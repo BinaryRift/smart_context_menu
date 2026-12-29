@@ -29,7 +29,7 @@ The toolbar shares the menu surface. Its panel handles opacity, so
 disable the menu's header fade and fade the plain caption separately.
 Check the text against the app's backdrop. If it needs a panel for
 contrast, replace its `FadeTransition` with a `SmartContextMenuPanel`
-using the same `opacity`.
+and pass `animation: header.animation` to the panel.
 
 For an optional scale effect, grow the toolbar from its bottom edge
 on the side chosen by `header.previewAlignment`. Use `header.animation.drive`
@@ -64,7 +64,7 @@ Widget photoMenu({
               CurveTween(curve: Curves.easeOutBack),
             ),
             child: SmartContextMenuPanel(
-              opacity: header.animation,
+              animation: header.animation,
               child: Wrap(children: tools),
             ),
           ),

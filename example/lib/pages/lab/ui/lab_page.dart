@@ -357,7 +357,7 @@ final class _LabPageState extends State<LabPage> {
           // Grows from the bottom edge, next to the preview.
           alignment: Alignment(header.previewAlignment.x, 1),
           child: ReactionsBar(
-            opacity: header.animation,
+            animation: header.animation,
             onSelected: (reaction) async {
               DemoNotice.show('Reaction $reaction on $title (demo only)');
               await header.close();
@@ -397,7 +397,7 @@ final class _LabPageState extends State<LabPage> {
           child: _useMenuSurfaceForHeader
               ? SmartContextMenuPanel(
                   width: headerSize,
-                  opacity: header.animation,
+                  animation: header.animation,
                   child: card,
                 )
               : FadeTransition(

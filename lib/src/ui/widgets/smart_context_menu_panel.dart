@@ -38,8 +38,12 @@ final class SmartContextMenuPanel extends StatefulWidget {
   /// The panel width. When omitted, the width follows the child and constraints.
   final double? width;
 
-  /// An opacity animation for the panel, its contents and its backdrop effects.
-  final Animation<double> opacity;
+  /// Runs from 0 to 1 as the panel appears and back to 0 as it hides.
+  ///
+  /// The built-in surfaces use this animation to fade the contents and
+  /// adjust the strength of backdrop effects. By default the panel is
+  /// fully visible.
+  final Animation<double> animation;
 
   /// The widget displayed on the panel.
   final Widget child;
@@ -49,7 +53,7 @@ final class SmartContextMenuPanel extends StatefulWidget {
     this.style,
     this.borderRadius,
     this.width,
-    this.opacity = const AlwaysStoppedAnimation(1),
+    this.animation = const AlwaysStoppedAnimation(1),
     required this.child,
   });
 
@@ -134,7 +138,7 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
       child: SmartContextMenuGlassSurface(
         program: glass.program,
         webBackdrop: _menu?.webBackdrop,
-        opacity: widget.opacity,
+        opacity: widget.animation,
         borderRadius: radius,
         shadows: _style.customMenuShadows ?? const [],
         style: glass.style,
@@ -197,10 +201,10 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
         );
       }
     }
-    final opacity = widget.opacity;
+    final animation = widget.animation;
     if (blur == null) {
       return FadeTransition(
-        opacity: opacity,
+        opacity: animation,
         child: SmartContextMenuShadowBox(
           borderRadius: radius,
           shadows: shadows,
@@ -216,23 +220,23 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
           child: SmartContextMenuShadowBox(
             borderRadius: radius,
             shadows: shadows,
-            opacity: opacity,
+            opacity: animation,
             child: const SizedBox.expand(),
           ),
         ),
         Positioned.fill(
           child: AnimatedBuilder(
-            animation: opacity,
+            animation: animation,
             child: const SizedBox.expand(),
             builder: (context, child) => SmartContextMenuBlurBox(
               blur: blur,
               borderRadius: radius,
-              strength: opacity.value,
+              strength: animation.value,
               child: child!,
             ),
           ),
         ),
-        FadeTransition(opacity: opacity, child: surface),
+        FadeTransition(opacity: animation, child: surface),
       ],
     );
   }

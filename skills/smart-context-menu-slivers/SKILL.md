@@ -37,7 +37,7 @@ with an explicit style resolves its surface independently. Use a different
 surface when requested or when the app's design calls for it. Plain text
 and images can stand on their own.
 
-Pass `opacity: header.animation` to the panel so its contents and backdrop
+Pass `animation: header.animation` to the panel so its contents and backdrop
 effects animate together. Set `fadeHeaderSlivers: false` on the menu to
 avoid fading the panel twice. This turns off the default fade for **all**
 header slivers. Give other visible content such as a caption its own
@@ -79,7 +79,7 @@ Widget fileMenu({
     fadeHeaderSlivers: false,
     headerSliversBuilder: (context, header) {
       final picker = SmartContextMenuPanel(
-        opacity: header.animation,
+        animation: header.animation,
         child: ValueListenableBuilder<String?>(
           valueListenable: selectedId,
           builder: (context, current, _) => Wrap(

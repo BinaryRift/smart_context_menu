@@ -118,7 +118,7 @@ final class _MessageRowState extends State<MessageRow> {
             alignment: Alignment(header.previewAlignment.x, 1),
             child: ReactionsBar(
               expandable: true,
-              opacity: header.animation,
+              animation: header.animation,
               onSelected: (reaction) async {
                 DemoNotice.show('Selected reaction $reaction');
                 await header.close();

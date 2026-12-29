@@ -25,7 +25,7 @@ final class SmartContextMenuView extends StatefulWidget {
   final ValueNotifier<double> heightNotifier;
   final ValueNotifier<Offset> previewMotionNotifier;
   final SmartContextMenuResolvedGlass? glass;
-  final Animation<double> opacity;
+  final Animation<double> animation;
 
   const SmartContextMenuView({
     super.key,
@@ -34,7 +34,7 @@ final class SmartContextMenuView extends StatefulWidget {
     required this.heightNotifier,
     required this.previewMotionNotifier,
     this.glass,
-    required this.opacity,
+    required this.animation,
   });
 
   @override
@@ -131,7 +131,7 @@ final class _SmartContextMenuViewState extends State<SmartContextMenuView>
         ),
         child: SmartContextMenuPanel(
           width: _config.menuWidth,
-          opacity: widget.opacity,
+          animation: widget.animation,
           child: levels,
         ),
       ),
