@@ -1861,14 +1861,14 @@ Back item pinned to the top of a submenu:
 | --- | --- | --- |
 | `decoration` | Overrides `backgroundColor` and `borderRadius`. Its shape also clips the blur. | `null` |
 | `backgroundColor` | The Back item's fill, with the alpha you supply. | `null`, fill from the surface |
+| `highlightColor` | The highlight when pressed or hovered. | `null`, uses the menu's `highlightColor` or the built-in Back highlight |
 | `blur` | The blur of the submenu items that scroll under the Back item; `null` turns it off. | `SmartContextMenuBlur.strong` |
 | `borderRadius` | The corners of the default background; ignored with a `decoration`. | 16 px at the top |
 | `foregroundColor` | The color of the title and the icon. | `null`: the colors of the menu |
 | `titleStyle` | The style of the title, merged over the `titleStyle` of the menu. | semibold |
 | `icon` | The icon before the title. The default one points the other way in right-to-left text. | `SmartContextMenuDefaults.backIcon` |
 
-The padding, the press highlight and the icon size come from the menu style, and a line is
-always drawn below the Back item.
+The padding and icon size come from the menu style. A line always appears below the Back item.
 
 The automatic fill uses `standardStyle.color` on Standard and the glass tint at 14% opacity on Liquid
 Glass. Setting just `backgroundColor` keeps the row's usual shape, divider and blur, including
@@ -1885,9 +1885,16 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-Before 1.1.0, these fields were in the style itself: `backButtonBlur`, `backButtonColor`,
-`backIcon` and others. The old names still work until 2.0.0 and are deprecated; pass either
-`backButtonStyle` or the old names, not both.
+**Upgrading from 1.x to 2.0.0?** Move the Back fields into `backButtonStyle`.
+Use `foregroundColor` for `backButtonColor` and `icon` for `backIcon`. Drop the
+`backButton` prefix from `backButtonBlur`, `backButtonBorderRadius` and `backButtonTitleStyle`.
+To change just the icon, call `copyWith` on the existing Back style.
+
+```dart
+final updated = style.copyWith(
+  backButtonStyle: style.backButtonStyle.copyWith(icon: Icons.arrow_back),
+);
+```
 
 [↑ Back to contents](#contents)
 
@@ -1929,9 +1936,8 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-Before 1.1.0, these fields were in the style itself, and `titleAlign` was called
-`statusTitleAlign`. The old names still work until 2.0.0 and are deprecated; pass either
-`statusStyle` or the old names, not both.
+**Upgrading from 1.x to 2.0.0?** Move the status fields from `SmartContextMenuStyle`
+into `statusStyle`. Rename `statusTitleAlign` to `titleAlign`. The other five names stay the same.
 
 [↑ Back to contents](#contents)
 

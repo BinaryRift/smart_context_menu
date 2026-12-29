@@ -7,9 +7,7 @@ import 'package:flutter/widgets.dart'
         Decoration,
         EdgeInsets,
         IconData,
-        TextAlign,
-        TextStyle,
-        Widget;
+        TextStyle;
 import 'package:meta/meta.dart' show internal;
 
 import '../core/ui/styles/smart_context_menu_defaults.dart';
@@ -131,46 +129,7 @@ final class SmartContextMenuStyle {
   // Back item
 
   /// The appearance of the back item pinned to the top of a submenu.
-  ///
-  /// If none is given, it is built from the deprecated back item fields,
-  /// such as `backButtonBlur`, which default to the defaults of
-  /// [SmartContextMenuBackButtonStyle].
-  SmartContextMenuBackButtonStyle get backButtonStyle =>
-      _backButtonStyle ??
-      SmartContextMenuBackButtonStyle(
-        blur: _backButtonBlur,
-        borderRadius: _backButtonBorderRadius,
-        foregroundColor: _backButtonColor,
-        titleStyle: _backButtonTitleStyle,
-        icon: _backIcon,
-      );
-  final SmartContextMenuBackButtonStyle? _backButtonStyle;
-  final SmartContextMenuBlur? _backButtonBlur;
-  final BorderRadiusGeometry _backButtonBorderRadius;
-  final Color? _backButtonColor;
-  final TextStyle _backButtonTitleStyle;
-  final IconData _backIcon;
-
-  /// The former place of [SmartContextMenuBackButtonStyle.blur].
-  @Deprecated('Use backButtonStyle.blur instead.')
-  SmartContextMenuBlur? get backButtonBlur => backButtonStyle.blur;
-
-  /// The former place of [SmartContextMenuBackButtonStyle.borderRadius].
-  @Deprecated('Use backButtonStyle.borderRadius instead.')
-  BorderRadiusGeometry get backButtonBorderRadius =>
-      backButtonStyle.borderRadius;
-
-  /// The former place of [SmartContextMenuBackButtonStyle.foregroundColor].
-  @Deprecated('Use backButtonStyle.foregroundColor instead.')
-  Color? get backButtonColor => backButtonStyle.foregroundColor;
-
-  /// The former place of [SmartContextMenuBackButtonStyle.titleStyle].
-  @Deprecated('Use backButtonStyle.titleStyle instead.')
-  TextStyle get backButtonTitleStyle => backButtonStyle.titleStyle;
-
-  /// The former place of [SmartContextMenuBackButtonStyle.icon].
-  @Deprecated('Use backButtonStyle.icon instead.')
-  IconData get backIcon => backButtonStyle.icon;
+  final SmartContextMenuBackButtonStyle backButtonStyle;
 
   // Items
 
@@ -294,52 +253,7 @@ final class SmartContextMenuStyle {
 
   /// The appearance of the loading, error and empty items, and of the
   /// loading indicator of a submenu or page.
-  ///
-  /// If none is given, it is built from the deprecated status fields, such
-  /// as `errorIcon`, which default to the defaults of
-  /// [SmartContextMenuStatusStyle].
-  SmartContextMenuStatusStyle get statusStyle =>
-      _statusStyle ??
-      SmartContextMenuStatusStyle(
-        titleAlign: _statusTitleAlign,
-        errorIcon: _errorIcon,
-        retryIcon: _retryIcon,
-        emptyIcon: _emptyIcon,
-        loadingIndicator: _loadingIndicator,
-        loaderVerticalPadding: _loaderVerticalPadding,
-      );
-  final SmartContextMenuStatusStyle? _statusStyle;
-  final TextAlign _statusTitleAlign;
-  final IconData _errorIcon;
-  final IconData _retryIcon;
-  final IconData _emptyIcon;
-  final Widget? _loadingIndicator;
-  final double _loaderVerticalPadding;
-
-  /// The former place of [SmartContextMenuStatusStyle.titleAlign].
-  @Deprecated('Use statusStyle.titleAlign instead.')
-  TextAlign get statusTitleAlign => statusStyle.titleAlign;
-
-  /// The former place of [SmartContextMenuStatusStyle.errorIcon].
-  @Deprecated('Use statusStyle.errorIcon instead.')
-  IconData get errorIcon => statusStyle.errorIcon;
-
-  /// The former place of [SmartContextMenuStatusStyle.retryIcon].
-  @Deprecated('Use statusStyle.retryIcon instead.')
-  IconData get retryIcon => statusStyle.retryIcon;
-
-  /// The former place of [SmartContextMenuStatusStyle.emptyIcon].
-  @Deprecated('Use statusStyle.emptyIcon instead.')
-  IconData get emptyIcon => statusStyle.emptyIcon;
-
-  /// The former place of [SmartContextMenuStatusStyle.loadingIndicator].
-  @Deprecated('Use statusStyle.loadingIndicator instead.')
-  Widget? get loadingIndicator => statusStyle.loadingIndicator;
-
-  /// The former place of
-  /// [SmartContextMenuStatusStyle.loaderVerticalPadding].
-  @Deprecated('Use statusStyle.loaderVerticalPadding instead.')
-  double get loaderVerticalPadding => statusStyle.loaderVerticalPadding;
+  final SmartContextMenuStatusStyle statusStyle;
 
   // Icons
 
@@ -368,11 +282,6 @@ final class SmartContextMenuStyle {
   ///
   /// Set [standardStyle] to customize the Standard panel. The deprecated
   /// Standard fields, such as [menuColor], can be used in place of the group.
-  ///
-  /// Set the back item with [backButtonStyle] or with the deprecated back
-  /// item fields, such as [backButtonBlur], not both; the same goes for
-  /// [statusStyle] and the deprecated status fields. With a group, the
-  /// deprecated fields would be ignored, so a debug assert fails.
   const SmartContextMenuStyle({
     this.surface = SmartContextMenuSurface.glass,
     this.glassStyle = const SmartContextMenuGlassStyle(),
@@ -389,18 +298,6 @@ final class SmartContextMenuStyle {
     this.backgroundColor = SmartContextMenuDefaults.backgroundColor,
     this.backgroundBlur,
     SmartContextMenuBackButtonStyle? backButtonStyle,
-    @Deprecated('Use backButtonStyle.blur instead.')
-    SmartContextMenuBlur? backButtonBlur = SmartContextMenuBlur.strong,
-    @Deprecated('Use backButtonStyle.borderRadius instead.')
-    BorderRadiusGeometry backButtonBorderRadius =
-        SmartContextMenuDefaults.backButtonBorderRadius,
-    @Deprecated('Use backButtonStyle.foregroundColor instead.')
-    Color? backButtonColor,
-    @Deprecated('Use backButtonStyle.titleStyle instead.')
-    TextStyle backButtonTitleStyle =
-        SmartContextMenuDefaults.backButtonTitleStyle,
-    @Deprecated('Use backButtonStyle.icon instead.')
-    IconData backIcon = SmartContextMenuDefaults.backIcon,
     this.itemPadding = SmartContextMenuDefaults.itemPadding,
     this.itemChildrenGap = SmartContextMenuDefaults.itemChildrenGap,
     this.titleStyle = SmartContextMenuDefaults.titleStyle,
@@ -420,19 +317,6 @@ final class SmartContextMenuStyle {
     this.separatorColor = SmartContextMenuDefaults.separatorColor,
     SmartContextMenuRowStyle? rowStyle,
     SmartContextMenuStatusStyle? statusStyle,
-    @Deprecated('Use statusStyle.titleAlign instead.')
-    TextAlign statusTitleAlign = SmartContextMenuDefaults.statusTitleAlign,
-    @Deprecated('Use statusStyle.errorIcon instead.')
-    IconData errorIcon = SmartContextMenuDefaults.errorIcon,
-    @Deprecated('Use statusStyle.retryIcon instead.')
-    IconData retryIcon = SmartContextMenuDefaults.retryIcon,
-    @Deprecated('Use statusStyle.emptyIcon instead.')
-    IconData emptyIcon = SmartContextMenuDefaults.emptyIcon,
-    @Deprecated('Use statusStyle.loadingIndicator instead.')
-    Widget? loadingIndicator,
-    @Deprecated('Use statusStyle.loaderVerticalPadding instead.')
-    double loaderVerticalPadding =
-        SmartContextMenuDefaults.loaderVerticalPadding,
     this.defaultIconSize = SmartContextMenuDefaults.iconSize,
     this.defaultIconColor,
     this.submenuIcon = SmartContextMenuDefaults.submenuIcon,
@@ -445,63 +329,20 @@ final class SmartContextMenuStyle {
          'Set either standardStyle or the deprecated Standard fields, '
          'such as menuColor, not both.',
        ),
-       assert(
-         backButtonStyle == null ||
-             (identical(backButtonBlur, SmartContextMenuBlur.strong) &&
-                 identical(
-                   backButtonBorderRadius,
-                   SmartContextMenuDefaults.backButtonBorderRadius,
-                 ) &&
-                 backButtonColor == null &&
-                 identical(
-                   backButtonTitleStyle,
-                   SmartContextMenuDefaults.backButtonTitleStyle,
-                 ) &&
-                 identical(backIcon, SmartContextMenuDefaults.backIcon)),
-         'Set the back item either with backButtonStyle or with the '
-         'deprecated fields, such as backButtonBlur, not both.',
-       ),
-       assert(
-         statusStyle == null ||
-             (identical(
-                   statusTitleAlign,
-                   SmartContextMenuDefaults.statusTitleAlign,
-                 ) &&
-                 identical(errorIcon, SmartContextMenuDefaults.errorIcon) &&
-                 identical(retryIcon, SmartContextMenuDefaults.retryIcon) &&
-                 identical(emptyIcon, SmartContextMenuDefaults.emptyIcon) &&
-                 loadingIndicator == null &&
-                 identical(
-                   loaderVerticalPadding,
-                   SmartContextMenuDefaults.loaderVerticalPadding,
-                 )),
-         'Set the status items either with statusStyle or with the '
-         'deprecated fields, such as errorIcon, not both.',
-       ),
        _standardStyle = standardStyle,
        _menuColor = menuColor,
        _borderColor = borderColor,
        _menuDecoration = menuDecoration,
        _menuBlur = menuBlur,
        customMenuShadows = menuShadows,
-       _backButtonStyle = backButtonStyle,
-       _backButtonBlur = backButtonBlur,
-       _backButtonBorderRadius = backButtonBorderRadius,
-       _backButtonColor = backButtonColor,
-       _backButtonTitleStyle = backButtonTitleStyle,
-       _backIcon = backIcon,
+       backButtonStyle =
+           backButtonStyle ?? const SmartContextMenuBackButtonStyle(),
        separatorThickness =
            separatorThickness ??
            separatorHeight ??
            SmartContextMenuDefaults.separatorThickness,
        _rowStyle = rowStyle,
-       _statusStyle = statusStyle,
-       _statusTitleAlign = statusTitleAlign,
-       _errorIcon = errorIcon,
-       _retryIcon = retryIcon,
-       _emptyIcon = emptyIcon,
-       _loadingIndicator = loadingIndicator,
-       _loaderVerticalPadding = loaderVerticalPadding;
+       statusStyle = statusStyle ?? const SmartContextMenuStatusStyle();
 
   /// Creates a copy of this style with the given fields replaced.
   ///
@@ -510,9 +351,9 @@ final class SmartContextMenuStyle {
   /// update specific settings. The deprecated Standard arguments can still
   /// update individual settings when [standardStyle] is omitted.
   ///
-  /// Null arguments keep the current values. The deprecated back item
-  /// and status fields replace the fields of [backButtonStyle] and
-  /// [statusStyle]; pass either a group or its deprecated fields.
+  /// Null arguments keep the current values. To change one setting in
+  /// [backButtonStyle] or [statusStyle], pass the result of calling
+  /// `copyWith` on that style.
   SmartContextMenuStyle copyWith({
     SmartContextMenuSurface? surface,
     SmartContextMenuGlassStyle? glassStyle,
@@ -529,15 +370,6 @@ final class SmartContextMenuStyle {
     Color? backgroundColor,
     SmartContextMenuBlur? backgroundBlur,
     SmartContextMenuBackButtonStyle? backButtonStyle,
-    @Deprecated('Use backButtonStyle.blur instead.')
-    SmartContextMenuBlur? backButtonBlur,
-    @Deprecated('Use backButtonStyle.borderRadius instead.')
-    BorderRadiusGeometry? backButtonBorderRadius,
-    @Deprecated('Use backButtonStyle.foregroundColor instead.')
-    Color? backButtonColor,
-    @Deprecated('Use backButtonStyle.titleStyle instead.')
-    TextStyle? backButtonTitleStyle,
-    @Deprecated('Use backButtonStyle.icon instead.') IconData? backIcon,
     EdgeInsets? itemPadding,
     double? itemChildrenGap,
     TextStyle? titleStyle,
@@ -556,40 +388,10 @@ final class SmartContextMenuStyle {
     Color? separatorColor,
     SmartContextMenuRowStyle? rowStyle,
     SmartContextMenuStatusStyle? statusStyle,
-    @Deprecated('Use statusStyle.titleAlign instead.')
-    TextAlign? statusTitleAlign,
-    @Deprecated('Use statusStyle.errorIcon instead.') IconData? errorIcon,
-    @Deprecated('Use statusStyle.retryIcon instead.') IconData? retryIcon,
-    @Deprecated('Use statusStyle.emptyIcon instead.') IconData? emptyIcon,
-    @Deprecated('Use statusStyle.loadingIndicator instead.')
-    Widget? loadingIndicator,
-    @Deprecated('Use statusStyle.loaderVerticalPadding instead.')
-    double? loaderVerticalPadding,
     double? defaultIconSize,
     Color? defaultIconColor,
     IconData? submenuIcon,
   }) {
-    assert(
-      backButtonStyle == null ||
-          (backButtonBlur == null &&
-              backButtonBorderRadius == null &&
-              backButtonColor == null &&
-              backButtonTitleStyle == null &&
-              backIcon == null),
-      'Pass either backButtonStyle or the deprecated back item fields, '
-      'such as backButtonBlur, not both.',
-    );
-    assert(
-      statusStyle == null ||
-          (statusTitleAlign == null &&
-              errorIcon == null &&
-              retryIcon == null &&
-              emptyIcon == null &&
-              loadingIndicator == null &&
-              loaderVerticalPadding == null),
-      'Pass either statusStyle or the deprecated status fields, such as '
-      'errorIcon, not both.',
-    );
     assert(
       standardStyle == null ||
           (menuColor == null &&
@@ -621,15 +423,7 @@ final class SmartContextMenuStyle {
       menuShadows: menuShadows ?? customMenuShadows,
       backgroundColor: backgroundColor ?? this.backgroundColor,
       backgroundBlur: backgroundBlur ?? this.backgroundBlur,
-      backButtonStyle:
-          backButtonStyle ??
-          this.backButtonStyle.copyWith(
-            blur: backButtonBlur,
-            borderRadius: backButtonBorderRadius,
-            foregroundColor: backButtonColor,
-            titleStyle: backButtonTitleStyle,
-            icon: backIcon,
-          ),
+      backButtonStyle: backButtonStyle ?? this.backButtonStyle,
       itemPadding: itemPadding ?? this.itemPadding,
       itemChildrenGap: itemChildrenGap ?? this.itemChildrenGap,
       titleStyle: titleStyle ?? this.titleStyle,
@@ -649,16 +443,7 @@ final class SmartContextMenuStyle {
           separatorThickness ?? separatorHeight ?? this.separatorThickness,
       separatorColor: separatorColor ?? this.separatorColor,
       rowStyle: rowStyle ?? this.rowStyle,
-      statusStyle:
-          statusStyle ??
-          this.statusStyle.copyWith(
-            titleAlign: statusTitleAlign,
-            errorIcon: errorIcon,
-            retryIcon: retryIcon,
-            emptyIcon: emptyIcon,
-            loadingIndicator: loadingIndicator,
-            loaderVerticalPadding: loaderVerticalPadding,
-          ),
+      statusStyle: statusStyle ?? this.statusStyle,
       defaultIconSize: defaultIconSize ?? this.defaultIconSize,
       defaultIconColor: defaultIconColor ?? this.defaultIconColor,
       submenuIcon: submenuIcon ?? this.submenuIcon,

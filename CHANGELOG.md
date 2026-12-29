@@ -1,3 +1,15 @@
+## 2.0.0 (unreleased)
+
+* **Breaking change.** Remove the deprecated Back and status fields from the
+  `SmartContextMenuStyle` constructor, getters and `copyWith`. Use `backButtonStyle`
+  and `statusStyle` instead. Both have been available since 1.1.0.
+  * Move `backButtonBlur`, `backButtonBorderRadius`, `backButtonColor`,
+    `backButtonTitleStyle` and `backIcon` to `SmartContextMenuBackButtonStyle`
+    as `blur`, `borderRadius`, `foregroundColor`, `titleStyle` and `icon`, respectively.
+  * Move `statusTitleAlign` to `SmartContextMenuStatusStyle.titleAlign`.
+    Move `errorIcon`, `retryIcon`, `emptyIcon`, `loadingIndicator` and
+    `loaderVerticalPadding` to the same style without renaming them.
+
 ## 1.3.0
 
 * Remove the default shadow from Liquid Glass panels on all platforms. Standard

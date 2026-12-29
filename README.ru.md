@@ -1882,14 +1882,14 @@ const style = SmartContextMenuStyle(
 | --- | --- | --- |
 | `decoration` | Переопределяет `backgroundColor` и `borderRadius`. Её форма обрезает и размытие. | `null` |
 | `backgroundColor` | Заливка пункта «Назад» с указанной прозрачностью. | `null`, заливку задаёт поверхность |
+| `highlightColor` | Подсветка при нажатии или наведении. | `null`, используется `highlightColor` меню или стандартная подсветка пункта «Назад» |
 | `blur` | Размытие пунктов подменю, которые прокручиваются под «Назад»; `null` выключает его. | `SmartContextMenuBlur.strong` |
 | `borderRadius` | Углы стандартного фона; с `decoration` не действует. | 16 px сверху |
 | `foregroundColor` | Цвет текста и иконки. | `null`: цвета меню |
 | `titleStyle` | Стиль текста поверх `titleStyle` меню. | полужирный |
 | `icon` | Иконка перед текстом. Стандартная смотрит в другую сторону при письме справа налево. | `SmartContextMenuDefaults.backIcon` |
 
-Отступы, подсветка нажатия и размер иконки берутся из стиля меню, а под пунктом «Назад» всегда
-есть линия.
+Отступы и размер иконки берутся из стиля меню. Под пунктом «Назад» всегда есть линия.
 
 Автоматическая заливка берёт `standardStyle.color` на Standard и оттенок стекла с непрозрачностью 14%
 на Liquid Glass. Если задан только `backgroundColor`, сохраняются форма, разделитель и
@@ -1907,9 +1907,16 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-До 1.1.0 эти поля были в самом стиле: `backButtonBlur`, `backButtonColor`, `backIcon` и другие.
-Старые имена работают до 2.0.0 и помечены как устаревшие; передавайте либо `backButtonStyle`,
-либо старые имена, но не всё вместе.
+**Переход с 1.x на 2.0.0.** Перенесите настройки пункта «Назад» в `backButtonStyle`.
+Переименуйте `backButtonColor` в `foregroundColor`, а `backIcon` в `icon`. У полей
+`backButtonBlur`, `backButtonBorderRadius` и `backButtonTitleStyle` уберите префикс `backButton`.
+Чтобы изменить только иконку, вызовите `copyWith` у текущего стиля пункта «Назад».
+
+```dart
+final updated = style.copyWith(
+  backButtonStyle: style.backButtonStyle.copyWith(icon: Icons.arrow_back),
+);
+```
 
 [↑ К содержанию](#содержание)
 
@@ -1951,9 +1958,9 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-До 1.1.0 эти поля были в самом стиле, а `titleAlign` назывался `statusTitleAlign`. Старые имена
-работают до 2.0.0 и помечены как устаревшие; передавайте либо `statusStyle`, либо старые имена,
-но не всё вместе.
+**Переход с 1.x на 2.0.0.** Перенесите настройки состояний из `SmartContextMenuStyle`
+в `statusStyle`. Переименуйте `statusTitleAlign` в `titleAlign`. У остальных пяти полей
+имена прежние.
 
 [↑ К содержанию](#содержание)
 
