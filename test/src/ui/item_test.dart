@@ -1,11 +1,10 @@
-import 'dart:ui' show PointerDeviceKind;
-
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
 import '../../helpers/appearance_tester.dart';
+import '../../helpers/hover_tester.dart';
 import '../../helpers/menu_tester.dart';
 
 void main() {
@@ -224,21 +223,12 @@ void main() {
       expect(states['Copy']!.isPressed, isFalse);
     });
 
-    Future<TestGesture> mouseAt(WidgetTester tester, Finder target) async {
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      addTearDown(mouse.removePointer);
-      await mouse.moveTo(tester.getCenter(target));
-      await tester.pump();
-      return mouse;
-    }
-
     testWidgets('is hovered, not pressed, under a cursor', (tester) async {
       await tester.pumpMenu(items: [item('Copy')]);
       await tester.openMenu();
       expect(states['Copy']!.isHovered, isFalse);
 
-      final mouse = await mouseAt(tester, find.text('Copy'));
+      final mouse = await tester.mouseAt(find.text('Copy'));
       expect(states['Copy']!.isHovered, isTrue);
       expect(states['Copy']!.isPressed, isFalse);
 
@@ -251,7 +241,7 @@ void main() {
       await tester.pumpMenu(items: [item('Copy')]);
       await tester.openMenu();
 
-      final mouse = await mouseAt(tester, find.text('Copy'));
+      final mouse = await tester.mouseAt(find.text('Copy'));
       await mouse.down(tester.getCenter(find.text('Copy')));
       await tester.pump();
       expect(states['Copy']!.isHovered, isTrue);
@@ -279,7 +269,7 @@ void main() {
       await tester.pumpMenu(items: [item('Copy', isDisabled: true)]);
       await tester.openMenu();
 
-      await mouseAt(tester, find.text('Copy'));
+      await tester.mouseAt(find.text('Copy'));
       expect(states['Copy']!.isHovered, isFalse);
       expect(states['Copy']!.isPressed, isFalse);
     });
