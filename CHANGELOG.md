@@ -1,3 +1,7 @@
+## 1.3.1 (unreleased)
+
+* Dispose the menu route if the navigator throws before accepting it.
+
 ## 1.3.0
 
 * Remove the default shadow from Liquid Glass panels on all platforms. Standard

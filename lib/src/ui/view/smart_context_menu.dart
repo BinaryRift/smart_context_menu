@@ -366,7 +366,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         route: route,
         navigator: navigator,
       );
-      navigator.push(route);
+      route.pushTo(navigator);
       _scheduleRouteOpened(sessionId);
 
       if (_session.isClosing) {
