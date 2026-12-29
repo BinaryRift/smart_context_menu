@@ -49,13 +49,11 @@ void main() {
     );
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          surface: SmartContextMenuSurface.standard,
-          standardStyle: SmartContextMenuStandardStyle(
-            border: border,
-            blur: SmartContextMenuBlur.small,
-          ),
+      style: const SmartContextMenuStyle(
+        surface: SmartContextMenuSurface.standard,
+        standardStyle: SmartContextMenuStandardStyle(
+          border: border,
+          blur: SmartContextMenuBlur.small,
         ),
       ),
     );
@@ -89,11 +87,9 @@ void main() {
   testWidgets('is not added to a custom decoration', (tester) async {
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          standardStyle: SmartContextMenuStandardStyle(
-            decoration: BoxDecoration(color: Color(0xFF000001)),
-          ),
+      style: const SmartContextMenuStyle(
+        standardStyle: SmartContextMenuStandardStyle(
+          decoration: BoxDecoration(color: Color(0xFF000001)),
         ),
       ),
     );
@@ -117,13 +113,11 @@ void main() {
     testWidgets('paints $name', (tester) async {
       await tester.pumpMenu(
         items: appearanceItems(),
-        config: SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            surface: SmartContextMenuSurface.standard,
-            standardStyle: SmartContextMenuStandardStyle(
-              border: border,
-              showEdgeHighlight: showHighlight,
-            ),
+        style: SmartContextMenuStyle(
+          surface: SmartContextMenuSurface.standard,
+          standardStyle: SmartContextMenuStandardStyle(
+            border: border,
+            showEdgeHighlight: showHighlight,
           ),
         ),
       );

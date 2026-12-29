@@ -15,9 +15,7 @@ void main() {
   testWidgets('uses the default colors', (tester) async {
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(dividersBetweenItems: true),
-      ),
+      style: const SmartContextMenuStyle(dividersBetweenItems: true),
       brightness: Brightness.light,
     );
     await tester.openMenu();
@@ -47,9 +45,7 @@ void main() {
   testWidgets('applies the style colors', (tester) async {
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: customConfig.copyWith(
-        style: customStyle.copyWith(dividersBetweenItems: true),
-      ),
+      style: customStyle.copyWith(dividersBetweenItems: true),
     );
     await tester.openMenu();
 
@@ -75,10 +71,8 @@ void main() {
     );
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          titleStyle: TextStyle(color: foregroundColor),
-        ),
+      style: const SmartContextMenuStyle(
+        titleStyle: TextStyle(color: foregroundColor),
       ),
       brightness: Brightness.dark,
     );
@@ -167,12 +161,10 @@ void main() {
       await tester.pumpMenu(
         items: submenuItems(),
         brightness: Brightness.dark,
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            highlightColor: transparent,
-            backButtonStyle: SmartContextMenuBackButtonStyle(
-              highlightColor: backColor,
-            ),
+        style: const SmartContextMenuStyle(
+          highlightColor: transparent,
+          backButtonStyle: SmartContextMenuBackButtonStyle(
+            highlightColor: backColor,
           ),
         ),
       );
@@ -189,12 +181,10 @@ void main() {
 
     group('with highlight color', () {
       const highlightColor = Color(0x33000001);
-      const config = SmartContextMenuConfig(
-        style: SmartContextMenuStyle(highlightColor: highlightColor),
-      );
+      const style = SmartContextMenuStyle(highlightColor: highlightColor);
 
       testWidgets('uses it on an item', (tester) async {
-        await tester.pumpMenu(items: appearanceItems(), config: config);
+        await tester.pumpMenu(items: appearanceItems(), style: style);
         await tester.openMenu();
         final gesture = await tester.pressAt(find.text('Enabled'));
 
@@ -203,7 +193,7 @@ void main() {
       });
 
       testWidgets('uses it on the back item', (tester) async {
-        await tester.pumpMenu(items: submenuItems(), config: config);
+        await tester.pumpMenu(items: submenuItems(), style: style);
         await tester.openSubmenu();
         final gesture = await tester.pressAt(find.text('Child'));
         final back = find.text(const SmartContextMenuLabels().back).last;
@@ -217,7 +207,7 @@ void main() {
       testWidgets('keeps the tint of a destructive item', (tester) async {
         await tester.pumpMenu(
           items: appearanceItems(),
-          config: config,
+          style: style,
           brightness: Brightness.light,
         );
         await tester.openMenu();
@@ -241,7 +231,7 @@ void main() {
 
     testWidgets('tints the title, icons and background', (tester) async {
       await tester.pumpMenu(
-        config: customConfig,
+        style: customStyle,
         brightness: Brightness.light,
         items: [
           SmartContextMenuItem.simple(
@@ -271,7 +261,7 @@ void main() {
 
     testWidgets('is stronger on a pressed item', (tester) async {
       await tester.pumpMenu(
-        config: customConfig,
+        style: customStyle,
         brightness: Brightness.light,
         items: [
           SmartContextMenuItem.simple(title: 'Tinted', tintColor: tintColor),
@@ -289,7 +279,7 @@ void main() {
 
     testWidgets('is lighter in the dark theme', (tester) async {
       await tester.pumpMenu(
-        config: customConfig,
+        style: customStyle,
         brightness: Brightness.dark,
         items: [
           SmartContextMenuItem.simple(title: 'Tinted', tintColor: tintColor),
@@ -314,7 +304,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpMenu(
-        config: customConfig,
+        style: customStyle,
         brightness: Brightness.light,
         items: [
           SmartContextMenuItem.simple(
@@ -361,7 +351,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpMenu(
-        config: customConfig,
+        style: customStyle,
         items: [
           SmartContextMenuItem.simple(
             title: 'Tinted',

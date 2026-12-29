@@ -35,11 +35,9 @@ void main() {
   testWidgets('applies the style', (tester) async {
     const color = Color(0xFF000001);
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          separatorThickness: 3,
-          separatorColor: color,
-        ),
+      style: const SmartContextMenuStyle(
+        separatorThickness: 3,
+        separatorColor: color,
       ),
       items: [
         SmartContextMenuItem.simple(title: 'Copy'),

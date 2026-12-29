@@ -19,8 +19,6 @@ const customStyle = SmartContextMenuStyle(
   dividerColor: Color(0xFF000005),
 );
 
-const customConfig = SmartContextMenuConfig(style: customStyle);
-
 /// Enabled, disabled and destructive items.
 List<SmartContextMenuItem> appearanceItems() => [
   SmartContextMenuItem.simple(title: 'Enabled'),

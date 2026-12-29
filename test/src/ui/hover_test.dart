@@ -13,9 +13,7 @@ import '../../helpers/menu_tester.dart';
 void main() {
   const highlight = Color(0x33000001);
   const transparent = Color(0x00000000);
-  const config = SmartContextMenuConfig(
-    style: SmartContextMenuStyle(highlightColor: highlight),
-  );
+  const style = SmartContextMenuStyle(highlightColor: highlight);
 
   Future<TestGesture> mouseAt(
     WidgetTester tester,
@@ -38,7 +36,7 @@ void main() {
   ) async {
     var taps = 0;
     await tester.pumpMenu(
-      config: config,
+      style: style,
       items: [
         SmartContextMenuItem.simple(
           title: 'First',
@@ -103,7 +101,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpMenu(
-      config: config,
+      style: style,
       items: [
         SmartContextMenuItem.simple(title: 'Disabled', isDisabled: true),
         SmartContextMenuItem.simple(title: 'No action', closeOnTap: false),
@@ -128,7 +126,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpMenu(
-      config: config,
+      style: style,
       items: [
         SmartContextMenuItem.simple(
           title: 'Menu',
@@ -164,7 +162,7 @@ void main() {
   ) async {
     var taps = 0;
     await tester.pumpMenu(
-      config: config,
+      style: style,
       items: [
         SmartContextMenuItem.simple(
           title: 'Copy',
@@ -195,7 +193,7 @@ void main() {
     ) async {
       var taps = 0;
       await tester.pumpMenu(
-        config: config,
+        style: style,
         items: [
           SmartContextMenuItem.simple(title: 'Copy', onTap: () => taps++),
         ],
@@ -223,7 +221,7 @@ void main() {
   ) async {
     var taps = 0;
     await tester.pumpMenu(
-      config: config,
+      style: style,
       items: [
         SmartContextMenuItem.simple(title: 'First', onTap: () => taps++),
         SmartContextMenuItem.simple(title: 'Second', onTap: () => taps++),
@@ -261,7 +259,7 @@ void main() {
   });
 
   testWidgets('highlights the back item of a submenu', (tester) async {
-    await tester.pumpMenu(items: submenuItems(), config: config);
+    await tester.pumpMenu(items: submenuItems(), style: style);
     await tester.openSubmenu();
 
     await mouseAt(tester, find.text(const SmartContextMenuLabels().back).last);
@@ -276,7 +274,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpMenu(
-      config: config,
+      style: style,
       items: [
         for (var i = 1; i <= 20; i++)
           SmartContextMenuItem.simple(title: 'Item $i'),
@@ -305,7 +303,7 @@ void main() {
 
   testWidgets('resumes hover after a touch scroll', (tester) async {
     await tester.pumpMenu(
-      config: config,
+      style: style,
       items: [
         for (var i = 1; i <= 20; i++)
           SmartContextMenuItem.simple(title: 'Item $i'),
@@ -358,7 +356,7 @@ void main() {
         CupertinoApp(
           home: Center(
             child: SmartContextMenu(
-              config: config,
+              style: style,
               items: [
                 for (final title in titles)
                   SmartContextMenuItem.simple(title: title),
@@ -396,7 +394,7 @@ void main() {
       final back = const SmartContextMenuLabels().back;
       final titles = ['Copy', 'More', 'Paste', back, 'Child 1', 'Child 2'];
       await tester.pumpMenu(
-        config: config,
+        style: style,
         items: [
           SmartContextMenuItem.simple(title: 'Copy'),
           SmartContextMenuItem.submenu(
@@ -435,7 +433,7 @@ void main() {
     ) async {
       final back = const SmartContextMenuLabels().back;
       await tester.pumpMenu(
-        config: config,
+        style: style,
         items: [
           SmartContextMenuItem.submenu(
             title: 'More',
@@ -488,7 +486,7 @@ void main() {
       addTearDown(isTall.dispose);
       const titles = ['Status', 'Copy', 'Paste'];
       await tester.pumpMenu(
-        config: config,
+        style: style,
         items: [
           SmartContextMenuItem.listenable(
             listenable: isTall,

@@ -28,8 +28,10 @@ void main() {
         await tester.pumpAndSettle();
         final anchor = tester.element(find.text('Anchor'));
         final root = Navigator.of(anchor);
-        const config = SmartContextMenuConfig(
-          webGlassFrameRate: SmartContextMenuFrameRate.once,
+        const theme = SmartContextMenuThemeData(
+          config: SmartContextMenuConfig(
+            webGlassFrameRate: SmartContextMenuFrameRate.once,
+          ),
           style: SmartContextMenuStyle(
             glassStyle: SmartContextMenuGlassStyle(
               border: BorderSide(color: CupertinoColors.label),
@@ -52,10 +54,10 @@ void main() {
                 child: SmartContextMenuPanel(child: SizedBox(height: 40)),
               ),
             ],
-            config: config,
+            theme: theme,
             glass: SmartContextMenuGlassShader.resolve(
               program!,
-              config.style.glassStyle,
+              theme.style.glassStyle,
               anchor,
             ),
             webPage: web ? webGlassPage(anchor, root)! : null,
@@ -80,7 +82,7 @@ void main() {
           expect(surfaces, findsNWidgets(2));
           final expected = SmartContextMenuGlassShader.resolve(
             program,
-            config.style.glassStyle,
+            theme.style.glassStyle,
             anchor,
           );
           for (final panel in panels()) {
@@ -92,7 +94,7 @@ void main() {
             expect(
               source!.dim,
               CupertinoDynamicColor.resolve(
-                config.style.backgroundColor,
+                theme.style.backgroundColor,
                 anchor,
               ),
             );

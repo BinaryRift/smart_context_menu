@@ -18,7 +18,7 @@ void main() {
   });
 
   testWidgets('applies the text style', (tester) async {
-    await tester.pumpMenu(items: appearanceItems(), config: customConfig);
+    await tester.pumpMenu(items: appearanceItems(), style: customStyle);
     await tester.openMenu();
 
     final enabled = tester.titleStyleOf('Enabled');
@@ -32,9 +32,7 @@ void main() {
   ) async {
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(titleStyle: TextStyle(fontSize: 13)),
-      ),
+      style: const SmartContextMenuStyle(titleStyle: TextStyle(fontSize: 13)),
       brightness: Brightness.light,
     );
     await tester.openMenu();
@@ -49,7 +47,7 @@ void main() {
 
   testWidgets('item title style takes precedence', (tester) async {
     await tester.pumpMenu(
-      config: customConfig,
+      style: customStyle,
       items: [
         SmartContextMenuItem.simple(
           title: 'Styled',
@@ -77,9 +75,7 @@ void main() {
   testWidgets('applies the title max lines', (tester) async {
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(titleMaxLines: 1),
-      ),
+      style: const SmartContextMenuStyle(titleMaxLines: 1),
     );
     await tester.openMenu();
 
@@ -90,7 +86,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpMenu(
-      config: customConfig,
+      style: customStyle,
       items: [
         SmartContextMenuItem.simple(
           title: 'Enabled',
@@ -121,7 +117,7 @@ void main() {
   testWidgets('text in trailing keeps its own style', (tester) async {
     const color = Color(0xFF0000FF);
     await tester.pumpMenu(
-      config: customConfig,
+      style: customStyle,
       items: [
         SmartContextMenuItem.simple(
           title: 'Enabled',

@@ -29,9 +29,7 @@ void main() {
 
   testWidgets('use the default look', (tester) async {
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(dividersBetweenItems: true),
-      ),
+      style: const SmartContextMenuStyle(dividersBetweenItems: true),
       items: items(['A', 'B']),
       brightness: Brightness.light,
     );
@@ -49,10 +47,7 @@ void main() {
   });
 
   testWidgets('apply the style', (tester) async {
-    await tester.pumpMenu(
-      config: const SmartContextMenuConfig(style: style),
-      items: items(['A', 'B']),
-    );
+    await tester.pumpMenu(style: style, items: items(['A', 'B']));
     await tester.openMenu();
 
     final divider = tester.dividerLookOf(dividers);
@@ -64,10 +59,7 @@ void main() {
   });
 
   testWidgets('are drawn between every two items', (tester) async {
-    await tester.pumpMenu(
-      config: const SmartContextMenuConfig(style: style),
-      items: items(['A', 'B', 'C']),
-    );
+    await tester.pumpMenu(style: style, items: items(['A', 'B', 'C']));
     await tester.openMenu();
 
     expect(dividers, findsNWidgets(2));
@@ -75,7 +67,7 @@ void main() {
 
   testWidgets('are not drawn next to a separator', (tester) async {
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(style: style),
+      style: style,
       items: [
         SmartContextMenuItem.simple(title: 'A'),
         SmartContextMenuItem.simple(title: 'B'),
@@ -95,7 +87,7 @@ void main() {
     }) async {
       final nextPage = Completer<List<SmartContextMenuItem>>();
       await tester.pumpMenu(
-        config: const SmartContextMenuConfig(style: style),
+        style: style,
         items: [
           SmartContextMenuItem.pagingSubmenu(
             title: 'More',
@@ -161,7 +153,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(style: style),
+      style: style,
       items: [
         SmartContextMenuItem.asyncSubmenu(
           title: 'More',
@@ -180,9 +172,7 @@ void main() {
 
   testWidgets('the back item has a divider with the style', (tester) async {
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(dividerThickness: 2, dividerIndent: 8),
-      ),
+      style: const SmartContextMenuStyle(dividerThickness: 2, dividerIndent: 8),
       items: submenuItems(),
     );
     await tester.openSubmenu();

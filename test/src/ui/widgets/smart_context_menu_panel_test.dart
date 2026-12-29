@@ -32,7 +32,7 @@ void main() {
   ) async {
     Widget app({SmartContextMenuStyle? style}) => CupertinoApp(
       home: SmartContextMenuTheme(
-        config: const SmartContextMenuConfig(style: themeStyle),
+        style: themeStyle,
         child: Center(
           child: SmartContextMenuPanel(
             style: style,
@@ -93,7 +93,7 @@ void main() {
         builder: (context) => MediaQuery(
           data: MediaQuery.of(context).copyWith(highContrast: highContrast),
           child: SmartContextMenuTheme(
-            config: SmartContextMenuConfig(style: style),
+            style: style,
             child: const Center(
               child: SmartContextMenuPanel(child: CupertinoTextField()),
             ),
@@ -163,7 +163,7 @@ void main() {
       CupertinoApp(
         home: Center(
           child: SmartContextMenu(
-            config: const SmartContextMenuConfig(style: themeStyle),
+            style: themeStyle,
             items: [SmartContextMenuItem.simple(title: 'Copy')],
             fadeHeaderSlivers: false,
             headerSliversBuilder: (context, header) => [

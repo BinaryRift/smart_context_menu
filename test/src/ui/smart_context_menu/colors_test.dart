@@ -90,9 +90,7 @@ void main() {
   testWidgets('resolve the divider color in dark theme', (tester) async {
     await tester.pumpMenu(
       brightness: Brightness.dark,
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(dividersBetweenItems: true),
-      ),
+      style: const SmartContextMenuStyle(dividersBetweenItems: true),
       items: [
         SmartContextMenuItem.simple(title: 'Copy'),
         SmartContextMenuItem.simple(title: 'Share'),

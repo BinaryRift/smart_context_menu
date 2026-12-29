@@ -20,8 +20,8 @@ void main() {
         'lib/src/ui/shaders/smart_context_menu_glass.frag',
       ),
     );
-    const config = SmartContextMenuConfig();
-    final glass = (program: program!, style: config.style.glassStyle);
+    const theme = SmartContextMenuThemeData();
+    final glass = (program: program!, style: theme.style.glassStyle);
     final height = ValueNotifier<double>(0);
     final previewMotion = ValueNotifier(Offset.zero);
     addTearDown(height.dispose);
@@ -31,7 +31,7 @@ void main() {
       CupertinoApp(
         home: Center(
           child: SmartContextMenuPanelScope(
-            style: config.style,
+            style: theme.style,
             glass: glass,
             child: SmartContextMenuView(
               initialItems: [
@@ -41,7 +41,7 @@ void main() {
                   onTap: () => taps++,
                 ),
               ],
-              config: config,
+              theme: theme,
               heightNotifier: height,
               previewMotionNotifier: previewMotion,
               glass: glass,
@@ -126,10 +126,8 @@ void main() {
     'a Standard menu scales on press and its preview follows a drag',
     (tester) async {
       await tester.pumpMenu(
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            surface: SmartContextMenuSurface.standard,
-          ),
+        style: const SmartContextMenuStyle(
+          surface: SmartContextMenuSurface.standard,
         ),
         items: [
           SmartContextMenuItem.simple(
@@ -180,11 +178,9 @@ void main() {
     tester,
   ) async {
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          standardStyle: SmartContextMenuStandardStyle(
-            blur: SmartContextMenuBlur.small,
-          ),
+      style: const SmartContextMenuStyle(
+        standardStyle: SmartContextMenuStandardStyle(
+          blur: SmartContextMenuBlur.small,
         ),
       ),
       items: [

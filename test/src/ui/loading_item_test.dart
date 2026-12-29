@@ -113,10 +113,8 @@ void main() {
   testWidgets('aligns its title by the style', (tester) async {
     await tester.pumpMenu(
       items: [SmartContextMenuItem.loading(title: 'Syncing')],
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          statusStyle: SmartContextMenuStatusStyle(titleAlign: TextAlign.start),
-        ),
+      style: const SmartContextMenuStyle(
+        statusStyle: SmartContextMenuStatusStyle(titleAlign: TextAlign.start),
       ),
     );
     await tester.openMenu();
@@ -130,9 +128,7 @@ void main() {
   testWidgets('sizes its activity indicator as the icons', (tester) async {
     await tester.pumpMenu(
       items: [SmartContextMenuItem.loading(title: 'Syncing')],
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(defaultIconSize: 28),
-      ),
+      style: const SmartContextMenuStyle(defaultIconSize: 28),
     );
     await tester.openMenu();
 
@@ -147,18 +143,16 @@ void main() {
   });
 
   group('with the loading indicator of the style', () {
-    const config = SmartContextMenuConfig(
-      style: SmartContextMenuStyle(
-        statusStyle: SmartContextMenuStatusStyle(
-          loadingIndicator: Icon(CupertinoIcons.hourglass),
-        ),
+    const style = SmartContextMenuStyle(
+      statusStyle: SmartContextMenuStatusStyle(
+        loadingIndicator: Icon(CupertinoIcons.hourglass),
       ),
     );
 
     testWidgets('shows it instead of the activity indicator', (tester) async {
       await tester.pumpMenu(
         items: [SmartContextMenuItem.loading(title: 'Syncing')],
-        config: config,
+        style: style,
       );
       await tester.openMenu();
 
@@ -174,7 +168,7 @@ void main() {
             trailing: const Icon(CupertinoIcons.clock),
           ),
         ],
-        config: config,
+        style: style,
       );
       await tester.openMenu();
 
@@ -191,7 +185,7 @@ void main() {
             asyncChildren: () => completer.future,
           ),
         ],
-        config: config,
+        style: style,
       );
       await tester.openMenu();
       await tester.tap(find.text('More'));
@@ -209,7 +203,7 @@ void main() {
     testWidgets('does not clip it once shown', (tester) async {
       await tester.pumpMenu(
         items: [SmartContextMenuItem.loading(title: 'Syncing')],
-        config: config,
+        style: style,
       );
       await tester.openMenu();
 
@@ -228,7 +222,7 @@ void main() {
             asyncChildren: () => completer.future,
           ),
         ],
-        config: config,
+        style: style,
       );
       await tester.openMenu();
       await tester.tap(find.text('More'));

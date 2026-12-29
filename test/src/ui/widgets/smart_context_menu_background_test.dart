@@ -27,10 +27,8 @@ void main() {
   testWidgets('blurs the screen when the style requests it', (tester) async {
     await tester.pumpMenu(
       items: [SmartContextMenuItem.simple(title: 'Item')],
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          backgroundBlur: SmartContextMenuBlur.medium,
-        ),
+      style: const SmartContextMenuStyle(
+        backgroundBlur: SmartContextMenuBlur.medium,
       ),
     );
     await tester.openMenu();

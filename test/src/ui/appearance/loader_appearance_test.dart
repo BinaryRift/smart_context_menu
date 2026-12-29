@@ -10,11 +10,11 @@ import '../../../helpers/menu_tester.dart';
 void main() {
   Future<EdgeInsetsGeometry> loaderPaddingOf(
     WidgetTester tester, {
-    SmartContextMenuConfig config = const SmartContextMenuConfig(),
+    SmartContextMenuStyle? style,
   }) async {
     final completer = Completer<List<SmartContextMenuItem>>();
     await tester.pumpMenu(
-      config: config,
+      style: style,
       items: [
         SmartContextMenuItem.asyncSubmenu(
           title: 'More',
@@ -56,10 +56,8 @@ void main() {
     expect(
       await loaderPaddingOf(
         tester,
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            statusStyle: SmartContextMenuStatusStyle(loaderVerticalPadding: 16),
-          ),
+        style: const SmartContextMenuStyle(
+          statusStyle: SmartContextMenuStatusStyle(loaderVerticalPadding: 16),
         ),
       ),
       const EdgeInsets.symmetric(vertical: 16),

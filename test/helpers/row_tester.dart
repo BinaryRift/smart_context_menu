@@ -48,10 +48,12 @@ extension RowTester on WidgetTester {
   Future<void> pumpCells(
     List<SmartContextMenuItem> items, {
     SmartContextMenuRowSize size = SmartContextMenuRowSize.medium,
-    SmartContextMenuConfig config = const SmartContextMenuConfig(),
+    SmartContextMenuStyle style = const SmartContextMenuStyle(),
+    SmartContextMenuLabels labels = const SmartContextMenuLabels(),
     TextDirection textDirection = TextDirection.ltr,
     bool failed = false,
   }) {
+    final theme = SmartContextMenuThemeData(style: style, labels: labels);
     return pumpWidget(
       CupertinoApp(
         home: Directionality(
@@ -70,14 +72,14 @@ extension RowTester on WidgetTester {
                             ? SmartContextMenuItemView.error(
                                 key: ValueKey(item.id),
                                 item: item,
-                                config: config,
+                                theme: theme,
                                 onRetry: () {},
                                 rowSize: size,
                               )
                             : SmartContextMenuItemView(
                                 key: ValueKey(item.id),
                                 item: item,
-                                config: config,
+                                theme: theme,
                                 rowSize: size,
                               ),
                       ),

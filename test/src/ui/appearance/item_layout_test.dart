@@ -44,11 +44,9 @@ void main() {
 
   testWidgets('applies the style padding and gap', (tester) async {
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          itemPadding: EdgeInsets.all(4),
-          itemChildrenGap: 6,
-        ),
+      style: const SmartContextMenuStyle(
+        itemPadding: EdgeInsets.all(4),
+        itemChildrenGap: 6,
       ),
       items: [
         SmartContextMenuItem.simple(
@@ -65,11 +63,9 @@ void main() {
 
   testWidgets('item padding and gap take precedence', (tester) async {
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          itemPadding: EdgeInsets.all(4),
-          itemChildrenGap: 6,
-        ),
+      style: const SmartContextMenuStyle(
+        itemPadding: EdgeInsets.all(4),
+        itemChildrenGap: 6,
       ),
       items: [
         SmartContextMenuItem.simple(
@@ -88,9 +84,7 @@ void main() {
 
   testWidgets('applies the style padding to the back item', (tester) async {
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(itemPadding: EdgeInsets.all(4)),
-      ),
+      style: const SmartContextMenuStyle(itemPadding: EdgeInsets.all(4)),
       items: submenuItems(),
     );
     await tester.openSubmenu();

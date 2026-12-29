@@ -48,9 +48,11 @@ void main() {
         picture.dispose();
         addTearDown(preview.dispose);
         var tapped = false;
-        final config = SmartContextMenuConfig(
-          menuGap: gap,
-          webGlassFrameRate: SmartContextMenuFrameRate.once,
+        final theme = SmartContextMenuThemeData(
+          config: SmartContextMenuConfig(
+            menuGap: gap,
+            webGlassFrameRate: SmartContextMenuFrameRate.once,
+          ),
         );
         root.push(
           SmartContextMenuRoute(
@@ -76,10 +78,10 @@ void main() {
                     ),
                     const SliverToBoxAdapter(child: SizedBox(height: 8)),
                   ],
-            config: config,
+            theme: theme,
             glass: SmartContextMenuGlassShader.resolve(
               program!,
-              config.style.glassStyle,
+              theme.style.glassStyle,
               anchor,
             ),
             // Exercise the Web Glass composition path on the default test

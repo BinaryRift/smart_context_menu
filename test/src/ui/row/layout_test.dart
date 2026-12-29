@@ -102,12 +102,10 @@ void main() {
       tester,
     ) async {
       await tester.pumpMenu(
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            rowStyle: SmartContextMenuRowStyle(
-              padding: EdgeInsets.all(6),
-              childrenGap: 10,
-            ),
+        style: const SmartContextMenuStyle(
+          rowStyle: SmartContextMenuRowStyle(
+            padding: EdgeInsets.all(6),
+            childrenGap: 10,
           ),
         ),
         items: [

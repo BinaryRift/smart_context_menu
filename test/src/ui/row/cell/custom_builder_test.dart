@@ -30,7 +30,7 @@ void main() {
         CupertinoApp(
           home: SmartContextMenuItemView(
             key: const ValueKey('item'),
-            config: const SmartContextMenuConfig(),
+            theme: const SmartContextMenuThemeData(),
             item: SmartContextMenuItem.simple(
               customBuilder: (context, state) {
                 rowSize = state.rowSize;

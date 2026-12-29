@@ -68,14 +68,15 @@ void main() {
       RenderRepaintBoundary source, {
       SmartContextMenuConfig config = const SmartContextMenuConfig(),
     }) {
+      final theme = SmartContextMenuThemeData(config: config);
       root.push(
         SmartContextMenuRoute(
           anchorRect: tester.getRect(find.text('Anchor')),
           snapshot: const AlwaysStoppedAnimation(null),
           heroTag: 'test',
           items: [SmartContextMenuItem.simple(title: 'Copy')],
-          config: config,
-          glass: (program: program!, style: config.style.glassStyle),
+          theme: theme,
+          glass: (program: program!, style: theme.style.glassStyle),
           webPage: source,
         ),
       );

@@ -15,4 +15,29 @@ void main() {
     expect(labels.rowRetry, 'Retry');
     expect(labels.rowEmpty, 'No items');
   });
+
+  test('a partial translation keeps the other labels', () {
+    const original = SmartContextMenuLabels(
+      back: 'A',
+      retry: 'B',
+      loading: 'C',
+      error: 'D',
+      empty: 'E',
+      rowLoading: 'F',
+      rowError: 'G',
+      rowRetry: 'H',
+      rowEmpty: 'I',
+    );
+    final copy = original.copyWith(back: 'Return');
+    expect(copy.back, 'Return');
+    expect(copy.retry, 'B');
+    expect(copy.loading, 'C');
+    expect(copy.error, 'D');
+    expect(copy.empty, 'E');
+    expect(copy.rowLoading, 'F');
+    expect(copy.rowError, 'G');
+    expect(copy.rowRetry, 'H');
+    expect(copy.rowEmpty, 'I');
+    expect(original.back, 'A');
+  });
 }

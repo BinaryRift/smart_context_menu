@@ -46,7 +46,7 @@ void main() {
         CupertinoApp(
           home: SmartContextMenuItemView(
             key: const ValueKey('item'),
-            config: const SmartContextMenuConfig(),
+            theme: const SmartContextMenuThemeData(),
             item: SmartContextMenuItem.listenable(
               listenable: listenable,
               builder: () => SmartContextMenuItem.simple(

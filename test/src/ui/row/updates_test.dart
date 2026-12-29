@@ -9,9 +9,7 @@ import '../../../helpers/menu_tester.dart';
 import '../../../helpers/row_tester.dart';
 
 const _highlight = Color(0x33000001);
-const _config = SmartContextMenuConfig(
-  style: SmartContextMenuStyle(highlightColor: _highlight),
-);
+const _style = SmartContextMenuStyle(highlightColor: _highlight);
 const _shortTitle = 'Pin';
 const _longTitle = 'Pin to the top of the list';
 
@@ -49,7 +47,7 @@ void main() {
   testWidgets('a rebuilt cell keeps the hover of a stationary cursor', (
     tester,
   ) async {
-    await tester.pumpMenu(config: _config, items: _items(isLong));
+    await tester.pumpMenu(style: _style, items: _items(isLong));
     await tester.openMenu();
     await _mouseAt(tester, tester.getCenter(find.text(_shortTitle)));
     expect(tester.backgroundOf(_shortTitle), isSameColorAs(_highlight));
@@ -65,7 +63,7 @@ void main() {
   testWidgets('the hover follows a stationary cursor when the row grows', (
     tester,
   ) async {
-    await tester.pumpMenu(config: _config, items: _items(isLong));
+    await tester.pumpMenu(style: _style, items: _items(isLong));
     await tester.openMenu();
     // At the top of Reply under Share, so the grown row comes under the
     // cursor.

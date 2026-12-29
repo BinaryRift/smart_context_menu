@@ -74,15 +74,13 @@ void main() {
       required SmartContextMenuBlur? backButtonBlur,
     }) async {
       await tester.pumpMenu(
-        config: SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            backgroundBlur: null,
-            standardStyle: const SmartContextMenuStandardStyle(
-              blur: SmartContextMenuBlur.small,
-            ),
-            backButtonStyle: SmartContextMenuBackButtonStyle(
-              blur: backButtonBlur,
-            ),
+        style: SmartContextMenuStyle(
+          backgroundBlur: null,
+          standardStyle: const SmartContextMenuStandardStyle(
+            blur: SmartContextMenuBlur.small,
+          ),
+          backButtonStyle: SmartContextMenuBackButtonStyle(
+            blur: backButtonBlur,
           ),
         ),
         items: [

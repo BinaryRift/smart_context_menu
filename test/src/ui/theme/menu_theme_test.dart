@@ -9,10 +9,13 @@ import '../../../helpers/menu_tester.dart';
 
 void main() {
   const themeColor = Color(0xFFFF0000);
-  const configColor = Color(0xFF0000FF);
-
-  const themeConfig = SmartContextMenuConfig(
-    style: SmartContextMenuStyle(titleStyle: TextStyle(color: themeColor)),
+  const menuColor = Color(0xFF0000FF);
+  const themeStyleDefault = SmartContextMenuStyle(
+    titleStyle: TextStyle(color: themeColor),
+  );
+  const themeLabels = SmartContextMenuLabels(
+    back: 'Return',
+    empty: 'Nothing here',
   );
   const manualConfig = SmartContextMenuConfig(
     activationMode: SmartContextMenuActivationMode.manual,
@@ -20,27 +23,47 @@ void main() {
 
   Widget buildMenu({
     SmartContextMenuConfig? config,
+    SmartContextMenuStyle? style,
+    SmartContextMenuLabels? labels,
     SmartContextMenuController? controller,
   }) {
     return Center(
       child: SmartContextMenu(
         config: config,
+        style: style,
+        labels: labels,
         controller: controller,
-        items: [SmartContextMenuItem.simple(title: 'Copy')],
+        items: [
+          SmartContextMenuItem.simple(title: 'Copy'),
+          SmartContextMenuItem.submenu(
+            title: 'More',
+            children: [SmartContextMenuItem.empty()],
+          ),
+        ],
         child: const Text(menuTargetText),
       ),
     );
   }
 
   Widget buildApp({
-    required SmartContextMenuConfig theme,
+    SmartContextMenuConfig? themeConfig,
+    SmartContextMenuStyle themeStyle = themeStyleDefault,
     SmartContextMenuConfig? config,
+    SmartContextMenuStyle? style,
+    SmartContextMenuLabels? labels,
     SmartContextMenuController? controller,
   }) {
     return CupertinoApp(
       home: SmartContextMenuTheme(
-        config: theme,
-        child: buildMenu(config: config, controller: controller),
+        config: themeConfig,
+        style: themeStyle,
+        labels: themeLabels,
+        child: buildMenu(
+          config: config,
+          style: style,
+          labels: labels,
+          controller: controller,
+        ),
       ),
     );
   }
@@ -48,18 +71,33 @@ void main() {
   Color? titleColor(WidgetTester tester) =>
       tester.widget<Text>(find.text('Copy')).style?.color;
 
-  testWidgets('uses the config of a theme below the navigator', (tester) async {
-    await tester.pumpWidget(buildApp(theme: themeConfig));
+  SmartContextMenuThemeData activeTheme(WidgetTester tester) => tester
+      .widget<SmartContextMenuOverlay>(find.byType(SmartContextMenuOverlay))
+      .theme;
+
+  testWidgets('a menu config keeps the local theme style and labels', (
+    tester,
+  ) async {
+    const config = SmartContextMenuConfig(menuWidth: 280);
+    await tester.pumpWidget(
+      buildApp(themeConfig: manualConfig, config: config),
+    );
     await tester.openMenu();
 
+    expect(activeTheme(tester).config, same(config));
     expect(titleColor(tester), isSameColorAs(themeColor));
+    await tester.tap(find.text('More'));
+    await tester.settleMenu();
+    expect(find.text('Return'), findsWidgets);
+    expect(find.text('Nothing here'), findsOneWidget);
+    expect(find.text(const SmartContextMenuLabels().back), findsNothing);
   });
 
-  testWidgets('uses the config of a theme in the app builder', (tester) async {
+  testWidgets('uses the style of a theme in the app builder', (tester) async {
     await tester.pumpWidget(
       CupertinoApp(
         builder: (context, child) =>
-            SmartContextMenuTheme(config: themeConfig, child: child!),
+            SmartContextMenuTheme(style: themeStyleDefault, child: child!),
         home: buildMenu(),
       ),
     );
@@ -68,101 +106,86 @@ void main() {
     expect(titleColor(tester), isSameColorAs(themeColor));
   });
 
-  testWidgets('uses the labels of the theme', (tester) async {
-    await tester.pumpWidget(
-      CupertinoApp(
-        home: SmartContextMenuTheme(
-          config: const SmartContextMenuConfig(
-            labels: SmartContextMenuLabels(back: 'Return'),
-          ),
-          child: Center(
-            child: SmartContextMenu(
-              items: [
-                SmartContextMenuItem.submenu(
-                  title: 'More',
-                  children: [SmartContextMenuItem.simple(title: 'Copy')],
-                ),
-              ],
-              child: const Text(menuTargetText),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.openMenu();
-    await tester.tap(find.text('More'));
-    await tester.settleMenu();
-
-    expect(find.text('Return'), findsWidgets);
-    expect(find.text(const SmartContextMenuLabels().back), findsNothing);
-  });
-
-  testWidgets('the config of the menu replaces the theme', (tester) async {
+  testWidgets('a menu style keeps the inherited config and labels', (
+    tester,
+  ) async {
+    const config = SmartContextMenuConfig(menuWidth: 280);
     await tester.pumpWidget(
       buildApp(
-        theme: themeConfig,
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            titleStyle: TextStyle(color: configColor),
-          ),
+        themeConfig: config,
+        style: const SmartContextMenuStyle(
+          titleStyle: TextStyle(color: menuColor),
         ),
       ),
     );
     await tester.openMenu();
 
-    expect(titleColor(tester), isSameColorAs(configColor));
+    expect(titleColor(tester), isSameColorAs(menuColor));
+    expect(activeTheme(tester).config, same(config));
+    expect(activeTheme(tester).labels, same(themeLabels));
+  });
+
+  testWidgets('menu labels replace the whole group and keep config and style', (
+    tester,
+  ) async {
+    const config = SmartContextMenuConfig(menuWidth: 280);
+    await tester.pumpWidget(
+      buildApp(
+        themeConfig: config,
+        labels: const SmartContextMenuLabels(back: 'Go back'),
+      ),
+    );
+    await tester.openMenu();
+    expect(activeTheme(tester).config, same(config));
+    expect(titleColor(tester), isSameColorAs(themeColor));
+    await tester.tap(find.text('More'));
+    await tester.settleMenu();
+    expect(find.text('Go back'), findsWidgets);
+    expect(find.text(const SmartContextMenuLabels().empty), findsOneWidget);
+    expect(find.text('Nothing here'), findsNothing);
   });
 
   testWidgets('inherits Standard and lets a menu explicitly select Glass', (
     tester,
   ) async {
-    const standard = SmartContextMenuConfig(
-      style: SmartContextMenuStyle(surface: SmartContextMenuSurface.standard),
+    const standard = SmartContextMenuStyle(
+      surface: SmartContextMenuSurface.standard,
     );
-    const glass = SmartContextMenuConfig(
-      style: SmartContextMenuStyle(
-        surface: SmartContextMenuSurface.glass,
-        glassStyle: SmartContextMenuGlassStyle(refraction: 2),
-      ),
+    const glass = SmartContextMenuStyle(
+      surface: SmartContextMenuSurface.glass,
+      glassStyle: SmartContextMenuGlassStyle(refraction: 2),
     );
-    final overlay = find.byType(SmartContextMenuOverlay);
-    SmartContextMenuConfig activeConfig() =>
-        tester.widget<SmartContextMenuOverlay>(overlay).config;
-
-    await tester.pumpWidget(buildApp(theme: standard));
+    await tester.pumpWidget(buildApp(themeStyle: standard));
     await tester.openMenu();
-    expect(activeConfig(), same(standard));
+    expect(activeTheme(tester).style, same(standard));
 
-    Navigator.of(tester.element(overlay)).pop();
+    Navigator.of(tester.element(find.byType(SmartContextMenuOverlay))).pop();
     await tester.settleMenu();
-    await tester.pumpWidget(buildApp(theme: standard, config: glass));
+    await tester.pumpWidget(buildApp(themeStyle: standard, style: glass));
     await tester.openMenu();
-    expect(activeConfig(), same(glass));
+    expect(activeTheme(tester).style, same(glass));
   });
 
   testWidgets('keeps the surface selected before capturing the preview', (
     tester,
   ) async {
-    const standardDecoration = BoxDecoration(color: configColor);
+    const standardDecoration = BoxDecoration(color: menuColor);
     const style = SmartContextMenuStyle(
       glassStyle: SmartContextMenuGlassStyle(refraction: 2),
       standardStyle: SmartContextMenuStandardStyle(
         decoration: standardDecoration,
       ),
     );
-    const theme = SmartContextMenuConfig(style: style);
     final controller = SmartContextMenuController();
     addTearDown(controller.dispose);
 
-    SmartContextMenuOverlay activeMenu() =>
-        tester.widget(find.byType(SmartContextMenuOverlay));
-    Widget app({SmartContextMenuConfig? config}) => CupertinoApp(
+    Widget app({SmartContextMenuStyle? menuStyle}) => CupertinoApp(
       home: Builder(
         builder: (context) => MediaQuery(
           data: MediaQuery.of(context).copyWith(highContrast: true),
           child: SmartContextMenuTheme(
-            config: theme,
-            child: buildMenu(config: config, controller: controller),
+            style: style,
+            child: buildMenu(style: menuStyle, controller: controller),
           ),
         ),
       ),
@@ -171,14 +194,10 @@ void main() {
     await tester.pumpWidget(app());
     final firstOpening = controller.open();
     await tester.pumpWidget(
-      app(
-        config: theme.copyWith(
-          style: style.copyWith(surface: SmartContextMenuSurface.standard),
-        ),
-      ),
+      app(menuStyle: style.copyWith(surface: SmartContextMenuSurface.standard)),
     );
     await tester.settleMenu();
-    expect(activeMenu().config.style.surface, SmartContextMenuSurface.glass);
+    expect(activeTheme(tester).style.surface, SmartContextMenuSurface.glass);
     expect(find.byType(SmartContextMenuGlassSurface), findsNothing);
     final customPanel = find.byWidgetPredicate(
       (widget) =>
@@ -191,7 +210,7 @@ void main() {
     await closing;
     await firstOpening;
     await tester.openMenu();
-    expect(activeMenu().config.style.surface, SmartContextMenuSurface.standard);
+    expect(activeTheme(tester).style.surface, SmartContextMenuSurface.standard);
     expect(find.byType(SmartContextMenuGlassSurface), findsNothing);
     expect(customPanel, findsOneWidget);
   });
@@ -202,7 +221,7 @@ void main() {
     final controller = SmartContextMenuController();
     addTearDown(controller.dispose);
     await tester.pumpWidget(
-      buildApp(theme: manualConfig, controller: controller),
+      buildApp(themeConfig: manualConfig, controller: controller),
     );
 
     await tester.longPress(find.text(menuTargetText));
@@ -218,10 +237,13 @@ void main() {
     final controller = SmartContextMenuController();
     addTearDown(controller.dispose);
     await tester.pumpWidget(
-      buildApp(theme: manualConfig, controller: controller),
+      buildApp(themeConfig: manualConfig, controller: controller),
     );
     await tester.pumpWidget(
-      buildApp(theme: const SmartContextMenuConfig(), controller: controller),
+      buildApp(
+        themeConfig: const SmartContextMenuConfig(),
+        controller: controller,
+      ),
     );
 
     await tester.openMenu();
@@ -229,10 +251,12 @@ void main() {
     expect(find.text('Copy'), findsOneWidget);
   });
 
-  testWidgets('manual activation of the theme turns off the long press', (
+  testWidgets('a menu style preserves manual activation without a controller', (
     tester,
   ) async {
-    await tester.pumpWidget(buildApp(theme: manualConfig));
+    await tester.pumpWidget(
+      buildApp(themeConfig: manualConfig, style: const SmartContextMenuStyle()),
+    );
 
     await tester.openMenu();
 

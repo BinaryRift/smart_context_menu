@@ -74,12 +74,10 @@ void main() {
   testWidgets('applies the submenu and back icons', (tester) async {
     await tester.pumpMenu(
       items: submenuItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          submenuIcon: Icons.arrow_forward_ios,
-          backButtonStyle: SmartContextMenuBackButtonStyle(
-            icon: Icons.arrow_back_ios_new,
-          ),
+      style: const SmartContextMenuStyle(
+        submenuIcon: Icons.arrow_forward_ios,
+        backButtonStyle: SmartContextMenuBackButtonStyle(
+          icon: Icons.arrow_back_ios_new,
         ),
       ),
     );
@@ -102,13 +100,11 @@ void main() {
           asyncItem: () => Future.error(Exception('Failed')),
         ),
       ],
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          statusStyle: SmartContextMenuStatusStyle(
-            errorIcon: Icons.error,
-            retryIcon: Icons.refresh,
-            emptyIcon: Icons.inbox,
-          ),
+      style: const SmartContextMenuStyle(
+        statusStyle: SmartContextMenuStatusStyle(
+          errorIcon: Icons.error,
+          retryIcon: Icons.refresh,
+          emptyIcon: Icons.inbox,
         ),
       ),
     );
@@ -124,7 +120,7 @@ void main() {
 
   testWidgets('tints icons with the title color', (tester) async {
     await tester.pumpMenu(
-      config: customConfig,
+      style: customStyle,
       items: [
         SmartContextMenuItem.simple(
           title: 'Enabled',
@@ -166,7 +162,7 @@ void main() {
   testWidgets('keeps the color of an icon', (tester) async {
     const iconColor = Color(0xFF0000FF);
     await tester.pumpMenu(
-      config: customConfig,
+      style: customStyle,
       items: [
         SmartContextMenuItem.simple(
           title: 'Destructive',

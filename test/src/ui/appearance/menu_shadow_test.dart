@@ -95,10 +95,7 @@ void main() {
     );
     expect(style.menuShadows, SmartContextMenuDefaults.menuShadows);
     expect(style.customMenuShadows, isNull);
-    await tester.pumpMenu(
-      items: appearanceItems(),
-      config: SmartContextMenuConfig(style: style),
-    );
+    await tester.pumpMenu(items: appearanceItems(), style: style);
     await tester.openMenu();
 
     if (kIsWeb) {
@@ -118,10 +115,7 @@ void main() {
       style.copyWith().customMenuShadows,
       SmartContextMenuDefaults.menuShadows,
     );
-    await tester.pumpMenu(
-      items: appearanceItems(),
-      config: SmartContextMenuConfig(style: style.copyWith()),
-    );
+    await tester.pumpMenu(items: appearanceItems(), style: style.copyWith());
     await tester.openMenu();
 
     expect(shadowsOf(tester), SmartContextMenuDefaults.menuShadows);
@@ -174,9 +168,7 @@ void main() {
     const shadows = [BoxShadow(color: Color(0xFF000001), blurRadius: 3)];
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(menuShadows: shadows),
-      ),
+      style: const SmartContextMenuStyle(menuShadows: shadows),
     );
     await tester.openMenu();
 
@@ -191,18 +183,16 @@ void main() {
     await tester.pumpMenu(
       items: appearanceItems(),
       brightness: Brightness.dark,
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          menuShadows: [
-            BoxShadow(
-              color: color,
-              offset: Offset(1, 2),
-              blurRadius: 3,
-              spreadRadius: 4,
-              blurStyle: BlurStyle.outer,
-            ),
-          ],
-        ),
+      style: const SmartContextMenuStyle(
+        menuShadows: [
+          BoxShadow(
+            color: color,
+            offset: Offset(1, 2),
+            blurRadius: 3,
+            spreadRadius: 4,
+            blurStyle: BlurStyle.outer,
+          ),
+        ],
       ),
     );
     await tester.openMenu();
@@ -219,12 +209,10 @@ void main() {
     const shadows = [BoxShadow(color: Color(0xFF000001), blurRadius: 3)];
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          menuShadows: shadows,
-          standardStyle: SmartContextMenuStandardStyle(
-            decoration: BoxDecoration(color: Color(0xFF000002)),
-          ),
+      style: const SmartContextMenuStyle(
+        menuShadows: shadows,
+        standardStyle: SmartContextMenuStandardStyle(
+          decoration: BoxDecoration(color: Color(0xFF000002)),
         ),
       ),
     );
@@ -236,9 +224,7 @@ void main() {
   testWidgets('draws no shadows with an empty list', (tester) async {
     await tester.pumpMenu(
       items: appearanceItems(),
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(menuShadows: []),
-      ),
+      style: const SmartContextMenuStyle(menuShadows: []),
     );
     await tester.openMenu();
 
@@ -257,12 +243,10 @@ void main() {
     await tester.pumpMenu(
       items: appearanceItems(),
       controller: controller,
-      config: const SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          surface: SmartContextMenuSurface.standard,
-          standardStyle: SmartContextMenuStandardStyle(blur: blur),
-          menuShadows: [shadow],
-        ),
+      style: const SmartContextMenuStyle(
+        surface: SmartContextMenuSurface.standard,
+        standardStyle: SmartContextMenuStandardStyle(blur: blur),
+        menuShadows: [shadow],
       ),
     );
 

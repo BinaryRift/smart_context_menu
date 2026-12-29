@@ -11,7 +11,9 @@ extension MenuTester on WidgetTester {
   /// [brightness] overrides the app theme brightness.
   Future<void> pumpMenu({
     required List<SmartContextMenuItem> items,
-    SmartContextMenuConfig config = const SmartContextMenuConfig(),
+    SmartContextMenuConfig? config,
+    SmartContextMenuStyle? style,
+    SmartContextMenuLabels? labels,
     SmartContextMenuController? controller,
     Brightness? brightness,
     VoidCallback? onPreviewTap,
@@ -26,6 +28,8 @@ extension MenuTester on WidgetTester {
           child: SmartContextMenu(
             items: items,
             config: config,
+            style: style,
+            labels: labels,
             controller: controller,
             onPreviewTap: onPreviewTap,
             child: const Text(menuTargetText),

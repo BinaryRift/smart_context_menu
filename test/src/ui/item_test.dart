@@ -94,9 +94,7 @@ void main() {
   group('highlight', () {
     const highlightColor = Color(0x33000001);
     const transparent = Color(0x00000000);
-    const config = SmartContextMenuConfig(
-      style: SmartContextMenuStyle(highlightColor: highlightColor),
-    );
+    const style = SmartContextMenuStyle(highlightColor: highlightColor);
 
     SmartContextMenuItem item(String title, VoidCallback onTap) =>
         SmartContextMenuItem.simple(
@@ -109,10 +107,7 @@ void main() {
       tester,
     ) async {
       var taps = 0;
-      await tester.pumpMenu(
-        items: [item('Copy', () => taps++)],
-        config: config,
-      );
+      await tester.pumpMenu(items: [item('Copy', () => taps++)], style: style);
       await tester.openMenu();
 
       // Down and up in the same frame, as a tap on a touchpad.
@@ -134,7 +129,7 @@ void main() {
     ) async {
       await tester.pumpMenu(
         items: [item('Copy', () {}), item('Paste', () {})],
-        config: config,
+        style: style,
       );
       await tester.openMenu();
 
@@ -149,7 +144,7 @@ void main() {
     });
 
     testWidgets('is cleared at once after a long press', (tester) async {
-      await tester.pumpMenu(items: [item('Copy', () {})], config: config);
+      await tester.pumpMenu(items: [item('Copy', () {})], style: style);
       await tester.openMenu();
 
       final gesture = await tester.pressAt(find.text('Copy'));

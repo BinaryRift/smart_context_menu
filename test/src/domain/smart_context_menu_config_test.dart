@@ -6,7 +6,6 @@ void main() {
   test('has the documented defaults', () {
     const config = SmartContextMenuConfig();
 
-    expect(config.labels, same(const SmartContextMenuLabels()));
     expect(config.enableHaptics, isTrue);
     expect(config.enableSwipeBack, isTrue);
     expect(config.barrierDismissible, isTrue);
@@ -18,7 +17,6 @@ void main() {
     expect(config.menuGap, SmartContextMenuDefaults.menuGap);
     expect(config.moveBackDown, isFalse);
     expect(config.webGlassFrameRate, SmartContextMenuFrameRate.auto);
-    expect(config.style, same(const SmartContextMenuStyle()));
   });
 
   test('can switch from a limit to one snapshot and back to auto', () {
@@ -51,7 +49,6 @@ void main() {
 
   group('copyWith', () {
     const original = SmartContextMenuConfig(
-      labels: SmartContextMenuLabels(back: 'Back 1'),
       enableHaptics: false,
       enableSwipeBack: false,
       barrierDismissible: false,
@@ -63,15 +60,9 @@ void main() {
       menuGap: 4,
       moveBackDown: true,
       webGlassFrameRate: SmartContextMenuFrameRate.limit(30),
-      style: SmartContextMenuStyle(
-        standardStyle: SmartContextMenuStandardStyle(
-          blur: SmartContextMenuBlur.small,
-        ),
-      ),
     );
 
     final fields = <String, Object? Function(SmartContextMenuConfig)>{
-      'labels': (c) => c.labels,
       'enableHaptics': (c) => c.enableHaptics,
       'enableSwipeBack': (c) => c.enableSwipeBack,
       'barrierDismissible': (c) => c.barrierDismissible,
@@ -83,17 +74,9 @@ void main() {
       'menuGap': (c) => c.menuGap,
       'moveBackDown': (c) => c.moveBackDown,
       'webGlassFrameRate': (c) => c.webGlassFrameRate,
-      'style': (c) => c.style,
     };
 
-    const labels = SmartContextMenuLabels(back: 'Back 2');
-    const style = SmartContextMenuStyle(
-      standardStyle: SmartContextMenuStandardStyle(
-        blur: SmartContextMenuBlur.strong,
-      ),
-    );
     final changes = <String, (Object, SmartContextMenuConfig Function())>{
-      'labels': (labels, () => original.copyWith(labels: labels)),
       'enableHaptics': (true, () => original.copyWith(enableHaptics: true)),
       'enableSwipeBack': (true, () => original.copyWith(enableSwipeBack: true)),
       'barrierDismissible': (
@@ -124,7 +107,6 @@ void main() {
           webGlassFrameRate: SmartContextMenuFrameRate.auto,
         ),
       ),
-      'style': (style, () => original.copyWith(style: style)),
     };
 
     test('covers every field', () {

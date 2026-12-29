@@ -9,15 +9,13 @@ import 'package:smart_context_menu/smart_context_menu.dart';
 import '../../helpers/menu_tester.dart';
 
 void main() {
-  testWidgets('shows the labels of the config', (tester) async {
+  testWidgets('shows the labels supplied to the menu', (tester) async {
     final placeholder = Completer<SmartContextMenuAsyncResult>();
     await tester.pumpMenu(
-      config: const SmartContextMenuConfig(
-        labels: SmartContextMenuLabels(
-          back: 'Return',
-          retry: 'Again',
-          loading: 'Wait',
-        ),
+      labels: const SmartContextMenuLabels(
+        back: 'Return',
+        retry: 'Again',
+        loading: 'Wait',
       ),
       items: [
         SmartContextMenuItem.async(asyncItem: () => placeholder.future),

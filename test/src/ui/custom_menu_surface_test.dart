@@ -27,7 +27,7 @@ void main() {
     ),
     home: Center(
       child: SmartContextMenu(
-        config: SmartContextMenuConfig(style: style),
+        style: style,
         items: [SmartContextMenuItem.simple(title: 'Copy')],
         fadeHeaderSlivers: false,
         headerSliversBuilder: (context, header) => [
@@ -173,8 +173,12 @@ void main() {
   testWidgets('one custom surface resizes through a submenu and Back', (
     tester,
   ) async {
-    final config = SmartContextMenuConfig(style: wrappedStyle, menuWidth: 220);
-    await tester.pumpMenu(config: config, items: submenuItems());
+    const config = SmartContextMenuConfig(menuWidth: 220);
+    await tester.pumpMenu(
+      config: config,
+      style: wrappedStyle,
+      items: submenuItems(),
+    );
     await tester.openMenu();
     final wrapper = tester.element(surface);
     final rootSize = tester.getSize(surface);
@@ -199,7 +203,9 @@ void main() {
       inExclusiveRange(rootSize.height, submenuSize.height),
     );
 
-    await tester.tap(find.text(config.labels.back).hitTestable());
+    await tester.tap(
+      find.text(const SmartContextMenuLabels().back).hitTestable(),
+    );
     await tester.pumpAndSettle();
     expect(find.text('More').hitTestable(), findsOneWidget);
     expect(find.text('Child'), findsNothing);
@@ -212,7 +218,7 @@ void main() {
   ) async {
     final taps = <String>[];
     await tester.pumpMenu(
-      config: SmartContextMenuConfig(style: wrappedStyle),
+      style: wrappedStyle,
       items: [
         for (final title in ['First', 'Second'])
           SmartContextMenuItem.simple(

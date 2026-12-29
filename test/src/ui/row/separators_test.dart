@@ -131,12 +131,10 @@ void main() {
   group('dividers between cells', () {
     testWidgets('are drawn with dividersBetweenChildren', (tester) async {
       await tester.pumpMenu(
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            rowStyle: SmartContextMenuRowStyle(
-              dividerIndent: 4,
-              dividerEndIndent: 6,
-            ),
+        style: const SmartContextMenuStyle(
+          rowStyle: SmartContextMenuRowStyle(
+            dividerIndent: 4,
+            dividerEndIndent: 6,
           ),
         ),
         items: [
@@ -183,9 +181,7 @@ void main() {
 
     testWidgets('follow dividersBetweenItems by default', (tester) async {
       await tester.pumpMenu(
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(dividersBetweenItems: true),
-        ),
+        style: const SmartContextMenuStyle(dividersBetweenItems: true),
         items: [
           SmartContextMenuItem.row(
             children: [rowCell('Copy'), rowCell('Share')],

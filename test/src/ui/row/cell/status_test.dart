@@ -53,19 +53,17 @@ void main() {
       expect(find.text('Retry'), findsOneWidget);
     });
 
-    testWidgets('takes the row labels of the config', (tester) async {
+    testWidgets('uses the supplied row labels', (tester) async {
       await tester.pumpCells(
         [
           SmartContextMenuItem.loading(),
           SmartContextMenuItem.error(),
           SmartContextMenuItem.empty(),
         ],
-        config: const SmartContextMenuConfig(
-          labels: SmartContextMenuLabels(
-            rowLoading: 'Wait',
-            rowError: 'Oops',
-            rowEmpty: 'None',
-          ),
+        labels: const SmartContextMenuLabels(
+          rowLoading: 'Wait',
+          rowError: 'Oops',
+          rowEmpty: 'None',
         ),
       );
 
@@ -74,13 +72,13 @@ void main() {
       expect(find.text('None'), findsOneWidget);
     });
 
-    testWidgets('a failed load takes rowRetry of the config', (tester) async {
+    testWidgets('a failed load uses the supplied rowRetry label', (
+      tester,
+    ) async {
       await tester.pumpCells(
         [SmartContextMenuItem.error()],
         failed: true,
-        config: const SmartContextMenuConfig(
-          labels: SmartContextMenuLabels(rowRetry: 'Again'),
-        ),
+        labels: const SmartContextMenuLabels(rowRetry: 'Again'),
       );
 
       expect(find.text('Again'), findsOneWidget);

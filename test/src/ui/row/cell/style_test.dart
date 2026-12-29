@@ -34,11 +34,9 @@ void main() {
     testWidgets('takes the row title style from the style', (tester) async {
       await tester.pumpCells(
         [SmartContextMenuItem.simple(title: 'Copy')],
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(
-            rowStyle: SmartContextMenuRowStyle(
-              titleStyle: TextStyle(fontSize: 10),
-            ),
+        style: const SmartContextMenuStyle(
+          rowStyle: SmartContextMenuRowStyle(
+            titleStyle: TextStyle(fontSize: 10),
           ),
         ),
       );
@@ -70,20 +68,18 @@ void main() {
     testWidgets('come from the style of each size', (tester) async {
       const small = EdgeInsets.all(1);
       const medium = EdgeInsets.all(2);
-      const config = SmartContextMenuConfig(
-        style: SmartContextMenuStyle(
-          rowStyle: SmartContextMenuRowStyle(
-            smallItemPadding: small,
-            mediumItemPadding: medium,
-            itemChildrenGap: 7,
-          ),
+      const style = SmartContextMenuStyle(
+        rowStyle: SmartContextMenuRowStyle(
+          smallItemPadding: small,
+          mediumItemPadding: medium,
+          itemChildrenGap: 7,
         ),
       );
 
       await tester.pumpCells(
         [SmartContextMenuItem.simple(title: 'Copy')],
         size: SmartContextMenuRowSize.small,
-        config: config,
+        style: style,
       );
       expect(tester.itemPaddingOf('Copy'), small);
 
@@ -92,7 +88,7 @@ void main() {
           title: 'Copy',
           leading: const Icon(copyIcon),
         ),
-      ], config: config);
+      ], style: style);
       expect(tester.itemPaddingOf('Copy'), medium);
       expect(
         tester.getTopLeft(find.text('Copy')).dy -

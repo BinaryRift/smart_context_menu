@@ -40,7 +40,7 @@ void main() {
     Brightness? brightness,
   }) async {
     await tester.pumpMenu(
-      config: SmartContextMenuConfig(style: style),
+      style: style,
       items: submenuItems(),
       brightness: brightness,
     );
@@ -237,7 +237,7 @@ void main() {
                 ],
               ),
               controller: controller,
-              config: const SmartContextMenuConfig(
+              theme: const SmartContextMenuThemeData(
                 style: SmartContextMenuStyle(
                   backButtonStyle: SmartContextMenuBackButtonStyle(
                     backgroundColor: color,

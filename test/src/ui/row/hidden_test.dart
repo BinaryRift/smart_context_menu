@@ -30,9 +30,7 @@ void main() {
 
     testWidgets('leaves no separator or divider at the edge', (tester) async {
       await tester.pumpMenu(
-        config: const SmartContextMenuConfig(
-          style: SmartContextMenuStyle(dividersBetweenItems: true),
-        ),
+        style: const SmartContextMenuStyle(dividersBetweenItems: true),
         items: [
           rowCell('Copy'),
           rowCell('Share'),
