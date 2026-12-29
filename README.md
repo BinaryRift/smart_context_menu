@@ -129,8 +129,11 @@ Sending good vibes your way!
 - **Lifted preview with [Hero support](#hero-widgets).** A tap on the
   preview can run its main action, such as opening a photo with a Hero transition.
 
-**Examples and tools**
+**Integration, examples, and tools**
 
+- **Small footprint.** Built in pure Flutter, with no native plugins or third-party
+  UI frameworks. In a minimal Flutter 3.47.7 app, a simple menu added about
+  755 KB to the Android ARM64 release APK, including the icon font.
 - **[Example app](example/).** Try the file and chat menus, explore styles
   in Appearance, or test edge cases in Lab.
 - **[AI Skills](#ai-skills).** Choose from six optional skills with instructions
