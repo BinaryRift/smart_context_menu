@@ -1075,8 +1075,7 @@ SmartContextMenuItem.asyncSubmenu(
 
 Разделитель делит пункты на группы. У него нет действий и подсветки, и drag-to-select
 его пропускает. По умолчанию это полоса, которую задают `separatorThickness` и `separatorColor`
-в стиле; `child` заменяет её, например, на заголовок секции. Старое имя `separatorHeight`
-помечено как устаревшее; используйте `separatorThickness`.
+в стиле; `child` заменяет её, например, на заголовок секции.
 
 Полоса показывается только между пунктами: не в начале и не в конце меню, а несколько полос
 подряд схлопываются в одну. Разделитель с `child` подписывает пункты после себя, поэтому он
@@ -2168,6 +2167,10 @@ SmartContextMenuItem.simple(
 | `loaderVerticalPadding` | `statusStyle.loaderVerticalPadding` |
 
 Чтобы изменить одно поле, вызовите `copyWith` у соответствующего стиля.
+
+### Толщина разделителя
+
+В `SmartContextMenuStyle` и `SmartContextMenuDefaults` замените `separatorHeight` на `separatorThickness`.
 
 [↑ К содержанию](#содержание)
 

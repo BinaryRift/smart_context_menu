@@ -157,10 +157,6 @@ abstract final class SmartContextMenuDefaults {
   /// The default of [SmartContextMenuStyle.separatorThickness].
   static const double separatorThickness = 8;
 
-  /// The former name of [separatorThickness].
-  @Deprecated('Use separatorThickness instead.')
-  static const double separatorHeight = separatorThickness;
-
   /// The default of [SmartContextMenuStyle.separatorColor].
   ///
   /// Black at 20% opacity in the light theme, so the band stands out from

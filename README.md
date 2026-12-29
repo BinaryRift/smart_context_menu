@@ -1060,7 +1060,6 @@ SmartContextMenuItem.asyncSubmenu(
 A separator splits the items into groups. It has no actions and no press highlight,
 and drag-to-select passes over it. By default it is a band set by `separatorThickness`
 and `separatorColor` in the style; `child` replaces it, for example with a section title.
-The old name `separatorHeight` is deprecated; use `separatorThickness` instead.
 
 A band is shown only between items: not at the start or the end of a menu, and several
 bands in a row show as one. A separator with a `child` titles the items after it, so it is
@@ -2147,6 +2146,10 @@ Move the deprecated fields of `SmartContextMenuStyle` into
 | `loaderVerticalPadding` | `statusStyle.loaderVerticalPadding` |
 
 To change one field, call `copyWith` on the corresponding style.
+
+### Separator thickness
+
+Replace `separatorHeight` with `separatorThickness` in `SmartContextMenuStyle` and `SmartContextMenuDefaults`.
 
 [↑ Back to contents](#contents)
 

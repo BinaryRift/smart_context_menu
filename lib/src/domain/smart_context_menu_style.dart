@@ -231,10 +231,6 @@ final class SmartContextMenuStyle {
   /// Defaults to [SmartContextMenuDefaults.separatorThickness].
   final double separatorThickness;
 
-  /// The former name of [separatorThickness].
-  @Deprecated('Use separatorThickness instead.')
-  double get separatorHeight => separatorThickness;
-
   /// The color of a [SmartContextMenuItem.separator] without a child.
   ///
   /// Defaults to [SmartContextMenuDefaults.separatorColor].
@@ -313,7 +309,6 @@ final class SmartContextMenuStyle {
     this.dividerEndIndent = 0,
     this.dividersBetweenItems = false,
     double? separatorThickness,
-    @Deprecated('Use separatorThickness instead.') double? separatorHeight,
     this.separatorColor = SmartContextMenuDefaults.separatorColor,
     SmartContextMenuRowStyle? rowStyle,
     SmartContextMenuStatusStyle? statusStyle,
@@ -338,9 +333,7 @@ final class SmartContextMenuStyle {
        backButtonStyle =
            backButtonStyle ?? const SmartContextMenuBackButtonStyle(),
        separatorThickness =
-           separatorThickness ??
-           separatorHeight ??
-           SmartContextMenuDefaults.separatorThickness,
+           separatorThickness ?? SmartContextMenuDefaults.separatorThickness,
        _rowStyle = rowStyle,
        statusStyle = statusStyle ?? const SmartContextMenuStatusStyle();
 
@@ -384,7 +377,6 @@ final class SmartContextMenuStyle {
     double? dividerEndIndent,
     bool? dividersBetweenItems,
     double? separatorThickness,
-    @Deprecated('Use separatorThickness instead.') double? separatorHeight,
     Color? separatorColor,
     SmartContextMenuRowStyle? rowStyle,
     SmartContextMenuStatusStyle? statusStyle,
@@ -439,8 +431,7 @@ final class SmartContextMenuStyle {
       dividerIndent: dividerIndent ?? this.dividerIndent,
       dividerEndIndent: dividerEndIndent ?? this.dividerEndIndent,
       dividersBetweenItems: dividersBetweenItems ?? this.dividersBetweenItems,
-      separatorThickness:
-          separatorThickness ?? separatorHeight ?? this.separatorThickness,
+      separatorThickness: separatorThickness ?? this.separatorThickness,
       separatorColor: separatorColor ?? this.separatorColor,
       rowStyle: rowStyle ?? this.rowStyle,
       statusStyle: statusStyle ?? this.statusStyle,

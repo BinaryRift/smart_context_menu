@@ -312,28 +312,17 @@ void main() {
     }
   });
 
-  test('separatorHeight remains a compatible alias', () {
-    const style = SmartContextMenuStyle(separatorHeight: 3);
-    expect(style.separatorThickness, 3);
-    expect(style.separatorHeight, 3);
+  test(
+    'null separatorThickness uses the default or keeps the current value',
+    () {
+      const defaults = SmartContextMenuStyle(separatorThickness: null);
+      expect(
+        defaults.separatorThickness,
+        SmartContextMenuDefaults.separatorThickness,
+      );
 
-    final copy = style.copyWith(separatorHeight: 4);
-    expect(copy.separatorThickness, 4);
-
-    expect(
-      SmartContextMenuDefaults.separatorHeight,
-      SmartContextMenuDefaults.separatorThickness,
-    );
-  });
-
-  test('separatorThickness takes precedence over the old name', () {
-    const style = SmartContextMenuStyle(
-      separatorThickness: 2,
-      separatorHeight: 1,
-    );
-    expect(style.separatorThickness, 2);
-
-    final copy = style.copyWith(separatorThickness: 4, separatorHeight: 3);
-    expect(copy.separatorThickness, 4);
-  });
+      const style = SmartContextMenuStyle(separatorThickness: 3);
+      expect(style.copyWith(separatorThickness: null).separatorThickness, 3);
+    },
+  );
 }

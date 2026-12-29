@@ -9,6 +9,8 @@
   * Move `statusTitleAlign` to `SmartContextMenuStatusStyle.titleAlign`.
     Move `errorIcon`, `retryIcon`, `emptyIcon`, `loadingIndicator` and
     `loaderVerticalPadding` to the same style without renaming them.
+* **Breaking change.** Remove the deprecated `separatorHeight` alias from
+  `SmartContextMenuStyle` and `SmartContextMenuDefaults`. Use `separatorThickness` instead.
 
 ## 1.3.0
 
