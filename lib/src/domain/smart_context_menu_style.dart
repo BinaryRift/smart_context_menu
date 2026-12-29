@@ -208,11 +208,7 @@ final class SmartContextMenuStyle {
   // Rows
 
   /// The appearance of the rows, see [SmartContextMenuItem.row].
-  ///
-  /// Defaults to a [SmartContextMenuRowStyle] with its defaults.
-  SmartContextMenuRowStyle get rowStyle =>
-      _rowStyle ?? const SmartContextMenuRowStyle();
-  final SmartContextMenuRowStyle? _rowStyle;
+  final SmartContextMenuRowStyle rowStyle;
 
   // Status items
 
@@ -280,7 +276,7 @@ final class SmartContextMenuStyle {
            backButtonStyle ?? const SmartContextMenuBackButtonStyle(),
        separatorThickness =
            separatorThickness ?? SmartContextMenuDefaults.separatorThickness,
-       _rowStyle = rowStyle,
+       rowStyle = rowStyle ?? const SmartContextMenuRowStyle(),
        statusStyle = statusStyle ?? const SmartContextMenuStatusStyle();
 
   /// Creates a copy of this style with the given fields replaced.

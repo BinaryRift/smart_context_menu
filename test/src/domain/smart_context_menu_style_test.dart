@@ -297,6 +297,7 @@ void main() {
       SmartContextMenuStyle(
         standardStyle: null,
         backButtonStyle: null,
+        rowStyle: null,
         statusStyle: null,
       ),
     ]) {
@@ -305,6 +306,7 @@ void main() {
         style.backButtonStyle,
         same(const SmartContextMenuBackButtonStyle()),
       );
+      expect(style.rowStyle, same(const SmartContextMenuRowStyle()));
       expect(style.statusStyle, same(const SmartContextMenuStatusStyle()));
     }
   });
