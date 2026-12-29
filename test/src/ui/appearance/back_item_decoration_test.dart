@@ -70,6 +70,35 @@ void main() {
     expect(clip.borderRadius, radius);
   });
 
+  for (final backColor in <Color?>[null, const Color(0xFF654321)]) {
+    final source = backColor == null ? 'standardStyle' : 'backButtonStyle';
+    testWidgets('Back on a custom surface takes its color from $source', (
+      tester,
+    ) async {
+      const standard = Color(0xFF123456);
+      const radius = BorderRadius.all(Radius.circular(12));
+      await openSubmenu(
+        tester,
+        SmartContextMenuStyle(
+          surface: SmartContextMenuSurface.custom(
+            builder: (_, _, child) => child,
+          ),
+          standardStyle: const SmartContextMenuStandardStyle(color: standard),
+          backButtonStyle: SmartContextMenuBackButtonStyle(
+            backgroundColor: backColor,
+            borderRadius: radius,
+          ),
+        ),
+      );
+      expect(
+        backgroundWith(
+          BoxDecoration(color: backColor ?? standard, borderRadius: radius),
+        ),
+        findsOneWidget,
+      );
+    });
+  }
+
   testWidgets('uses the resolved background color on Standard', (tester) async {
     const color = CupertinoDynamicColor.withBrightness(
       color: Color(0x60123456),

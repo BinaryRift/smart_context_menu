@@ -71,6 +71,59 @@ void main() {
     expect(tester.widget<EditableText>(editor).controller.text, 'Draft');
   });
 
+  testWidgets('a themed custom panel keeps its draft across fallback', (
+    tester,
+  ) async {
+    const surfaceKey = ValueKey('custom surface');
+    final style = SmartContextMenuStyle(
+      surface: SmartContextMenuSurface.custom(
+        builder: (context, details, child) {
+          expect(details.animation.value, 1);
+          if (MediaQuery.highContrastOf(context)) return null;
+          return ClipRRect(
+            key: surfaceKey,
+            borderRadius: details.borderRadius,
+            child: child,
+          );
+        },
+      ),
+    );
+    Widget app({required bool highContrast}) => CupertinoApp(
+      home: Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(highContrast: highContrast),
+          child: SmartContextMenuTheme(
+            config: SmartContextMenuConfig(style: style),
+            child: const Center(
+              child: SmartContextMenuPanel(child: CupertinoTextField()),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final editor = find.byType(EditableText);
+    final panel = find.byType(SmartContextMenuPanel);
+    await tester.pumpWidget(app(highContrast: false));
+    expect(find.byKey(surfaceKey), findsOneWidget);
+    await tester.enterText(editor, 'Draft');
+    final state = tester.state(editor);
+
+    for (final highContrast in [true, false]) {
+      await tester.pumpWidget(app(highContrast: highContrast));
+      expect(
+        find.byKey(surfaceKey),
+        highContrast ? findsNothing : findsOneWidget,
+      );
+      expect(
+        highlightWithin(panel),
+        highContrast ? findsOneWidget : findsNothing,
+      );
+      expect(tester.state(editor), same(state));
+      expect(tester.widget<EditableText>(editor).controller.text, 'Draft');
+    }
+  });
+
   testWidgets('Standard clips the child to the custom decoration', (
     tester,
   ) async {
