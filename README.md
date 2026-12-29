@@ -186,6 +186,7 @@ Sending good vibes your way!
     - [Custom item content](#custom-item-content)
   - [Design guidelines](#design-guidelines)
 - [Animations](#animations)
+- [Migrating to 2.0.0](#migrating-to-200)
 - [Coming soon](#coming-soon)
 - [Additional information](#additional-information)
 
@@ -1885,16 +1886,7 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-**Upgrading from 1.x to 2.0.0?** Move the Back fields into `backButtonStyle`.
-Use `foregroundColor` for `backButtonColor` and `icon` for `backIcon`. Drop the
-`backButton` prefix from `backButtonBlur`, `backButtonBorderRadius` and `backButtonTitleStyle`.
-To change just the icon, call `copyWith` on the existing Back style.
-
-```dart
-final updated = style.copyWith(
-  backButtonStyle: style.backButtonStyle.copyWith(icon: Icons.arrow_back),
-);
-```
+[Migrating to 2.0.0](#migrating-to-200)
 
 [↑ Back to contents](#contents)
 
@@ -1936,8 +1928,7 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-**Upgrading from 1.x to 2.0.0?** Move the status fields from `SmartContextMenuStyle`
-into `statusStyle`. Rename `statusTitleAlign` to `titleAlign`. The other five names stay the same.
+[Migrating to 2.0.0](#migrating-to-200)
 
 [↑ Back to contents](#contents)
 
@@ -2131,6 +2122,31 @@ and while a finger is on the menu, both respond to every movement of it.
 In debug builds, the first openings and transitions may stutter while the code is
 compiled. Check animation smoothness in a release build on a physical device or on
 macOS. The iOS Simulator runs debug builds only.
+
+[↑ Back to contents](#contents)
+
+## Migrating to 2.0.0
+
+### Back and status items
+
+Move the deprecated fields of `SmartContextMenuStyle` into
+[`backButtonStyle`](#back-item-style) and [`statusStyle`](#status-style).
+
+| 1.x | 2.0.0 |
+| --- | --- |
+| `backButtonBlur` | `backButtonStyle.blur` |
+| `backButtonBorderRadius` | `backButtonStyle.borderRadius` |
+| `backButtonColor` | `backButtonStyle.foregroundColor` |
+| `backButtonTitleStyle` | `backButtonStyle.titleStyle` |
+| `backIcon` | `backButtonStyle.icon` |
+| `statusTitleAlign` | `statusStyle.titleAlign` |
+| `errorIcon` | `statusStyle.errorIcon` |
+| `retryIcon` | `statusStyle.retryIcon` |
+| `emptyIcon` | `statusStyle.emptyIcon` |
+| `loadingIndicator` | `statusStyle.loadingIndicator` |
+| `loaderVerticalPadding` | `statusStyle.loaderVerticalPadding` |
+
+To change one field, call `copyWith` on the corresponding style.
 
 [↑ Back to contents](#contents)
 

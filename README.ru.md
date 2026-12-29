@@ -192,6 +192,7 @@
     - [Свой контент в пункте](#свой-контент-в-пункте)
   - [Рекомендации по дизайну](#рекомендации-по-дизайну)
 - [Анимации](#анимации)
+- [Миграция на 2.0.0](#миграция-на-200)
 - [В планах](#в-планах)
 - [Дополнительно](#дополнительно)
 
@@ -1907,16 +1908,7 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-**Переход с 1.x на 2.0.0.** Перенесите настройки пункта «Назад» в `backButtonStyle`.
-Переименуйте `backButtonColor` в `foregroundColor`, а `backIcon` в `icon`. У полей
-`backButtonBlur`, `backButtonBorderRadius` и `backButtonTitleStyle` уберите префикс `backButton`.
-Чтобы изменить только иконку, вызовите `copyWith` у текущего стиля пункта «Назад».
-
-```dart
-final updated = style.copyWith(
-  backButtonStyle: style.backButtonStyle.copyWith(icon: Icons.arrow_back),
-);
-```
+[Миграция на 2.0.0](#миграция-на-200)
 
 [↑ К содержанию](#содержание)
 
@@ -1958,9 +1950,7 @@ const style = SmartContextMenuStyle(
 );
 ```
 
-**Переход с 1.x на 2.0.0.** Перенесите настройки состояний из `SmartContextMenuStyle`
-в `statusStyle`. Переименуйте `statusTitleAlign` в `titleAlign`. У остальных пяти полей
-имена прежние.
+[Миграция на 2.0.0](#миграция-на-200)
 
 [↑ К содержанию](#содержание)
 
@@ -2153,6 +2143,31 @@ SmartContextMenuItem.simple(
 В debug-сборке первые открытия меню и переходы могут подтормаживать, пока код
 компилируется. Проверяйте плавность анимаций в release-сборке на физическом устройстве
 или на macOS. Симулятор iOS запускает только debug-сборки.
+
+[↑ К содержанию](#содержание)
+
+## Миграция на 2.0.0
+
+### Пункт «Назад» и состояния
+
+Перенесите устаревшие поля `SmartContextMenuStyle` в
+[`backButtonStyle`](#стиль-пункта-назад) и [`statusStyle`](#стиль-состояний).
+
+| 1.x | 2.0.0 |
+| --- | --- |
+| `backButtonBlur` | `backButtonStyle.blur` |
+| `backButtonBorderRadius` | `backButtonStyle.borderRadius` |
+| `backButtonColor` | `backButtonStyle.foregroundColor` |
+| `backButtonTitleStyle` | `backButtonStyle.titleStyle` |
+| `backIcon` | `backButtonStyle.icon` |
+| `statusTitleAlign` | `statusStyle.titleAlign` |
+| `errorIcon` | `statusStyle.errorIcon` |
+| `retryIcon` | `statusStyle.retryIcon` |
+| `emptyIcon` | `statusStyle.emptyIcon` |
+| `loadingIndicator` | `statusStyle.loadingIndicator` |
+| `loaderVerticalPadding` | `statusStyle.loaderVerticalPadding` |
+
+Чтобы изменить одно поле, вызовите `copyWith` у соответствующего стиля.
 
 [↑ К содержанию](#содержание)
 
