@@ -55,7 +55,7 @@ page and dialog can open while the menu finishes closing.
 ```dart
 return SmartContextMenu(
   config: SmartContextMenuTheme.of(context).copyWith(
-    activationMode: SmartContextMenuActivationMode.longPress,
+    activationMode: SmartContextMenuActivationMode.automatic,
     barrierDismissible: true,
     enableHaptics: false,
   ),

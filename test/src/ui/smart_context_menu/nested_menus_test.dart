@@ -11,7 +11,7 @@ import '../../../helpers/menu_tester.dart';
 void main() {
   Widget buildApp({
     SmartContextMenuActivationMode innerMode =
-        SmartContextMenuActivationMode.longPress,
+        SmartContextMenuActivationMode.automatic,
     SmartContextMenuController? innerController,
   }) {
     return CupertinoApp(

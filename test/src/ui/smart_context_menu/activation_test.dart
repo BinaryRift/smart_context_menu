@@ -43,11 +43,11 @@ void main() {
     );
   }
 
-  testWidgets('longPress keeps taps of the child', (tester) async {
+  testWidgets('automatic preserves child taps', (tester) async {
     var taps = 0;
     await tester.pumpWidget(
       buildApp(
-        mode: SmartContextMenuActivationMode.longPress,
+        mode: SmartContextMenuActivationMode.automatic,
         onTap: () => taps++,
       ),
     );
@@ -59,11 +59,11 @@ void main() {
     expect(find.text('Copy'), findsNothing);
   });
 
-  testWidgets('longPress takes the long press of the child', (tester) async {
+  testWidgets('automatic takes the long press of the child', (tester) async {
     var longPresses = 0;
     await tester.pumpWidget(
       buildApp(
-        mode: SmartContextMenuActivationMode.longPress,
+        mode: SmartContextMenuActivationMode.automatic,
         onLongPress: () => longPresses++,
       ),
     );
@@ -81,7 +81,7 @@ void main() {
     var longPresses = 0;
     await tester.pumpWidget(
       buildApp(
-        mode: SmartContextMenuActivationMode.longPress,
+        mode: SmartContextMenuActivationMode.automatic,
         onTap: () => taps++,
         onLongPress: () => longPresses++,
       ),
@@ -106,7 +106,7 @@ void main() {
     var clicks = 0;
     await tester.pumpWidget(
       buildApp(
-        mode: SmartContextMenuActivationMode.longPress,
+        mode: SmartContextMenuActivationMode.automatic,
         onSecondaryPointerDown: () => clicks++,
       ),
     );

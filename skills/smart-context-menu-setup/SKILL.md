@@ -60,8 +60,8 @@ The menu uses its explicit `config`, otherwise the nearest
 
 | What should open the menu? | Which mode to use |
 | --- | --- |
-| Long press, holding the primary mouse button or right-click | `SmartContextMenuActivationMode.longPress` (default). The card keeps taps and drags. The menu takes its long press. |
-| A button in addition to those gestures | Keep `longPress` and open the menu from the button too. |
+| Long press, holding the primary mouse button or right-click | `SmartContextMenuActivationMode.automatic` (default). The card keeps taps and drags. The menu takes its long press. |
+| A button in addition to those gestures | Keep `automatic` and open the menu from the button too. |
 | Only a button or a gesture handled by the app | Use `SmartContextMenuActivationMode.manual` and provide an explicit call to `open()`. |
 
 Right-click opens the menu on pointer down. A child's pointer-down
@@ -180,7 +180,7 @@ return SmartContextMenu(
 );
 ```
 
-With both menus in `longPress` mode and both lists populated, the
+With both menus in `automatic` mode and both lists populated, the
 innermost menu handles the gesture. An empty `items` list prevents
 opening even from code. An empty or `manual` inner menu lets the outer
 menu handle the gesture over the photo. If the photo must be excluded

@@ -1504,7 +1504,7 @@ const menuConfig = SmartContextMenuConfig(
 
 | Field | What it sets | Default |
 | --- | --- | --- |
-| `activationMode` | Opens the menu on long press or right click, or only from code, see [Opening from code](#opening-from-code). | `longPress` |
+| `activationMode` | Both modes support [opening from code](#opening-from-code). `automatic` also handles long presses and secondary clicks. `manual` leaves both gestures to the child. | `automatic` |
 | `enableHaptics` | Plays haptic feedback when the menu opens on long press, an item is highlighted or tapped, the preview is tapped, and a submenu opens or closes. | `true` |
 | `barrierDismissible` | Closes the menu on a tap outside the menu, the widget and the [header slivers](#header-slivers). When `false`, the menu closes only from an item, the preview, the header slivers or the controller. | `true` |
 | `enableSwipeBack` | Returns from a submenu on a swipe right in LTR or left in RTL, see [Submenu](#submenu). | `true` |
@@ -2125,6 +2125,11 @@ macOS. The iOS Simulator runs debug builds only.
 [↑ Back to contents](#contents)
 
 ## Migrating to 2.0.0
+
+### Activation mode
+
+Replace `SmartContextMenuActivationMode.longPress` with `SmartContextMenuActivationMode.automatic`.
+The default behavior is unchanged.
 
 ### Menu styles
 

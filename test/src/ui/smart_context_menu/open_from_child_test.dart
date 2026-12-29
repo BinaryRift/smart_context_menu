@@ -18,7 +18,7 @@ void main() {
 
   Widget buildApp({
     SmartContextMenuActivationMode mode =
-        SmartContextMenuActivationMode.longPress,
+        SmartContextMenuActivationMode.automatic,
     SmartContextMenuController? controller,
     ValueSetter<SmartContextMenuController>? onController,
   }) {

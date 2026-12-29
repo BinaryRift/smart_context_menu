@@ -10,7 +10,7 @@ void main() {
     expect(config.enableHaptics, isTrue);
     expect(config.enableSwipeBack, isTrue);
     expect(config.barrierDismissible, isTrue);
-    expect(config.activationMode, SmartContextMenuActivationMode.longPress);
+    expect(config.activationMode, SmartContextMenuActivationMode.automatic);
     expect(config.menuAlignment, SmartContextMenuAlignment.auto);
     expect(config.menuWidth, 250);
     expect(config.menuHeightFactor, 0.6);
@@ -101,9 +101,9 @@ void main() {
         () => original.copyWith(barrierDismissible: true),
       ),
       'activationMode': (
-        SmartContextMenuActivationMode.longPress,
+        SmartContextMenuActivationMode.automatic,
         () => original.copyWith(
-          activationMode: SmartContextMenuActivationMode.longPress,
+          activationMode: SmartContextMenuActivationMode.automatic,
         ),
       ),
       'menuAlignment': (

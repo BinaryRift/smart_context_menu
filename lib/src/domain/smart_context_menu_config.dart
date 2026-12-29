@@ -56,9 +56,10 @@ final class SmartContextMenuConfig {
 
   /// How the menu opens.
   ///
-  /// With [SmartContextMenuActivationMode.manual], the menu opens only from
-  /// code, see [SmartContextMenu.of] and [SmartContextMenu.controller].
-  /// Defaults to [SmartContextMenuActivationMode.longPress].
+  /// Both modes allow opening from code with [SmartContextMenu.of] or
+  /// [SmartContextMenu.controller]. By default, the menu also opens on long
+  /// press and secondary click ([SmartContextMenuActivationMode.automatic]).
+  /// Use [SmartContextMenuActivationMode.manual] to disable both gestures.
   final SmartContextMenuActivationMode activationMode;
 
   /// How the menu lines up horizontally below the preview.
@@ -128,7 +129,7 @@ final class SmartContextMenuConfig {
     this.enableHaptics = true,
     this.enableSwipeBack = true,
     this.barrierDismissible = true,
-    this.activationMode = SmartContextMenuActivationMode.longPress,
+    this.activationMode = SmartContextMenuActivationMode.automatic,
     this.menuAlignment = SmartContextMenuAlignment.auto,
     this.menuWidth = SmartContextMenuDefaults.menuWidth,
     this.menuHeightFactor = SmartContextMenuDefaults.menuHeightFactor,

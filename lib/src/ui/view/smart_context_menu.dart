@@ -204,7 +204,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
 
   List<SmartContextMenuItem> get _items => widget.items;
   bool get _hasInternalActivation =>
-      _config.activationMode == SmartContextMenuActivationMode.longPress;
+      _config.activationMode == SmartContextMenuActivationMode.automatic;
 
   @override
   void initState() {
