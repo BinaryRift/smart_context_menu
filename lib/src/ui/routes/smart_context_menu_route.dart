@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart'
     show
         PageRoute,
+        NavigatorState,
         Rect,
         Widget,
         Color,
@@ -67,6 +68,17 @@ final class SmartContextMenuRoute extends PageRoute<void> {
 
   @override
   bool get maintainState => true;
+
+  /// A navigator that rejects the push before taking ownership won't
+  /// dispose the route.
+  void pushTo(NavigatorState target) {
+    try {
+      target.push(this);
+    } catch (_) {
+      if (navigator == null) dispose();
+      rethrow;
+    }
+  }
 
   /// The page below stays in place while the menu is open.
   @override
