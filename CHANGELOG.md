@@ -1,5 +1,11 @@
 ## 2.0.0 (unreleased)
 
+* Wrap the contents of a menu or panel with `SmartContextMenuSurface.custom`.
+  The builder receives the panel's corner radius, animation, explicit shadows
+  and style. Return `null` to use Standard for that panel.
+* **Breaking change.** `SmartContextMenuSurface` is now a class. Keep
+  `.glass` and `.standard`, replace enum lookups (`values`, `index`, `name`)
+  and handle custom surfaces in exhaustive switches.
 * Add the [Upgrade skill](skills/smart-context-menu-upgrade/SKILL.md) for
   updating existing apps, with a guide for moving from 1.x to 2.0.0.
 * **Breaking change.** Rename `SmartContextMenuActivationMode.longPress` to

@@ -44,10 +44,10 @@ final class SurfaceSettingsSheet extends StatefulWidget {
     required this.settings,
   });
 
-  static String titleFor(SmartContextMenuSurface surface) => switch (surface) {
-    SmartContextMenuSurface.standard => 'Standard settings',
-    SmartContextMenuSurface.glass => 'Glass settings',
-  };
+  static String titleFor(SmartContextMenuSurface surface) =>
+      surface == SmartContextMenuSurface.glass
+      ? 'Glass settings'
+      : 'Standard settings';
 
   @override
   State<SurfaceSettingsSheet> createState() => _SurfaceSettingsSheetState();

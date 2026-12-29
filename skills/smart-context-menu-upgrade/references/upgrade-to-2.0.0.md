@@ -15,6 +15,20 @@
   keep `fadeHeaderSlivers: false` on the menu. Flutter's `FadeTransition`
   still takes `opacity`.
 
+## Menu surfaces
+
+`SmartContextMenuSurface` is now a class. Keep existing uses of
+`SmartContextMenuSurface.glass` and `SmartContextMenuSurface.standard`.
+
+- Replace `SmartContextMenuSurface.values` with an explicit list of the
+  surfaces the app offers.
+- If the app persisted `.index` or `.name`, map `0` or `'glass'` to
+  `.glass` and `1` or `'standard'` to `.standard`. Use stable app-defined
+  keys for new choices and reconstruct custom builders in the app.
+- Add a default branch to switches over the two constants to handle
+  `SmartContextMenuSurface.custom(builder: ...)`. The builder can return
+  `null` to use the current `standardStyle` for one panel.
+
 ## Style fields
 
 Only move fields that belong to `SmartContextMenuStyle`. Use the paths

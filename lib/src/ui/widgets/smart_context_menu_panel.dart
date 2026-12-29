@@ -4,21 +4,24 @@ import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_style.dart';
 import '../../domain/smart_context_menu_surface.dart';
+import '../../domain/smart_context_menu_surface_details.dart';
 import '../state/smart_context_menu_glass_shader.dart';
 import '../state/web_glass_backdrop.dart';
 import '../theme/smart_context_menu_theme.dart';
 import 'smart_context_menu_glass_surface.dart';
 import 'smart_context_menu_standard_surface.dart';
 
-/// The same Liquid Glass and Standard surfaces used by [SmartContextMenu],
-/// sized to fit any child widget.
+/// Applies the same built-in or custom surface as [SmartContextMenu] to
+/// any child widget.
 ///
-/// A standalone panel starts on Standard while Glass loads and updates when
-/// the shader is ready. It uses Standard when shader filters are unavailable,
-/// loading fails, or the surrounding [MediaQueryData.highContrast] is enabled.
-/// On CanvasKit and Skwasm, a standalone panel uses Standard. A panel
-/// in a menu header can use the menu's web backdrop. Omit [style] to
-/// share the surface selected for that opening.
+/// A standalone Glass panel uses Standard until its shader is ready.
+/// It keeps Standard if shader filters are unavailable, loading fails or
+/// [MediaQueryData.highContrast] is enabled. On CanvasKit and Skwasm, Glass
+/// requires the menu's web backdrop. Omit [style] in a menu header to share
+/// the surface selected for that opening.
+///
+/// A custom surface decides when to use Standard by returning null from
+/// its builder.
 final class SmartContextMenuPanel extends StatefulWidget {
   /// The surface, radius and shadows to use. When omitted, the panel uses
   /// the active menu's style or the nearest [SmartContextMenuTheme].
@@ -35,7 +38,8 @@ final class SmartContextMenuPanel extends StatefulWidget {
   ///
   /// The built-in surfaces use this animation to fade the contents and
   /// adjust the strength of backdrop effects. By default the panel is
-  /// fully visible.
+  /// fully visible. A custom builder receives the animation and decides
+  /// how to apply it.
   final Animation<double> animation;
 
   /// The widget displayed on the panel.
@@ -119,28 +123,40 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
 
   Widget _buildSurface(SmartContextMenuResolvedGlass? glass, Widget child) {
     final radius = widget.borderRadius ?? _style.borderRadius;
-    if (glass == null) {
-      return SmartContextMenuStandardSurface(
+    if (glass != null) {
+      return SizedBox(
         width: widget.width,
-        animation: widget.animation,
-        borderRadius: radius,
-        customShadows: _style.customMenuShadows,
-        style: _style.standardStyle,
-        child: child,
+        child: SmartContextMenuGlassSurface(
+          program: glass.program,
+          webBackdrop: _menu?.webBackdrop,
+          opacity: widget.animation,
+          borderRadius: radius,
+          shadows: _style.customMenuShadows ?? const [],
+          style: glass.style,
+          child: child,
+        ),
       );
     }
 
-    return SizedBox(
-      width: widget.width,
-      child: SmartContextMenuGlassSurface(
-        program: glass.program,
-        webBackdrop: _menu?.webBackdrop,
-        opacity: widget.animation,
+    final custom = _style.surface.builder?.call(
+      context,
+      SmartContextMenuSurfaceDetails(
         borderRadius: radius,
-        shadows: _style.customMenuShadows ?? const [],
-        style: glass.style,
-        child: child,
+        animation: widget.animation,
+        shadows: _style.customMenuShadows,
+        style: _style,
       ),
+      child,
+    );
+    if (custom != null) return SizedBox(width: widget.width, child: custom);
+
+    return SmartContextMenuStandardSurface(
+      width: widget.width,
+      animation: widget.animation,
+      borderRadius: radius,
+      customShadows: _style.customMenuShadows,
+      style: _style.standardStyle,
+      child: child,
     );
   }
 }

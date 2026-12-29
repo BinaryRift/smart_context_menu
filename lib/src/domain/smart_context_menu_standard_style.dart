@@ -4,7 +4,8 @@ import 'package:flutter/widgets.dart'
 import '../core/ui/styles/smart_context_menu_defaults.dart';
 import 'smart_context_menu_blur.dart';
 
-/// The appearance of the standard panel, including when Glass falls back to it.
+/// The appearance of Standard, also used when Glass is unavailable or a
+/// custom surface builder returns null.
 @immutable
 final class SmartContextMenuStandardStyle {
   /// The color of the panel and the default fill of its pinned Back item.

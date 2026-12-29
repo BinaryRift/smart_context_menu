@@ -51,7 +51,8 @@ final class SmartContextMenuStyle {
   /// The appearance of the Liquid Glass panel.
   final SmartContextMenuGlassStyle glassStyle;
 
-  /// The appearance of the Standard panel, including when Glass falls back to it.
+  /// The Standard panel, also used when Glass is unavailable or a custom
+  /// surface builder returns null.
   final SmartContextMenuStandardStyle standardStyle;
 
   /// The corner radius of the menu.
@@ -66,18 +67,18 @@ final class SmartContextMenuStyle {
 
   /// The shadows for the requested [surface].
   ///
-  /// Liquid Glass has no shadow by default. Standard uses
+  /// Liquid Glass and custom surfaces default to an empty list. Standard uses
   /// [SmartContextMenuDefaults.menuShadows], with a lighter built-in shadow
-  /// on the web. These defaults also apply when Glass falls back to Standard.
+  /// on the web. These defaults also apply when falling back to Standard.
   ///
-  /// An explicit list applies to both surfaces, including a custom
-  /// [SmartContextMenuStandardStyle.decoration]. Pass an empty list to
-  /// disable shadows even during fallback.
+  /// An explicit list applies to both built-in surfaces and is passed to
+  /// the custom builder as [SmartContextMenuSurfaceDetails.shadows].
+  /// Pass an empty list to disable shadows even during fallback.
   List<BoxShadow> get menuShadows =>
       customMenuShadows ??
-      (surface == SmartContextMenuSurface.glass
-          ? const []
-          : SmartContextMenuDefaults.menuShadows);
+      (surface == SmartContextMenuSurface.standard
+          ? SmartContextMenuDefaults.menuShadows
+          : const []);
 
   /// Keeps explicit shadows distinct from the defaults of the active surface.
   @internal

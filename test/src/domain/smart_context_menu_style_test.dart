@@ -3,6 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
+Widget _bareSurface(
+  BuildContext context,
+  SmartContextMenuSurfaceDetails details,
+  Widget child,
+) => child;
+
 void main() {
   test('defaults to Glass and keeps both styles when changing the surface', () {
     const defaultStyle = SmartContextMenuStyle();
@@ -35,6 +41,24 @@ void main() {
     expect(glass.surface, SmartContextMenuSurface.glass);
     expect(glass.glassStyle, same(customGlass));
     expect(glass.standardStyle, same(customStandard));
+  });
+
+  test('a custom surface keeps both built-in styles and explicit shadows', () {
+    const surface = SmartContextMenuSurface.custom(builder: _bareSurface);
+    const style = SmartContextMenuStyle(surface: surface);
+    expect(style.menuShadows, isEmpty);
+    expect(style.copyWith().surface, same(surface));
+
+    final standard = style.copyWith(surface: SmartContextMenuSurface.standard);
+    expect(standard.menuShadows, SmartContextMenuDefaults.menuShadows);
+    final custom = standard.copyWith(surface: surface);
+    expect(custom.glassStyle, same(style.glassStyle));
+    expect(custom.standardStyle, same(style.standardStyle));
+    expect(custom.menuShadows, isEmpty);
+
+    const shadows = [BoxShadow(blurRadius: 3)];
+    final explicit = standard.copyWith(menuShadows: shadows);
+    expect(explicit.copyWith(surface: surface).menuShadows, same(shadows));
   });
 
   test('glass styles compare by value', () {

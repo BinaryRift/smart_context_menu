@@ -23,9 +23,11 @@
 /// * [SmartContextMenuAlignment] positions the menu below the preview.
 /// * [SmartContextMenuBlur] sets the strength of the blurs.
 /// * [SmartContextMenuFrameRate] controls page updates inside Web Glass.
-/// * [SmartContextMenuSurface] selects Liquid Glass or the standard panel.
+/// * [SmartContextMenuSurface] selects Liquid Glass, Standard or a custom surface.
 ///   [SmartContextMenuGlassStyle] and [SmartContextMenuStandardStyle] set
-///   the appearance of the two surfaces.
+///   the appearance of the built-in surfaces.
+/// * [SmartContextMenuSurfaceBuilder] receives [SmartContextMenuSurfaceDetails]
+///   and the panel contents for a custom surface.
 /// * [SmartContextMenuPanel] applies those surfaces to any child widget.
 /// * [SmartContextMenuPagingMetadata] describes a page of a paginated
 ///   submenu.
@@ -66,6 +68,7 @@ export 'src/domain/smart_context_menu_standard_style.dart';
 export 'src/domain/smart_context_menu_status_style.dart';
 export 'src/domain/smart_context_menu_style.dart';
 export 'src/domain/smart_context_menu_surface.dart';
+export 'src/domain/smart_context_menu_surface_details.dart';
 export 'src/ui/theme/smart_context_menu_theme.dart';
 export 'src/ui/view/smart_context_menu.dart';
 export 'src/ui/widgets/smart_context_menu_panel.dart'

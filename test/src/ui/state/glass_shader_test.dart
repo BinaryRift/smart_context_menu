@@ -107,6 +107,9 @@ void main() {
     );
     const glass = SmartContextMenuStyle(glassStyle: style);
     final standard = glass.copyWith(surface: SmartContextMenuSurface.standard);
+    final customSurface = glass.copyWith(
+      surface: SmartContextMenuSurface.custom(builder: (_, _, child) => child),
+    );
     final program = await tester.runAsync(
       () => FragmentProgram.fromAsset(_shaderAsset),
     );
@@ -129,6 +132,7 @@ void main() {
 
     expect(shader.select(glass, anchor, highContrast: true), isNull);
     expect(shader.select(standard, anchor, highContrast: false), isNull);
+    expect(shader.select(customSurface, anchor, highContrast: false), isNull);
     expect(loadCount, 0);
 
     expect(shader.select(glass, anchor, highContrast: false), isNull);
@@ -138,6 +142,7 @@ void main() {
 
     expect(shader.select(glass, anchor, highContrast: true), isNull);
     expect(shader.select(standard, anchor, highContrast: false), isNull);
+    expect(shader.select(customSurface, anchor, highContrast: false), isNull);
     final selected = shader.select(glass, anchor, highContrast: false)!;
     expect(selected.program, same(program));
     expect(selected.style.color, isSameColorAs(tint.darkColor));

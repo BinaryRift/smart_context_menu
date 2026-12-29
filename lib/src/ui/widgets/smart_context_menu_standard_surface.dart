@@ -10,7 +10,7 @@ import 'smart_context_menu_blur_box.dart';
 import 'smart_context_menu_highlight.dart';
 import 'smart_context_menu_shadow_box.dart';
 
-/// The Standard panel, also used when Glass is unavailable.
+/// The Standard panel and the fallback for Glass and custom surfaces.
 final class SmartContextMenuStandardSurface extends StatelessWidget {
   final double? width;
   final Animation<double> animation;
@@ -31,7 +31,7 @@ final class SmartContextMenuStandardSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Use Standard's platform defaults even when the requested surface is Glass.
+    // Keep Standard's platform defaults during fallback.
     final shadows =
         customShadows ?? (kIsWeb ? null : SmartContextMenuDefaults.menuShadows);
     final decoration = style.decoration;
