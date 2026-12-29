@@ -42,14 +42,6 @@ final class _LabPageState extends State<LabPage> {
   bool _pinHeader = false;
   bool _delayHeader = false;
 
-  /// The config of the app theme with the settings of this page.
-  SmartContextMenuConfig _menuConfig(BuildContext context) {
-    final theme = SmartContextMenuTheme.of(context);
-    return theme.copyWith(
-      style: theme.style.copyWith(dividersBetweenItems: _dividersBetweenItems),
-    );
-  }
-
   @override
   void dispose() {
     _buttonMenuController.dispose();
@@ -62,8 +54,9 @@ final class _LabPageState extends State<LabPage> {
 
   @override
   Widget build(BuildContext context) {
+    final style = SmartContextMenuTheme.of(context).style;
     return SmartContextMenuTheme(
-      config: _menuConfig(context),
+      style: style.copyWith(dividersBetweenItems: _dividersBetweenItems),
       child: _buildPage(),
     );
   }
@@ -270,7 +263,7 @@ final class _LabPageState extends State<LabPage> {
               child: Builder(
                 builder: (context) => SmartContextMenu(
                   controller: controller,
-                  config: SmartContextMenuTheme.of(context).copyWith(
+                  config: SmartContextMenuTheme.of(context).config.copyWith(
                     activationMode: SmartContextMenuActivationMode.manual,
                   ),
                   items: items,

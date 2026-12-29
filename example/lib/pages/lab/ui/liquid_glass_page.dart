@@ -120,7 +120,7 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
               padding: const EdgeInsets.all(16),
               child: Align(
                 alignment: AlignmentDirectional.topEnd,
-                child: _buildMenu(context),
+                child: _buildMenu(),
               ),
             ),
           ),
@@ -175,22 +175,19 @@ final class _LiquidGlassPageState extends State<LiquidGlassPage>
     );
   }
 
-  Widget _buildMenu(BuildContext context) {
-    final theme = SmartContextMenuTheme.of(context);
+  Widget _buildMenu() {
     return SmartContextMenu(
-      config: theme.copyWith(
-        style: SmartContextMenuStyle(
-          surface: _surface,
-          glassStyle: _settings.glassStyle.copyWith(
-            edgeHighlight: _settings.glassEdgeHighlight,
-          ),
-          standardStyle: _settings.standardStyle,
-          borderRadius: const BorderRadius.all(Radius.circular(20)),
-          backgroundColor: _useSoftBackground ? _halfDimming : _standardDimming,
-          backgroundBlur: _useSoftBackground
-              ? const SmartContextMenuBlur(1.15)
-              : null,
+      style: SmartContextMenuStyle(
+        surface: _surface,
+        glassStyle: _settings.glassStyle.copyWith(
+          edgeHighlight: _settings.glassEdgeHighlight,
         ),
+        standardStyle: _settings.standardStyle,
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
+        backgroundColor: _useSoftBackground ? _halfDimming : _standardDimming,
+        backgroundBlur: _useSoftBackground
+            ? const SmartContextMenuBlur(1.15)
+            : null,
       ),
       items: [
         _command('Copy', CupertinoIcons.doc_on_doc),

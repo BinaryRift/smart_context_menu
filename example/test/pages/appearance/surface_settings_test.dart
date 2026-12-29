@@ -14,7 +14,7 @@ void main() {
   final overlay = find.byType(SmartContextMenuOverlay);
 
   SmartContextMenuStyle activeStyle(WidgetTester tester) =>
-      tester.widget<SmartContextMenuOverlay>(overlay).config.style;
+      tester.widget<SmartContextMenuOverlay>(overlay).theme.style;
 
   Future<void> selectSurface(WidgetTester tester, String label) async {
     await tester.tap(find.byIcon(CupertinoIcons.gear));

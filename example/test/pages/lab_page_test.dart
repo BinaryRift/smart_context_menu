@@ -127,8 +127,8 @@ void main() {
     final appStyle = SmartContextMenuTheme.of(preview).style;
     expect(appStyle.surface, SmartContextMenuSurface.standard);
     expect(appStyle.backgroundBlur, SmartContextMenuBlur.medium);
-    expect(menu.config!.style.surface, SmartContextMenuSurface.glass);
-    expect(menu.config!.style.backgroundBlur, isNull);
+    expect(menu.style!.surface, SmartContextMenuSurface.glass);
+    expect(menu.style!.backgroundBlur, isNull);
     expect(MediaQuery.highContrastOf(preview), isTrue);
 
     await tester.tap(find.text('Open menu'));
@@ -215,10 +215,7 @@ void main() {
 
     SmartContextMenuStyle previewStyle() {
       final preview = tester.element(find.text('Open menu'));
-      return preview
-          .findAncestorWidgetOfExactType<SmartContextMenu>()!
-          .config!
-          .style;
+      return preview.findAncestorWidgetOfExactType<SmartContextMenu>()!.style!;
     }
 
     final glassDefaults = previewStyle().glassStyle;
@@ -315,8 +312,7 @@ void main() {
       final button = tester.element(find.text('Open menu'));
       return button
           .findAncestorWidgetOfExactType<SmartContextMenu>()!
-          .config!
-          .style
+          .style!
           .glassStyle;
     }
 

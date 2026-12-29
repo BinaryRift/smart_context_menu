@@ -54,15 +54,15 @@ void main() {
     expect(find.text('Haptics'), findsNothing);
   });
 
-  testWidgets('the settings change the config of all menus', (tester) async {
+  testWidgets('the settings change the theme of all menus', (tester) async {
     await tester.pumpWidget(const ExampleApp());
-    SmartContextMenuConfig config() =>
+    SmartContextMenuThemeData theme() =>
         SmartContextMenuTheme.of(tester.element(find.byType(FilesPage)));
-    expect(config().enableHaptics, isTrue);
-    expect(config().enableSwipeBack, isTrue);
-    expect(config().moveBackDown, isFalse);
-    expect(config().style.surface, SmartContextMenuSurface.glass);
-    expect(config().style.backgroundBlur, isNull);
+    expect(theme().config.enableHaptics, isTrue);
+    expect(theme().config.enableSwipeBack, isTrue);
+    expect(theme().config.moveBackDown, isFalse);
+    expect(theme().style.surface, SmartContextMenuSurface.glass);
+    expect(theme().style.backgroundBlur, isNull);
 
     await openSettings(tester);
     await tester.tap(switchOf('Background blur'));
@@ -73,17 +73,17 @@ void main() {
     await tester.tap(find.text('Standard'));
     await tester.pumpAndSettle();
 
-    expect(config().enableHaptics, isFalse);
-    expect(config().enableSwipeBack, isFalse);
-    expect(config().moveBackDown, isTrue);
-    expect(config().style.surface, SmartContextMenuSurface.standard);
-    expect(config().style.backgroundBlur, SmartContextMenuBlur.medium);
-    // The base config of the app stays.
-    expect(config().style.standardStyle.blur, SmartContextMenuBlur.small);
+    expect(theme().config.enableHaptics, isFalse);
+    expect(theme().config.enableSwipeBack, isFalse);
+    expect(theme().config.moveBackDown, isTrue);
+    expect(theme().style.surface, SmartContextMenuSurface.standard);
+    expect(theme().style.backgroundBlur, SmartContextMenuBlur.medium);
+    // The base theme of the app stays.
+    expect(theme().style.standardStyle.blur, SmartContextMenuBlur.small);
 
     await tester.tap(switchOf('Background blur'));
     await tester.pumpAndSettle();
-    expect(config().style.backgroundBlur, isNull);
+    expect(theme().style.backgroundBlur, isNull);
   });
 
   testWidgets('Custom switches both chat panels to Standard in high contrast', (

@@ -58,13 +58,15 @@ final class ExampleSettings extends ChangeNotifier {
     ThemeMode.dark => Brightness.dark,
   };
 
-  /// [config] with these settings.
-  SmartContextMenuConfig menuConfig(SmartContextMenuConfig config) {
-    return config.copyWith(
-      enableHaptics: _enableHaptics,
-      enableSwipeBack: _enableSwipeBack,
-      moveBackDown: _moveBackDown,
-      style: config.style.copyWith(
+  /// [theme] with these settings.
+  SmartContextMenuThemeData menuTheme(SmartContextMenuThemeData theme) {
+    return theme.copyWith(
+      config: theme.config.copyWith(
+        enableHaptics: _enableHaptics,
+        enableSwipeBack: _enableSwipeBack,
+        moveBackDown: _moveBackDown,
+      ),
+      style: theme.style.copyWith(
         surface: _surface,
         backgroundBlur: _enableBackgroundBlur
             ? SmartContextMenuBlur.medium

@@ -9,7 +9,7 @@ import 'core/settings/settings_scope.dart';
 import 'core/ui/demo_notice.dart';
 import 'core/ui/touch_indicator.dart';
 import 'pages/tabs/ui/tabs_page.dart';
-import 'resources/app_theme/menu_config.dart';
+import 'resources/app_theme/menu_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,8 +50,8 @@ final class _ExampleAppState extends State<ExampleApp> {
             child: TouchIndicator(
               enabled: _settings.showTouches,
               // One config for all menus of the app.
-              child: SmartContextMenuTheme(
-                config: _settings.menuConfig(appMenuConfig),
+              child: SmartContextMenuTheme.fromData(
+                data: _settings.menuTheme(appMenuTheme),
                 child: DemoNotice(child: child!),
               ),
             ),

@@ -55,6 +55,9 @@ final class _MessageRowState extends State<MessageRow> {
   Widget _buildMessage(BuildContext context) {
     final message = widget.message;
     final bubble = MessageBubble(message: message);
+    final verticalTheme = message.verticalMenu
+        ? _verticalMenuTheme(context)
+        : null;
     final openPhoto = message.image == null
         ? null
         : () => openChatPhoto(context, message);
@@ -80,7 +83,8 @@ final class _MessageRowState extends State<MessageRow> {
             ),
           SmartContextMenu(
             controller: _menu,
-            config: message.verticalMenu ? _verticalMenuConfig(context) : null,
+            config: verticalTheme?.config,
+            style: verticalTheme?.style,
             items: widget.items,
             headerSliversBuilder: _reactionsBar,
             fadeHeaderSlivers: false,
@@ -133,11 +137,13 @@ final class _MessageRowState extends State<MessageRow> {
   }
 
   /// The submenus share the toolbar width. Leave room for chat and viewer names.
-  SmartContextMenuConfig _verticalMenuConfig(BuildContext context) {
+  SmartContextMenuThemeData _verticalMenuTheme(BuildContext context) {
     final theme = SmartContextMenuTheme.of(context);
     return theme.copyWith(
-      menuWidth: 96,
-      menuAlignment: SmartContextMenuAlignment.center,
+      config: theme.config.copyWith(
+        menuWidth: 96,
+        menuAlignment: SmartContextMenuAlignment.center,
+      ),
       style: theme.style.copyWith(
         itemPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
         itemChildrenGap: 4,
