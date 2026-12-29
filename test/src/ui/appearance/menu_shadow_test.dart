@@ -32,7 +32,11 @@ void main() {
   ) async {
     final program = await tester.runAsync(
       () => FragmentProgram.fromAsset(
-        'lib/src/ui/shaders/smart_context_menu_glass.frag',
+        // The web test server serves files relative to the test page.
+        // Only the surface and its shadows are under test here.
+        kIsWeb
+            ? 'shadow.frag'
+            : 'lib/src/ui/shaders/smart_context_menu_glass.frag',
       ),
     );
     const style = SmartContextMenuStyle();
