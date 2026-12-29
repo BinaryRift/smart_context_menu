@@ -244,6 +244,10 @@ SmartContextMenu(
 ```
 
 Open the menu with a long press, a right-click, or a two-finger click on a trackpad.
+
+With the [Setup](skills/smart-context-menu-setup/SKILL.md) skill, your AI assistant
+can add a menu to your widget and configure how it opens.
+
 See [Usage](#usage) for a message menu with actions and a tappable preview.
 
 [↑ Back to contents](#contents)
@@ -1689,6 +1693,9 @@ Terminal, a narrow Compact menu, cyan Glow, and Editing rows with formatting and
 actions. Below are Paper with a serif font on the Standard surface, Colorful with icons in
 colored squares, indigo Brand, and Drawing toolbar with seven tools. [Code in the
 example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/appearance_page.dart).*
+
+The [Styling](skills/smart-context-menu-styling/SKILL.md) skill helps your AI assistant
+adapt your favorite preset to your app’s colors and typography.
 
 The look of the menu is set by `SmartContextMenuStyle`, the `style` of the config. See
 [Liquid Glass](#liquid-glass) for the two surfaces and their controls.

@@ -250,6 +250,10 @@ SmartContextMenu(
 ```
 
 Откройте меню долгим нажатием, правым кликом или кликом двумя пальцами по трекпаду.
+
+С помощью навыка [Setup](skills/smart-context-menu-setup/SKILL.md) ИИ-ассистент
+может добавить меню к вашему виджету и настроить способ открытия.
+
 В разделе [Использование](#использование) есть пример меню сообщения с действиями
 и обработчиком тапа по превью.
 
@@ -1710,6 +1714,9 @@ builder: (context, child) => CupertinoUiCompatibilityBridge(
 Colorful с иконками в цветных квадратах, Brand цвета индиго и Drawing toolbar с семью
 инструментами. [Код в
 примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/appearance_page.dart).*
+
+Навык [Styling](skills/smart-context-menu-styling/SKILL.md) поможет ИИ-ассистенту
+адаптировать понравившийся пресет под цвета и шрифты вашего приложения.
 
 Внешний вид меню задаёт `SmartContextMenuStyle` — поле `style` в конфиге. Обе поверхности
 и их настройки описаны в разделе [Liquid Glass](#liquid-glass).
