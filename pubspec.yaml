@@ -8,7 +8,7 @@ topics:
   - menu
   - popup
   - liquid-glass
-  - chat-context-menu
+  - agent-skills
 screenshots:
   - description: "Drag-to-select in file and chat menus"
     path: doc/media/open_and_select_themes.webp
