@@ -16,8 +16,8 @@
 </p>
 
 **Easy to customize, down to the last detail.**<br>
-Choose between adaptive [Liquid Glass](#liquid-glass) and classic Standard.
-Both surfaces support theming.
+You have two surfaces at your disposal
+— adaptive [Liquid Glass](#liquid-glass) and classic Standard. Both support theming.
 You can [style the entire menu or individual items](#appearance) to match your app.
 With [`SmartContextMenuPanel`](#reuse-the-surface-with-smartcontextmenupanel),
 you can apply the same styling to any widget of your own,
