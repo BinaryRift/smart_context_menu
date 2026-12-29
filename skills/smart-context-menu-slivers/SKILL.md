@@ -31,18 +31,23 @@ the scroll view, horizontal padding and movement during a drag.
 ## Match the menu surface
 
 Use `SmartContextMenuPanel` by default for toolbars and other floating
-panels above the preview. Omit `style` to share the open menu's style
-and its choice of Liquid Glass or Standard, including fallback. A panel
-with an explicit style resolves its surface independently. Use a different
-surface when requested or when the app's design calls for it. Plain text
-and images can stand on their own.
+panels above the preview. Omit `style` to inherit the open menu's style,
+including its Glass fallback or custom builder. Pass an explicit `style`
+if the toolbar needs a different surface. Plain text and images can stand
+on their own.
 
-Pass `animation: header.animation` to the panel so its contents and backdrop
-effects animate together. Set `fadeHeaderSlivers: false` on the menu to
-avoid fading the panel twice. This turns off the default fade for **all**
-header slivers. Give other visible content such as a caption its own
-`FadeTransition(opacity: header.animation, child: ...)`. For a header of
-ordinary widgets with no custom fade, keep the default.
+Pass `animation: header.animation` to the panel. Glass and Standard animate
+the contents and backdrop together. With `SmartContextMenuSurface.custom`
+(2.0.0+), each panel calls the builder separately. It receives the header
+animation as `details.animation` and controls the fade itself. Returning
+`null` selects Standard for that panel alone.
+
+If the panel already fades, set `fadeHeaderSlivers: false` to avoid fading
+it twice. This disables the default fade for **all** header slivers. Give
+other content such as a caption its own
+`FadeTransition(opacity: header.animation, child: ...)`. For a single fade
+across the entire header, keep the default and omit the panel's
+`animation` argument.
 
 For a pinned toolbar that scales in while the caption scrolls with the
 photo, see [Photo toolbar and caption](references/photo-toolbar.md).

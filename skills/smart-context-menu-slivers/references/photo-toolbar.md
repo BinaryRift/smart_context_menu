@@ -25,8 +25,11 @@ long captions wrap within the photo's edges.
 
 ## Animate the toolbar and caption together
 
-The toolbar shares the menu surface. Its panel handles opacity, so
-disable the menu's header fade and fade the plain caption separately.
+The toolbar shares the menu surface. This example disables the header
+fade and fades the caption separately. Glass and Standard fade the toolbar
+automatically. For a custom surface, apply `details.animation` in the
+builder to fade the toolbar as it scales.
+
 Check the text against the app's backdrop. If it needs a panel for
 contrast, replace its `FadeTransition` with a `SmartContextMenuPanel`
 and pass `animation: header.animation` to the panel.

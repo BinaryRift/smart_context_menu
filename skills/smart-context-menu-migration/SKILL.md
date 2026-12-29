@@ -32,6 +32,20 @@ For `MenuAnchor`, a custom overlay or a third-party menu, check
 before choosing a replacement. If a required interaction has no
 equivalent, keep it working while you agree on an alternative.
 
+## Keep the panel's appearance
+
+For a fill or border, reuse the old decoration in `standardStyle.decoration`
+with `SmartContextMenuSurface.standard`. If the app already has a widget
+for the panel background or a third-party effect, set the menu style's
+`surface` to `SmartContextMenuSurface.custom(builder: ...)` (2.0.0+).
+Extract just the visual wrapper. Leave the old overlay, barrier and
+gesture handlers out of the builder.
+
+Wrap the supplied `child` once for all menu levels. Use
+`details.borderRadius` for clipping and `details.animation` for the
+effect and content transitions. Return `null` to use Standard for that
+panel when the effect is unavailable.
+
 ## Decide which tile actions to include
 
 Check the original tile, open preview and menu commands separately.

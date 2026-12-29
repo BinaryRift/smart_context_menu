@@ -26,7 +26,8 @@ helper from the Chat example and pass `buildReactions: reactionHeader(reactions)
 to `photoMessageMenu`. Build the list for the current photo message,
 with each callback bound to its message ID. An empty list omits the bar.
 An existing app header builder can also go here. This example assumes
-the panel handles its own opacity with `header.animation`.
+the reaction panel fades with `header.animation`. A custom surface must
+apply `details.animation` for that fade when `fadeHeaderSlivers` is false.
 
 Use the same stable `photoTag` on both routes, unique to this attachment
 on the chat route. For example, pass `('chat-photo', message.id, photo.id)`.

@@ -4,8 +4,9 @@ description: >-
   Use when styling smart_context_menu in Flutter. Match a design or
   screenshot, theme menus, adjust typography, width or the gap below
   the preview, style rows, icons, status items and customBuilder states,
-  tune Liquid Glass and Standard, or build standalone panels and toolbars
-  with SmartContextMenuPanel. Diagnose lost styles and overrides.
+  tune Liquid Glass and Standard, wrap a panel in a custom or third-party
+  surface, or build standalone toolbars with SmartContextMenuPanel.
+  Diagnose lost styles and overrides.
 ---
 
 # Smart Context Menu — Styling
@@ -20,9 +21,9 @@ For a screenshot or design mockup, read
 to map visible details to app tokens, align dividers with titles and
 decide when an item needs a custom layout.
 
-For surface styling, unexpected Standard fallback or a toolbar that
-should look like the menu, read
-[Glass, Standard and standalone panels](references/surfaces-and-panels.md).
+For `SmartContextMenuSurface.custom`, unexpected Standard fallback or a
+toolbar that should look like the menu, read
+[Menu surfaces and standalone panels](references/surfaces-and-panels.md).
 
 For touch target sizes, row spacing, dividers, icons, status indicators,
 disabled items, Back or custom content that responds to hover and press, read
@@ -144,9 +145,9 @@ return SmartContextMenuTheme(config: menuConfig, child: child!);
 - **Only some titles changed.** Check item-level `titleStyle`, the row's
   `rowStyle.titleStyle` and any `customBuilder` that draws its own text.
 - **The wrong area changed color.** `style.backgroundColor` dims the screen
-  behind the menu. Use `style.glassStyle` and `style.standardStyle` for the
-  panel itself. Keep both appearances usable when Standard is selected
-  as a fallback.
+  behind the menu. Check the active surface's fill in `style.glassStyle`,
+  `style.standardStyle` or the custom builder. Check Standard separately
+  if the surface can fall back to it.
 
 ## Verify the scope
 

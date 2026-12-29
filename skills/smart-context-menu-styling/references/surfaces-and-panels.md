@@ -1,15 +1,17 @@
-# Glass, Standard and standalone panels
+# Menu surfaces and standalone panels
 
 Use `SmartContextMenu` for a menu that opens from an anchor. Use
-`SmartContextMenuPanel` to give an existing widget the same surface,
-corners and shadows. The app still owns the panel's placement, content
-and interactions.
+`SmartContextMenuPanel` to give an existing widget the same surface.
+The app still owns the standalone panel's placement, content and interactions.
 
 ## Choose the surface
 
 `SmartContextMenuStyle.surface` requests a surface. The default is
 `SmartContextMenuSurface.glass`. Set `SmartContextMenuSurface.standard`
 for a consistent Standard appearance while keeping both styles available.
+Use `standardStyle.decoration` for a custom fill or border with Standard's
+blur, shadows and animation. From 2.0.0, use `SmartContextMenuSurface.custom`
+when the app needs its own widget around the panel or its own animation.
 
 | With Glass requested | What appears |
 | --- | --- |
@@ -21,6 +23,64 @@ for a consistent Standard appearance while keeping both styles available.
 | A standalone panel outside a menu uses CanvasKit or Skwasm | Standard |
 | A web menu cannot capture the page or compose the glass | Standard for the rest of that opening |
 | The shader and backdrop are available and high contrast is off | Glass |
+
+## Wrap the panel in a custom surface
+
+The `SmartContextMenuSurfaceBuilder` receives one `child` for the entire
+stack of menu levels. The package keeps control of width, placement,
+gestures and submenu transitions. Wrap `child` once. Returning it unchanged
+gives a bare panel. Returning `null` selects Standard for this panel with
+the current `standardStyle`, including its decoration and built-in animation.
+
+This example fades a solid panel and its contents together. The app
+chooses Standard in high contrast and supplies its usual shadow when
+the menu has no explicit shadow setting.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:smart_context_menu/smart_context_menu.dart';
+
+SmartContextMenuConfig withSolidSurface(
+  SmartContextMenuConfig base, {
+  required Color fill,
+  required BoxShadow shadow,
+}) {
+  final surface = SmartContextMenuSurface.custom(
+    builder: (context, details, child) {
+      if (MediaQuery.maybeHighContrastOf(context) ?? false) return null;
+      return FadeTransition(
+        opacity: details.animation,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: details.borderRadius,
+            boxShadow: details.shadows ?? [shadow],
+          ),
+          child: ClipRRect(borderRadius: details.borderRadius, child: child),
+        ),
+      );
+    },
+  );
+  return base.copyWith(style: base.style.copyWith(surface: surface));
+}
+```
+
+Use `SmartContextMenuSurfaceDetails` for the current panel.
+
+- `details.style` is the effective style. Use `details.borderRadius` for
+  both painting and clipping so a panel's radius override takes effect.
+  Keep the shadow outside the clip.
+- `details.shadows` carries explicit `menuShadows`. A null value lets the
+  surface choose its defaults. An empty list turns shadows off.
+- `details.animation` runs from 0 to 1 on opening and back to 0 on closing.
+  A standalone panel defaults to a constant 1. Custom output gets no
+  automatic panel fade. The builder controls both the effect and the content.
+
+For a third-party glass widget, check effect availability and high contrast
+in the builder. Custom surfaces don't start the built-in Glass shader or
+web page capture. To vary refraction separately from content opacity, use
+an `AnimatedBuilder` with `animation: details.animation` and pass the menu
+through its `child` parameter. Read the value inside the animated builder.
 
 ## Configure Glass on the web
 
@@ -48,7 +108,7 @@ HTML elements, external video or map textures and separate root overlay
 entries may be missing from the image. Glass still uses the available
 pixels. If matching those elements matters, offer Standard for that menu.
 
-## Style both paths
+## Style both built-in surfaces
 
 Start from the menu's effective config. Pass a translucent tint for Glass
 and a readable, opaque fill for Standard from the app's current palette.
@@ -136,10 +196,18 @@ To match a menu with a local config outside the shared theme, pass
 In a menu header, omit `style` to share the surface selected for that
 opening. A panel with its own style can still use the menu's web backdrop
 when Web Glass is active.
-For an animated header, pass `animation: header.animation` to the panel
-and set `fadeHeaderSlivers: false` on the menu to avoid fading it twice.
+Each header panel invokes the custom builder independently. Pass
+`animation: header.animation` to animate it on the header's schedule.
+If the surface already fades its content, set `fadeHeaderSlivers: false`
+on the menu and animate any other header slivers separately.
 
 ## Check the result
+
+For a custom surface, open a submenu and go Back. Check the clip as the
+panel resizes and the Back button's contrast against the fill. Its
+background defaults to `standardStyle.color` on custom surfaces. Use
+`backButtonStyle` to override it. Exercise the builder's fallback and
+check the first and last frames of the menu and any header panels.
 
 Force Standard first, then request Glass over a patterned backdrop on a
 supported renderer. Reopen after loading. Enable high contrast and reopen

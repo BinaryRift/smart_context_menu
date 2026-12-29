@@ -115,6 +115,8 @@ final copyItem = SmartContextMenuItem.simple(
 
 If the app already sets `standardStyle.decoration`, update that decoration
 to match the panel. It controls the fill, border and clipping on Standard.
+If the design uses an app-specific wrapper or animated effect, see
+[custom surfaces](surfaces-and-panels.md#wrap-the-panel-in-a-custom-surface).
 
 ## Decide what needs custom work
 

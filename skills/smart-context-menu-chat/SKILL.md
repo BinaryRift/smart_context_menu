@@ -139,8 +139,13 @@ reactions as menu items.
 
 `header.previewAlignment` follows the preview's actual position on either
 side. `PinnedHeaderSliver` keeps the controls reachable while a long
-message scrolls underneath. The panel inherits the menu surface and
-fades with `header.animation`, so turn off the extra header fade.
+message scrolls underneath. The reaction bar inherits the menu surface.
+Glass and Standard fade it with `header.animation`. With
+`SmartContextMenuSurface.custom` (2.0.0+), the builder runs separately
+for the bar and receives `header.animation` as `details.animation`.
+The example disables the header fade, so apply that animation in the
+builder. To let the header fade the entire bar instead, omit both
+`fadeHeaderSlivers: false` and the panel's `animation` argument.
 
 Reply and Copy close the menu automatically. Header buttons handle
 closing themselves. `await header.close()` resumes 75% through the

@@ -109,7 +109,9 @@ return SmartContextMenu(
 ```
 
 The pinned button stays reachable when a tall preview scrolls.
-The panel shares the menu surface and handles its own fade.
+The button's panel inherits the menu surface. With the header fade
+disabled here, a custom surface needs to fade the button using
+`details.animation`. Glass and Standard handle that fade automatically.
 `header.animation` controls the header only. It cannot reproduce
 a custom press animation on the photo itself.
 
