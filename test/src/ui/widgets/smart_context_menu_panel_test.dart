@@ -71,6 +71,37 @@ void main() {
     expect(tester.widget<EditableText>(editor).controller.text, 'Draft');
   });
 
+  testWidgets('Standard clips the child to the custom decoration', (
+    tester,
+  ) async {
+    const content = ColoredBox(
+      color: CupertinoColors.black,
+      child: SizedBox(height: 80),
+    );
+    await tester.pumpWidget(
+      const CupertinoApp(
+        home: Center(
+          child: SmartContextMenuPanel(
+            style: SmartContextMenuStyle(
+              surface: SmartContextMenuSurface.standard,
+              standardStyle: SmartContextMenuStandardStyle(
+                decoration: BoxDecoration(shape: BoxShape.circle),
+              ),
+            ),
+            width: 80,
+            borderRadius: BorderRadius.zero,
+            child: content,
+          ),
+        ),
+      ),
+    );
+
+    final child = find.byWidget(content);
+    expect(tester.getSize(child), const Size.square(80));
+    expect(child.hitTestable(), findsOneWidget);
+    expect(child.hitTestable(at: const Alignment(0.9, 0.9)), findsNothing);
+  });
+
   testWidgets('header and menu panels share a style but animate separately', (
     tester,
   ) async {

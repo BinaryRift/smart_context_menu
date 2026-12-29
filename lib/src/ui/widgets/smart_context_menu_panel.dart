@@ -1,21 +1,14 @@
 import 'dart:async' show unawaited;
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart'
-    show CupertinoDynamicColor, CupertinoTheme;
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 
-import '../../core/ui/styles/smart_context_menu_defaults.dart';
 import '../../domain/smart_context_menu_style.dart';
 import '../../domain/smart_context_menu_surface.dart';
 import '../state/smart_context_menu_glass_shader.dart';
 import '../state/web_glass_backdrop.dart';
 import '../theme/smart_context_menu_theme.dart';
-import 'smart_context_menu_blur_box.dart';
 import 'smart_context_menu_glass_surface.dart';
-import 'smart_context_menu_highlight.dart';
-import 'smart_context_menu_shadow_box.dart';
+import 'smart_context_menu_standard_surface.dart';
 
 /// The same Liquid Glass and Standard surfaces used by [SmartContextMenu],
 /// sized to fit any child widget.
@@ -112,26 +105,30 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
               )
             : null;
       }
-      return _buildSurface(context, glass, child);
+      return _buildSurface(glass, child);
     }
 
     return StreamBuilder<void>(
       stream: _shader.ready,
       builder: (context, _) => _buildSurface(
-        context,
         _shader.resolveReady(_style.glassStyle, context),
         child,
       ),
     );
   }
 
-  Widget _buildSurface(
-    BuildContext context,
-    SmartContextMenuResolvedGlass? glass,
-    Widget child,
-  ) {
+  Widget _buildSurface(SmartContextMenuResolvedGlass? glass, Widget child) {
     final radius = widget.borderRadius ?? _style.borderRadius;
-    if (glass == null) return _buildStandard(context, radius, child);
+    if (glass == null) {
+      return SmartContextMenuStandardSurface(
+        width: widget.width,
+        animation: widget.animation,
+        borderRadius: radius,
+        customShadows: _style.customMenuShadows,
+        style: _style.standardStyle,
+        child: child,
+      );
+    }
 
     return SizedBox(
       width: widget.width,
@@ -144,100 +141,6 @@ final class _SmartContextMenuPanelState extends State<SmartContextMenuPanel> {
         style: glass.style,
         child: child,
       ),
-    );
-  }
-
-  Widget _buildStandard(
-    BuildContext context,
-    BorderRadiusGeometry radius,
-    Widget child,
-  ) {
-    final standard = _style.standardStyle;
-    // The requested surface can still be Glass during fallback.
-    final shadows =
-        _style.customMenuShadows ??
-        (kIsWeb ? null : SmartContextMenuDefaults.menuShadows);
-    final decoration = standard.decoration;
-    final blur = standard.blur;
-    Widget surface = Container(
-      width: widget.width,
-      decoration:
-          decoration ??
-          BoxDecoration(
-            color: CupertinoDynamicColor.resolve(standard.color, context),
-            borderRadius: radius,
-          ),
-      clipBehavior: Clip.antiAlias,
-      child: child,
-    );
-    if (blur != null) {
-      surface = ClipRRect(borderRadius: radius, child: surface);
-    }
-    if (decoration == null) {
-      final border = standard.border.copyWith(
-        color: CupertinoDynamicColor.resolve(standard.border.color, context),
-      );
-      final hasBorder = border.style != BorderStyle.none && border.color.a > 0;
-      if (hasBorder) {
-        // The outline sits above the contents and outside the backdrop clip.
-        surface = DecoratedBox(
-          position: DecorationPosition.foreground,
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            border: Border.fromBorderSide(border),
-          ),
-          child: surface,
-        );
-      }
-      if (standard.showEdgeHighlight) {
-        surface = CustomPaint(
-          foregroundPainter: SmartContextMenuHighlightPainter(
-            borderRadius: radius.resolve(Directionality.of(context)),
-            border: hasBorder ? border : const BorderSide(),
-            brightness: CupertinoTheme.brightnessOf(context),
-            lightDirection: standard.lightDirection,
-          ),
-          child: surface,
-        );
-      }
-    }
-    final animation = widget.animation;
-    if (blur == null) {
-      return FadeTransition(
-        opacity: animation,
-        child: SmartContextMenuShadowBox(
-          borderRadius: radius,
-          shadows: shadows,
-          child: surface,
-        ),
-      );
-    }
-
-    // The backdrop samples the same scene during the visibility animation.
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: SmartContextMenuShadowBox(
-            borderRadius: radius,
-            shadows: shadows,
-            opacity: animation,
-            child: const SizedBox.expand(),
-          ),
-        ),
-        Positioned.fill(
-          child: AnimatedBuilder(
-            animation: animation,
-            child: const SizedBox.expand(),
-            builder: (context, child) => SmartContextMenuBlurBox(
-              blur: blur,
-              borderRadius: radius,
-              strength: animation.value,
-              child: child!,
-            ),
-          ),
-        ),
-        FadeTransition(opacity: animation, child: surface),
-      ],
     );
   }
 }
