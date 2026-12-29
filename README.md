@@ -136,7 +136,7 @@ Sending good vibes your way!
   755 KB to the Android ARM64 release APK, including the icon font.
 - **[Example app](example/).** Try the file and chat menus, explore styles
   in Appearance, or test edge cases in Lab.
-- **[AI Skills](#ai-skills).** Choose from six optional skills with instructions
+- **[AI Skills](#ai-skills).** Choose from seven optional skills with instructions
   and Dart examples for your coding assistant. For example, use Chat to add
   reactions to a message or Migration to replace an existing menu.
 
@@ -439,7 +439,7 @@ more reactions. Tap the arrow again or swipe up on the row to collapse the panel
 
 ## AI Skills
 
-Starting with `smart_context_menu` 1.3.0, the package includes six optional skills.
+Version 1.3.0 introduced six optional skills. Version 2.0.0 adds Upgrade.
 Each gives your coding assistant instructions and Dart examples for a specific task.
 You can install any skill on its own or use several together.
 
@@ -451,6 +451,7 @@ You can install any skill on its own or use several together.
 | [Slivers](skills/smart-context-menu-slivers/SKILL.md) | [Widgets above the preview](#header-slivers) | Pin the toolbar above the photo and let the caption scroll with the photo. |
 | [Chat](skills/smart-context-menu-chat/SKILL.md) | [Message menus](#message-menu), reactions, and views | Add a context menu and a reactions bar to a chat message.<br><br>For messages I sent, add an Activity submenu. Show who viewed the message and when. If someone reacted, put their emoji next to their name. |
 | [Migration](skills/smart-context-menu-migration/SKILL.md) | Replacing an existing menu | Replace `showMenu` with `smart_context_menu`. Keep the selected value and return `null` on cancellation. |
+| [Upgrade](skills/smart-context-menu-upgrade/SKILL.md) | [Upgrading the package](#migrating-to-200) in an existing app | Upgrade `smart_context_menu` to 2.0.0. Keep the look and behavior of all menus. |
 
 ### Install the skills
 
@@ -459,7 +460,7 @@ from your Flutter app’s root. These examples use Codex.
 The [`dart run package@` syntax](https://dart.dev/tools/dart-run#run-an-executable-from-a-remote-package)
 requires Dart 3.12 or later.
 
-**All six skills**
+**All available skills**
 
 ```sh
 dart run skills@1.1.0 get --agent codex --package smart_context_menu --all
@@ -2125,6 +2126,10 @@ macOS. The iOS Simulator runs debug builds only.
 [↑ Back to contents](#contents)
 
 ## Migrating to 2.0.0
+
+Still on 1.x? Give your assistant the [Upgrade instructions](skills/smart-context-menu-upgrade/SKILL.md)
+and the [2.0.0 guide](skills/smart-context-menu-upgrade/references/upgrade-to-2.0.0.md).
+Once your app uses 2.0.0, you can [install Upgrade](#install-the-skills) from the package.
 
 ### Activation mode
 

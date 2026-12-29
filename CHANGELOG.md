@@ -1,5 +1,7 @@
 ## 2.0.0 (unreleased)
 
+* Add the [Upgrade skill](skills/smart-context-menu-upgrade/SKILL.md) for
+  updating existing apps, with a guide for moving from 1.x to 2.0.0.
 * **Breaking change.** Rename `SmartContextMenuActivationMode.longPress` to
   `automatic`. The default mode still opens the menu on long press, secondary
   click or from code. The `manual` mode still opens it only from code.

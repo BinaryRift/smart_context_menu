@@ -1,0 +1,3 @@
+interface:
+  display_name: "SCM · Upgrade"
+  short_description: "Upgrade smart_context_menu in an existing Flutter app"
