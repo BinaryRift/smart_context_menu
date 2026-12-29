@@ -392,9 +392,9 @@ The menu's `borderRadius` sets the corner radius for both built-in surfaces. `ba
 blurs the whole screen behind either surface. Try the surface settings in **Lab → Liquid Glass**
 in the example app.
 
-`standardStyle` also supplies the look when Glass falls back to Standard. The deprecated
-`menuColor`, `borderColor`, `menuDecoration` and `menuBlur` still configure Standard.
-Use `standardStyle.color`, `border` (a `BorderSide`), `decoration` and `blur` to migrate.
+`standardStyle` also applies when Glass falls back to Standard.
+
+[Migrating to 2.0.0](#migrating-to-200)
 
 ### Reuse the surface with `SmartContextMenuPanel`
 
@@ -2126,13 +2126,18 @@ macOS. The iOS Simulator runs debug builds only.
 
 ## Migrating to 2.0.0
 
-### Back and status items
+### Menu styles
 
 Move the deprecated fields of `SmartContextMenuStyle` into
-[`backButtonStyle`](#back-item-style) and [`statusStyle`](#status-style).
+[`standardStyle`](#configure-glass-and-standard), [`backButtonStyle`](#back-item-style)
+and [`statusStyle`](#status-style).
 
 | 1.x | 2.0.0 |
 | --- | --- |
+| `menuColor` | `standardStyle.color` |
+| `borderColor` | `standardStyle.border.color` |
+| `menuDecoration` | `standardStyle.decoration` |
+| `menuBlur` | `standardStyle.blur` |
 | `backButtonBlur` | `backButtonStyle.blur` |
 | `backButtonBorderRadius` | `backButtonStyle.borderRadius` |
 | `backButtonColor` | `backButtonStyle.foregroundColor` |
@@ -2146,6 +2151,7 @@ Move the deprecated fields of `SmartContextMenuStyle` into
 | `loaderVerticalPadding` | `statusStyle.loaderVerticalPadding` |
 
 To change one field, call `copyWith` on the corresponding style.
+To add a border, pass `border: BorderSide(color: color)` to `SmartContextMenuStandardStyle`.
 
 ### Separator thickness
 

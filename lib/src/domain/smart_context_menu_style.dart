@@ -1,10 +1,8 @@
 import 'package:flutter/widgets.dart'
     show
         BorderRadiusGeometry,
-        BorderSide,
         BoxShadow,
         Color,
-        Decoration,
         EdgeInsets,
         IconData,
         TextStyle;
@@ -53,29 +51,8 @@ final class SmartContextMenuStyle {
   /// The appearance of the Liquid Glass panel.
   final SmartContextMenuGlassStyle glassStyle;
 
-  final SmartContextMenuStandardStyle? _standardStyle;
-  final Color? _menuColor;
-  final Color? _borderColor;
-  final Decoration? _menuDecoration;
-  final SmartContextMenuBlur? _menuBlur;
-
-  /// The appearance of the standard panel, including during fallback.
-  SmartContextMenuStandardStyle get standardStyle =>
-      _standardStyle ??
-      SmartContextMenuStandardStyle(
-        color: _menuColor ?? SmartContextMenuDefaults.menuColor,
-        border: _borderColor == null ? null : BorderSide(color: _borderColor),
-        decoration: _menuDecoration,
-        blur: _menuBlur,
-      );
-
-  /// The standard panel color. See [SmartContextMenuStandardStyle.color].
-  @Deprecated('Use standardStyle.color instead.')
-  Color get menuColor => standardStyle.color;
-
-  /// The standard panel border color. See [SmartContextMenuStandardStyle.border].
-  @Deprecated('Use standardStyle.border.color instead.')
-  Color get borderColor => standardStyle.border.color;
+  /// The appearance of the Standard panel, including when Glass falls back to it.
+  final SmartContextMenuStandardStyle standardStyle;
 
   /// The corner radius of the menu.
   ///
@@ -86,14 +63,6 @@ final class SmartContextMenuStyle {
   /// and caps each corner at half the shorter side of the panel.
   /// Defaults to [SmartContextMenuDefaults.borderRadius].
   final BorderRadiusGeometry borderRadius;
-
-  /// The custom Standard decoration. See [SmartContextMenuStandardStyle.decoration].
-  @Deprecated('Use standardStyle.decoration instead.')
-  Decoration? get menuDecoration => standardStyle.decoration;
-
-  /// The local blur for Standard. See [SmartContextMenuStandardStyle.blur].
-  @Deprecated('Use standardStyle.blur instead.')
-  SmartContextMenuBlur? get menuBlur => standardStyle.blur;
 
   /// The shadows for the requested [surface].
   ///
@@ -275,21 +244,11 @@ final class SmartContextMenuStyle {
   final IconData submenuIcon;
 
   /// Creates a menu style.
-  ///
-  /// Set [standardStyle] to customize the Standard panel. The deprecated
-  /// Standard fields, such as [menuColor], can be used in place of the group.
   const SmartContextMenuStyle({
     this.surface = SmartContextMenuSurface.glass,
     this.glassStyle = const SmartContextMenuGlassStyle(),
     SmartContextMenuStandardStyle? standardStyle,
-    @Deprecated('Use standardStyle.color instead.') Color? menuColor,
-    @Deprecated('Use standardStyle.border with a BorderSide instead.')
-    Color? borderColor,
     this.borderRadius = SmartContextMenuDefaults.borderRadius,
-    @Deprecated('Use standardStyle.decoration instead.')
-    Decoration? menuDecoration,
-    @Deprecated('Use standardStyle.blur instead.')
-    SmartContextMenuBlur? menuBlur,
     List<BoxShadow>? menuShadows,
     this.backgroundColor = SmartContextMenuDefaults.backgroundColor,
     this.backgroundBlur,
@@ -315,20 +274,7 @@ final class SmartContextMenuStyle {
     this.defaultIconSize = SmartContextMenuDefaults.iconSize,
     this.defaultIconColor,
     this.submenuIcon = SmartContextMenuDefaults.submenuIcon,
-  }) : assert(
-         standardStyle == null ||
-             (menuColor == null &&
-                 borderColor == null &&
-                 menuDecoration == null &&
-                 menuBlur == null),
-         'Set either standardStyle or the deprecated Standard fields, '
-         'such as menuColor, not both.',
-       ),
-       _standardStyle = standardStyle,
-       _menuColor = menuColor,
-       _borderColor = borderColor,
-       _menuDecoration = menuDecoration,
-       _menuBlur = menuBlur,
+  }) : standardStyle = standardStyle ?? const SmartContextMenuStandardStyle(),
        customMenuShadows = menuShadows,
        backButtonStyle =
            backButtonStyle ?? const SmartContextMenuBackButtonStyle(),
@@ -339,26 +285,14 @@ final class SmartContextMenuStyle {
 
   /// Creates a copy of this style with the given fields replaced.
   ///
-  /// Changing [surface] keeps both surface styles. Pass a new [standardStyle]
-  /// to replace the group or use [SmartContextMenuStandardStyle.copyWith] to
-  /// update specific settings. The deprecated Standard arguments can still
-  /// update individual settings when [standardStyle] is omitted.
-  ///
-  /// Null arguments keep the current values. To change one setting in
-  /// [backButtonStyle] or [statusStyle], pass the result of calling
-  /// `copyWith` on that style.
+  /// Changing [surface] keeps both surface styles. Null arguments keep the
+  /// current values. To change one setting in a nested style, pass the
+  /// result of calling `copyWith` on that style.
   SmartContextMenuStyle copyWith({
     SmartContextMenuSurface? surface,
     SmartContextMenuGlassStyle? glassStyle,
     SmartContextMenuStandardStyle? standardStyle,
-    @Deprecated('Use standardStyle.color instead.') Color? menuColor,
-    @Deprecated('Use standardStyle.border with a BorderSide instead.')
-    Color? borderColor,
     BorderRadiusGeometry? borderRadius,
-    @Deprecated('Use standardStyle.decoration instead.')
-    Decoration? menuDecoration,
-    @Deprecated('Use standardStyle.blur instead.')
-    SmartContextMenuBlur? menuBlur,
     List<BoxShadow>? menuShadows,
     Color? backgroundColor,
     SmartContextMenuBlur? backgroundBlur,
@@ -384,33 +318,10 @@ final class SmartContextMenuStyle {
     Color? defaultIconColor,
     IconData? submenuIcon,
   }) {
-    assert(
-      standardStyle == null ||
-          (menuColor == null &&
-              borderColor == null &&
-              menuDecoration == null &&
-              menuBlur == null),
-      'Pass either standardStyle or the deprecated Standard fields, '
-      'such as menuColor, not both.',
-    );
-    final currentStandard = this.standardStyle;
-    if (menuColor != null ||
-        borderColor != null ||
-        menuDecoration != null ||
-        menuBlur != null) {
-      standardStyle ??= currentStandard.copyWith(
-        color: menuColor,
-        border: borderColor == null
-            ? null
-            : currentStandard.borderWithLegacyColor(borderColor),
-        decoration: menuDecoration,
-        blur: menuBlur,
-      );
-    }
     return SmartContextMenuStyle(
       surface: surface ?? this.surface,
       glassStyle: glassStyle ?? this.glassStyle,
-      standardStyle: standardStyle ?? currentStandard,
+      standardStyle: standardStyle ?? this.standardStyle,
       borderRadius: borderRadius ?? this.borderRadius,
       menuShadows: menuShadows ?? customMenuShadows,
       backgroundColor: backgroundColor ?? this.backgroundColor,

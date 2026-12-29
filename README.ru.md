@@ -400,10 +400,9 @@ const style = SmartContextMenuStyle(
 весь экран за любой из них. Настройки поверхностей можно попробовать в **Lab → Liquid Glass**
 в приложении-примере.
 
-`standardStyle` оформляет Standard и при переходе с Glass. Устаревшие `menuColor`,
-`borderColor`, `menuDecoration` и `menuBlur` по-прежнему настраивают Standard.
-Для перехода используйте поля `standardStyle` — `color`, `border` (тип `BorderSide`),
-`decoration` и `blur`.
+`standardStyle` действует и при переходе с Glass на Standard.
+
+[Миграция на 2.0.0](#миграция-на-200)
 
 ### Поверхность для любого виджета через `SmartContextMenuPanel`
 
@@ -2147,13 +2146,18 @@ SmartContextMenuItem.simple(
 
 ## Миграция на 2.0.0
 
-### Пункт «Назад» и состояния
+### Стили меню
 
 Перенесите устаревшие поля `SmartContextMenuStyle` в
-[`backButtonStyle`](#стиль-пункта-назад) и [`statusStyle`](#стиль-состояний).
+[`standardStyle`](#настройка-glass-и-standard), [`backButtonStyle`](#стиль-пункта-назад)
+и [`statusStyle`](#стиль-состояний).
 
 | 1.x | 2.0.0 |
 | --- | --- |
+| `menuColor` | `standardStyle.color` |
+| `borderColor` | `standardStyle.border.color` |
+| `menuDecoration` | `standardStyle.decoration` |
+| `menuBlur` | `standardStyle.blur` |
 | `backButtonBlur` | `backButtonStyle.blur` |
 | `backButtonBorderRadius` | `backButtonStyle.borderRadius` |
 | `backButtonColor` | `backButtonStyle.foregroundColor` |
@@ -2167,6 +2171,7 @@ SmartContextMenuItem.simple(
 | `loaderVerticalPadding` | `statusStyle.loaderVerticalPadding` |
 
 Чтобы изменить одно поле, вызовите `copyWith` у соответствующего стиля.
+Чтобы добавить рамку, передайте `border: BorderSide(color: color)` в `SmartContextMenuStandardStyle`.
 
 ### Толщина разделителя
 

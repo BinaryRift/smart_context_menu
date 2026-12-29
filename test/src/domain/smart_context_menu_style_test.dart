@@ -1,7 +1,5 @@
-// ignore_for_file: deprecated_member_use, deprecated_member_use_from_same_package
-
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Icons;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -81,55 +79,52 @@ void main() {
     expect(withBorder.copyWith(border: BorderSide.none), copy);
   });
 
-  test('legacy Standard setters update a configured Standard style', () {
-    const base = SmartContextMenuStyle(
-      standardStyle: SmartContextMenuStandardStyle(
-        border: BorderSide(width: 3, strokeAlign: BorderSide.strokeAlignCenter),
-        showEdgeHighlight: false,
-        lightDirection: Offset(1, 0),
-      ),
+  test('changing the Standard border color keeps the other settings', () {
+    const standard = SmartContextMenuStandardStyle(
+      border: BorderSide(width: 3, strokeAlign: BorderSide.strokeAlignCenter),
+      blur: SmartContextMenuBlur.small,
+      showEdgeHighlight: false,
+      lightDirection: Offset(1, 0),
     );
     const color = Color(0xFF123456);
-    final copy = base.copyWith(borderColor: color);
-    expect(copy.borderColor, color);
-    expect(copy.standardStyle.border.color, color);
-    expect(copy.standardStyle.border.width, 3);
-    expect(copy.standardStyle.border.strokeAlign, BorderSide.strokeAlignCenter);
-    expect(copy.standardStyle.showEdgeHighlight, isFalse);
-    expect(copy.standardStyle.lightDirection, const Offset(1, 0));
-  });
-
-  test('legacy border color enables a border when the side was omitted', () {
-    const color = Color(0xFF123456);
-    const border = BorderSide(color: color);
-    const original = SmartContextMenuStyle(
-      standardStyle: SmartContextMenuStandardStyle(),
-    );
-    expect(
-      const SmartContextMenuStyle(borderColor: color).standardStyle.border,
-      border,
-    );
-    expect(
-      original.copyWith().copyWith(borderColor: color).standardStyle.border,
-      border,
+    final copy = standard.copyWith(
+      border: standard.border.copyWith(color: color),
     );
 
-    final borderless = original.copyWith(
-      standardStyle: original.standardStyle.copyWith(border: BorderSide.none),
-    );
-    expect(
-      borderless.copyWith(borderColor: color).standardStyle.border.style,
-      BorderStyle.none,
-    );
+    expect(copy.border.color, color);
+    expect(copy.border.width, 3);
+    expect(copy.border.strokeAlign, BorderSide.strokeAlignCenter);
+    expect(copy.blur, standard.blur);
+    expect(copy.showEdgeHighlight, isFalse);
+    expect(copy.lightDirection, standard.lightDirection);
   });
+
+  test(
+    'Standard accepts a null border and removes a border with BorderSide.none',
+    () {
+      const standard = SmartContextMenuStandardStyle(border: null);
+      expect(standard.border, BorderSide.none);
+
+      const border = BorderSide(color: Color(0xFF123456));
+      final outlined = standard.copyWith(border: border);
+      expect(outlined.border, border);
+      expect(outlined.copyWith(border: null).border, border);
+      expect(
+        outlined.copyWith(border: BorderSide.none).border,
+        BorderSide.none,
+      );
+    },
+  );
 
   group('copyWith', () {
     const original = SmartContextMenuStyle(
-      menuColor: Color(0xFF000001),
-      borderColor: Color(0xFF000002),
+      standardStyle: SmartContextMenuStandardStyle(
+        color: Color(0xFF000001),
+        border: BorderSide(color: Color(0xFF000002)),
+        decoration: BoxDecoration(color: Color(0xFF000003)),
+        blur: SmartContextMenuBlur(1),
+      ),
       borderRadius: BorderRadius.all(Radius.circular(1)),
-      menuDecoration: BoxDecoration(color: Color(0xFF000003)),
-      menuBlur: SmartContextMenuBlur(1),
       menuShadows: [BoxShadow(blurRadius: 1)],
       backgroundColor: Color(0xFF000004),
       backgroundBlur: SmartContextMenuBlur(2),
@@ -153,15 +148,12 @@ void main() {
       statusStyle: SmartContextMenuStatusStyle(titleAlign: TextAlign.end),
       defaultIconSize: 11,
       defaultIconColor: Color(0xFF000009),
-      submenuIcon: Icons.arrow_forward_ios,
+      submenuIcon: CupertinoIcons.arrow_right,
     );
 
     final fields = <String, Object? Function(SmartContextMenuStyle)>{
-      'menuColor': (s) => s.menuColor,
-      'borderColor': (s) => s.borderColor,
+      'standardStyle': (s) => s.standardStyle,
       'borderRadius': (s) => s.borderRadius,
-      'menuDecoration': (s) => s.menuDecoration,
-      'menuBlur': (s) => s.menuBlur,
       'menuShadows': (s) => s.menuShadows,
       'backgroundColor': (s) => s.backgroundColor,
       'backgroundBlur': (s) => s.backgroundBlur,
@@ -191,7 +183,10 @@ void main() {
     const color = Color(0xFFFFFFFF);
     const radius = BorderRadius.all(Radius.circular(9));
     const blur = SmartContextMenuBlur(9);
-    const decoration = BoxDecoration(color: color);
+    const standardStyle = SmartContextMenuStandardStyle(
+      color: color,
+      blur: blur,
+    );
     const titleStyle = TextStyle(fontSize: 19);
     const backButtonStyle = SmartContextMenuBackButtonStyle(
       backgroundColor: Color(0x660A84FF),
@@ -200,14 +195,11 @@ void main() {
     const rowStyle = SmartContextMenuRowStyle(childrenGap: 9);
     const statusStyle = SmartContextMenuStatusStyle(loaderVerticalPadding: 9);
     final changes = <String, (Object, SmartContextMenuStyle Function())>{
-      'menuColor': (color, () => original.copyWith(menuColor: color)),
-      'borderColor': (color, () => original.copyWith(borderColor: color)),
-      'borderRadius': (radius, () => original.copyWith(borderRadius: radius)),
-      'menuDecoration': (
-        decoration,
-        () => original.copyWith(menuDecoration: decoration),
+      'standardStyle': (
+        standardStyle,
+        () => original.copyWith(standardStyle: standardStyle),
       ),
-      'menuBlur': (blur, () => original.copyWith(menuBlur: blur)),
+      'borderRadius': (radius, () => original.copyWith(borderRadius: radius)),
       'menuShadows': (
         const <BoxShadow>[],
         () => original.copyWith(menuShadows: const []),
@@ -299,11 +291,16 @@ void main() {
     }
   });
 
-  test('omitted or null back and status styles use the defaults', () {
+  test('omitted or null nested styles use the defaults', () {
     for (final style in const [
       SmartContextMenuStyle(),
-      SmartContextMenuStyle(backButtonStyle: null, statusStyle: null),
+      SmartContextMenuStyle(
+        standardStyle: null,
+        backButtonStyle: null,
+        statusStyle: null,
+      ),
     ]) {
+      expect(style.standardStyle, same(const SmartContextMenuStandardStyle()));
       expect(
         style.backButtonStyle,
         same(const SmartContextMenuBackButtonStyle()),

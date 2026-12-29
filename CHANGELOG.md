@@ -11,6 +11,9 @@
     `loaderVerticalPadding` to the same style without renaming them.
 * **Breaking change.** Remove the deprecated `separatorHeight` alias from
   `SmartContextMenuStyle` and `SmartContextMenuDefaults`. Use `separatorThickness` instead.
+* **Breaking change.** Remove `menuColor`, `borderColor`, `menuDecoration` and `menuBlur`
+  from `SmartContextMenuStyle`. Use `standardStyle.color`, `border` (a `BorderSide`),
+  `decoration` and `blur` instead.
 
 ## 1.3.0
 
