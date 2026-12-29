@@ -3,6 +3,8 @@
 * **Breaking change.** Rename `SmartContextMenuActivationMode.longPress` to
   `automatic`. The default mode still opens the menu on long press, secondary
   click or from code. The `manual` mode still opens it only from code.
+* **Breaking change.** Rename `SmartContextMenuHeaderDetails.alignment` to
+  `previewAlignment`. It still follows the preview independently of `menuAlignment`.
 * **Breaking change.** Remove the deprecated Back and status fields from the
   `SmartContextMenuStyle` constructor, getters and `copyWith`. Use `backButtonStyle`
   and `statusStyle` instead. Both have been available since 1.1.0.

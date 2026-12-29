@@ -16,7 +16,7 @@ For example, `base.copyWith(menuAlignment: SmartContextMenuAlignment.center)`
 centers a narrow menu under the preview. Use `SmartContextMenuAlignment.left`
 or `SmartContextMenuAlignment.right` for a physical edge, or
 `SmartContextMenuAlignment.auto` to restore automatic positioning.
-The preview and `header.alignment` keep following the widget.
+The preview and `header.previewAlignment` keep following the widget.
 
 ## Change the spacing or size
 

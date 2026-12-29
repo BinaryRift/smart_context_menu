@@ -201,9 +201,11 @@ void main() {
     testWidgets(
       'changing the menu edge leaves the header at the preview edge',
       (tester) async {
+        late SmartContextMenuHeaderDetails header;
         await tester.pumpWidget(
           headerMenu(
             alignment: Alignment.centerLeft,
+            onHeader: (value) => header = value,
             config: const SmartContextMenuConfig(
               menuWidth: 96,
               menuAlignment: SmartContextMenuAlignment.right,
@@ -213,6 +215,7 @@ void main() {
         await tester.openMenu();
 
         final preview = tester.getRect(previewFinder);
+        expect(header.previewAlignment, Alignment.topLeft);
         expect(preview.left, 30);
         expect(tester.getRect(headerFinder).left, preview.left);
         expect(

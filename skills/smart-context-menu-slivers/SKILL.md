@@ -25,7 +25,7 @@ the scroll view, horizontal padding and movement during a drag.
 - Return a `PinnedHeaderSliver` directly in the list to keep a control
   visible below the status bar. Keep it compact. The preview and actions
   can scroll underneath it.
-- Put `Align(alignment: header.alignment, child: ...)` **inside** the
+- Put `Align(alignment: header.previewAlignment, child: ...)` **inside** the
   sliver to follow the preview's left edge, center or right edge.
 
 ## Match the menu surface
@@ -108,7 +108,7 @@ Widget fileMenu({
       );
       return [
         PinnedHeaderSliver(
-          child: Align(alignment: header.alignment, child: picker),
+          child: Align(alignment: header.previewAlignment, child: picker),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: 8)),
       ];

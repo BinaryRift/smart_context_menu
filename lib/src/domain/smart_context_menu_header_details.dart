@@ -9,7 +9,7 @@ import 'package:meta/meta.dart' show internal;
 /// headerSliversBuilder: (context, header) => [
 ///   SliverToBoxAdapter(
 ///     child: Align(
-///       alignment: header.alignment,
+///       alignment: header.previewAlignment,
 ///       child: ReactionsBar(
 ///         onSelected: (reaction) async {
 ///           await header.close();
@@ -30,14 +30,15 @@ typedef SmartContextMenuHeaderBuilder =
 ///
 /// Passed to [SmartContextMenuHeaderBuilder].
 final class SmartContextMenuHeaderDetails {
-  /// How the preview is aligned horizontally:
-  /// [Alignment.topLeft], [Alignment.topCenter] or [Alignment.topRight],
-  /// depending on where the widget is on the screen. Changing
+  /// The horizontal alignment of the preview. The widget’s position on the
+  /// screen determines whether this is [Alignment.topLeft],
+  /// [Alignment.topCenter] or [Alignment.topRight]. Changing
   /// [SmartContextMenuConfig.menuAlignment] leaves this value unchanged.
   ///
   /// The slivers have the same horizontal padding as the preview, so
-  /// `Align(alignment: alignment)` puts a widget at the edge of the preview.
-  final Alignment alignment;
+  /// `Align(alignment: header.previewAlignment)` lines up the content with
+  /// the left edge, center or right edge of the preview.
+  final Alignment previewAlignment;
 
   /// Runs from 0 to 1 as the slivers appear and back to 0 as they hide.
   ///
@@ -52,7 +53,7 @@ final class SmartContextMenuHeaderDetails {
   /// ```dart
   /// ScaleTransition(
   ///   scale: header.animation.drive(CurveTween(curve: Curves.easeOutBack)),
-  ///   alignment: Alignment(header.alignment.x, 1),
+  ///   alignment: Alignment(header.previewAlignment.x, 1),
   ///   child: ReactionsBar(onSelected: react),
   /// )
   /// ```
@@ -71,7 +72,7 @@ final class SmartContextMenuHeaderDetails {
   /// Created by the menu for [SmartContextMenuHeaderBuilder].
   @internal
   const SmartContextMenuHeaderDetails({
-    required this.alignment,
+    required this.previewAlignment,
     required this.animation,
     required Future<void> Function() close,
   }) : _close = close;

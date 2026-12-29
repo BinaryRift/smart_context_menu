@@ -8,7 +8,7 @@ import '../../domain/smart_context_menu_alignment.dart';
 /// How the preview, the menu and the header slivers line up horizontally.
 final class SmartContextMenuHorizontalLayout {
   /// The preview and header slivers always follow the widget.
-  final Alignment alignment;
+  final Alignment previewAlignment;
   final EdgeInsets padding;
 
   /// Where to place the padded menu box on the screen.
@@ -19,7 +19,7 @@ final class SmartContextMenuHorizontalLayout {
   final EdgeInsets menuPadding;
 
   const SmartContextMenuHorizontalLayout._(
-    this.alignment,
+    this.previewAlignment,
     this.padding,
     this.menuAlignment,
     this.menuPadding,
@@ -35,18 +35,18 @@ final class SmartContextMenuHorizontalLayout {
   }) {
     final centerX = anchorRect.center.dx;
     final screenCenter = screenWidth / 2;
-    final Alignment alignment;
+    final Alignment previewAlignment;
     final EdgeInsets padding;
     if ((centerX - screenCenter).abs() < GestureThresholds.centerThreshold) {
-      alignment = Alignment.topCenter;
+      previewAlignment = Alignment.topCenter;
       padding = EdgeInsets.zero;
     } else if (centerX < screenCenter) {
-      alignment = Alignment.topLeft;
+      previewAlignment = Alignment.topLeft;
       padding = EdgeInsets.only(
         left: anchorRect.left.clamp(screenPadding.left, screenWidth),
       );
     } else {
-      alignment = Alignment.topRight;
+      previewAlignment = Alignment.topRight;
       padding = EdgeInsets.only(
         right: (screenWidth - anchorRect.right).clamp(
           screenPadding.right,
@@ -62,9 +62,9 @@ final class SmartContextMenuHorizontalLayout {
     final freeWidth = screenWidth - insets.horizontal - menuWidth;
     if (freeWidth <= 0) {
       return SmartContextMenuHorizontalLayout._(
-        alignment,
+        previewAlignment,
         padding,
-        alignment,
+        previewAlignment,
         insets,
       );
     }
@@ -72,7 +72,7 @@ final class SmartContextMenuHorizontalLayout {
     final available = padding.deflateRect(
       Rect.fromLTWH(0, anchorRect.top, screenWidth, anchorRect.height),
     );
-    final preview = alignment.inscribe(
+    final preview = previewAlignment.inscribe(
       Size(math.min(anchorRect.width, available.width), anchorRect.height),
       available,
     );
@@ -90,9 +90,9 @@ final class SmartContextMenuHorizontalLayout {
         right: padding.right.clamp(insets.right, insets.right + freeWidth),
       );
       return SmartContextMenuHorizontalLayout._(
-        alignment,
+        previewAlignment,
         padding,
-        alignment,
+        previewAlignment,
         menuPadding,
       );
     }
@@ -101,7 +101,7 @@ final class SmartContextMenuHorizontalLayout {
     // without scaling the distance from the edge of the screen.
     final fraction = ((left - insets.left) / freeWidth).clamp(0.0, 1.0);
     return SmartContextMenuHorizontalLayout._(
-      alignment,
+      previewAlignment,
       padding,
       FractionalOffset(fraction, 0),
       insets,

@@ -21,25 +21,25 @@ void main() {
   test('centers under a widget in the middle of the screen', () {
     final layout = _layout(150);
 
-    expect(layout.alignment, Alignment.topCenter);
+    expect(layout.previewAlignment, Alignment.topCenter);
     expect(layout.padding, EdgeInsets.zero);
   });
 
   test('centers under a widget a few pixels off the middle', () {
-    expect(_layout(155).alignment, Alignment.topCenter);
+    expect(_layout(155).previewAlignment, Alignment.topCenter);
   });
 
   test('lines up with the left edge of a widget on the left', () {
     final layout = _layout(30);
 
-    expect(layout.alignment, Alignment.topLeft);
+    expect(layout.previewAlignment, Alignment.topLeft);
     expect(layout.padding, const EdgeInsets.only(left: 30));
   });
 
   test('lines up with the right edge of a widget on the right', () {
     final layout = _layout(270);
 
-    expect(layout.alignment, Alignment.topRight);
+    expect(layout.previewAlignment, Alignment.topRight);
     expect(layout.padding, const EdgeInsets.only(right: 30));
   });
 
@@ -71,10 +71,10 @@ void main() {
       final left = _layout(120, menuWidth: 280);
       final right = _layout(180, menuWidth: 280);
 
-      expect(left.alignment, Alignment.topLeft);
+      expect(left.previewAlignment, Alignment.topLeft);
       expect(left.padding, const EdgeInsets.only(left: 120));
       expect(left.menuPadding, const EdgeInsets.only(left: 104, right: 16));
-      expect(right.alignment, Alignment.topRight);
+      expect(right.previewAlignment, Alignment.topRight);
       expect(right.padding, const EdgeInsets.only(right: 120));
       expect(right.menuPadding, const EdgeInsets.only(left: 16, right: 104));
     });

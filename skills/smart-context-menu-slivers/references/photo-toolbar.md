@@ -18,7 +18,7 @@ reuse a few app buttons such as Copy link and Save, with localized
 tooltips, callbacks and disabled states for this photo. Tapping a tool
 keeps the menu open. Pass an empty string for a missing caption.
 
-`header.alignment` sets the anchor but doesn't limit the caption to
+`header.previewAlignment` sets the anchor but doesn't limit the caption to
 the photo's width. Here the gallery already knows the displayed width
 of each tile. Pass that width in logical pixels as `photoWidth` so
 long captions wrap within the photo's edges.
@@ -32,7 +32,7 @@ contrast, replace its `FadeTransition` with a `SmartContextMenuPanel`
 using the same `opacity`.
 
 For an optional scale effect, grow the toolbar from its bottom edge
-on the side chosen by `header.alignment`. Use `header.animation.drive`
+on the side chosen by `header.previewAlignment`. Use `header.animation.drive`
 for the scale. Creating a `CurvedAnimation` inside the builder would
 leave one to dispose on every rebuild. Keep the original animation
 for opacity because the scale curve can overshoot 1. For a simple
@@ -57,9 +57,9 @@ Widget photoMenu({
     headerSliversBuilder: (context, header) => [
       PinnedHeaderSliver(
         child: Align(
-          alignment: header.alignment,
+          alignment: header.previewAlignment,
           child: ScaleTransition(
-            alignment: Alignment(header.alignment.x, 1),
+            alignment: Alignment(header.previewAlignment.x, 1),
             scale: header.animation.drive(
               CurveTween(curve: Curves.easeOutBack),
             ),
@@ -74,7 +74,7 @@ Widget photoMenu({
       if (caption.trim().isNotEmpty)
         SliverToBoxAdapter(
           child: Align(
-            alignment: header.alignment,
+            alignment: header.previewAlignment,
             child: Container(
               margin: const EdgeInsets.only(bottom: 8),
               constraints: BoxConstraints(maxWidth: photoWidth),

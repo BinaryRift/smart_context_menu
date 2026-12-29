@@ -101,7 +101,7 @@ SmartContextMenuHeaderBuilder? reactionHeader(
     return [
       PinnedHeaderSliver(
         child: Align(
-          alignment: header.alignment,
+          alignment: header.previewAlignment,
           child: SmartContextMenuPanel(
             opacity: header.animation,
             child: Wrap(
@@ -137,7 +137,7 @@ bubble alone when both commands are unavailable. If users can only
 react, keep the app's separate reaction picker or offer the allowed
 reactions as menu items.
 
-`header.alignment` follows the preview's actual position on either
+`header.previewAlignment` follows the preview's actual position on either
 side. `PinnedHeaderSliver` keeps the controls reachable while a long
 message scrolls underneath. The panel inherits the menu surface and
 fades with `header.animation`, so turn off the extra header fade.

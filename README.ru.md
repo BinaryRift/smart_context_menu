@@ -1384,9 +1384,9 @@ GestureDetector(
 вместе с виджетом, когда его тянут или когда меню растягивается. Builder получает
 `SmartContextMenuHeaderDetails`:
 
-- `alignment` зависит от положения превью и сохраняется при смене `menuAlignment`. У слайверов тот же горизонтальный
-  отступ, что у виджета, поэтому `Align(alignment: header.alignment)` прижимает контент
-  к краю виджета.
+- `previewAlignment` зависит от положения превью и сохраняется при смене `menuAlignment`.
+  Используйте `Align(alignment: header.previewAlignment)`, чтобы выровнять контент
+  по левому краю, центру или правому краю превью.
 - `animation` идёт от 0 до 1, пока слайверы появляются, и обратно, пока исчезают, —
   по ней можно анимировать свой контент вместе с меню.
 - `close()` закрывает меню. Он завершается на трёх четвертях анимации закрытия, как у пункта,
@@ -1400,7 +1400,7 @@ SmartContextMenu(
   headerSliversBuilder: (context, header) => [
     SliverToBoxAdapter(
       child: Align(
-        alignment: header.alignment,
+        alignment: header.previewAlignment,
         child: ReactionsBar(
           onSelected: (reaction) async {
             await header.close();
@@ -1424,7 +1424,7 @@ SmartContextMenu(
 ScaleTransition(
   scale: header.animation.drive(CurveTween(curve: Curves.easeOutBack)),
   // Grows from the bottom edge, next to the widget.
-  alignment: Alignment(header.alignment.x, 1),
+  alignment: Alignment(header.previewAlignment.x, 1),
   child: ReactionsBar(onSelected: react),
 )
 ```
@@ -1440,7 +1440,7 @@ ScaleTransition(
 headerSliversBuilder: (context, header) => [
   PinnedHeaderSliver(
     child: Align(
-      alignment: header.alignment,
+      alignment: header.previewAlignment,
       child: ReactionsBar(onSelected: react),
     ),
   ),
@@ -2150,6 +2150,10 @@ SmartContextMenuItem.simple(
 
 Замените `SmartContextMenuActivationMode.longPress` на `SmartContextMenuActivationMode.automatic`.
 Поведение по умолчанию не изменилось.
+
+### Выравнивание над превью
+
+В `headerSliversBuilder` замените `header.alignment` на `header.previewAlignment`.
 
 ### Стили меню
 

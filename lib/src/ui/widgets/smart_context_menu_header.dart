@@ -34,7 +34,7 @@ final class SmartContextMenuHeader {
 
   List<Widget> build(BuildContext context) {
     final header = SmartContextMenuHeaderDetails(
-      alignment: layout.alignment,
+      previewAlignment: layout.previewAlignment,
       animation: animation,
       close: close,
     );

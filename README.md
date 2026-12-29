@@ -1365,9 +1365,9 @@ To show your own content above the widget while the menu is open, pass `headerSl
 It returns a list of slivers, which fade in and out with the menu and move with the widget
 when it is dragged or the menu is stretched. The builder gets `SmartContextMenuHeaderDetails`:
 
-- `alignment` follows the preview, independently of `menuAlignment`. The slivers have
-  the same horizontal padding as the widget, so `Align(alignment: header.alignment)` puts
-  your content at the edge of the widget.
+- `previewAlignment` follows the preview, independently of `menuAlignment`.
+  Use `Align(alignment: header.previewAlignment)` to line up your content with
+  the left edge, center or right edge of the preview.
 - `animation` runs from 0 to 1 as the slivers appear and back as they hide, to animate
   your content with the menu.
 - `close()` closes the menu. It completes three quarters through the closing, as an item
@@ -1381,7 +1381,7 @@ SmartContextMenu(
   headerSliversBuilder: (context, header) => [
     SliverToBoxAdapter(
       child: Align(
-        alignment: header.alignment,
+        alignment: header.previewAlignment,
         child: ReactionsBar(
           onSelected: (reaction) async {
             await header.close();
@@ -1405,7 +1405,7 @@ on every rebuild, and a `CurvedAnimation` created there is never disposed.
 ScaleTransition(
   scale: header.animation.drive(CurveTween(curve: Curves.easeOutBack)),
   // Grows from the bottom edge, next to the widget.
-  alignment: Alignment(header.alignment.x, 1),
+  alignment: Alignment(header.previewAlignment.x, 1),
   child: ReactionsBar(onSelected: react),
 )
 ```
@@ -1421,7 +1421,7 @@ under it. It covers them there, so keep it small:
 headerSliversBuilder: (context, header) => [
   PinnedHeaderSliver(
     child: Align(
-      alignment: header.alignment,
+      alignment: header.previewAlignment,
       child: ReactionsBar(onSelected: react),
     ),
   ),
@@ -2130,6 +2130,10 @@ macOS. The iOS Simulator runs debug builds only.
 
 Replace `SmartContextMenuActivationMode.longPress` with `SmartContextMenuActivationMode.automatic`.
 The default behavior is unchanged.
+
+### Header alignment
+
+In `headerSliversBuilder`, replace `header.alignment` with `header.previewAlignment`.
 
 ### Menu styles
 

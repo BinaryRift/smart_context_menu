@@ -59,7 +59,7 @@ final class _SmartContextMenuPreviewState
         child: Padding(
           padding: widget.layout.padding,
           child: Align(
-            alignment: widget.layout.alignment,
+            alignment: widget.layout.previewAlignment,
             child: SizedBox.fromSize(
               size: widget.size,
               child: KeyedSubtree(

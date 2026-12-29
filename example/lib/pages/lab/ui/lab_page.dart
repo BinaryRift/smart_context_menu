@@ -351,11 +351,11 @@ final class _LabPageState extends State<LabPage> {
 
     return (context, header) {
       final reactions = Align(
-        alignment: header.alignment,
+        alignment: header.previewAlignment,
         child: ScaleTransition(
           scale: header.animation.drive(CurveTween(curve: Curves.easeOutBack)),
           // Grows from the bottom edge, next to the preview.
-          alignment: Alignment(header.alignment.x, 1),
+          alignment: Alignment(header.previewAlignment.x, 1),
           child: ReactionsBar(
             opacity: header.animation,
             onSelected: (reaction) async {
@@ -393,7 +393,7 @@ final class _LabPageState extends State<LabPage> {
       child: Padding(
         padding: const EdgeInsets.only(top: 8),
         child: Align(
-          alignment: header.alignment,
+          alignment: header.previewAlignment,
           child: _useMenuSurfaceForHeader
               ? SmartContextMenuPanel(
                   width: headerSize,

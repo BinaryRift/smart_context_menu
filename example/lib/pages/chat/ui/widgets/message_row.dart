@@ -110,12 +110,12 @@ final class _MessageRowState extends State<MessageRow> {
     return [
       PinnedHeaderSliver(
         child: Align(
-          alignment: header.alignment,
+          alignment: header.previewAlignment,
           child: ScaleTransition(
             scale: header.animation.drive(
               CurveTween(curve: Curves.easeOutBack),
             ),
-            alignment: Alignment(header.alignment.x, 1),
+            alignment: Alignment(header.previewAlignment.x, 1),
             child: ReactionsBar(
               expandable: true,
               opacity: header.animation,

@@ -14,7 +14,7 @@ final headerFinder = find.byKey(const ValueKey(headerText));
 final screenPadding = const SmartContextMenuConfig().screenPadding;
 
 /// A menu for a 100-wide widget placed by [alignment], with a 60-wide header
-/// lined up by [SmartContextMenuHeaderDetails.alignment].
+/// lined up by [SmartContextMenuHeaderDetails.previewAlignment].
 ///
 /// Without [headerHeight], the menu has no header.
 Widget headerMenu({
@@ -45,7 +45,7 @@ Widget headerMenu({
                   return [
                     SliverToBoxAdapter(
                       child: Align(
-                        alignment: header.alignment,
+                        alignment: header.previewAlignment,
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: onHeaderTap,

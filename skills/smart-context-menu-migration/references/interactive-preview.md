@@ -95,7 +95,7 @@ return SmartContextMenu(
   headerSliversBuilder: (context, header) => [
     PinnedHeaderSliver(
       child: Align(
-        alignment: header.alignment,
+        alignment: header.previewAlignment,
         child: SmartContextMenuPanel(
           opacity: header.animation,
           child: favoriteButton,
