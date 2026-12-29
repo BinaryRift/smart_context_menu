@@ -16,8 +16,8 @@
 </p>
 
 **Easy to customize, down to the last detail.**<br>
-You have two surfaces at your disposal
-— adaptive [Liquid Glass](#liquid-glass) and classic Standard. Both support theming.
+Choose adaptive [Liquid Glass](#liquid-glass), classic Standard, or
+[build your own surface](#custom-surfaces).
 You can [style the entire menu or individual items](#appearance) to match your app.
 With [`SmartContextMenuPanel`](#reuse-the-surface-with-smartcontextmenupanel),
 you can apply the same styling to any widget of your own,
@@ -89,6 +89,8 @@ Sending good vibes your way!
   refracts the backdrop, including [on the web](#liquid-glass-on-the-web)
   with CanvasKit or Skwasm. Choose Standard directly or let the menu switch
   to it automatically when Glass is unavailable.
+- **[Custom surfaces](#custom-surfaces).** Wrap the whole menu or a reactions
+  bar in your own widget and control how it appears and disappears.
 - **Light and dark themes.** When your app switches themes, the open menu,
   its header panels, and the widget preview update together. If the widget
   changes size or a new capture fails, the menu keeps the previous preview.
@@ -152,6 +154,7 @@ Sending good vibes your way!
   - [Platform support](#platform-support)
   - [Liquid Glass on the web](#liquid-glass-on-the-web)
   - [Configure Glass and Standard](#configure-glass-and-standard)
+  - [Custom surfaces](#custom-surfaces)
   - [Reuse the surface with `SmartContextMenuPanel`](#reuse-the-surface-with-smartcontextmenupanel)
 - [AI Skills](#ai-skills)
 - [Advanced usage](#advanced-usage)
@@ -284,8 +287,8 @@ uses `onPreviewTap` to open a photo.
 | `fadeHeaderSlivers` | Whether the slivers fade in and out with the menu, `true` by default. |
 | `headerSliversDelay` | Shows the slivers later than the menu, no delay by default. |
 
-Customize the surface in [Liquid Glass](#liquid-glass), or see [Advanced usage](#advanced-usage)
-for gestures, item types, and configuration.
+Configure [Glass and Standard](#configure-glass-and-standard) or [build a custom surface](#custom-surfaces).
+See [Advanced usage](#advanced-usage) for gestures, item types, and configuration.
 
 [↑ Back to contents](#contents)
 
@@ -392,15 +395,70 @@ The menu's `borderRadius` sets the corner radius for both built-in surfaces. `ba
 blurs the whole screen behind either surface. Try the surface settings in **Lab → Liquid Glass**
 in the example app.
 
-`standardStyle` also applies when Glass falls back to Standard.
+`standardStyle` also applies when Glass or a custom surface falls back to Standard.
 
 [Migrating to 2.0.0](#migrating-to-200)
+
+### Custom surfaces
+
+Starting with 2.0.0, use `SmartContextMenuSurface.custom` to wrap a panel in your
+own widget or a third-party effect. For a new fill or border with Standard’s
+blur, shadows and animation, use `standardStyle.decoration`.
+
+In the example app, choose **Settings → Surface → Custom**. Open **Share** in
+Files or expand the reactions bar in Chat. The [gradient surface](example/lib/resources/app_theme/gradient_surface.dart)
+adapts to the current theme. Here’s a shorter version that takes your app’s gradient.
+
+```dart
+SmartContextMenuStyle withGradient(
+  SmartContextMenuStyle style,
+  Gradient gradient,
+) {
+  return style.copyWith(
+    surface: SmartContextMenuSurface.custom(
+      builder: (context, details, child) {
+        if (MediaQuery.highContrastOf(context)) return null;
+
+        return FadeTransition(
+          opacity: details.animation,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: gradient,
+              borderRadius: details.borderRadius,
+              boxShadow: details.shadows,
+            ),
+            child: ClipRRect(borderRadius: details.borderRadius, child: child),
+          ),
+        );
+      },
+    ),
+  );
+}
+```
+
+Pass `withGradient(style, gradient)` as the menu config’s `style`.
+`SmartContextMenuSurfaceBuilder` receives a single `child` for the whole stack
+of menu levels. The package handles width, placement, gestures, Liquid Stretch
+and submenu transitions. Your widget controls clipping, shadows and animation,
+including the content fade.
+
+- Wrap `child` once or return it unchanged for a bare panel.
+- Return `null` to use Standard for this panel. The example does this for high
+  contrast. Your builder decides when to fall back, including when an effect
+  is unavailable.
+
+| `SmartContextMenuSurfaceDetails` | What the builder receives |
+| --- | --- |
+| `borderRadius` | The panel’s radius override or the style’s radius. |
+| `animation` | From 0 to 1 on opening and back to 0 on closing. A standalone panel defaults to a constant 1. |
+| `shadows` | Explicit `menuShadows`. Use your own defaults for `null` and omit shadows for `[]`. |
+| `style` | The effective style for this panel. |
 
 ### Reuse the surface with `SmartContextMenuPanel`
 
 Use `SmartContextMenuPanel` to apply the same surface, corner radius and shadows to a widget.
-Pass the style from the example above or omit `style` to use `SmartContextMenuTheme`.
-On CanvasKit and Skwasm, a standalone panel outside a menu uses Standard.
+Pass the menu’s style or omit `style` to use `SmartContextMenuTheme` outside a menu.
+When Glass is requested on CanvasKit or Skwasm, a standalone panel outside a menu uses Standard.
 In native apps with shader filter support, it can switch from Standard to Glass
 as soon as the shader is ready.
 
@@ -415,9 +473,10 @@ SmartContextMenuPanel(
 ```
 
 In a menu header, omit `style` to share the menu's surface, including Liquid Glass
-on the web. Pass `animation: header.animation` to the panel so its contents and
-backdrop effects animate together. Set `fadeHeaderSlivers: false` on the menu
-to avoid fading the panel twice.
+on the web. Pass `animation: header.animation` to the panel. Glass and Standard
+animate automatically. A custom builder runs separately for each panel and
+receives the animation as `details.animation`. If the panel handles its own fade,
+set `fadeHeaderSlivers: false` on the menu. This disables the fade for all header slivers.
 
 <table>
   <tr>
@@ -1690,7 +1749,7 @@ The [Styling](skills/smart-context-menu-styling/SKILL.md) skill helps your AI as
 adapt your favorite preset to your app’s colors and typography.
 
 The look of the menu is set by `SmartContextMenuStyle`, the `style` of the config. See
-[Liquid Glass](#liquid-glass) for the two surfaces and their controls.
+[Glass and Standard](#configure-glass-and-standard) or [custom surfaces](#custom-surfaces).
 The Back item, the loading, error and empty items, and rows have their own parts of it:
 [`backButtonStyle`](#back-item-style), [`statusStyle`](#status-style) and
 [`rowStyle`](#row-style). All fields have defaults:
@@ -1717,7 +1776,7 @@ Liquid Glass panels have no shadow by default. Standard panels use two shadows o
 platforms and a lighter shadow drawn with `Canvas.drawShadow` on the web. These Standard
 defaults also apply when Liquid Glass falls back to Standard.
 
-An explicit `menuShadows` list applies to both surfaces. Pass your own `BoxShadow` values,
+An explicit `menuShadows` list applies to both built-in surfaces. Pass your own `BoxShadow` values,
 use `menuShadows: SmartContextMenuDefaults.menuShadows` for the two original shadows,
 or set `menuShadows: []` to disable shadows even during fallback.
 
@@ -1871,8 +1930,9 @@ Back item pinned to the top of a submenu:
 
 The padding and icon size come from the menu style. A line always appears below the Back item.
 
-The automatic fill uses `standardStyle.color` on Standard and the glass tint at 14% opacity on Liquid
-Glass. Setting just `backgroundColor` keeps the row's usual shape, divider and blur, including
+The automatic fill uses `standardStyle.color` on Standard and custom surfaces,
+and the glass tint at 14% opacity on Liquid Glass. Setting just `backgroundColor`
+keeps the row's usual shape, divider and blur, including
 the scroll-driven blur animation on Glass. Passing `null` to `copyWith` keeps the current color.
 Create a new `SmartContextMenuBackButtonStyle` without `backgroundColor` to return to the automatic fill.
 
@@ -2139,6 +2199,17 @@ The default behavior is unchanged.
 ### Header alignment
 
 In `headerSliversBuilder`, replace `header.alignment` with `header.previewAlignment`.
+
+### Panels and surfaces
+
+Rename `SmartContextMenuPanel.opacity` to `animation`. In a header, pass
+`animation: header.animation`. Flutter’s `FadeTransition` still takes `opacity`.
+
+`SmartContextMenuSurface` is now a class. Keep `.glass` and `.standard`.
+Replace `.values` with the list of surfaces your app offers. If you stored
+`.index` or `.name`, map `0` or `'glass'` to `.glass` and `1` or `'standard'`
+to `.standard`. Add a default branch to exhaustive switches for
+[custom surfaces](#custom-surfaces).
 
 ### Menu styles
 

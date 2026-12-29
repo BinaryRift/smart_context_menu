@@ -220,9 +220,9 @@ final class _AppearancePageState extends State<AppearancePage> {
     );
     final preset = config(app);
     // A preset's explicit Standard surface takes precedence.
-    final surface = app.style.surface == SmartContextMenuSurface.standard
+    final surface = preset.style.surface == SmartContextMenuSurface.standard
         ? SmartContextMenuSurface.standard
-        : preset.style.surface;
+        : app.style.surface;
     final effectiveConfig = preset.copyWith(
       style: preset.style.copyWith(
         surface: surface,

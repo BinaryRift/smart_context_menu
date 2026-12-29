@@ -11,6 +11,7 @@ import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_divider.dar
 import 'package:smart_context_menu_example/core/data/demo_loader.dart';
 import 'package:smart_context_menu_example/pages/appearance/ui/appearance_styles.dart';
 import 'package:smart_context_menu_example/pages/appearance/ui/theme_styles.dart';
+import 'package:smart_context_menu_example/resources/app_theme/gradient_surface.dart';
 
 import '../helpers/menu_tester.dart';
 
@@ -18,6 +19,15 @@ void main() {
   Future<void> openAppearance(WidgetTester tester) async {
     await tester.pumpPhoneApp();
     await tester.tap(find.text('Appearance'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> selectSurface(WidgetTester tester, String label) async {
+    await tester.tap(find.byIcon(CupertinoIcons.gear));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(label));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
   }
 
@@ -97,14 +107,10 @@ void main() {
 
       for (final (surface, label) in [
         (SmartContextMenuSurface.standard, 'Standard'),
+        (gradientSurface, 'Custom'),
         (SmartContextMenuSurface.glass, 'Glass'),
       ]) {
-        await tester.tap(find.byIcon(CupertinoIcons.gear));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(label));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Done'));
-        await tester.pumpAndSettle();
+        await selectSurface(tester, label);
         await openPreset(tester, name);
         final menuStyle = tester
             .widget<SmartContextMenuOverlay>(overlay)
@@ -119,18 +125,24 @@ void main() {
     });
   }
 
-  testWidgets('Paper uses Standard when the app requests Glass', (
-    tester,
-  ) async {
-    await openAppearance(tester);
-    await openPreset(tester, 'Paper');
+  for (final surface in ['Glass', 'Custom']) {
+    testWidgets('Paper uses Standard when the app requests $surface', (
+      tester,
+    ) async {
+      await openAppearance(tester);
+      await selectSurface(tester, surface);
+      await openPreset(tester, 'Paper');
 
-    final overlay = tester.widget<SmartContextMenuOverlay>(
-      find.byType(SmartContextMenuOverlay),
-    );
-    expect(overlay.config.style.surface, SmartContextMenuSurface.standard);
-    expect(overlay.config.style.standardStyle, same(paperStyle.standardStyle));
-  });
+      final overlay = tester.widget<SmartContextMenuOverlay>(
+        find.byType(SmartContextMenuOverlay),
+      );
+      expect(overlay.config.style.surface, SmartContextMenuSurface.standard);
+      expect(
+        overlay.config.style.standardStyle,
+        same(paperStyle.standardStyle),
+      );
+    });
+  }
 
   testWidgets('Background blur applies to Glass and Standard presets', (
     tester,

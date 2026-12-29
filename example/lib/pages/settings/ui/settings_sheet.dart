@@ -5,6 +5,7 @@ import 'package:flutter/material.dart' show ThemeMode;
 import 'package:smart_context_menu/smart_context_menu.dart';
 
 import '../../../core/settings/settings_scope.dart';
+import '../../../resources/app_theme/gradient_surface.dart';
 
 /// Shows [SettingsSheet] from the bottom of the screen.
 Future<void> showSettingsSheet(BuildContext context) {
@@ -72,12 +73,14 @@ final class SettingsSheet extends StatelessWidget {
                   trailing:
                       CupertinoSlidingSegmentedControl<SmartContextMenuSurface>(
                         groupValue: settings.surface,
+                        proportionalWidth: true,
                         onValueChanged: (surface) {
                           if (surface != null) settings.surface = surface;
                         },
                         children: const {
                           SmartContextMenuSurface.glass: Text('Glass'),
                           SmartContextMenuSurface.standard: Text('Standard'),
+                          gradientSurface: Text('Custom'),
                         },
                       ),
                 ),

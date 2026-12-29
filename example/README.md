@@ -74,6 +74,13 @@ The gear in the navigation bar opens the settings of all menus: the theme, hapti
 moving the widget back down after a submenu, and slow animations. They are applied with
 one `SmartContextMenuTheme` above the app (`lib/main.dart`).
 
+Choose **Settings → Surface → Custom** to try the
+[gradient surface](lib/resources/app_theme/gradient_surface.dart).
+Open **Share** in Files to see one surface resize across levels. In Chat,
+expand the reactions bar to see the same builder style a second panel.
+The builder returns `null` in high contrast so each panel uses Standard.
+Paper keeps its Standard surface and Lab → Liquid Glass has its own selector.
+
 ### Files
 
 Basic menus on files in a grid and a list ([files_page.dart](lib/pages/files/ui/files_page.dart)).

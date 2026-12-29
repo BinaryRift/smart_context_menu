@@ -2,10 +2,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
+// ignore: implementation_imports
+import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_standard_surface.dart';
 import 'package:smart_context_menu_example/main.dart';
 import 'package:smart_context_menu_example/pages/files/ui/files_page.dart';
 import 'package:smart_context_menu_example/pages/lab/ui/lab_page.dart';
+import 'package:smart_context_menu_example/resources/app_theme/gradient_surface.dart';
 
+import 'helpers/chat_tester.dart';
 import 'helpers/menu_tester.dart';
 
 void main() {
@@ -80,6 +84,45 @@ void main() {
     await tester.tap(switchOf('Background blur'));
     await tester.pumpAndSettle();
     expect(config().style.backgroundBlur, isNull);
+  });
+
+  testWidgets('Custom switches both chat panels to Standard in high contrast', (
+    tester,
+  ) async {
+    await tester.openChat();
+    await openSettings(tester);
+    await tester.tap(find.text('Custom'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+
+    final theme = SmartContextMenuTheme.of(tester.element(myMessage));
+    expect(theme.style.surface, gradientSurface);
+    await tester.openMenu(myMessage);
+    await tester.pumpAndSettle();
+    final panels = find.byType(SmartContextMenuPanel);
+    final gradients = find.descendant(
+      of: panels,
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is DecoratedBox &&
+            widget.decoration is BoxDecoration &&
+            (widget.decoration as BoxDecoration).gradient is LinearGradient,
+      ),
+    );
+    expect(panels, findsNWidgets(2));
+    for (final content in [find.text('Reply'), find.text('👍')]) {
+      expect(find.ancestor(of: content, matching: gradients), findsOneWidget);
+    }
+
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(highContrast: true);
+    await tester.pumpAndSettle();
+    expect(gradients, findsNothing);
+    expect(find.byType(SmartContextMenuStandardSurface), findsNWidgets(2));
+    expect(find.text('Reply').hitTestable(), findsOneWidget);
+    expect(find.text('👍').hitTestable(), findsOneWidget);
   });
 
   testWidgets('Show touches draws a circle under the finger', (tester) async {
