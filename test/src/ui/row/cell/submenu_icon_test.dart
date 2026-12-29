@@ -1,5 +1,4 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -39,7 +38,7 @@ void main() {
         ),
       ], textDirection: TextDirection.rtl);
 
-      final icon = find.byIcon(CupertinoIcons.chevron_back);
+      final icon = find.byIcon(defaultStyle.submenuIcon);
       final cell = tester.cellFrameOf(find.byIcon(copyIcon));
       expect(tester.getRect(icon).top - cell.top, 4);
       expect(tester.getRect(icon).left - cell.left, 4);

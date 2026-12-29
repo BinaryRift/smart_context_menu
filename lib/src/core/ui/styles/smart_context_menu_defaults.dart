@@ -261,18 +261,43 @@ abstract final class SmartContextMenuDefaults {
 
   // Icons
 
+  static const _iconFont = 'SmartContextMenuIcons';
+  static const _iconPackage = 'smart_context_menu';
+
   /// The default of [SmartContextMenuStyle.submenuIcon].
-  static const IconData submenuIcon = CupertinoIcons.chevron_forward;
+  static const IconData submenuIcon = IconData(
+    0xe001,
+    fontFamily: _iconFont,
+    fontPackage: _iconPackage,
+    matchTextDirection: true,
+  );
 
   /// The default of [SmartContextMenuBackButtonStyle.icon].
-  static const IconData backIcon = CupertinoIcons.chevron_back;
+  static const IconData backIcon = IconData(
+    0xe002,
+    fontFamily: _iconFont,
+    fontPackage: _iconPackage,
+    matchTextDirection: true,
+  );
 
   /// The default of [SmartContextMenuStatusStyle.errorIcon].
-  static const IconData errorIcon = CupertinoIcons.exclamationmark_triangle;
+  static const IconData errorIcon = IconData(
+    0xe003,
+    fontFamily: _iconFont,
+    fontPackage: _iconPackage,
+  );
 
   /// The default of [SmartContextMenuStatusStyle.retryIcon].
-  static const IconData retryIcon = CupertinoIcons.refresh;
+  static const IconData retryIcon = IconData(
+    0xe004,
+    fontFamily: _iconFont,
+    fontPackage: _iconPackage,
+  );
 
   /// The default of [SmartContextMenuStatusStyle.emptyIcon].
-  static const IconData emptyIcon = CupertinoIcons.tray;
+  static const IconData emptyIcon = IconData(
+    0xe005,
+    fontFamily: _iconFont,
+    fontPackage: _iconPackage,
+  );
 }

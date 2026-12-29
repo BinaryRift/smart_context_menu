@@ -69,3 +69,6 @@ keystore.properties
 
 # Local tooling for recording the example on simulators.
 /example/tool/readme/
+
+# Only the compiled icon font is needed by Flutter.
+/tool/icons/

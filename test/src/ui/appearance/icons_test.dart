@@ -1,7 +1,9 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'dart:convert';
+
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' show Icons;
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -9,6 +11,30 @@ import '../../../helpers/appearance_tester.dart';
 import '../../../helpers/menu_tester.dart';
 
 void main() {
+  testWidgets('bundles the font used by all five default icons', (
+    tester,
+  ) async {
+    const icons = [
+      SmartContextMenuDefaults.submenuIcon,
+      SmartContextMenuDefaults.backIcon,
+      SmartContextMenuDefaults.errorIcon,
+      SmartContextMenuDefaults.retryIcon,
+      SmartContextMenuDefaults.emptyIcon,
+    ];
+    final manifest =
+        jsonDecode(await rootBundle.loadString('FontManifest.json'))
+            as List<dynamic>;
+    final families = manifest.map((font) => font['family']);
+    for (final icon in icons) {
+      expect(icon.fontPackage, 'smart_context_menu');
+      expect(families, contains(icon.fontFamily));
+    }
+    expect(
+      icons.map((icon) => icon.codePoint).toSet(),
+      hasLength(icons.length),
+    );
+  });
+
   testWidgets('uses the default icons', (tester) async {
     await tester.pumpMenu(items: submenuItems());
     await tester.openMenu();
@@ -27,11 +53,22 @@ void main() {
       textDirection: TextDirection.rtl,
     );
     await tester.openMenu();
-    expect(find.byIcon(CupertinoIcons.chevron_back), findsOneWidget);
+    void expectMirrored(IconData icon) {
+      final glyph = find.descendant(
+        of: find.byIcon(icon).first,
+        matching: find.byType(RichText),
+      );
+      expect(
+        tester.getTopLeft(glyph).dx,
+        greaterThan(tester.getTopRight(glyph).dx),
+      );
+    }
+
+    expectMirrored(SmartContextMenuDefaults.submenuIcon);
 
     await tester.tap(find.text('More'));
     await tester.settleMenu();
-    expect(find.byIcon(CupertinoIcons.chevron_forward), findsWidgets);
+    expectMirrored(SmartContextMenuDefaults.backIcon);
   });
 
   testWidgets('applies the submenu and back icons', (tester) async {

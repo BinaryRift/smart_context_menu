@@ -1798,6 +1798,10 @@ const style = SmartContextMenuStyle(
 );
 ```
 
+В пакет входит шрифт со стрелками подменю и возврата, а также иконками ошибки,
+повторной попытки и пустого состояния. Их можно использовать и отдельно, например
+`const Icon(SmartContextMenuDefaults.submenuIcon)`. Обе стрелки учитывают направление текста.
+
 Цвет из `titleStyle` используется для активных пунктов, кроме destructive; неактивные
 и destructive пункты берут `disabledForegroundColor` и `destructiveColor`. Нажатый пункт
 подсвечивается полупрозрачным цветом текста или `highlightColor`, если он задан.
@@ -1882,7 +1886,7 @@ const style = SmartContextMenuStyle(
 | `borderRadius` | Углы стандартного фона; с `decoration` не действует. | 16 px сверху |
 | `foregroundColor` | Цвет текста и иконки. | `null`: цвета меню |
 | `titleStyle` | Стиль текста поверх `titleStyle` меню. | полужирный |
-| `icon` | Иконка перед текстом. Стандартная смотрит в другую сторону при письме справа налево. | `CupertinoIcons.chevron_back` |
+| `icon` | Иконка перед текстом. Стандартная смотрит в другую сторону при письме справа налево. | `SmartContextMenuDefaults.backIcon` |
 
 Отступы, подсветка нажатия и размер иконки берутся из стиля меню, а под пунктом «Назад» всегда
 есть линия.
@@ -1918,9 +1922,9 @@ const style = SmartContextMenuStyle(
 | Поле | Что делает | По умолчанию |
 | --- | --- | --- |
 | `titleAlign` | Выравнивание текста между `leading` и `trailing`. | `TextAlign.center` |
-| `errorIcon` | Иконка после текста пункта ошибки. | `CupertinoIcons.exclamationmark_triangle` |
-| `retryIcon` | Иконка пункта ошибки, который повторяет загрузку. | `CupertinoIcons.refresh` |
-| `emptyIcon` | Иконка после текста пункта пустого состояния. | `CupertinoIcons.tray` |
+| `errorIcon` | Иконка после текста пункта ошибки. | `SmartContextMenuDefaults.errorIcon` |
+| `retryIcon` | Иконка пункта ошибки, который повторяет загрузку. | `SmartContextMenuDefaults.retryIcon` |
+| `emptyIcon` | Иконка после текста пункта пустого состояния. | `SmartContextMenuDefaults.emptyIcon` |
 | `loadingIndicator` | Индикатор пунктов загрузки и загружающегося подменю или страницы, в своём размере. | `null`: `CupertinoActivityIndicator` |
 | `loaderVerticalPadding` | Отступ сверху и снизу от индикатора загружающегося подменю или страницы. | `12` |
 

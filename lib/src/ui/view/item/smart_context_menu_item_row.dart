@@ -1,9 +1,7 @@
 // ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart'
-    show CupertinoDynamicColor, CupertinoIcons;
+import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
 import 'package:flutter/widgets.dart';
 
-import '../../../core/ui/styles/smart_context_menu_defaults.dart';
 import '../../../domain/smart_context_menu_item.dart';
 import '../../../domain/smart_context_menu_style.dart';
 
@@ -117,10 +115,7 @@ final class SmartContextMenuSubmenuIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(
-      style.submenuIcon == SmartContextMenuDefaults.submenuIcon &&
-              Directionality.of(context) == TextDirection.rtl
-          ? CupertinoIcons.chevron_back
-          : style.submenuIcon,
+      style.submenuIcon,
       size: size,
       color: isDisabled
           ? CupertinoDynamicColor.resolve(

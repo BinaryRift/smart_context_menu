@@ -1,8 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 // ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart'
-    show CupertinoDynamicColor, CupertinoIcons;
+import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
 import 'package:flutter/widgets.dart';
 
 import '../../core/ui/motion/tokens/motion_curves.dart';
@@ -80,10 +79,7 @@ final class SmartContextMenuBackItem extends StatelessWidget {
             .merge(backStyle.titleStyle)
             .copyWith(color: backStyle.foregroundColor),
         leading: Icon(
-          backStyle.icon == SmartContextMenuDefaults.backIcon &&
-                  Directionality.of(context) == TextDirection.rtl
-              ? CupertinoIcons.chevron_forward
-              : backStyle.icon,
+          backStyle.icon,
           size: style.defaultIconSize,
           color: CupertinoDynamicColor.maybeResolve(
             backStyle.foregroundColor ?? style.defaultIconColor,

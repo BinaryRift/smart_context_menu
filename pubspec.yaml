@@ -38,5 +38,9 @@ dev_dependencies:
   leak_tracker_flutter_testing: any
 
 flutter:
+  fonts:
+    - family: SmartContextMenuIcons
+      fonts:
+        - asset: assets/fonts/SmartContextMenuIcons.ttf
   shaders:
     - lib/src/ui/shaders/smart_context_menu_glass.frag

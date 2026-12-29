@@ -1777,6 +1777,10 @@ const style = SmartContextMenuStyle(
 );
 ```
 
+The package includes its own font for the submenu and Back arrows and the error,
+retry, and empty icons. You can also use them directly, for example
+`const Icon(SmartContextMenuDefaults.submenuIcon)`. Both arrows follow the text direction.
+
 The color of `titleStyle` is used for enabled items that are not destructive; disabled
 and destructive items use `disabledForegroundColor` and `destructiveColor`. A pressed item
 is highlighted with a translucent title color, or with `highlightColor` if it is set.
@@ -1861,7 +1865,7 @@ Back item pinned to the top of a submenu:
 | `borderRadius` | The corners of the default background; ignored with a `decoration`. | 16 px at the top |
 | `foregroundColor` | The color of the title and the icon. | `null`: the colors of the menu |
 | `titleStyle` | The style of the title, merged over the `titleStyle` of the menu. | semibold |
-| `icon` | The icon before the title. The default one points the other way in right-to-left text. | `CupertinoIcons.chevron_back` |
+| `icon` | The icon before the title. The default one points the other way in right-to-left text. | `SmartContextMenuDefaults.backIcon` |
 
 The padding, the press highlight and the icon size come from the menu style, and a line is
 always drawn below the Back item.
@@ -1896,9 +1900,9 @@ indicator of a loading submenu or page:
 | Field | What it does | Default |
 | --- | --- | --- |
 | `titleAlign` | The alignment of the title between the leading and the trailing. | `TextAlign.center` |
-| `errorIcon` | The icon after the title of an error item. | `CupertinoIcons.exclamationmark_triangle` |
-| `retryIcon` | The icon of an error item that retries a failed load. | `CupertinoIcons.refresh` |
-| `emptyIcon` | The icon after the title of an empty item. | `CupertinoIcons.tray` |
+| `errorIcon` | The icon after the title of an error item. | `SmartContextMenuDefaults.errorIcon` |
+| `retryIcon` | The icon of an error item that retries a failed load. | `SmartContextMenuDefaults.retryIcon` |
+| `emptyIcon` | The icon after the title of an empty item. | `SmartContextMenuDefaults.emptyIcon` |
 | `loadingIndicator` | The indicator of loading items and of a loading submenu or page, shown at its own size. | `null`: `CupertinoActivityIndicator` |
 | `loaderVerticalPadding` | The space above and below the indicator of a loading submenu or page. | `12` |
 
