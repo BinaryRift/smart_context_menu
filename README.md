@@ -141,7 +141,6 @@ Sending good vibes your way!
 
 ## Contents
 
-- [Why not `CupertinoContextMenu`?](#why-not-cupertinocontextmenu)
 - [Getting started](#getting-started)
 - [Usage](#usage)
   - [Message menu](#message-menu)
@@ -187,26 +186,6 @@ Sending good vibes your way!
 - [Coming soon](#coming-soon)
 - [Additional information](#additional-information)
 
-## Why not `CupertinoContextMenu`?
-
-`CupertinoContextMenu` from Flutter opens a list of actions on a long press only.
-This package keeps the long press and adds what apps usually need:
-
-- A right click, a two-finger click on a trackpad and cursor hover on desktop and the web.
-- Submenus: static, async or paginated, with swipe back.
-- Rows of compact actions side by side, as in the menus of iOS.
-- Drag-to-select across the items.
-- A liquid stretch that ties the menu to the preview under your finger.
-- Smooth height changes, and the preview gliding up to make room as the menu opens.
-- Your own slivers above the widget, such as a reactions bar.
-- Opening from a button in the widget or from code.
-- Full control over the look: one theme for all menus or a config per menu, a style for
-  the colors, text, blur and shadows, styles for items and your own item content.
-- Full control over the behavior: the width and height of the menu, its distance to the
-  widget and the screen edges, haptics, and closing on a tap outside or with swipe back.
-
-[↑ Back to contents](#contents)
-
 ## Getting started
 
 Requires Flutter 3.32 or later (Dart 3.8).
@@ -247,6 +226,8 @@ Open the menu with a long press, a right-click, or a two-finger click on a track
 
 With the [Setup](skills/smart-context-menu-setup/SKILL.md) skill, your AI assistant
 can add a menu to your widget and configure how it opens.
+If you’re switching from `CupertinoContextMenu` or another menu, use the
+[Migration](skills/smart-context-menu-migration/SKILL.md) skill.
 
 See [Usage](#usage) for a message menu with actions and a tappable preview.
 
@@ -607,6 +588,10 @@ Create items with the method that matches what the item does:
 | `SmartContextMenuItem.empty` | Shows a submenu without items. | [Empty item](#empty-item) |
 | `SmartContextMenuItem.separator` | Separates groups of items. | [Separator](#separator) |
 | `SmartContextMenuItem.row` | Shows other items as compact cells side by side in one line. | [Row](#row) |
+
+Describe the actions you need, and your AI assistant can use the
+[Items](skills/smart-context-menu-items/SKILL.md) skill to choose item types
+and group actions into rows, sections, and submenus.
 
 Async items and async or paginated submenus load their data themselves: the menu calls
 the loader, shows the loading and error states, and keeps the result until it closes.
@@ -1369,6 +1354,9 @@ Dispose a controller you create when it is no longer needed; the menu disposes i
     </td>
   </tr>
 </table>
+
+With the [Slivers](skills/smart-context-menu-slivers/SKILL.md) skill, your AI assistant
+can pin a reactions bar above the preview or make a caption scroll with the photo.
 
 To show your own content above the widget while the menu is open, pass `headerSliversBuilder`.
 It returns a list of slivers, which fade in and out with the menu and move with the widget
