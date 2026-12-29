@@ -4,36 +4,13 @@ import '../core/ui/styles/smart_context_menu_defaults.dart';
 import 'smart_context_menu_activation_mode.dart';
 import 'smart_context_menu_alignment.dart';
 import 'smart_context_menu_frame_rate.dart';
-import 'smart_context_menu_labels.dart';
-import 'smart_context_menu_style.dart';
 
-/// The behavior and appearance of a [SmartContextMenu].
+/// Behavior, dimensions and positioning of a [SmartContextMenu].
 ///
-/// Every field has a default, so set only what you need. The appearance is
-/// set by [style].
-///
-/// To use one config for all menus in the app or in a part of the tree, set
-/// it with a [SmartContextMenuTheme]. Pass it to [SmartContextMenu.config]
-/// to set it for one menu: it replaces the theme then.
-///
-/// ```dart
-/// const menuConfig = SmartContextMenuConfig(
-///   menuWidth: 220,
-///   labels: SmartContextMenuLabels(retry: 'Retry'),
-///   style: SmartContextMenuStyle(
-///     standardStyle: SmartContextMenuStandardStyle(blur: SmartContextMenuBlur.small),
-///   ),
-/// );
-///
-/// SmartContextMenuTheme(
-///   config: menuConfig,
-///   child: child,
-/// )
-/// ```
+/// Set [SmartContextMenuTheme.config] to share behavior across menus.
+/// [SmartContextMenu.config] replaces this group for one menu while
+/// preserving the inherited style and labels.
 final class SmartContextMenuConfig {
-  /// The strings shown by the menu itself.
-  final SmartContextMenuLabels labels;
-
   /// Whether to play haptic feedback.
   ///
   /// Feedback plays when the menu opens on long press, an item is
@@ -118,14 +95,8 @@ final class SmartContextMenuConfig {
   /// or [SmartContextMenuFrameRate.once] for one image per opening.
   final SmartContextMenuFrameRate webGlassFrameRate;
 
-  /// The appearance of the menu.
-  ///
-  /// Defaults to `const SmartContextMenuStyle()`.
-  final SmartContextMenuStyle style;
-
   /// Creates a menu configuration.
   const SmartContextMenuConfig({
-    this.labels = const SmartContextMenuLabels(),
     this.enableHaptics = true,
     this.enableSwipeBack = true,
     this.barrierDismissible = true,
@@ -137,7 +108,6 @@ final class SmartContextMenuConfig {
     this.menuGap = SmartContextMenuDefaults.menuGap,
     this.moveBackDown = false,
     this.webGlassFrameRate = SmartContextMenuFrameRate.auto,
-    this.style = const SmartContextMenuStyle(),
   });
 
   /// Creates a copy of this config with the given fields replaced.
@@ -148,7 +118,6 @@ final class SmartContextMenuConfig {
   /// );
   /// ```
   SmartContextMenuConfig copyWith({
-    SmartContextMenuLabels? labels,
     bool? enableHaptics,
     bool? enableSwipeBack,
     bool? barrierDismissible,
@@ -160,10 +129,8 @@ final class SmartContextMenuConfig {
     double? menuGap,
     bool? moveBackDown,
     SmartContextMenuFrameRate? webGlassFrameRate,
-    SmartContextMenuStyle? style,
   }) {
     return SmartContextMenuConfig(
-      labels: labels ?? this.labels,
       enableHaptics: enableHaptics ?? this.enableHaptics,
       enableSwipeBack: enableSwipeBack ?? this.enableSwipeBack,
       barrierDismissible: barrierDismissible ?? this.barrierDismissible,
@@ -175,7 +142,6 @@ final class SmartContextMenuConfig {
       menuGap: menuGap ?? this.menuGap,
       moveBackDown: moveBackDown ?? this.moveBackDown,
       webGlassFrameRate: webGlassFrameRate ?? this.webGlassFrameRate,
-      style: style ?? this.style,
     );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../../domain/smart_context_menu_config.dart';
 import '../../domain/smart_context_menu_item.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../keys/service_item_key.dart';
 import '../state/smart_context_menu_hover_controller.dart';
 import '../view/item/smart_context_menu_item_view.dart';
@@ -12,14 +12,14 @@ import '../view/item/smart_context_menu_item_view.dart';
 /// title and icon unless the item has its own.
 final class SmartContextMenuRetryRow extends StatelessWidget {
   final SmartContextMenuErrorItem? item;
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final SmartContextMenuHoverController hoverController;
   final VoidCallback onRetry;
 
   const SmartContextMenuRetryRow({
     super.key,
     required this.item,
-    required this.config,
+    required this.theme,
     required this.hoverController,
     required this.onRetry,
   });
@@ -29,7 +29,7 @@ final class SmartContextMenuRetryRow extends StatelessWidget {
     return SmartContextMenuItemView.error(
       key: ServiceItemKey.retry,
       onRetry: onRetry,
-      config: config,
+      theme: theme,
       hoverController: hoverController,
       item: item ?? SmartContextMenuItem.error(),
     );

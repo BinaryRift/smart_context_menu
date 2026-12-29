@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_blur.dart';
-import '../../domain/smart_context_menu_config.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../state/smart_context_menu_hover_controller.dart';
 import '../widgets/smart_context_menu_back_item.dart';
 import '../widgets/widget_size_listener.dart';
@@ -9,7 +9,7 @@ import '../widgets/widget_size_listener.dart';
 /// Pins the back item above a submenu list and clips the list at the glass rim.
 final class SmartContextMenuSubmenuView extends StatefulWidget {
   final Widget list;
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final SmartContextMenuHoverController hoverController;
   final VoidCallback onBack;
   final Color? glassTint;
@@ -17,7 +17,7 @@ final class SmartContextMenuSubmenuView extends StatefulWidget {
   const SmartContextMenuSubmenuView({
     super.key,
     required this.list,
-    required this.config,
+    required this.theme,
     required this.hoverController,
     required this.onBack,
     this.glassTint,
@@ -58,7 +58,7 @@ final class _SmartContextMenuSubmenuViewState
   }
 
   SmartContextMenuBackBlurClipper? _glassBlurClipper(BuildContext context) {
-    final style = widget.config.style;
+    final style = widget.theme.style;
     final backStyle = style.backButtonStyle;
     if (widget.glassTint == null ||
         backStyle.decoration != null ||
@@ -84,7 +84,7 @@ final class _SmartContextMenuSubmenuViewState
 
   Widget _buildBackItem(SmartContextMenuBackBlurClipper? clipper) {
     final backItem = SmartContextMenuBackItem(
-      config: widget.config,
+      theme: widget.theme,
       hoverController: widget.hoverController,
       onTap: widget.onBack,
       glassTint: widget.glassTint,

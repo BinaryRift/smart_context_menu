@@ -14,9 +14,9 @@ import 'package:flutter/widgets.dart'
         TransitionRoute;
 
 import '../../core/ui/motion/tokens/motion_durations.dart';
-import '../../domain/smart_context_menu_config.dart';
 import '../../domain/smart_context_menu_header_details.dart';
 import '../../domain/smart_context_menu_item.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../state/smart_context_menu_glass_shader.dart';
 import '../view/smart_context_menu_overlay.dart';
 
@@ -25,7 +25,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
   final ValueListenable<ui.Image?> snapshot;
   final String heroTag;
   final List<SmartContextMenuItem> items;
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final SmartContextMenuResolvedGlass? glass;
   final RenderRepaintBoundary? webPage;
   final FutureOr<void> Function()? onPreviewTap;
@@ -41,7 +41,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     required this.snapshot,
     required this.heroTag,
     required this.items,
-    required this.config,
+    required this.theme,
     this.glass,
     this.webPage,
     this.onPreviewTap,
@@ -55,7 +55,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
   bool get opaque => false;
 
   @override
-  bool get barrierDismissible => config.barrierDismissible;
+  bool get barrierDismissible => theme.config.barrierDismissible;
 
   @override
   Color? get barrierColor => const Color(0x00000000);
@@ -95,7 +95,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
       anchorRect: anchorRect,
       heroTag: heroTag,
       items: items,
-      config: config,
+      theme: theme,
       glass: glass,
       webPage: webPage,
       snapshot: snapshot,

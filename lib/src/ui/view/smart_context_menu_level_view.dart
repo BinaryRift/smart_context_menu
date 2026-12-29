@@ -6,10 +6,10 @@ import '../../controllers/smart_context_menu_overlay_controller.dart';
 import '../../core/ui/motion/tokens/motion_durations.dart';
 import '../../core/ui/motion/transitions/tricky_transition.dart';
 import '../../core/ui/styles/smart_context_menu_defaults.dart';
-import '../../domain/smart_context_menu_config.dart';
 import '../../domain/smart_context_menu_item.dart';
 import '../../domain/smart_context_menu_level.dart';
 import '../../domain/smart_context_menu_row_size.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../keys/service_item_key.dart';
 import '../layout/smart_context_menu_separator_rule.dart';
 import '../state/smart_context_menu_hover_controller.dart';
@@ -27,7 +27,7 @@ import 'smart_context_menu_submenu_view.dart';
 final class SmartContextMenuLevelView extends StatelessWidget {
   final SmartMenuLevel level;
   final SmartContextMenuOverlayController controller;
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final SmartContextMenuHoverController hoverController;
   final Color? glassTint;
 
@@ -35,7 +35,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
     super.key,
     required this.level,
     required this.controller,
-    required this.config,
+    required this.theme,
     required this.hoverController,
     this.glassTint,
   });
@@ -65,7 +65,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
     if (!hasBack) return list;
     return SmartContextMenuSubmenuView(
       list: list,
-      config: config,
+      theme: theme,
       hoverController: hoverController,
       onBack: controller.popSubmenu,
       glassTint: glassTint,
@@ -82,7 +82,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
   }) {
     if (hasBack && index == 0) {
       return SmartContextMenuBackItem.placeholder(
-        config: config,
+        theme: theme,
         hoverController: hoverController,
         onTap: controller.popSubmenu,
       );
@@ -100,7 +100,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       child = SmartContextMenuItemView(
         key: ServiceItemKey.empty,
         item: level.emptyItem ?? SmartContextMenuItem.empty(),
-        config: config,
+        theme: theme,
         hoverController: hoverController,
       );
       isTransitionState = true;
@@ -108,7 +108,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       child = _dividedFromItems(
         SmartContextMenuRetryRow(
           item: level.errorItem,
-          config: config,
+          theme: theme,
           hoverController: hoverController,
           onRetry: () => controller.onRetryLoad(level),
         ),
@@ -145,7 +145,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
     return SmartContextMenuItemView(
       key: ServiceItemKey.loader,
       item: level.loadingItem ?? _defaultLoadingItem(),
-      config: config,
+      theme: theme,
       hoverController: hoverController,
     );
   }
@@ -160,7 +160,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
   // A row after the items is divided from them as they are from each other.
   Widget _dividedFromItems(Widget row) {
     final last = level.items.where((item) => !_isHidden(item)).lastOrNull;
-    if (!config.style.dividersBetweenItems ||
+    if (!theme.style.dividersBetweenItems ||
         last == null ||
         last is SmartContextMenuSeparatorItem) {
       return row;
@@ -168,14 +168,14 @@ final class SmartContextMenuLevelView extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SmartContextMenuDivider(style: config.style),
+        SmartContextMenuDivider(style: theme.style),
         row,
       ],
     );
   }
 
   SmartContextMenuLoadingItem _defaultLoadingItem() {
-    final statusStyle = config.style.statusStyle;
+    final statusStyle = theme.style.statusStyle;
     return SmartContextMenuItem.loading(
       padding: EdgeInsets.symmetric(
         vertical: statusStyle.loaderVerticalPadding,
@@ -210,7 +210,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       SmartContextMenuRowItem() => _buildRow(item),
       _ => _buildItemView(item),
     };
-    if (!config.style.dividersBetweenItems) return itemView;
+    if (!theme.style.dividersBetweenItems) return itemView;
 
     // The item stays the first child, so it keeps its state when the divider
     // appears, for example after the next page loads.
@@ -223,7 +223,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       children: [
         itemView,
         if (next != null && _needsDividerBetween(item, next))
-          SmartContextMenuDivider(style: config.style),
+          SmartContextMenuDivider(style: theme.style),
       ],
     );
   }
@@ -267,7 +267,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
 
   // The row is not an item for drag-to-select and hover: its cells are.
   Widget _buildRow(SmartContextMenuRowItem row) {
-    final style = config.style;
+    final style = theme.style;
     final cells = _cellsOf(row);
     final hasDividers =
         row.dividersBetweenChildren ?? style.dividersBetweenItems;
@@ -309,7 +309,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       return SmartContextMenuItemView.async(
         key: ValueKey(item.id),
         item: item,
-        config: config,
+        theme: theme,
         onTap: controller.handleItemTap,
         cachedItem: controller.cache.resolvedItems[parentId],
         onLoaded: (item) => controller.cache.resolvedItems[parentId] = item,
@@ -321,7 +321,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       key: ValueKey(item.id),
       onTap: controller.handleItemTap,
       item: item,
-      config: config,
+      theme: theme,
       hoverController: hoverController,
       rowSize: rowSize,
     );

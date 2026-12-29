@@ -7,11 +7,11 @@ import 'package:flutter/widgets.dart';
 
 import '../../../core/ui/motion/tokens/motion_durations.dart';
 import '../../../core/ui/motion/transitions/tricky_transition.dart';
-import '../../../domain/smart_context_menu_config.dart';
 import '../../../domain/smart_context_menu_item.dart';
 import '../../../domain/smart_context_menu_item_state.dart';
 import '../../../domain/smart_context_menu_row_size.dart';
 import '../../../domain/smart_context_menu_style.dart';
+import '../../../domain/smart_context_menu_theme_data.dart';
 import '../../extensions/render_object_ext.dart';
 import '../../keys/item_content_key.dart';
 import '../../keys/service_item_key.dart';
@@ -23,7 +23,7 @@ import 'smart_context_menu_status_content.dart';
 
 final class SmartContextMenuItemView extends StatefulWidget {
   final SmartContextMenuItem item;
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final SmartContextMenuAsyncResult? cachedItem;
   final void Function(SmartContextMenuAsyncResult item)? onLoaded;
   final VoidCallback? onRetry;
@@ -36,7 +36,7 @@ final class SmartContextMenuItemView extends StatefulWidget {
   const SmartContextMenuItemView({
     super.key,
     required this.item,
-    required this.config,
+    required this.theme,
     this.onTap,
     this.hoverController,
     this.rowSize,
@@ -47,7 +47,7 @@ final class SmartContextMenuItemView extends StatefulWidget {
   const SmartContextMenuItemView.async({
     super.key,
     required this.item,
-    required this.config,
+    required this.theme,
     this.onTap,
     required this.onLoaded,
     this.cachedItem,
@@ -58,7 +58,7 @@ final class SmartContextMenuItemView extends StatefulWidget {
   const SmartContextMenuItemView.error({
     super.key,
     required this.item,
-    required this.config,
+    required this.theme,
     required this.onRetry,
     this.hoverController,
     this.rowSize,
@@ -115,8 +115,7 @@ final class _SmartContextMenuItemViewState
         SmartContextMenuRowItem() => false,
       };
   SmartContextMenuItem get _item => _resolvedItem ?? widget.item;
-  SmartContextMenuConfig get _config => widget.config;
-  SmartContextMenuStyle get _style => widget.config.style;
+  SmartContextMenuStyle get _style => widget.theme.style;
 
   // A failed load keeps the padding of the loading item, so the item does
   // not change its size.
@@ -291,7 +290,7 @@ final class _SmartContextMenuItemViewState
           SmartContextMenuEmptyItem() => ItemContentKey.empty,
         },
         item: item,
-        config: _config,
+        theme: widget.theme,
         foregroundColor: state.foregroundColor,
         // The menu retries the failed load on tap.
         retries: _error != null,
@@ -436,6 +435,6 @@ final class _SmartContextMenuItemViewState
   }
 
   void _generateFeedback() {
-    if (_config.enableHaptics) HapticFeedback.selectionClick();
+    if (widget.theme.config.enableHaptics) HapticFeedback.selectionClick();
   }
 }

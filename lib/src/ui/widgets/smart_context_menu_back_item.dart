@@ -8,8 +8,8 @@ import '../../core/ui/motion/tokens/motion_curves.dart';
 import '../../core/ui/motion/tokens/motion_durations.dart';
 import '../../core/ui/styles/smart_context_menu_defaults.dart';
 import '../../domain/smart_context_menu_blur.dart';
-import '../../domain/smart_context_menu_config.dart';
 import '../../domain/smart_context_menu_item.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../keys/service_item_key.dart';
 import '../state/smart_context_menu_hover_controller.dart';
 import '../view/item/smart_context_menu_item_view.dart';
@@ -24,7 +24,7 @@ final class SmartContextMenuBackItem extends StatelessWidget {
     darkColor: Color(0x38FFFFFF),
   );
 
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final SmartContextMenuHoverController hoverController;
   final VoidCallback onTap;
   final Color? glassTint;
@@ -38,7 +38,7 @@ final class SmartContextMenuBackItem extends StatelessWidget {
   /// the items below.
   const SmartContextMenuBackItem({
     super.key,
-    required this.config,
+    required this.theme,
     required this.hoverController,
     required this.onTap,
     this.glassTint,
@@ -50,7 +50,7 @@ final class SmartContextMenuBackItem extends StatelessWidget {
   /// at the top of the submenu list.
   const SmartContextMenuBackItem.placeholder({
     super.key,
-    required this.config,
+    required this.theme,
     required this.hoverController,
     required this.onTap,
   }) : glassTint = null,
@@ -60,7 +60,7 @@ final class SmartContextMenuBackItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = config.style;
+    final style = theme.style;
     final backStyle = style.backButtonStyle;
     final decoration = backStyle.decoration;
     final glassTint = decoration == null ? this.glassTint : null;
@@ -69,12 +69,12 @@ final class SmartContextMenuBackItem extends StatelessWidget {
           ? ServiceItemKey.backPlaceholder
           : ServiceItemKey.back,
       onTap: (_) => onTap(),
-      config: config,
+      theme: theme,
       hoverController: hoverController,
       item: SmartContextMenuItem.simple(
         onTap: onTap,
         closeOnTap: false,
-        title: config.labels.back,
+        title: theme.labels.back,
         titleStyle: style.titleStyle
             .merge(backStyle.titleStyle)
             .copyWith(color: backStyle.foregroundColor),

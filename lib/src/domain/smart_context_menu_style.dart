@@ -20,8 +20,8 @@ import 'smart_context_menu_surface.dart';
 /// The appearance of a [SmartContextMenu]: colors, blurs, radii, text
 /// and icons.
 ///
-/// Set it as [SmartContextMenuConfig.style], in a [SmartContextMenuTheme]
-/// or for one menu. Every field has a default, so set only what you need.
+/// Set [SmartContextMenuTheme.style] or [SmartContextMenu.style].
+/// Every field has a default, so set only what you need.
 /// The back item, the status items and the rows have their own parts:
 /// [backButtonStyle], [statusStyle] and [rowStyle].
 ///
@@ -29,7 +29,7 @@ import 'smart_context_menu_surface.dart';
 /// current theme brightness. A plain [Color] is used as is in both themes.
 ///
 /// ```dart
-/// const menuConfig = SmartContextMenuConfig(
+/// const menuTheme = SmartContextMenuThemeData(
 ///   style: SmartContextMenuStyle(
 ///     surface: SmartContextMenuSurface.standard,
 ///     standardStyle: SmartContextMenuStandardStyle(

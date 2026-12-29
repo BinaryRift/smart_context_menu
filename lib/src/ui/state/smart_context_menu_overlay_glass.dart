@@ -6,14 +6,14 @@ import 'package:flutter/cupertino.dart'
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart';
 
-import '../../domain/smart_context_menu_config.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../widgets/smart_context_menu_background.dart';
 import 'smart_context_menu_glass_shader.dart';
 import 'web_glass_backdrop.dart';
 
 /// The glass shared by the menu and its header panels for one opening.
 final class SmartContextMenuOverlayGlass {
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final VoidCallback onChanged;
 
   SmartContextMenuResolvedGlass? _glass;
@@ -23,7 +23,7 @@ final class SmartContextMenuOverlayGlass {
   bool _pending = false;
 
   SmartContextMenuOverlayGlass({
-    required this.config,
+    required this.theme,
     required SmartContextMenuResolvedGlass? glass,
     required this.onChanged,
   }) : _glass = glass;
@@ -43,7 +43,7 @@ final class SmartContextMenuOverlayGlass {
     if (_brightness != null && _brightness != brightness) {
       _glass = SmartContextMenuGlassShader.resolve(
         current.program,
-        config.style.glassStyle,
+        theme.style.glassStyle,
         context,
       );
     }
@@ -52,7 +52,7 @@ final class SmartContextMenuOverlayGlass {
   }
 
   Color _dim(BuildContext context) =>
-      CupertinoDynamicColor.resolve(config.style.backgroundColor, context);
+      CupertinoDynamicColor.resolve(theme.style.backgroundColor, context);
 
   void captureAfterOpening(
     BuildContext context,
@@ -72,9 +72,9 @@ final class SmartContextMenuOverlayGlass {
           page: page,
           size: MediaQuery.of(context).size,
           pixelRatio: 1,
-          frameRate: config.webGlassFrameRate,
+          frameRate: theme.config.webGlassFrameRate,
           dim: _dim(context),
-          blur: config.style.backgroundBlur,
+          blur: theme.style.backgroundBlur,
           strength: strength,
           onFailure: _useStandard,
         );

@@ -2,9 +2,9 @@
 import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
 import 'package:flutter/widgets.dart';
 
-import '../../../domain/smart_context_menu_config.dart';
 import '../../../domain/smart_context_menu_item.dart';
 import '../../../domain/smart_context_menu_row_size.dart';
+import '../../../domain/smart_context_menu_theme_data.dart';
 import 'smart_context_menu_item_cell.dart';
 import 'smart_context_menu_item_row.dart';
 
@@ -17,7 +17,7 @@ import 'smart_context_menu_item_row.dart';
 /// the trailing of the item.
 final class SmartContextMenuStatusContent extends StatelessWidget {
   final SmartContextMenuStatusItem item;
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
 
   /// The color of the title and of icons without their own color.
   final Color foregroundColor;
@@ -32,7 +32,7 @@ final class SmartContextMenuStatusContent extends StatelessWidget {
   const SmartContextMenuStatusContent({
     super.key,
     required this.item,
-    required this.config,
+    required this.theme,
     required this.foregroundColor,
     this.retries = false,
     this.rowSize,
@@ -40,7 +40,7 @@ final class SmartContextMenuStatusContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = config.style;
+    final style = theme.style;
 
     if (item.child case final child?) {
       return DefaultTextStyle.merge(
@@ -54,7 +54,7 @@ final class SmartContextMenuStatusContent extends StatelessWidget {
       );
     }
 
-    final labels = config.labels;
+    final labels = theme.labels;
     final statusStyle = style.statusStyle;
     // The titles in a list and in a row, and the sign of the state.
     final (String title, String rowTitle, Widget sign) = switch (item) {

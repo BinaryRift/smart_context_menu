@@ -1,10 +1,10 @@
 /// Strings shown by the menu itself.
 ///
-/// Override them to localize the menu, for example in the config of
+/// Override them to localize the menu, for example in
 /// a [SmartContextMenuTheme] to localize all menus at once:
 ///
 /// ```dart
-/// const SmartContextMenuConfig(
+/// const SmartContextMenuThemeData(
 ///   labels: SmartContextMenuLabels(
 ///     back: 'Atrás',
 ///     retry: 'Reintentar',
@@ -82,4 +82,29 @@ final class SmartContextMenuLabels {
     this.rowRetry = "Retry",
     this.rowEmpty = "No items",
   });
+
+  /// Creates a copy with the given translations replaced.
+  SmartContextMenuLabels copyWith({
+    String? back,
+    String? retry,
+    String? loading,
+    String? error,
+    String? empty,
+    String? rowLoading,
+    String? rowError,
+    String? rowRetry,
+    String? rowEmpty,
+  }) {
+    return SmartContextMenuLabels(
+      back: back ?? this.back,
+      retry: retry ?? this.retry,
+      loading: loading ?? this.loading,
+      error: error ?? this.error,
+      empty: empty ?? this.empty,
+      rowLoading: rowLoading ?? this.rowLoading,
+      rowError: rowError ?? this.rowError,
+      rowRetry: rowRetry ?? this.rowRetry,
+      rowEmpty: rowEmpty ?? this.rowEmpty,
+    );
+  }
 }

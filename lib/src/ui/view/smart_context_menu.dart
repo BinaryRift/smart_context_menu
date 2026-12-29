@@ -11,6 +11,9 @@ import '../../domain/smart_context_menu_activation_mode.dart';
 import '../../domain/smart_context_menu_config.dart';
 import '../../domain/smart_context_menu_header_details.dart';
 import '../../domain/smart_context_menu_item.dart';
+import '../../domain/smart_context_menu_labels.dart';
+import '../../domain/smart_context_menu_style.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../routes/smart_context_menu_route.dart';
 import '../state/smart_context_menu_anchor_glass.dart';
 import '../state/smart_context_menu_preview_capture.dart';
@@ -39,8 +42,8 @@ import '../widgets/smart_context_menu_press_detector.dart';
 /// prevent the browser's menu from appearing on a secondary click. This
 /// affects the whole page, including text fields.
 ///
-/// To set the config of all menus in the app or in a part of the tree, wrap
-/// it with a [SmartContextMenuTheme].
+/// Wrap the app or a subtree in [SmartContextMenuTheme] to share behavior,
+/// style and labels across menus.
 ///
 /// To show your own content above the preview, for example a reactions
 /// bar, pass [headerSliversBuilder].
@@ -75,14 +78,20 @@ final class SmartContextMenu extends StatefulWidget {
   /// If empty, the menu does not open by gesture or via [controller].
   final List<SmartContextMenuItem> items;
 
-  /// The behavior and appearance of the menu.
+  /// Behavior, dimensions and positioning of the menu.
   ///
   /// Replaces the config of the nearest [SmartContextMenuTheme] as a whole.
   /// To change a few of its settings, start from it with
-  /// `SmartContextMenuTheme.of(context).copyWith(...)`.
+  /// `SmartContextMenuTheme.of(context).config.copyWith(...)`.
   /// If null, the config of the theme is used, and without a theme
   /// `const SmartContextMenuConfig()`.
   final SmartContextMenuConfig? config;
+
+  /// Replaces the inherited menu and panel style for this menu.
+  final SmartContextMenuStyle? style;
+
+  /// Replaces the inherited strings for this menu.
+  final SmartContextMenuLabels? labels;
 
   /// Opens and closes the menu from code, also from outside [child].
   ///
@@ -141,6 +150,8 @@ final class SmartContextMenu extends StatefulWidget {
     required this.child,
     required this.items,
     this.config,
+    this.style,
+    this.labels,
     this.controller,
     this.onPreviewTap,
     this.headerSliversBuilder,
@@ -194,7 +205,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
   final _glass = SmartContextMenuAnchorGlass();
   late final SmartContextMenuPreviewCapture _preview;
   late final String _heroTag;
-  late SmartContextMenuConfig _config;
+  late SmartContextMenuThemeData _theme;
 
   /// Used when [SmartContextMenu.controller] is null.
   SmartContextMenuController? _ownController;
@@ -204,7 +215,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
 
   List<SmartContextMenuItem> get _items => widget.items;
   bool get _hasInternalActivation =>
-      _config.activationMode == SmartContextMenuActivationMode.automatic;
+      _theme.config.activationMode == SmartContextMenuActivationMode.automatic;
 
   @override
   void initState() {
@@ -220,14 +231,14 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _resolveConfig();
+    _resolveTheme();
     _preview.updateTheme(context);
   }
 
   @override
   void didUpdateWidget(covariant SmartContextMenu oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _resolveConfig();
+    _resolveTheme();
     if (oldWidget.controller != widget.controller) {
       (oldWidget.controller ?? _ownController)?.detach(this);
       _bindController();
@@ -271,9 +282,13 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
     );
   }
 
-  void _resolveConfig() {
-    _config = widget.config ?? SmartContextMenuTheme.of(context);
-    _glass.updateStyle(context, _config.style);
+  void _resolveTheme() {
+    _theme = SmartContextMenuTheme.of(context).copyWith(
+      config: widget.config,
+      style: widget.style,
+      labels: widget.labels,
+    );
+    _glass.updateStyle(context, _theme.style);
   }
 
   void _bindController() {
@@ -290,7 +305,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
   }
 
   Future<void> _handleLongPress() async {
-    if (_config.enableHaptics) {
+    if (_theme.config.enableHaptics) {
       await HapticFeedback.lightImpact();
     }
 
@@ -319,9 +334,9 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
   Future<void> _runOpenSession(int sessionId) async {
     try {
       final navigator = Navigator.of(context, rootNavigator: true);
-      // Capture one config and surface for this opening, before the preview.
-      final config = _config;
-      final surface = _glass.select(context, config.style, navigator);
+      // Capture one theme and surface for this opening, before the preview.
+      final theme = _theme;
+      final surface = _glass.select(context, theme.style, navigator);
       // An app without Cupertino localizations, such as a bare WidgetsApp,
       // gets the English label.
       final localizations =
@@ -351,7 +366,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         snapshot: preview,
         heroTag: _heroTag,
         items: widget.items,
-        config: config,
+        theme: theme,
         glass: surface.glass,
         webPage: surface.webPage,
         onPreviewTap: widget.onPreviewTap,

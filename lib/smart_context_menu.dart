@@ -11,10 +11,10 @@
 ///   an async or paginated submenu, an item loaded on the fly, an item
 ///   rebuilt from the state of the app while the menu is open, a loading,
 ///   error or empty state, or a row of compact cells.
-/// * [SmartContextMenuConfig] sets the behavior and appearance of the menu.
-/// * [SmartContextMenuStyle] sets the appearance, as part of the config;
+/// * [SmartContextMenuConfig] sets behavior, dimensions and positioning.
+/// * [SmartContextMenuStyle] sets the appearance of the menu.
 ///   [SmartContextMenuRowStyle] sets the appearance of rows in it.
-/// * [SmartContextMenuTheme] sets the config for the menus below it.
+/// * [SmartContextMenuTheme] shares [SmartContextMenuThemeData] with menus below it.
 /// * [SmartContextMenuController] opens and closes the menu from code.
 ///
 /// Supporting types:
@@ -69,6 +69,7 @@ export 'src/domain/smart_context_menu_status_style.dart';
 export 'src/domain/smart_context_menu_style.dart';
 export 'src/domain/smart_context_menu_surface.dart';
 export 'src/domain/smart_context_menu_surface_details.dart';
+export 'src/domain/smart_context_menu_theme_data.dart';
 export 'src/ui/theme/smart_context_menu_theme.dart';
 export 'src/ui/view/smart_context_menu.dart';
 export 'src/ui/widgets/smart_context_menu_panel.dart'

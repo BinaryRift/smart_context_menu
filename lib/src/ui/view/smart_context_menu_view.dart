@@ -5,8 +5,11 @@ import '../../core/ui/motion/tokens/motion_durations.dart';
 import '../../core/ui/motion/tokens/motion_timing.dart';
 import '../../core/ui/motion/tokens/motion_translation.dart';
 import '../../controllers/smart_context_menu_overlay_controller.dart';
+import '../../domain/smart_context_menu_config.dart';
+import '../../domain/smart_context_menu_item.dart';
 import '../../domain/smart_context_menu_level.dart';
 import '../../domain/smart_context_menu_navigator.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../extensions/animation_ext.dart';
 import '../state/smart_context_menu_glass_shader.dart';
 import '../state/smart_context_menu_hover_controller.dart';
@@ -15,13 +18,11 @@ import '../widgets/smart_context_menu_level_switcher.dart';
 import '../widgets/smart_context_menu_panel.dart';
 import '../widgets/smart_context_menu_pointer_tracker.dart';
 import 'smart_context_menu_level_view.dart';
-import '../../domain/smart_context_menu_config.dart';
-import '../../domain/smart_context_menu_item.dart';
 import '../widgets/widget_size_listener.dart';
 
 final class SmartContextMenuView extends StatefulWidget {
   final List<SmartContextMenuItem> initialItems;
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final ValueNotifier<double> heightNotifier;
   final ValueNotifier<Offset> previewMotionNotifier;
   final SmartContextMenuResolvedGlass? glass;
@@ -30,7 +31,7 @@ final class SmartContextMenuView extends StatefulWidget {
   const SmartContextMenuView({
     super.key,
     required this.initialItems,
-    required this.config,
+    required this.theme,
     required this.heightNotifier,
     required this.previewMotionNotifier,
     this.glass,
@@ -48,7 +49,7 @@ final class _SmartContextMenuViewState extends State<SmartContextMenuView>
   late final SmartContextMenuStretchController _stretchController;
   final ValueNotifier<bool> _isSwiping = ValueNotifier(false);
 
-  SmartContextMenuConfig get _config => widget.config;
+  SmartContextMenuConfig get _config => widget.theme.config;
 
   @override
   void initState() {
@@ -159,7 +160,7 @@ final class _SmartContextMenuViewState extends State<SmartContextMenuView>
       key: ValueKey(depth),
       level: level,
       controller: _controller,
-      config: _config,
+      theme: widget.theme,
       hoverController: _hoverController,
       glassTint: glassTint,
     );

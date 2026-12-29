@@ -29,7 +29,7 @@ final class SmartContextMenuBlur {
 
   /// No blur.
   ///
-  /// To turn a blur off in [SmartContextMenuConfig], prefer null:
+  /// To turn a blur off in [SmartContextMenuStyle], prefer null:
   /// it skips the blur filter entirely.
   static const none = SmartContextMenuBlur(0);
 

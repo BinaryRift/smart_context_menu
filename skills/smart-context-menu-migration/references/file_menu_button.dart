@@ -73,7 +73,7 @@ class _FileMenuButtonState extends State<FileMenuButton> {
   Widget build(BuildContext context) {
     return SmartContextMenu(
       controller: _menu,
-      config: SmartContextMenuTheme.of(context).copyWith(
+      config: SmartContextMenuTheme.of(context).config.copyWith(
         activationMode: SmartContextMenuActivationMode.manual,
         barrierDismissible: true,
       ),

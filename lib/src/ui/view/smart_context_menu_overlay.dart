@@ -11,6 +11,7 @@ import '../../core/ui/motion/tokens/motion_timing.dart';
 import '../../domain/smart_context_menu_config.dart';
 import '../../domain/smart_context_menu_header_details.dart';
 import '../../domain/smart_context_menu_item.dart';
+import '../../domain/smart_context_menu_theme_data.dart';
 import '../components/fixed_extent_header_delegate.dart';
 import '../components/smart_menu_reactive_physics.dart';
 import '../components/smart_context_menu_scroll_controller.dart';
@@ -35,7 +36,7 @@ final class SmartContextMenuOverlay extends StatefulWidget {
   final ValueListenable<ui.Image?> snapshot;
   final String heroTag;
   final List<SmartContextMenuItem> items;
-  final SmartContextMenuConfig config;
+  final SmartContextMenuThemeData theme;
   final SmartContextMenuResolvedGlass? glass;
   final RenderRepaintBoundary? webPage;
   final FutureOr<void> Function()? onPreviewTap;
@@ -50,7 +51,7 @@ final class SmartContextMenuOverlay extends StatefulWidget {
     required this.snapshot,
     required this.heroTag,
     required this.items,
-    required this.config,
+    required this.theme,
     this.glass,
     this.webPage,
     this.onPreviewTap,
@@ -83,13 +84,13 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   Size? _openedScreenSize;
   double? _openedDevicePixelRatio;
 
-  SmartContextMenuConfig get _config => widget.config;
+  SmartContextMenuConfig get _config => widget.theme.config;
 
   @override
   void initState() {
     super.initState();
     _glass = SmartContextMenuOverlayGlass(
-      config: _config,
+      theme: widget.theme,
       glass: widget.glass,
       onChanged: () => setState(() {}),
     );
@@ -189,15 +190,15 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
             Positioned.fill(
               child: SmartContextMenuBackground(
                 animation: widget.routeAnimation,
-                color: _config.style.backgroundColor,
-                blur: _config.style.backgroundBlur,
+                color: widget.theme.style.backgroundColor,
+                blur: widget.theme.style.backgroundBlur,
               ),
             ),
             Positioned.fill(
               child: NotificationListener<ScrollNotification>(
                 onNotification: _barrier.handleScrollNotification,
                 child: SmartContextMenuPanelScope(
-                  style: _config.style,
+                  style: widget.theme.style,
                   glass: _glass.resolved,
                   webBackdrop: _glass.backdrop,
                   child: _buildContent(),
@@ -356,7 +357,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
         onVerticalDragStart: (_) {},
         child: SmartContextMenuView(
           key: _barrier.menuKey,
-          config: _config,
+          theme: widget.theme,
           initialItems: widget.items,
           heightNotifier: _currentMenuHeight,
           previewMotionNotifier: _previewMotion,
