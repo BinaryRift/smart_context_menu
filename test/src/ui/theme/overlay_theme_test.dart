@@ -6,6 +6,7 @@ import 'package:smart_context_menu/src/ui/view/smart_context_menu_overlay.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_highlight.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_preview.dart';
 
+import '../../../helpers/appearance_tester.dart';
 import '../../../helpers/menu_tester.dart';
 
 void main() {
@@ -101,6 +102,10 @@ void main() {
       final state = tester.state(overlay);
       expect(Navigator.of(state.context), same(root.currentState));
       expect(find.text('Header dark'), findsOneWidget);
+      expect(
+        tester.paintedStyleOf('Header dark').color,
+        SmartContextMenuDefaults.foregroundColor.darkColor,
+      );
       void checkPanels(String mode, Color expected) {
         final panels = find.byKey(ValueKey('custom $mode'));
         expect(panels, findsNWidgets(2));
@@ -131,6 +136,10 @@ void main() {
       expect(list.position.pixels, before);
       expect(find.text('Return'), findsWidgets);
       expect(find.text('Header light'), findsOneWidget);
+      expect(
+        tester.paintedStyleOf('Header light').color,
+        SmartContextMenuDefaults.foregroundColor.color,
+      );
       checkPanels('light', SmartContextMenuDefaults.menuColor.color);
       final data = SmartContextMenuTheme.of(state.context);
       expect(data.brightness, light);

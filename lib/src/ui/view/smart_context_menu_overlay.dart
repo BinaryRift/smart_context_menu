@@ -1,8 +1,6 @@
 import 'dart:async' show FutureOr;
 import 'dart:ui' as ui show Image;
 import 'package:flutter/foundation.dart' show ValueListenable;
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart' show Material, MaterialType;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
@@ -22,6 +20,7 @@ import '../state/smart_context_menu_barrier.dart';
 import '../state/smart_context_menu_glass_shader.dart';
 import '../state/smart_context_menu_header_animation.dart';
 import '../state/smart_context_menu_overlay_glass.dart';
+import '../theme/smart_context_menu_text_style.dart';
 import '../widgets/smart_context_menu_background.dart';
 import '../widgets/smart_context_menu_content.dart';
 import '../widgets/smart_context_menu_header.dart';
@@ -172,8 +171,8 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      type: MaterialType.transparency,
+    return DefaultTextStyle(
+      style: menuTextStyle(context),
       child: Listener(
         onPointerDown: _barrier.handlePointerDown,
         onPointerUp: (event) {
@@ -201,7 +200,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
                   style: widget.theme.style,
                   glass: _glass.resolved,
                   webBackdrop: _glass.backdrop,
-                  child: _buildContent(),
+                  child: Builder(builder: _buildContent),
                 ),
               ),
             ),
@@ -211,7 +210,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(BuildContext context) {
     final media = MediaQuery.of(context);
     final screenHeight = media.size.height;
     final double topSafe = media.padding.top + _config.screenPadding.top;
@@ -228,7 +227,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
       bottomSafe: bottomSafe,
     );
 
-    final headers = _buildHeader();
+    final headers = _buildHeader(context);
     final body = <Widget>[
       _webSliver(
         SliverPersistentHeader(
@@ -335,7 +334,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
   Widget _webSliver(Widget sliver) =>
       widget.webPage == null ? sliver : WebGlassSliver(sliver: sliver);
 
-  List<Widget> _buildHeader() {
+  List<Widget> _buildHeader(BuildContext context) {
     final builder = widget.headerSliversBuilder;
     if (builder == null) return const [];
 
