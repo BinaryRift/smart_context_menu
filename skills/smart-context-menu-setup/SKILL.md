@@ -56,7 +56,8 @@ return SmartContextMenu(
 
 Check the effective `activationMode` before adding another gesture handler.
 The menu uses its explicit `config`, otherwise the nearest
-`SmartContextMenuTheme`, then package defaults.
+`SmartContextMenuTheme` that sets `config`, then package defaults.
+The menu inherits `style` and `labels` independently.
 
 | What should open the menu? | Which mode to use |
 | --- | --- |
@@ -76,7 +77,7 @@ following `config` to that menu. Here `localConfig` is its existing
 nullable config. For an inherited menu, start directly from the theme.
 
 ```dart
-final base = localConfig ?? SmartContextMenuTheme.of(context);
+final base = localConfig ?? SmartContextMenuTheme.of(context).config;
 final config = base.copyWith(enableHaptics: false, barrierDismissible: false);
 ```
 
@@ -121,10 +122,10 @@ outside a menu. It returns `null` there. Leave disposal to the owner.
 If holding the card selects the article, let the card keep that gesture
 and open the menu from its More button. Here the app's `ArticleCard`
 accepts `onLongPress` and `onMore`. Start from the existing local config
-if present, or copy the theme as shown.
+if present, or copy the inherited config as shown.
 
 ```dart
-final base = SmartContextMenuTheme.of(context);
+final base = SmartContextMenuTheme.of(context).config;
 return SmartContextMenu(
   config: base.copyWith(
     activationMode: SmartContextMenuActivationMode.manual,

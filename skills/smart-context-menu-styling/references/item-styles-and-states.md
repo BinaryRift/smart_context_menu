@@ -1,6 +1,6 @@
 # Item styles and states
 
-Start with the effective config for the target menu. Use the built-in
+Start with the effective style and config for the target menu. Use the built-in
 layout for a title with a leading icon or trailing value. Reach for
 `customBuilder` when the content needs a different layout or has to
 react to the item's pointer state.
@@ -36,10 +36,10 @@ cells and dividers. That gives each cell 49.6 when the full width fits.
 import 'package:flutter/cupertino.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
-SmartContextMenuConfig compactMenu(SmartContextMenuConfig base) {
+SmartContextMenuThemeData compactMenu(SmartContextMenuThemeData base) {
   final style = base.style;
   return base.copyWith(
-    menuWidth: 190,
+    config: base.config.copyWith(menuWidth: 190),
     style: style.copyWith(
       itemPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       itemChildrenGap: 8,
@@ -52,6 +52,9 @@ SmartContextMenuConfig compactMenu(SmartContextMenuConfig base) {
   );
 }
 ```
+
+Pass the result to `SmartContextMenuTheme.fromData` for a subtree, or
+pass its `config` and `style` to a single menu.
 
 For the icon strip, set `size: SmartContextMenuRowSize.small` on
 `SmartContextMenuItem.row`. A small cell with a `leading` widget uses its
@@ -96,9 +99,10 @@ children before editing the theme.
 
 ## Status items and Back
 
-Keep the app's translated strings in `config.labels`. For example, change
+Keep the app's translated strings in the theme or menu’s `labels`. For example, change
 `labels.back` for the wording and `backButtonStyle` for its appearance.
-Apply these changes to the existing style with the app's accent color.
+The default spinner follows menu brightness. This Cupertino app opts
+into its own indicator and icons and uses its accent for Back.
 
 ```dart
 SmartContextMenuStyle submenuDetails(

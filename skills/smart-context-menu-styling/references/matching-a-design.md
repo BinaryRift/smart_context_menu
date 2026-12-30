@@ -61,12 +61,12 @@ SmartContextMenuStyle colorfulStyle(SmartContextMenuStyle base) {
         offset: Offset(0, 16),
       ),
     ],
-    backgroundColor: const CupertinoDynamicColor.withBrightness(
+    backgroundColor: const SmartContextMenuDynamicColor(
       color: Color(0x33000000),
       darkColor: Color(0x66000000),
     ),
     standardStyle: base.standardStyle.copyWith(
-      color: const CupertinoDynamicColor.withBrightness(
+      color: const SmartContextMenuDynamicColor(
         color: Color(0xFFFFFFFF),
         darkColor: Color(0xFF1C1C1E),
       ),
@@ -74,7 +74,7 @@ SmartContextMenuStyle colorfulStyle(SmartContextMenuStyle base) {
       showEdgeHighlight: false,
     ),
     glassStyle: base.glassStyle.copyWith(
-      color: const CupertinoDynamicColor.withBrightness(
+      color: const SmartContextMenuDynamicColor(
         color: Color(0xA6F7FAFF),
         darkColor: Color(0xB324252B),
       ),
@@ -100,12 +100,11 @@ Widget iconTile(IconData icon, Color accent) {
 }
 ```
 
-Apply the style to the effective config and use the tile in the existing
-item list. Here `copyLabel` and `onCopy` come from the app. A `submenu`
-accepts the same `leading` and supplies its own chevron.
+Pass `style` to the menu and use the tile in the existing item list.
+Here `copyLabel` and `onCopy` come from the app. A `submenu` accepts the same `leading` and supplies its own chevron.
 
 ```dart
-final config = base.copyWith(style: colorfulStyle(base.style));
+final style = colorfulStyle(SmartContextMenuTheme.of(context).style);
 final copyItem = SmartContextMenuItem.simple(
   title: copyLabel,
   leading: iconTile(CupertinoIcons.doc_on_doc, CupertinoColors.systemBlue),

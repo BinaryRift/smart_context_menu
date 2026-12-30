@@ -47,14 +47,14 @@ return CupertinoContextMenu(
 ## After
 
 Keep the Cupertino import and add
-`package:smart_context_menu/smart_context_menu.dart`. Copy the menu
-theme so the change stays local. This tile keeps long press, outside
+`package:smart_context_menu/smart_context_menu.dart`. Copy the inherited
+config so the change stays local. This tile keeps long press, outside
 dismissal and the original default of no haptic feedback. Here the
 page and dialog can open while the menu finishes closing.
 
 ```dart
 return SmartContextMenu(
-  config: SmartContextMenuTheme.of(context).copyWith(
+  config: SmartContextMenuTheme.of(context).config.copyWith(
     activationMode: SmartContextMenuActivationMode.automatic,
     barrierDismissible: true,
     enableHaptics: false,
@@ -102,7 +102,7 @@ return SmartContextMenu(
   now shows through the panel, try restoring the blur for this menu.
   With `base = SmartContextMenuTheme.of(context)`, pass
   `style: base.style.copyWith(backgroundBlur: SmartContextMenuBlur.medium)`
-  to `base.copyWith` alongside the existing overrides. This blurs the
+  to `SmartContextMenu` alongside `config`. This blurs the
   screen behind the menu. Check the effect before keeping it.
 
 ## Verify the route stack

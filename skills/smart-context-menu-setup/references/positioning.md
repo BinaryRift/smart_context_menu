@@ -21,7 +21,7 @@ The preview and `header.previewAlignment` keep following the widget.
 ## Change the spacing or size
 
 Use the existing `SmartContextMenuConfig` as `base`, or read
-`SmartContextMenuTheme.of(context)` when the menu inherits its config.
+`SmartContextMenuTheme.of(context).config` when the menu inherits its config.
 Pass the result to that menu's `config`. Distances are in logical pixels.
 
 | Request | Setting |

@@ -30,8 +30,9 @@ unfinished upgrade, include the guide for the change that broke the
 caller. Skip changes already applied.
 
 - [Upgrade from 1.x to 2.0.0](references/upgrade-to-2.0.0.md) covers
-  activation, header alignment, panel animation, surfaces, nested styles
-  and separators.
+  theme inheritance, config, labels, brightness, dynamic colors, overlay
+  typography, loading indicators, activation, header alignment, panel
+  animation, surfaces, nested styles and separators.
 
 For releases without a guide, check the target package's changelog and
 public API. For a review or estimate, report affected call sites, risks

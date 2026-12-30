@@ -40,8 +40,8 @@ the menu has no explicit shadow setting.
 import 'package:flutter/widgets.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
-SmartContextMenuConfig withSolidSurface(
-  SmartContextMenuConfig base, {
+SmartContextMenuStyle withSolidSurface(
+  SmartContextMenuStyle base, {
   required Color fill,
   required BoxShadow shadow,
 }) {
@@ -52,16 +52,19 @@ SmartContextMenuConfig withSolidSurface(
         opacity: details.animation,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: fill,
+            color: SmartContextMenuTheme.resolveColor(context, fill),
             borderRadius: details.borderRadius,
-            boxShadow: details.shadows ?? [shadow],
+            boxShadow: [
+              for (final s in details.shadows ?? [shadow])
+                s.copyWith(color: SmartContextMenuTheme.resolveColor(context, s.color)),
+            ],
           ),
           child: ClipRRect(borderRadius: details.borderRadius, child: child),
         ),
       );
     },
   );
-  return base.copyWith(style: base.style.copyWith(surface: surface));
+  return base.copyWith(surface: surface);
 }
 ```
 
@@ -90,7 +93,8 @@ select the rendering path. Avoid forcing Standard based on `kIsWeb`.
 
 The menu and its header panels share an image of the underlying Flutter
 page. Set `webGlassFrameRate` on the menu config. Preserve the app's other
-settings when changing the capture rate.
+settings when changing the capture rate. Here `base` is the menu’s local
+config or `SmartContextMenuTheme.of(context).config`.
 
 ```dart
 final config = base.copyWith(
@@ -110,7 +114,7 @@ pixels. If matching those elements matters, offer Standard for that menu.
 
 ## Style both built-in surfaces
 
-Start from the menu's effective config. Pass a translucent tint for Glass
+Start from the menu's effective style. Pass a translucent tint for Glass
 and a readable, opaque fill for Standard from the app's current palette.
 This example softens the refraction and removes the Standard edge highlight.
 Omit `surface` to preserve the app's selection.
@@ -119,25 +123,22 @@ Omit `surface` to preserve the app's selection.
 import 'package:flutter/widgets.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
-SmartContextMenuConfig menuSurfaces(
-  SmartContextMenuConfig base, {
+SmartContextMenuStyle menuSurfaces(
+  SmartContextMenuStyle style, {
   required Color glassTint,
   required Color panelFill,
   SmartContextMenuSurface? surface,
 }) {
-  final style = base.style;
-  return base.copyWith(
-    style: style.copyWith(
-      surface: surface,
-      glassStyle: style.glassStyle.copyWith(
-        color: glassTint,
-        blur: SmartContextMenuBlur.small,
-        refraction: 0.7,
-      ),
-      standardStyle: style.standardStyle.copyWith(
-        color: panelFill,
-        showEdgeHighlight: false,
-      ),
+  return style.copyWith(
+    surface: surface,
+    glassStyle: style.glassStyle.copyWith(
+      color: glassTint,
+      blur: SmartContextMenuBlur.small,
+      refraction: 0.7,
+    ),
+    standardStyle: style.standardStyle.copyWith(
+      color: panelFill,
+      showEdgeHighlight: false,
     ),
   );
 }
@@ -190,8 +191,8 @@ Widget selectionToolbar(List<Widget> actions) {
 The panel sizes to its child within the parent's constraints. Use
 `Center` or `Align` if a tight parent stretches it. Set `width` on the
 panel for a specific width. It does not read `config.menuWidth`.
-To match a menu with a local config outside the shared theme, pass
-`style: config.style` to the panel.
+To match a menu with a local style, pass the same `SmartContextMenuStyle`
+to the panel's `style`.
 
 In a menu header, omit `style` to share the surface selected for that
 opening. A panel with its own style can still use the menu's web backdrop

@@ -38,46 +38,28 @@ before widening the scope. The number of menus alone doesn't decide it.
 
 | What should change? | Where to apply it |
 | --- | --- |
-| One menu | Update its `config` using the current configuration as the base. |
+| One menu | Update its `style` for appearance or `config` for layout and gestures. |
 | Repeated menus in a list or on a screen | Derive one `SmartContextMenuTheme` for the list or screen from the outer theme. |
 | Several screens in one section | Put the theme above their shared navigator or another ancestor that wraps all those screens. |
 | Selected menus on unrelated screens | Reuse a `SmartContextMenuStyle` where needed and keep each menu's own behavior. |
 | All menus that inherit app defaults | Update the existing app-wide `SmartContextMenuTheme` or add one around the navigator in the app's `builder`. Preserve the existing builder and its child. |
 
-An explicit `config` wins over the nearest menu theme. Without either,
-the menu uses `const SmartContextMenuConfig()`. Each supplies the **entire**
-configuration. A fresh config with only `menuWidth` set also resets
-inherited labels, gestures and styling.
-
-When consolidating repeated configs, move the common settings into the
-theme. Remove redundant local configs so those menus inherit future changes.
-For exceptions, derive only the differences from the new theme with `copyWith`.
-
-## Share appearance across unrelated screens
-
-Suppose Files opens its menu from a button and Search uses a long press.
-If both need the same appearance, reuse the app's `sharedStyle` at each
-call site. Start from the effective config for that screen.
-
-```dart
-final filesConfig = filesBase.copyWith(style: sharedStyle);
-final searchConfig = searchBase.copyWith(style: sharedStyle);
-```
-
-This replaces the entire style while preserving each menu's activation,
-labels and width. If only a few visual properties match, share those values
-and apply them through each menu's existing `style.copyWith`.
+In 2.0.0, `config`, `style` and `labels` inherit independently. Each
+explicit group replaces that group. A fresh config with only `menuWidth`
+resets inherited gestures but keeps the style and translations. For
+unrelated screens, pass `style: sharedStyle` directly to the target menus.
+Copy the effective style first if they only share a few properties.
 
 ## Change only one menu's width
 
 If the menu already receives a config, edit that expression or call
 `copyWith` on it. If it inherits everything, start with
-`SmartContextMenuTheme.of(context)`. Here `localConfig` is the menu's
+`SmartContextMenuTheme.of(context).config`. Here `localConfig` is the menu's
 existing nullable config. Keep its child, actions, controller and any
 other arguments in place.
 
 ```dart
-final base = localConfig ?? SmartContextMenuTheme.of(context);
+final base = localConfig ?? SmartContextMenuTheme.of(context).config;
 return SmartContextMenu(
   config: base.copyWith(menuWidth: 280),
   controller: controller,
@@ -92,27 +74,24 @@ For other spacing changes, identify the two edges in the design first.
 | --- | --- |
 | Preview to panel | `base.copyWith(menuGap: 8)` leaves 8 logical pixels below the snapshot. Padding inside `child` is part of the snapshot. |
 | Panel to screen edge | `base.screenPadding` adds to the safe area and can limit the rendered width. |
-| Panel edge to item content | `base.style.itemPadding` for list items or `base.style.rowStyle.padding` around a row. Check local overrides first. |
+| Panel edge to item content | `style.itemPadding` for list items or `style.rowStyle.padding` around a row. Check local overrides first. |
 
 ## Give a section its own typography
 
 For menus in a file list, make titles slightly bolder and show dividers.
 Copy each layer you change. Copying the existing `TextStyle` keeps its
-font family, size and color. The outer config keeps its behavior and labels.
+font family, size and color. The section inherits behavior and labels.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
 Widget fileListTheme(BuildContext context, Widget fileList) {
-  final base = SmartContextMenuTheme.of(context);
-  final style = base.style;
+  final style = SmartContextMenuTheme.of(context).style;
   return SmartContextMenuTheme(
-    config: base.copyWith(
-      style: style.copyWith(
-        titleStyle: style.titleStyle.copyWith(fontWeight: FontWeight.w600),
-        dividersBetweenItems: true,
-      ),
+    style: style.copyWith(
+      titleStyle: style.titleStyle.copyWith(fontWeight: FontWeight.w600),
+      dividersBetweenItems: true,
     ),
     child: fileList,
   );
@@ -123,7 +102,7 @@ Read the outer theme **above** the new wrapper to derive it. Read the
 section theme **below** the wrapper when applying a local override.
 If both are built in one method, use a `Builder` inside the wrapper or
 let a descendant widget read its own context. A menu with a fixed local
-config keeps that config even inside the section.
+style keeps that style even inside the section.
 
 ## Set app-wide defaults
 
@@ -137,9 +116,31 @@ keep those wrappers and insert the menu theme where its inputs are in scope.
 return SmartContextMenuTheme(config: menuConfig, child: child!);
 ```
 
+To replace all groups with a stored `SmartContextMenuThemeData`, use
+`SmartContextMenuTheme.fromData(data: preset, child: child!)`.
+
+## Match the app theme
+
+The menu follows system brightness by default. In the app builder,
+supply `brightness: Theme.brightnessOf(context)` for a Material app or
+`brightness: CupertinoTheme.brightnessOf(context)` for a Cupertino app
+that controls its theme. Repeat the override under a local screen theme
+when needed. Preserve the existing navigator and builder wrappers.
+
+- Use `SmartContextMenuDynamicColor(color: light, darkColor: dark)` for
+  two variants. `withValues(alpha: …)` changes both.
+- To keep app-specific colors, set `colorResolver` on the theme. Use
+  `CupertinoDynamicColor.resolve` from the app's own Cupertino library
+  for Cupertino colors. The package handles its own variants first.
+- Resolve custom content colors with
+  `SmartContextMenuTheme.resolveColor(context, color)` inside the builder.
+  Use `state.foregroundColor` for the current item state.
+- The overlay supplies a platform font. Set an app font on `titleStyle`
+  and on custom text explicitly. Give any `InkWell` a local `Material`.
+
 ## Diagnose a mismatch
 
-- **A width change lost the theme.** Check which config the menu used
+- **A width change reset gestures.** Check which config the menu used
   before the change. `SmartContextMenuTheme.of(context)` only reads an
   ancestor theme. It cannot recover an explicit config on the menu.
 - **Only some titles changed.** Check item-level `titleStyle`, the row's
@@ -155,5 +156,6 @@ Open the target and a neighboring menu before and after the edit. For a
 width-only change, check the width on a screen with enough space, the
 localized Back label in a submenu, the original opening gesture or button,
 and the unchanged neighbor. For a section theme, check a menu outside the
-section and a menu with an explicit config inside it. Reopen after changing
-the app's brightness or locale to catch values cached across builds.
+section and a menu with an explicit style inside it. Switch brightness
+while a submenu is open. Reopen after changing styles or locale to see
+the new settings.

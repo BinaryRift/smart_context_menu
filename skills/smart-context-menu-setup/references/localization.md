@@ -11,8 +11,8 @@ that shares these labels. Substitute the app's string getters. Keep row
 labels short enough for the narrowest cell.
 
 ```dart
-final base = SmartContextMenuTheme.of(context);
 final labels = SmartContextMenuLabels(
+  barrierDismissLabel: l10n.dismissMenu,
   back: l10n.back,
   retry: l10n.retry,
   loading: l10n.loading,
@@ -24,17 +24,16 @@ final labels = SmartContextMenuLabels(
   rowEmpty: l10n.emptyShort,
 );
 return SmartContextMenuTheme(
-  config: base.copyWith(labels: labels),
+  labels: labels,
   child: child,
 );
 ```
 
-If a theme already covers the intended menus, update its config there.
-An explicit menu `config` replaces the inherited config. Apply
-`copyWith(labels: labels)` to that local config too if it should follow
-the locale. Replacing `labels` replaces all nine strings. Omitted fields
-use English defaults, so preserve existing translations when changing
-just one.
+Set `labels` on an existing theme or directly on one menu. A local
+`config` or `style` still inherits these translations. An explicit
+`labels` replaces all ten strings and omitted fields default to English.
+To change one translation use the existing labels, for example
+`SmartContextMenuTheme.of(context).labels.copyWith(back: l10n.back)`.
 
 ## Check which string appears
 
@@ -45,8 +44,9 @@ just one.
   and `rowRetry`. Small cells show only the icon or indicator.
 - If a status still uses the old language, check its explicit `title`
   or custom `child`. These take precedence over the default text.
-  The screen reader label for dismissing the overlay comes from
-  `CupertinoLocalizations`, with an English fallback.
+- Check the screen reader action for dismissing the overlay. It uses
+  `barrierDismissLabel` (default `Dismiss`) when `barrierDismissible` is
+  true. The package does not read the app's Cupertino localizations.
 - Switch the app's locale and reopen the menu. The menu captures its
   configuration when it opens. Check that the gesture, width and style
   stayed the same.

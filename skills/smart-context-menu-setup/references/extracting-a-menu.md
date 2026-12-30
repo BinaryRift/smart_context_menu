@@ -29,6 +29,8 @@ class ArticleContextMenu extends StatelessWidget {
     required this.items,
     this.controller,
     this.config,
+    this.style,
+    this.labels,
     this.reserveLongPress = false,
   });
 
@@ -36,13 +38,17 @@ class ArticleContextMenu extends StatelessWidget {
   final List<SmartContextMenuItem> items;
   final SmartContextMenuController? controller;
   final SmartContextMenuConfig? config;
+  final SmartContextMenuStyle? style;
+  final SmartContextMenuLabels? labels;
   final bool reserveLongPress;
 
   @override
   Widget build(BuildContext context) {
-    final base = config ?? SmartContextMenuTheme.of(context);
+    final base = config ?? SmartContextMenuTheme.of(context).config;
     return SmartContextMenu(
       controller: controller,
+      style: style,
+      labels: labels,
       config: reserveLongPress
           ? base.copyWith(activationMode: SmartContextMenuActivationMode.manual)
           : base,
@@ -53,10 +59,10 @@ class ArticleContextMenu extends StatelessWidget {
 }
 ```
 
-Keep the wrapper below the same menu theme. Reading the base in `build`
-picks up changes to inherited labels and styles. Pass the original local
-`config` if there was one. When `reserveLongPress` is false the base may
-still specify `manual`, so preserve any existing way to open the menu.
+Keep the wrapper below the same menu theme. Pass through any explicit
+`config`, `style` and `labels`. Omitted groups inherit independently.
+When `reserveLongPress` is false the effective config may still specify
+`manual`, so preserve any existing way to open the menu.
 
 ## Keep selection and the in-card button
 

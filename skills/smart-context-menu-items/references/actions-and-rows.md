@@ -175,7 +175,7 @@ Widget zoomMenu(
     ),
   ];
   return SmartContextMenu(
-    config: SmartContextMenuTheme.of(context).copyWith(menuWidth: 80),
+    config: SmartContextMenuTheme.of(context).config.copyWith(menuWidth: 80),
     items: [
       for (final action in actions)
         SmartContextMenuItem.row(

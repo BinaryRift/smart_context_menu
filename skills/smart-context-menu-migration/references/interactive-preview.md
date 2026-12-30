@@ -82,7 +82,7 @@ tile as `child`. Drop the old preview's pop and the extra photo widget.
 
 ```dart
 return SmartContextMenu(
-  config: SmartContextMenuTheme.of(context).copyWith(
+  config: SmartContextMenuTheme.of(context).config.copyWith(
     activationMode: SmartContextMenuActivationMode.automatic,
     barrierDismissible: true,
     enableHaptics: false,
