@@ -26,13 +26,25 @@ void main() {
 
       await show(ui.Brightness.light);
       expect(tester.getSize(drawing), const Size.square(20));
+      void expectSpokes(Color base, List<int> alphas) {
+        final canvas = _SpokeCanvas();
+        final painter = tester.widget<CustomPaint>(drawing).painter!;
+        painter.paint(canvas, tester.getSize(drawing));
+        expect(canvas.colors, [
+          for (final alpha in alphas) base.withAlpha(alpha).toARGB32(),
+        ]);
+      }
+
+      const alphas = [47, 47, 47, 47, 72, 97, 122, 147];
+      const next = [147, 47, 47, 47, 47, 72, 97, 122];
       final firstFrame = paints..translate(x: 10, y: 10);
-      for (final alpha in [47, 47, 47, 47, 72, 97, 122, 147]) {
+      for (var i = 0; i < alphas.length; i++) {
         firstFrame
-          ..rrect(color: light.withAlpha(alpha))
+          ..rrect()
           ..rotate(angle: math.pi / 4);
       }
       expect(drawing, firstFrame);
+      expectSpokes(light, alphas);
       final painter = tester.widget<CustomPaint>(drawing).painter!;
       var updates = 0;
       painter.addListener(() => updates++);
@@ -40,14 +52,23 @@ void main() {
       expect(updates, 0);
       await tester.pump(const Duration(milliseconds: 1));
       expect(updates, 1);
-      expect(drawing, paints..rrect(color: light.withAlpha(147)));
+      expectSpokes(light, next);
 
       await show(ui.Brightness.dark);
-      expect(drawing, paints..rrect(color: dark.withAlpha(147)));
+      expectSpokes(dark, next);
       await tester.pump(const Duration(milliseconds: 875));
-      expect(drawing, paints..rrect(color: dark.withAlpha(47)));
+      expectSpokes(dark, alphas);
       await tester.pumpWidget(const SizedBox.shrink());
       expect(tester.binding.transientCallbackCount, 0);
     },
   );
+}
+
+// Flutter 3.32's recording canvas stores the shared Paint by reference.
+// Read each color before the painter changes it for the next spoke.
+class _SpokeCanvas extends TestRecordingCanvas {
+  final colors = <int>[];
+
+  @override
+  void drawRRect(RRect rect, Paint paint) => colors.add(paint.color.toARGB32());
 }

@@ -80,6 +80,41 @@ void main() {
     expect(scaleOnLongPress, MotionScale.none.value);
   });
 
+  testWidgets('can unmount while a long press is still held', (tester) async {
+    var longPresses = 0;
+    await pumpDetector(tester, onLongPress: () => longPresses++);
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(target)),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(longPresses, 1);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await gesture.up();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('can disable and re-enable gestures during a long press', (
+    tester,
+  ) async {
+    var longPresses = 0;
+    await pumpDetector(tester, onLongPress: () => longPresses++);
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(target)),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(longPresses, 1);
+
+    await pumpDetector(tester, enabled: false);
+    await gesture.up();
+    await pumpDetector(tester, onLongPress: () => longPresses++);
+    await tester.longPress(find.byKey(target));
+    await tester.pumpAndSettle();
+    expect(longPresses, 2);
+  });
+
   testWidgets('opens on secondary button down without shrinking the child', (
     tester,
   ) async {

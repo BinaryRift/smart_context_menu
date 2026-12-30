@@ -2,6 +2,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
+import 'package:smart_context_menu/src/ui/view/smart_context_menu_overlay.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_loading_indicator.dart';
 
 const String menuTargetText = 'Target';
@@ -50,6 +51,15 @@ extension MenuTester on WidgetTester {
   Future<void> openMenu([Finder? target]) async {
     await longPress(target ?? find.text(menuTargetText));
     await settleMenu();
+    // A slow snapshot can start the route late. Finish just its transition,
+    // since loading indicators may keep scheduling frames indefinitely.
+    final overlay = find.byType(SmartContextMenuOverlay);
+    if (overlay.evaluate().isEmpty) return;
+    final route = ModalRoute.of(element(overlay))!;
+    if (!route.animation!.isCompleted) {
+      await pump(route.transitionDuration);
+      await pump();
+    }
   }
 
   /// Puts a finger on [from], slides it to [to] and lifts it there.
