@@ -1,6 +1,8 @@
-# smart_context_menu
+<h1 align="center"> smart_context_menu </h1>
 
 [English](README.md) | **Русский**
+
+<div align="center">
 
 [![pub package](https://img.shields.io/pub/v/smart_context_menu.svg)](https://pub.dev/packages/smart_context_menu)
 [![pub points](https://img.shields.io/pub/points/smart_context_menu)](https://pub.dev/packages/smart_context_menu/score)
@@ -9,11 +11,12 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![live demo](https://img.shields.io/badge/demo-live-8b5cf6)](https://thenothingworks.dev/demo/smart-context-menu/)
 
-<p align="center">
+<p>
   Добавьте во Flutter-приложение контекстное меню, которое ощущается нативно,
   <a href="#анимации">оживает под пальцем</a> и выглядит так, как вы задумали.<br>
   Написано на чистом Flutter для мобильных устройств, десктопа и браузера.
 </p>
+</div>
 
 **Полная и удобная кастомизация.**<br>
 В вашем распоряжении две поверхности
@@ -39,13 +42,19 @@
 и добавить несколько действий. Или попросить ИИ-ассистента сделать это за вас.
 А ещё у нас есть [отдельный скилл для чатов](skills/smart-context-menu-chat/SKILL.md) 😉
 
-**[Начать →](#начало-работы)** · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/) · [Все возможности →](#возможности) · [Содержание →](#содержание)
+<div align="center">
+
+**[Начать →](#начало-работы)** · [Все возможности →](#возможности) · [Содержание →](#содержание) · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/)
+
+<p>
 
 ❤️ Если вам нравится пакет, поддержите его лайком 👍
 на [pub.dev](https://pub.dev/packages/smart_context_menu) и звездой ⭐️
 на [GitHub](https://github.com/BinaryRift/smart_context_menu).
 Буду рад обратной связи, идеям и
 [багрепортам](https://github.com/BinaryRift/smart_context_menu/issues)! Лучей добра вам!
+</p>
+</div>
 
 <table>
   <tr>
