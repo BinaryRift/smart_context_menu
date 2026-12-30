@@ -1,10 +1,9 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
 import 'package:flutter/widgets.dart';
 
 import '../../../domain/smart_context_menu_item.dart';
 import '../../../domain/smart_context_menu_row_size.dart';
 import '../../../domain/smart_context_menu_theme_data.dart';
+import '../../widgets/smart_context_menu_loading_indicator.dart';
 import 'smart_context_menu_item_cell.dart';
 import 'smart_context_menu_item_row.dart';
 
@@ -68,7 +67,7 @@ final class SmartContextMenuStatusContent extends StatelessWidget {
         labels.rowLoading,
         // As large as the icons of other items.
         statusStyle.loadingIndicator ??
-            CupertinoActivityIndicator(radius: style.defaultIconSize / 2),
+            SmartContextMenuLoadingIndicator(radius: style.defaultIconSize / 2),
       ),
       SmartContextMenuErrorItem() => (
         labels.error,

@@ -1,5 +1,3 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
 import 'package:flutter/widgets.dart';
 
 import '../../controllers/smart_context_menu_overlay_controller.dart';
@@ -15,6 +13,7 @@ import '../layout/smart_context_menu_separator_rule.dart';
 import '../state/smart_context_menu_hover_controller.dart';
 import '../widgets/smart_context_menu_back_item.dart';
 import '../widgets/smart_context_menu_divider.dart';
+import '../widgets/smart_context_menu_loading_indicator.dart';
 import '../widgets/smart_context_menu_pagination_trigger.dart';
 import '../widgets/smart_context_menu_retry_row.dart';
 import '../widgets/smart_context_menu_row_layout.dart';
@@ -183,7 +182,7 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       child: Center(
         child:
             statusStyle.loadingIndicator ??
-            const CupertinoActivityIndicator(
+            const SmartContextMenuLoadingIndicator(
               radius: SmartContextMenuDefaults.loaderIndicatorRadius,
             ),
       ),

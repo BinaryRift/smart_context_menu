@@ -57,9 +57,9 @@ final class SmartContextMenuStatusStyle {
   /// );
   /// ```
   ///
-  /// If null, which is the default, a [CupertinoActivityIndicator] is used:
-  /// in loading items as large as [SmartContextMenuStyle.defaultIconSize],
-  /// and in a submenu with [SmartContextMenuDefaults.loaderIndicatorRadius].
+  /// By default, the built-in spinner follows the menu brightness. Its
+  /// diameter in items and row cells is [SmartContextMenuStyle.defaultIconSize].
+  /// In a loading submenu or page it uses [SmartContextMenuDefaults.loaderIndicatorRadius].
   final Widget? loadingIndicator;
 
   /// The vertical padding around the activity indicator of a loading
