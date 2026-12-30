@@ -52,8 +52,6 @@ final class _SmartContextMenuPressDetectorState
   /// skip it.
   static PointerEvent? _takenDown;
 
-  late final LongPressGestureRecognizer _longPressRecognizer;
-  late final TapGestureRecognizer _tapRecognizer;
   late final AnimationController _scaleController;
   late final CurvedAnimation _scaleCurve;
   late final Animation<double> _scaleAnimation;
@@ -66,21 +64,21 @@ final class _SmartContextMenuPressDetectorState
   void initState() {
     super.initState();
     _setupAnimations();
-    _setupRecognizers();
   }
 
   @override
   void didUpdateWidget(covariant SmartContextMenuPressDetector oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _syncRecognizers();
+    if (!widget.enabled ||
+        (!widget.isMenuActive && _scaleController.value != 0)) {
+      _scaleController.reset();
+    }
   }
 
   @override
   void dispose() {
-    _longPressRecognizer.dispose();
     _scaleCurve.dispose();
     _scaleController.dispose();
-    _tapRecognizer.dispose();
     super.dispose();
   }
 
@@ -98,28 +96,25 @@ final class _SmartContextMenuPressDetectorState
         gestures: {
           LongPressGestureRecognizer:
               GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
-                () => _longPressRecognizer,
-                (instance) {},
+                () => LongPressGestureRecognizer(
+                  debugOwner: this,
+                  duration: _pressDuration,
+                ),
+                (instance) => instance.onLongPress = _handleLongPress,
               ),
           TapGestureRecognizer:
               GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
-                () => _tapRecognizer,
-                (instance) {},
+                TapGestureRecognizer.new,
+                (instance) {
+                  instance.onTapDown = (_) => _startScale();
+                  instance.onTapUp = (_) => _stopScale();
+                  instance.onTapCancel = _stopScale;
+                },
               ),
         },
         child: ScaleTransition(scale: _scaleAnimation, child: widget.child),
       ),
     );
-  }
-
-  void _setupRecognizers() {
-    _longPressRecognizer = LongPressGestureRecognizer(
-      debugOwner: this,
-      duration: _pressDuration,
-    );
-
-    _tapRecognizer = TapGestureRecognizer();
-    _syncRecognizers();
   }
 
   void _setupAnimations() {
@@ -136,24 +131,6 @@ final class _SmartContextMenuPressDetectorState
       begin: MotionScale.none.value,
       end: MotionScale.pressed.value,
     ).animate(_scaleCurve);
-  }
-
-  void _syncRecognizers() {
-    final enabled = widget.enabled;
-
-    _longPressRecognizer.onLongPress = enabled ? _handleLongPress : null;
-    _tapRecognizer.onTapDown = enabled ? (_) => _startScale() : null;
-    _tapRecognizer.onTapUp = enabled ? (_) => _stopScale() : null;
-    _tapRecognizer.onTapCancel = enabled ? _stopScale : null;
-
-    if (!enabled) {
-      _scaleController.reset();
-      return;
-    }
-
-    if (!widget.isMenuActive && _scaleController.value != 0) {
-      _scaleController.reset();
-    }
   }
 
   void _startScale() {
