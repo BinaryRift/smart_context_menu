@@ -19,8 +19,9 @@
 </div>
 
 **Easy to customize, down to the last detail.**<br>
-Choose adaptive [Liquid Glass](#liquid-glass), classic Standard, or
-[build your own surface](#custom-surfaces).
+You have two surfaces at your disposal
+— adaptive [Liquid Glass](#liquid-glass) and classic Standard. Both support theming.
+You can also [provide your own surface](#custom-surfaces).
 You can [style the entire menu or individual items](#appearance) to match your app.
 With [`SmartContextMenuPanel`](#reuse-the-surface-with-smartcontextmenupanel),
 you can apply the same styling to any widget of your own,
