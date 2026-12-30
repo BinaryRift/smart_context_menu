@@ -1,5 +1,6 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'dart:ui' show Brightness, Color;
+
+import 'package:flutter/widgets.dart' show Text, TextStyle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -51,7 +52,7 @@ void main() {
   });
 
   testWidgets('resolve a dynamic color from titleStyle', (tester) async {
-    const color = CupertinoDynamicColor.withBrightness(
+    const color = SmartContextMenuDynamicColor(
       color: Color(0xFF0000FF),
       darkColor: Color(0xFF00FF00),
     );

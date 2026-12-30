@@ -1,5 +1,4 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_divider.dart';
@@ -47,7 +46,7 @@ typedef DividerLook = ({
 });
 
 /// The light variant of a dynamic color.
-Color light(CupertinoDynamicColor color) => color.color;
+Color light(SmartContextMenuDynamicColor color) => color.color;
 
 extension AppearanceTester on WidgetTester {
   /// How the [divider] is drawn.

@@ -27,9 +27,9 @@ void main() {
             final brightness = SmartContextMenuTheme.of(context).brightness;
             return ColoredBox(
               key: ValueKey('custom ${brightness!.name}'),
-              color: CupertinoDynamicColor.resolve(
-                CupertinoColors.label,
+              color: SmartContextMenuTheme.resolveColor(
                 context,
+                details.style.standardStyle.color,
               ),
               child: child,
             );
@@ -98,7 +98,15 @@ void main() {
       final state = tester.state(overlay);
       expect(Navigator.of(state.context), same(root.currentState));
       expect(find.text('Header dark'), findsOneWidget);
-      expect(find.byKey(const ValueKey('custom dark')), findsNWidgets(2));
+      void checkPanels(String mode, Color expected) {
+        final panels = find.byKey(ValueKey('custom $mode'));
+        expect(panels, findsNWidgets(2));
+        for (final panel in tester.widgetList<ColoredBox>(panels)) {
+          expect(panel.color, same(expected));
+        }
+      }
+
+      checkPanels('dark', SmartContextMenuDefaults.menuColor.darkColor);
       await tester.tap(find.text('More'));
       await tester.settleMenu();
       final list = tester.state<ScrollableState>(
@@ -120,7 +128,7 @@ void main() {
       expect(list.position.pixels, before);
       expect(find.text('Return'), findsWidgets);
       expect(find.text('Header light'), findsOneWidget);
-      expect(find.byKey(const ValueKey('custom light')), findsNWidgets(2));
+      checkPanels('light', SmartContextMenuDefaults.menuColor.color);
       final data = SmartContextMenuTheme.of(state.context);
       expect(data.brightness, light);
       expect(data.config, same(config));

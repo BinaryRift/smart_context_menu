@@ -176,7 +176,7 @@ void main() {
   });
 
   testWidgets('resolves dynamic shadow colors for the theme', (tester) async {
-    const color = CupertinoDynamicColor.withBrightness(
+    const color = SmartContextMenuDynamicColor(
       color: Color(0xFF000001),
       darkColor: Color(0xFF000002),
     );

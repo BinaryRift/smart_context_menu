@@ -1,8 +1,7 @@
 import 'dart:async';
-import 'dart:ui' show FragmentProgram;
+import 'dart:ui' show Brightness, Color, FragmentProgram, Offset;
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart' show BorderSide, SizedBox;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/state/smart_context_menu_glass_shader.dart';
@@ -83,11 +82,11 @@ void main() {
   testWidgets('selects ready Glass and resolves colors at the anchor', (
     tester,
   ) async {
-    const tint = CupertinoDynamicColor.withBrightness(
+    const tint = SmartContextMenuDynamicColor(
       color: Color(0x90FFFFFF),
       darkColor: Color(0x90123456),
     );
-    const borderColor = CupertinoDynamicColor.withBrightness(
+    const borderColor = SmartContextMenuDynamicColor(
       color: Color(0x6633FF99),
       darkColor: Color(0x9933FF99),
     );

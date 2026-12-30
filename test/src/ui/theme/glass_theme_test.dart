@@ -9,6 +9,8 @@ import 'package:smart_context_menu/src/ui/state/smart_context_menu_glass_shader.
 import 'package:smart_context_menu/src/ui/state/web_glass_backdrop.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_glass_surface.dart';
 
+import '../../../helpers/appearance_tester.dart';
+
 void main() {
   for (final web in [false, true]) {
     testWidgets(
@@ -22,13 +24,8 @@ void main() {
         final dispatcher = tester.platformDispatcher;
         addTearDown(dispatcher.clearPlatformBrightnessTestValue);
         dispatcher.platformBrightnessTestValue = Brightness.light;
-        await tester.pumpWidget(
-          const CupertinoApp(home: Center(child: Text('Anchor'))),
-        );
-        await tester.pumpAndSettle();
-        final anchor = tester.element(find.text('Anchor'));
-        final root = Navigator.of(anchor);
         const theme = SmartContextMenuThemeData(
+          colorResolver: CupertinoDynamicColor.resolve,
           config: SmartContextMenuConfig(
             webGlassFrameRate: SmartContextMenuFrameRate.once,
           ),
@@ -38,6 +35,17 @@ void main() {
             ),
           ),
         );
+        await tester.pumpWidget(
+          const CupertinoApp(
+            home: SmartContextMenuTheme.fromData(
+              data: theme,
+              child: Center(child: Text('Anchor')),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final anchor = tester.element(find.text('Anchor'));
+        final root = Navigator.of(anchor);
         final route = SmartContextMenuRoute(
           anchorRect: tester.getRect(find.text('Anchor')),
           snapshot: const AlwaysStoppedAnimation(null),
@@ -79,6 +87,12 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.text('Archive').hitTestable(), findsOneWidget);
           expect(surfaces, findsNWidgets(2));
+          expect(
+            tester.dividerLookOf(dividers.last).color,
+            brightness == Brightness.dark
+                ? const Color(0x38FFFFFF)
+                : const Color(0x2E000000),
+          );
           final expected = SmartContextMenuGlassShader.resolve(
             program,
             theme.style.glassStyle,
@@ -87,15 +101,18 @@ void main() {
           for (final panel in panels()) {
             expect(panel.program, same(program));
             expect(panel.style, expected.style);
+            expect(
+              panel.style.border.color,
+              CupertinoDynamicColor.resolve(CupertinoColors.label, anchor),
+            );
             expect(panel.webBackdrop, same(source));
           }
           if (web) {
             expect(
               source!.dim,
-              CupertinoDynamicColor.resolve(
-                theme.style.backgroundColor,
-                anchor,
-              ),
+              brightness == Brightness.dark
+                  ? SmartContextMenuDefaults.backgroundColor.darkColor
+                  : SmartContextMenuDefaults.backgroundColor.color,
             );
           }
         }

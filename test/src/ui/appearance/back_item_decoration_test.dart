@@ -100,7 +100,7 @@ void main() {
   }
 
   testWidgets('uses the resolved background color on Standard', (tester) async {
-    const color = CupertinoDynamicColor.withBrightness(
+    const color = SmartContextMenuDynamicColor(
       color: Color(0x60123456),
       darkColor: Color(0x80654321),
     );

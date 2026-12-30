@@ -1,5 +1,6 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'dart:ui' show Brightness, Color;
+
+import 'package:flutter/widgets.dart' show Icon, TextStyle;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' show Icons;
 import 'package:flutter_test/flutter_test.dart';
@@ -65,7 +66,7 @@ void main() {
   });
 
   testWidgets('resolves dynamic colors for the theme', (tester) async {
-    const foregroundColor = CupertinoDynamicColor.withBrightness(
+    const foregroundColor = SmartContextMenuDynamicColor(
       color: Color(0xFF000001),
       darkColor: Color(0xFF000002),
     );
@@ -154,7 +155,7 @@ void main() {
       tester,
     ) async {
       const transparent = Color(0x00000000);
-      const backColor = CupertinoDynamicColor.withBrightness(
+      const backColor = SmartContextMenuDynamicColor(
         color: Color(0x330000FF),
         darkColor: Color(0x33FFFFFF),
       );
@@ -378,7 +379,7 @@ void main() {
     });
 
     testWidgets('resolves a dynamic color for the theme', (tester) async {
-      const dynamicTint = CupertinoDynamicColor.withBrightness(
+      const dynamicTint = SmartContextMenuDynamicColor(
         color: Color(0xFF000001),
         darkColor: Color(0xFF000002),
       );
