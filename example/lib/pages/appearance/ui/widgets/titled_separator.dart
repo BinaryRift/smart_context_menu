@@ -13,9 +13,9 @@ final class TitledSeparator extends StatelessWidget {
     final line = Expanded(
       child: Container(
         height: 1,
-        color: CupertinoDynamicColor.resolve(
-          SmartContextMenuDefaults.dividerColor,
+        color: SmartContextMenuTheme.resolveColor(
           context,
+          SmartContextMenuDefaults.dividerColor,
         ),
       ),
     );

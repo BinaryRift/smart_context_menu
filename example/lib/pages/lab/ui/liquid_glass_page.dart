@@ -18,7 +18,7 @@ final class LiquidGlassPage extends StatefulWidget {
 final class _LiquidGlassPageState extends State<LiquidGlassPage>
     with SingleTickerProviderStateMixin {
   static const _standardDimming = SmartContextMenuDefaults.backgroundColor;
-  static final _halfDimming = CupertinoDynamicColor.withBrightness(
+  static final _halfDimming = SmartContextMenuDynamicColor(
     color: _standardDimming.color.withValues(
       alpha: _standardDimming.color.a / 2,
     ),

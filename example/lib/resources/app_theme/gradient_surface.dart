@@ -1,5 +1,4 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
 /// Selected in Settings for both the menu and the reactions bar.
@@ -13,9 +12,9 @@ Widget? _buildGradient(
   if (MediaQuery.highContrastOf(context)) return null;
 
   // Keep the preset's base color opaque so the page can't obscure the labels.
-  final base = CupertinoDynamicColor.resolve(
-    details.style.standardStyle.color,
+  final base = SmartContextMenuTheme.resolveColor(
     context,
+    details.style.standardStyle.color,
   ).withValues(alpha: 1);
   final shadows =
       details.shadows ??
@@ -45,7 +44,7 @@ Widget? _buildGradient(
         boxShadow: [
           for (final shadow in shadows)
             shadow.copyWith(
-              color: CupertinoDynamicColor.resolve(shadow.color, context),
+              color: SmartContextMenuTheme.resolveColor(context, shadow.color),
             ),
         ],
       ),

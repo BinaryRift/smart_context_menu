@@ -2,11 +2,7 @@ import 'dart:ui' as ui show Brightness;
 
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart'
-    show
-        CupertinoDynamicColor,
-        CupertinoModalPopupRoute,
-        CupertinoSlider,
-        CupertinoTextField;
+    show CupertinoModalPopupRoute, CupertinoSlider, CupertinoTextField;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
@@ -23,7 +19,7 @@ void main() {
 
     final defaults = tester.previewStyle.glassStyle;
     expect(defaults.blur.sigmaX, 1);
-    final tintColor = defaults.color as CupertinoDynamicColor;
+    final tintColor = defaults.color as SmartContextMenuDynamicColor;
     expect(tintColor.color.a, 0.3);
     expect(tintColor.darkColor.a, 0.3);
     Future<void> openSettings() async {

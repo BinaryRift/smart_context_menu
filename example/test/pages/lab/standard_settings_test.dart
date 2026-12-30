@@ -1,7 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart'
     show
-        CupertinoDynamicColor,
         CupertinoListTile,
         CupertinoSlider,
         CupertinoSwitch,
@@ -116,7 +115,7 @@ void main() {
     await tester.pumpAndSettle();
     final standard = tester.previewStyle.standardStyle;
     expect(standard.blur?.sigmaX, 1);
-    final fillColor = standard.color as CupertinoDynamicColor;
+    final fillColor = standard.color as SmartContextMenuDynamicColor;
     final defaultFill = SmartContextMenuDefaults.menuColor;
     expect(fillColor.color, defaultFill.color.withValues(alpha: 0.3));
     expect(fillColor.darkColor, defaultFill.darkColor.withValues(alpha: 0.3));

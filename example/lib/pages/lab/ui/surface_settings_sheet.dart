@@ -17,22 +17,19 @@ const _defaultOpacity = 0.3;
 final SurfacePreviewSettings defaultSurfacePreviewSettings = (
   glassStyle: SmartContextMenuGlassStyle(
     blur: _defaultBlur,
-    color: _withOpacity(SmartContextMenuDefaults.glassTint, _defaultOpacity),
+    color: SmartContextMenuDefaults.glassTint.withValues(
+      alpha: _defaultOpacity,
+    ),
   ),
   // Keep the theme's automatic highlight until the slider is edited.
   glassEdgeHighlight: null,
   standardStyle: SmartContextMenuStandardStyle(
     blur: _defaultBlur,
-    color: _withOpacity(SmartContextMenuDefaults.menuColor, _defaultOpacity),
+    color: SmartContextMenuDefaults.menuColor.withValues(
+      alpha: _defaultOpacity,
+    ),
   ),
 );
-
-Color _withOpacity(Color color, double alpha) => color is CupertinoDynamicColor
-    ? CupertinoDynamicColor.withBrightness(
-        color: color.color.withValues(alpha: alpha),
-        darkColor: color.darkColor.withValues(alpha: alpha),
-      )
-    : color.withValues(alpha: alpha);
 
 final class SurfaceSettingsSheet extends StatefulWidget {
   final SmartContextMenuSurface surface;
@@ -69,7 +66,8 @@ final class _SurfaceSettingsSheetState extends State<SurfaceSettingsSheet> {
   bool get _colorIsValid => _colorInput.text.length == _rgbHexLength;
   Color get _color => _isGlass ? _glassStyle.color : _standardStyle.color;
 
-  Color get _resolvedColor => CupertinoDynamicColor.resolve(_color, context);
+  Color get _resolvedColor =>
+      SmartContextMenuTheme.resolveColor(context, _color);
 
   static String _hexRgb(Color color) => (color.toARGB32() & _rgbMask)
       .toRadixString(_hexRadix)
@@ -79,7 +77,7 @@ final class _SurfaceSettingsSheetState extends State<SurfaceSettingsSheet> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_color is CupertinoDynamicColor && _colorIsValid) {
+    if (_color is SmartContextMenuDynamicColor && _colorIsValid) {
       final rgb = _hexRgb(_resolvedColor);
       if (rgb != _colorInput.text) _colorInput.text = rgb;
     }
@@ -122,7 +120,7 @@ final class _SurfaceSettingsSheetState extends State<SurfaceSettingsSheet> {
   }
 
   void _setColorOpacity(double alpha) {
-    setState(() => _setColor(_withOpacity(_color, alpha)));
+    setState(() => _setColor(_color.withValues(alpha: alpha)));
   }
 
   void _setColor(Color color) {
