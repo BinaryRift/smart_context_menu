@@ -1,12 +1,11 @@
 import 'dart:ui' as ui show ImageFilter;
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
 import 'package:flutter/widgets.dart';
 
 import '../../core/ui/motion/tokens/motion_curves.dart';
 import '../../core/ui/motion/tokens/motion_opacity.dart';
 import '../../domain/smart_context_menu_blur.dart';
+import '../theme/smart_context_menu_colors.dart';
 
 /// The dimmed and blurred screen behind the open menu.
 ///
@@ -63,7 +62,7 @@ final class _SmartContextMenuBackgroundState
   Widget build(BuildContext context) {
     final blur = widget.blur;
     final background = ColoredBox(
-      color: CupertinoDynamicColor.resolve(widget.color, context),
+      color: resolveMenuColor(widget.color, context),
     );
 
     final dimming = FadeTransition(opacity: _opacity, child: background);

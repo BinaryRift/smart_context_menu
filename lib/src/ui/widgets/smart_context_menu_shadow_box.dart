@@ -1,6 +1,6 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
 import 'package:flutter/widgets.dart';
+
+import '../theme/smart_context_menu_colors.dart';
 
 final class SmartContextMenuShadowBox extends StatelessWidget {
   final BorderRadiusGeometry borderRadius;
@@ -59,7 +59,7 @@ final class SmartContextMenuShadowBox extends StatelessWidget {
         boxShadow: [
           for (final shadow in shadows)
             BoxShadow(
-              color: CupertinoDynamicColor.resolve(shadow.color, context),
+              color: resolveMenuColor(shadow.color, context),
               offset: shadow.offset,
               blurRadius: shadow.blurRadius,
               spreadRadius: shadow.spreadRadius,

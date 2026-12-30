@@ -1,7 +1,5 @@
 import 'dart:async';
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter/widgets.dart';
 
@@ -16,6 +14,7 @@ import '../../extensions/render_object_ext.dart';
 import '../../keys/item_content_key.dart';
 import '../../keys/service_item_key.dart';
 import '../../state/smart_context_menu_hover_controller.dart';
+import '../../theme/smart_context_menu_colors.dart';
 import '../../theme/smart_context_menu_item_colors.dart';
 import 'smart_context_menu_item_cell.dart';
 import 'smart_context_menu_item_row.dart';
@@ -271,7 +270,7 @@ final class _SmartContextMenuItemViewState
   // A row stretches its separators to its height.
   Widget _buildSeparator(SmartContextMenuSeparatorItem item) {
     if (item.child case final child?) return child;
-    final color = CupertinoDynamicColor.resolve(_style.separatorColor, context);
+    final color = resolveMenuColor(_style.separatorColor, context);
     if (widget.rowSize != null) {
       return SizedBox(
         width: _style.separatorThickness,

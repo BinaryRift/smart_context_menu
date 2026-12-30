@@ -274,6 +274,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         isMenuActive: _session.hasActiveSession,
         isMenuVisible: _session.isMenuVisible,
         refreshing: _preview.refreshing,
+        onThemeChanged: _updateRouteThemes,
         child: _SmartContextMenuScope(
           controller: _controller,
           child: widget.child,
@@ -289,6 +290,14 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
       labels: widget.labels,
     );
     _glass.updateStyle(context, _theme.style);
+  }
+
+  void _updateRouteThemes() {
+    final route = _session.activeRoute;
+    final navigator = _session.activeNavigator;
+    if (route == null || navigator == null || _session.isClosing) return;
+
+    route.captureThemes(from: context, root: navigator, source: _theme);
   }
 
   void _bindController() {
@@ -361,6 +370,8 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         return;
       }
 
+      // Brightness and local themes may have changed during capture.
+      if (!mounted || !navigator.mounted) return;
       final route = SmartContextMenuRoute(
         anchorRect: anchorRect,
         snapshot: preview,
@@ -374,7 +385,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         fadeHeaderSlivers: widget.fadeHeaderSlivers,
         headerSliversDelay: widget.headerSliversDelay,
         barrierLabel: barrierLabel,
-      );
+      )..captureThemes(from: context, root: navigator, source: _theme);
 
       _session.attachRoute(
         sessionId: sessionId,

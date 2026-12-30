@@ -2,6 +2,8 @@ import 'dart:ui' as ui show Image;
 
 import 'package:flutter/widgets.dart';
 
+import '../theme/smart_context_menu_theme.dart';
+
 /// The widget the menu is attached to, in its place on the screen.
 ///
 /// The snapshot of the preview is taken from the [RepaintBoundary] with
@@ -33,6 +35,9 @@ final class SmartContextMenuAnchor extends StatelessWidget {
   /// Paint the hidden child for one frame to capture its new appearance.
   final bool refreshing;
 
+  /// Recaptures local themes for the open route.
+  final VoidCallback? onThemeChanged;
+
   final Widget child;
 
   const SmartContextMenuAnchor({
@@ -44,6 +49,7 @@ final class SmartContextMenuAnchor extends StatelessWidget {
     required this.isMenuActive,
     required this.isMenuVisible,
     this.refreshing = false,
+    this.onThemeChanged,
     required this.child,
   });
 
@@ -51,7 +57,13 @@ final class SmartContextMenuAnchor extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       alignment: Alignment.center,
-      children: [_buildSourceContent(), _buildPhantomHero()],
+      children: [
+        _buildSourceContent(),
+        if (isMenuActive)
+          _ThemeObserver(onChanged: onThemeChanged, child: _buildPhantomHero())
+        else
+          const SizedBox.shrink(),
+      ],
     );
   }
 
@@ -81,10 +93,6 @@ final class SmartContextMenuAnchor extends StatelessWidget {
   }
 
   Widget _buildPhantomHero() {
-    if (!isMenuActive) {
-      return const SizedBox.shrink();
-    }
-
     final image = snapshot();
     return Positioned.fill(
       child: IgnorePointer(
@@ -123,4 +131,44 @@ class _EmptyClip extends CustomClipper<Rect> {
 
   @override
   bool shouldReclip(_EmptyClip oldClipper) => false;
+}
+
+/// Listen only while the source Hero is mounted. A closed menu should not
+/// keep rebuilding when a local text, icon or application theme changes.
+class _ThemeObserver extends StatefulWidget {
+  final VoidCallback? onChanged;
+  final Widget child;
+
+  const _ThemeObserver({required this.onChanged, required this.child});
+
+  @override
+  State<_ThemeObserver> createState() => _ThemeObserverState();
+}
+
+class _ThemeObserverState extends State<_ThemeObserver> {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.onChanged == null) return;
+
+    SmartContextMenuTheme.of(context);
+    // InheritedTheme.capture freezes the nearest provider of each type
+    // without subscribing to it. Watch the same providers here.
+    final root = Navigator.of(context, rootNavigator: true).context;
+    final types = <Type>{};
+    context.visitAncestorElements((ancestor) {
+      if (ancestor == root) return false;
+      if (ancestor is InheritedElement &&
+          ancestor.widget is InheritedTheme &&
+          types.add(ancestor.widget.runtimeType)) {
+        context.dependOnInheritedElement(ancestor);
+      }
+      return true;
+    });
+    // The route may already have been pushed before this first build.
+    widget.onChanged!();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

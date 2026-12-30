@@ -1,14 +1,12 @@
 import 'dart:async' show StreamController, unawaited;
 import 'dart:ui' as ui;
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart'
-    show CupertinoDynamicColor, CupertinoTheme;
 import 'package:flutter/widgets.dart' show BuildContext;
 
 import '../../domain/smart_context_menu_glass_style.dart';
 import '../../domain/smart_context_menu_style.dart';
 import '../../domain/smart_context_menu_surface.dart';
+import '../theme/smart_context_menu_colors.dart';
 
 /// The shader program and resolved style for one menu opening.
 typedef SmartContextMenuResolvedGlass = ({
@@ -74,8 +72,7 @@ final class SmartContextMenuGlassShader {
     BuildContext context,
   ) {
     final color = _resolveColor(style.color, context);
-    final brightness =
-        CupertinoTheme.maybeBrightnessOf(context) ?? ui.Brightness.light;
+    final brightness = menuBrightnessOf(context);
     final border = style.border.copyWith(
       color: _resolveColor(style.border.color, context),
     );
@@ -91,7 +88,7 @@ final class SmartContextMenuGlassShader {
   }
 
   static ui.Color _resolveColor(ui.Color color, BuildContext context) {
-    final resolved = CupertinoDynamicColor.resolve(color, context);
+    final resolved = resolveMenuColor(color, context);
     double channel(double value) => value.isFinite ? value.clamp(0.0, 1.0) : 0;
 
     final red = channel(resolved.r);

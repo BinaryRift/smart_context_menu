@@ -1,11 +1,10 @@
 import 'dart:ui' as ui show Brightness, Image;
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoTheme;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart';
 
 import '../routes/smart_context_menu_route.dart';
+import '../theme/smart_context_menu_theme.dart';
 import 'smart_context_menu_session.dart';
 
 /// Measures the anchor and captures it on opening and on brightness changes.
@@ -37,7 +36,7 @@ final class SmartContextMenuPreviewCapture {
   }
 
   Future<ui.Image?> captureForOpening(BuildContext context) {
-    _brightness = CupertinoTheme.brightnessOf(context);
+    _brightness = SmartContextMenuTheme.of(context).brightness;
     return _capture(context);
   }
 
@@ -57,7 +56,7 @@ final class SmartContextMenuPreviewCapture {
         !route.isCurrent) {
       return;
     }
-    final brightness = CupertinoTheme.brightnessOf(context);
+    final brightness = SmartContextMenuTheme.of(context).brightness;
     if (brightness == _brightness) return;
 
     _brightness = brightness;

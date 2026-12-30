@@ -1,9 +1,11 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'dart:ui' show Brightness, Color;
+
+import 'package:flutter/widgets.dart' show BuildContext, TextStyle;
 
 import '../../core/ui/styles/smart_context_menu_defaults.dart';
 import '../../domain/smart_context_menu_item.dart';
 import '../../domain/smart_context_menu_style.dart';
+import 'smart_context_menu_colors.dart';
 
 /// The colors of an item, resolved for the current theme.
 final class SmartContextMenuItemColors {
@@ -32,12 +34,9 @@ final class SmartContextMenuItemColors {
     bool isHovered = false,
     bool isBack = false,
   }) {
-    Color resolve(Color color) => CupertinoDynamicColor.resolve(color, context);
+    Color resolve(Color color) => resolveMenuColor(color, context);
 
-    // The same brightness that CupertinoDynamicColor.resolve uses.
-    final isDark =
-        (CupertinoTheme.maybeBrightnessOf(context) ?? Brightness.light) ==
-        Brightness.dark;
+    final isDark = menuBrightnessOf(context) == Brightness.dark;
     final baseForeground =
         style.titleStyle.color ?? SmartContextMenuDefaults.foregroundColor;
     final (

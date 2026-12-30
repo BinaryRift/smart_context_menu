@@ -4,6 +4,9 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart'
     show
+        CapturedThemes,
+        InheritedTheme,
+        WidgetsBinding,
         PageRoute,
         NavigatorState,
         Rect,
@@ -18,6 +21,7 @@ import '../../domain/smart_context_menu_header_details.dart';
 import '../../domain/smart_context_menu_item.dart';
 import '../../domain/smart_context_menu_theme_data.dart';
 import '../state/smart_context_menu_glass_shader.dart';
+import '../theme/smart_context_menu_theme.dart';
 import '../view/smart_context_menu_overlay.dart';
 
 final class SmartContextMenuRoute extends PageRoute<void> {
@@ -25,7 +29,8 @@ final class SmartContextMenuRoute extends PageRoute<void> {
   final ValueListenable<ui.Image?> snapshot;
   final String heroTag;
   final List<SmartContextMenuItem> items;
-  final SmartContextMenuThemeData theme;
+  SmartContextMenuThemeData _theme;
+  CapturedThemes? _capturedThemes;
   final SmartContextMenuResolvedGlass? glass;
   final RenderRepaintBoundary? webPage;
   final FutureOr<void> Function()? onPreviewTap;
@@ -41,7 +46,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     required this.snapshot,
     required this.heroTag,
     required this.items,
-    required this.theme,
+    required SmartContextMenuThemeData theme,
     this.glass,
     this.webPage,
     this.onPreviewTap,
@@ -49,13 +54,13 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     this.fadeHeaderSlivers = true,
     this.headerSliversDelay = Duration.zero,
     this.barrierLabel,
-  });
+  }) : _theme = theme;
 
   @override
   bool get opaque => false;
 
   @override
-  bool get barrierDismissible => theme.config.barrierDismissible;
+  bool get barrierDismissible => _theme.config.barrierDismissible;
 
   @override
   Color? get barrierColor => const Color(0x00000000);
@@ -69,17 +74,6 @@ final class SmartContextMenuRoute extends PageRoute<void> {
   @override
   bool get maintainState => true;
 
-  /// A navigator that rejects the push before taking ownership won't
-  /// dispose the route.
-  void pushTo(NavigatorState target) {
-    try {
-      target.push(this);
-    } catch (_) {
-      if (navigator == null) dispose();
-      rethrow;
-    }
-  }
-
   /// The page below stays in place while the menu is open.
   @override
   bool canTransitionFrom(TransitionRoute<dynamic> previousRoute) => false;
@@ -90,19 +84,54 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
   ) {
-    return SmartContextMenuOverlay(
-      routeAnimation: animation,
-      anchorRect: anchorRect,
-      heroTag: heroTag,
-      items: items,
-      theme: theme,
-      glass: glass,
-      webPage: webPage,
-      snapshot: snapshot,
-      onPreviewTap: onPreviewTap,
-      headerSliversBuilder: headerSliversBuilder,
-      fadeHeaderSlivers: fadeHeaderSlivers,
-      headerSliversDelay: headerSliversDelay,
+    final page = SmartContextMenuTheme.fromData(
+      data: _theme,
+      child: SmartContextMenuOverlay(
+        routeAnimation: animation,
+        anchorRect: anchorRect,
+        heroTag: heroTag,
+        items: items,
+        theme: _theme,
+        glass: glass,
+        webPage: webPage,
+        snapshot: snapshot,
+        onPreviewTap: onPreviewTap,
+        headerSliversBuilder: headerSliversBuilder,
+        fadeHeaderSlivers: fadeHeaderSlivers,
+        headerSliversDelay: headerSliversDelay,
+      ),
     );
+    return _capturedThemes?.wrap(page) ?? page;
+  }
+
+    /// Keep the route and its current menu level when the source theme changes.
+  void captureThemes({
+    required BuildContext from,
+    required NavigatorState root,
+    required SmartContextMenuThemeData source,
+  }) {
+    _capturedThemes = InheritedTheme.capture(from: from, to: root.context);
+    _theme = source.copyWith(
+      config: _theme.config,
+      style: _theme.style,
+      labels: _theme.labels,
+    );
+    // Before the first build the page will already use the latest capture.
+    // Later the overlay must be rebuilt outside the source's build pass.
+    if (subtreeContext == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (isActive) changedExternalState();
+    });
+  }
+
+    /// A navigator that rejects the push before taking ownership won't
+  /// dispose the route.
+  void pushTo(NavigatorState target) {
+    try {
+      target.push(this);
+    } catch (_) {
+      if (navigator == null) dispose();
+      rethrow;
+    }
   }
 }

@@ -49,9 +49,11 @@ final class _ExampleAppState extends State<ExampleApp> {
                 : Directionality.of(context),
             child: TouchIndicator(
               enabled: _settings.showTouches,
-              // One config for all menus of the app.
+              // Follow the app even when it overrides system brightness.
               child: SmartContextMenuTheme.fromData(
-                data: _settings.menuTheme(appMenuTheme),
+                data: _settings
+                    .menuTheme(appMenuTheme)
+                    .copyWith(brightness: CupertinoTheme.brightnessOf(context)),
                 child: DemoNotice(child: child!),
               ),
             ),

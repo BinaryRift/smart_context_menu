@@ -1,9 +1,8 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_row_style.dart';
 import '../../domain/smart_context_menu_style.dart';
+import '../theme/smart_context_menu_colors.dart';
 
 /// The divider of a menu item, drawn as set by [SmartContextMenuStyle].
 final class SmartContextMenuDivider extends StatelessWidget {
@@ -27,10 +26,7 @@ final class SmartContextMenuDivider extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
-                color: CupertinoDynamicColor.resolve(
-                  color ?? style.dividerColor,
-                  context,
-                ),
+                color: resolveMenuColor(color ?? style.dividerColor, context),
                 width: thickness,
               ),
             ),
@@ -59,9 +55,7 @@ final class SmartContextMenuRowDivider extends StatelessWidget {
       ),
       child: SizedBox(
         width: style.dividerThickness,
-        child: ColoredBox(
-          color: CupertinoDynamicColor.resolve(style.dividerColor, context),
-        ),
+        child: ColoredBox(color: resolveMenuColor(style.dividerColor, context)),
       ),
     );
   }

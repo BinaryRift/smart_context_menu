@@ -12,6 +12,7 @@ import '../../domain/smart_context_menu_item.dart';
 import '../../domain/smart_context_menu_theme_data.dart';
 import '../keys/service_item_key.dart';
 import '../state/smart_context_menu_hover_controller.dart';
+import '../theme/smart_context_menu_colors.dart';
 import '../view/item/smart_context_menu_item_view.dart';
 import 'smart_context_menu_blur_box.dart';
 import 'smart_context_menu_divider.dart';
@@ -81,7 +82,7 @@ final class SmartContextMenuBackItem extends StatelessWidget {
         leading: Icon(
           backStyle.icon,
           size: style.defaultIconSize,
-          color: CupertinoDynamicColor.maybeResolve(
+          color: resolveOptionalMenuColor(
             backStyle.foregroundColor ?? style.defaultIconColor,
             context,
           ),
@@ -122,15 +123,9 @@ final class SmartContextMenuBackItem extends StatelessWidget {
           decoration ??
           BoxDecoration(
             color:
-                CupertinoDynamicColor.maybeResolve(
-                  backStyle.backgroundColor,
-                  context,
-                ) ??
+                resolveOptionalMenuColor(backStyle.backgroundColor, context) ??
                 glassTint?.withValues(alpha: 0.14) ??
-                CupertinoDynamicColor.resolve(
-                  style.standardStyle.color,
-                  context,
-                ),
+                resolveMenuColor(style.standardStyle.color, context),
             borderRadius: borderRadius,
           ),
       child: itemWithDivider,

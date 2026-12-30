@@ -1,11 +1,9 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart'
-    show CupertinoDynamicColor, CupertinoTheme;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 
 import '../../core/ui/styles/smart_context_menu_defaults.dart';
 import '../../domain/smart_context_menu_standard_style.dart';
+import '../theme/smart_context_menu_colors.dart';
 import 'smart_context_menu_blur_box.dart';
 import 'smart_context_menu_highlight.dart';
 import 'smart_context_menu_shadow_box.dart';
@@ -41,7 +39,7 @@ final class SmartContextMenuStandardSurface extends StatelessWidget {
       decoration:
           decoration ??
           BoxDecoration(
-            color: CupertinoDynamicColor.resolve(style.color, context),
+            color: resolveMenuColor(style.color, context),
             borderRadius: borderRadius,
           ),
       clipBehavior: Clip.antiAlias,
@@ -52,7 +50,7 @@ final class SmartContextMenuStandardSurface extends StatelessWidget {
     }
     if (decoration == null) {
       final border = style.border.copyWith(
-        color: CupertinoDynamicColor.resolve(style.border.color, context),
+        color: resolveMenuColor(style.border.color, context),
       );
       final hasBorder = border.style != BorderStyle.none && border.color.a > 0;
       if (hasBorder) {
@@ -71,7 +69,7 @@ final class SmartContextMenuStandardSurface extends StatelessWidget {
           foregroundPainter: SmartContextMenuHighlightPainter(
             borderRadius: borderRadius.resolve(Directionality.of(context)),
             border: hasBorder ? border : const BorderSide(),
-            brightness: CupertinoTheme.brightnessOf(context),
+            brightness: menuBrightnessOf(context),
             lightDirection: style.lightDirection,
           ),
           child: surface,

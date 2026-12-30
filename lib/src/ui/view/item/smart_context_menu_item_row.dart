@@ -1,9 +1,8 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
 import 'package:flutter/widgets.dart';
 
 import '../../../domain/smart_context_menu_item.dart';
 import '../../../domain/smart_context_menu_style.dart';
+import '../../theme/smart_context_menu_colors.dart';
 
 /// The default content of an item: [leading], [title], [trailing] and
 /// the submenu chevron.
@@ -118,11 +117,8 @@ final class SmartContextMenuSubmenuIcon extends StatelessWidget {
       style.submenuIcon,
       size: size,
       color: isDisabled
-          ? CupertinoDynamicColor.resolve(
-              style.disabledForegroundColor,
-              context,
-            )
-          : CupertinoDynamicColor.maybeResolve(style.defaultIconColor, context),
+          ? resolveMenuColor(style.disabledForegroundColor, context)
+          : resolveOptionalMenuColor(style.defaultIconColor, context),
     );
   }
 }

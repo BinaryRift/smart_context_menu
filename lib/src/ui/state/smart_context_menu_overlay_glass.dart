@@ -1,12 +1,8 @@
-import 'dart:ui' as ui show Brightness;
-
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart'
-    show CupertinoDynamicColor, CupertinoTheme;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_theme_data.dart';
+import '../theme/smart_context_menu_colors.dart';
 import '../widgets/smart_context_menu_background.dart';
 import 'smart_context_menu_glass_shader.dart';
 import 'web_glass_backdrop.dart';
@@ -17,7 +13,6 @@ final class SmartContextMenuOverlayGlass {
   final VoidCallback onChanged;
 
   SmartContextMenuResolvedGlass? _glass;
-  ui.Brightness? _brightness;
   CurvedAnimation? _webStrength;
   WebGlassBackdrop? _backdrop;
   bool _pending = false;
@@ -38,21 +33,18 @@ final class SmartContextMenuOverlayGlass {
   void updateTheme(BuildContext context) {
     final current = _glass;
     if (current == null) return;
-    // Keep the anchor's initial style until the menu theme changes.
-    final brightness = CupertinoTheme.brightnessOf(context);
-    if (_brightness != null && _brightness != brightness) {
-      _glass = SmartContextMenuGlassShader.resolve(
-        current.program,
-        theme.style.glassStyle,
-        context,
-      );
-    }
-    _brightness = brightness;
+    // Keep the selected program and resolve its appearance in the overlay.
+    // The source theme may have changed during the initial preview capture.
+    _glass = SmartContextMenuGlassShader.resolve(
+      current.program,
+      theme.style.glassStyle,
+      context,
+    );
     _backdrop?.updateDim(_dim(context));
   }
 
   Color _dim(BuildContext context) =>
-      CupertinoDynamicColor.resolve(theme.style.backgroundColor, context);
+      resolveMenuColor(theme.style.backgroundColor, context);
 
   void captureAfterOpening(
     BuildContext context,
