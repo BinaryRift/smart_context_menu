@@ -203,6 +203,10 @@ to the current level. To disable the gesture across the menu, use
 `base.copyWith(enableSwipeBack: false)` on its effective config. Back
 remains available.
 
+System Back and the screen reader dismiss action on an item return one
+level at a time and close the root menu. To close the entire menu from
+any level, call `controller.close()`.
+
 | Where the drag starts | Default behavior in a submenu |
 | --- | --- |
 | A list item or Back | Swipe toward the trailing edge to return to the parent. |

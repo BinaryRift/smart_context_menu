@@ -8,6 +8,7 @@
 ///   labels: SmartContextMenuLabels(
 ///     barrierDismissLabel: 'Cerrar el menú',
 ///     destructiveHint: 'Acción destructiva',
+///     submenuHint: 'Abre un submenú',
 ///     back: 'Atrás',
 ///     retry: 'Reintentar',
 ///     loading: 'Cargando…',
@@ -28,6 +29,12 @@ final class SmartContextMenuLabels {
   ///
   /// Defaults to `'Destructive action'`.
   final String destructiveHint;
+
+  /// The screen reader hint for items that open a submenu.
+  ///
+  /// Defaults to `'Opens submenu'`. A destructive submenu also announces
+  /// [destructiveHint].
+  final String submenuHint;
 
   /// The title of the back item in a submenu.
   ///
@@ -88,6 +95,7 @@ final class SmartContextMenuLabels {
   const SmartContextMenuLabels({
     this.barrierDismissLabel = "Dismiss",
     this.destructiveHint = "Destructive action",
+    this.submenuHint = "Opens submenu",
     this.back = "Back",
     this.retry = "Try again",
     this.loading = "Loading…",
@@ -103,6 +111,7 @@ final class SmartContextMenuLabels {
   SmartContextMenuLabels copyWith({
     String? barrierDismissLabel,
     String? destructiveHint,
+    String? submenuHint,
     String? back,
     String? retry,
     String? loading,
@@ -116,6 +125,7 @@ final class SmartContextMenuLabels {
     return SmartContextMenuLabels(
       barrierDismissLabel: barrierDismissLabel ?? this.barrierDismissLabel,
       destructiveHint: destructiveHint ?? this.destructiveHint,
+      submenuHint: submenuHint ?? this.submenuHint,
       back: back ?? this.back,
       retry: retry ?? this.retry,
       loading: loading ?? this.loading,

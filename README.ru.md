@@ -1,6 +1,8 @@
-# smart_context_menu
+<h1 align="center">smart_context_menu</h1>
 
 [English](README.md) | **Русский**
+
+<div align="center">
 
 [![pub package](https://img.shields.io/pub/v/smart_context_menu.svg)](https://pub.dev/packages/smart_context_menu)
 [![pub points](https://img.shields.io/pub/points/smart_context_menu)](https://pub.dev/packages/smart_context_menu/score)
@@ -9,11 +11,12 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![live demo](https://img.shields.io/badge/demo-live-8b5cf6)](https://thenothingworks.dev/demo/smart-context-menu/)
 
-<p align="center">
+<p>
   Добавьте во Flutter-приложение контекстное меню, которое ощущается нативно,
   <a href="#анимации">оживает под пальцем</a> и выглядит так, как вы задумали.<br>
   Написано на чистом Flutter для мобильных устройств, десктопа и браузера.
 </p>
+</div>
 
 **Полная и удобная кастомизация.**<br>
 Выберите адаптивный [Liquid Glass](#liquid-glass), классический Standard
@@ -39,13 +42,15 @@
 и добавить несколько действий. Или попросить ИИ-ассистента сделать это за вас.
 А ещё у нас есть [отдельный скилл для чатов](skills/smart-context-menu-chat/SKILL.md) 😉
 
-**[Начать →](#начало-работы)** · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/) · [Все возможности →](#возможности) · [Содержание →](#содержание)
+<div align="center">
 
-❤️ Если вам нравится пакет, поддержите его лайком 👍
-на [pub.dev](https://pub.dev/packages/smart_context_menu) и звездой ⭐️
-на [GitHub](https://github.com/BinaryRift/smart_context_menu).
-Буду рад обратной связи, идеям и
-[багрепортам](https://github.com/BinaryRift/smart_context_menu/issues)! Лучей добра вам!
+**[Начать →](#начало-работы)** · [Все возможности →](#возможности) · [Содержание →](#содержание) · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/)
+
+<p>
+
+  ❤️ Если вам нравится пакет, поддержите его лайком 👍 на [pub.dev](https://pub.dev/packages/smart_context_menu) и звездой ⭐️ на [GitHub](https://github.com/BinaryRift/smart_context_menu). Буду рад обратной связи, идеям и [багрепортам](https://github.com/BinaryRift/smart_context_menu/issues)! Лучей добра вам!
+</p>
+</div>
 
 <table>
   <tr>
@@ -750,6 +755,10 @@ SmartContextMenuItem.submenu(
 при LTR и влево при RTL.
 Подменю едет за пальцем и возвращается на место, если свайп короткий.
 Чтобы отключить свайп, задайте `enableSwipeBack: false` в `SmartContextMenuConfig`.
+
+Системная команда «Назад» и действие диктора «Закрыть» на пункте возвращают
+на один уровень. В корне они закрывают меню. Нажатие на фон при включённом
+`barrierDismissible` и вызов `controller.close()` закрывают всё меню на любом уровне.
 
 [↑ К содержанию](#содержание)
 
@@ -1597,7 +1606,7 @@ const menuConfig = SmartContextMenuConfig(
 | --- | --- | --- |
 | `activationMode` | Оба режима поддерживают [открытие из кода](#открытие-из-кода). В режиме `automatic` меню также открывается долгим нажатием и правым кликом. В режиме `manual` оба жеста остаются виджету. | `automatic` |
 | `enableHaptics` | Haptics при открытии меню долгим нажатием, подсветке и тапе по пункту, тапе по превью, открытии и закрытии подменю. | `true` |
-| `barrierDismissible` | Закрывать ли меню по тапу вне меню, виджета и [контента над ним](#контент-над-виджетом). С `false` меню закрывается только пунктом, превью, контентом над виджетом или контроллером. | `true` |
+| `barrierDismissible` | Закрывать ли меню по тапу вне меню, виджета и [контента над ним](#контент-над-виджетом). Системная команда «Назад» и действие диктора «Закрыть» на пункте работают независимо от этой настройки. | `true` |
 | `enableSwipeBack` | Возврат из подменю свайпом вправо при LTR или влево при RTL, см. [Подменю](#подменю). | `true` |
 | `menuAlignment` | [Выравнивание](#позиционирование) меню под превью по горизонтали. Варианты — `auto`, `left`, `center` и `right`. | `SmartContextMenuAlignment.auto` |
 | `menuWidth` | Ширина меню. На экране уже меню оно сужается. | 250 |
@@ -1672,12 +1681,14 @@ return SmartContextMenuTheme.fromData(data: menuTheme, child: child);
 для закрытия меню. По умолчанию во всех локалях это «Dismiss».
 Для действий с `isDestructive` подсказка `destructiveHint` по умолчанию звучит
 как «Destructive action».
+У пунктов с подменю есть подсказка `submenuHint` («Opens submenu»).
 
 ```dart
 return SmartContextMenuTheme(
   labels: SmartContextMenuLabels(
     barrierDismissLabel: l10n.dismissMenu,
     destructiveHint: l10n.destructiveAction,
+    submenuHint: l10n.opensSubmenu,
     back: l10n.back,
     retry: l10n.retry,
     loading: l10n.loading,

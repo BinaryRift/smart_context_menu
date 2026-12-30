@@ -7,6 +7,7 @@ void main() {
 
     expect(labels.barrierDismissLabel, 'Dismiss');
     expect(labels.destructiveHint, 'Destructive action');
+    expect(labels.submenuHint, 'Opens submenu');
     expect(labels.back, 'Back');
     expect(labels.retry, 'Try again');
     expect(labels.loading, 'Loading…');
@@ -22,6 +23,7 @@ void main() {
     const original = SmartContextMenuLabels(
       barrierDismissLabel: 'Close',
       destructiveHint: 'Danger',
+      submenuHint: 'More options',
       back: 'A',
       retry: 'B',
       loading: 'C',
@@ -35,6 +37,7 @@ void main() {
     final copy = original.copyWith(back: 'Return');
     expect(copy.barrierDismissLabel, 'Close');
     expect(copy.destructiveHint, 'Danger');
+    expect(copy.submenuHint, 'More options');
     expect(copy.back, 'Return');
     expect(copy.retry, 'B');
     expect(copy.loading, 'C');
@@ -49,9 +52,11 @@ void main() {
     final translated = copy.copyWith(
       barrierDismissLabel: 'Cerrar',
       destructiveHint: 'Acción destructiva',
+      submenuHint: 'Abre un submenú',
     );
     expect(translated.barrierDismissLabel, 'Cerrar');
     expect(translated.destructiveHint, 'Acción destructiva');
+    expect(translated.submenuHint, 'Abre un submenú');
     expect(translated.back, 'Return');
   });
 }

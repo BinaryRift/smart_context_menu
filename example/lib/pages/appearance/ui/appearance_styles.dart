@@ -83,6 +83,7 @@ const wideRowMenuWidth = 336.0;
 const russianLabels = SmartContextMenuLabels(
   barrierDismissLabel: 'Закрыть',
   destructiveHint: 'Опасное действие',
+  submenuHint: 'Открывает подменю',
   back: 'Назад',
   retry: 'Повторить',
   loading: 'Загрузка…',

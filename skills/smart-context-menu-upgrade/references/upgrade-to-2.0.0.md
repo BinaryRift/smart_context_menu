@@ -64,6 +64,9 @@ return SmartContextMenuTheme(
 
 - The barrier action defaults to `Dismiss` regardless of locale. Translate
   it explicitly. It is available when `barrierDismissible` is true.
+- Translate `submenuHint` and `destructiveHint` for screen readers.
+  System Back now leaves one submenu at a time, as does dismissing a
+  focused menu item. Use `controller.close()` to close all levels at once.
 - For two variants, replace `CupertinoDynamicColor.withBrightness` with
   `SmartContextMenuDynamicColor(color: light, darkColor: dark)`.
   Its `withValues(alpha: …)` changes both variants. Keep the app resolver

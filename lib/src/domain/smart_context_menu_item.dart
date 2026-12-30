@@ -105,6 +105,9 @@ abstract interface class _MenuNode {}
 /// A submenu replaces the current menu and shows a back item at the top.
 /// Tapping the back item or swiping right in LTR (left in RTL) returns to the
 /// parent menu; see [SmartContextMenuConfig.enableSwipeBack].
+/// System Back and the screen reader dismiss action on an item return one
+/// level at a time and close the menu at the root. Translate the submenu
+/// hint with [SmartContextMenuLabels.submenuHint].
 ///
 /// ```dart
 /// SmartContextMenuItem.submenu(

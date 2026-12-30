@@ -95,6 +95,7 @@ void main() {
           isButton: false,
           hasEnabledState: false,
           hasTapAction: false,
+          hasDismissAction: ['Waiting', 'Failed', 'Empty'].contains(label),
         ),
       );
     }
@@ -197,14 +198,14 @@ void main() {
       );
       await tester.openMenu();
 
-      _expectButton('More');
+      _expectButton('More', hint: 'Opens submenu');
       tester.semantics.tap(find.semantics.byLabel('More'));
       await tester.settleMenu();
       _expectButton('Archive');
       _expectButton('Back');
       tester.semantics.tap(find.semantics.byLabel('Back'));
       await tester.settleMenu();
-      _expectButton('More');
+      _expectButton('More', hint: 'Opens submenu');
       expect(find.semantics.byLabel('Archive'), findsNothing);
     });
   }
@@ -292,6 +293,7 @@ void _expectButton(
       hasEnabledState: true,
       isEnabled: enabled,
       hasTapAction: enabled,
+      hasDismissAction: true,
     ),
   );
 }

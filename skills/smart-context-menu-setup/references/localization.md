@@ -13,6 +13,8 @@ labels short enough for the narrowest cell.
 ```dart
 final labels = SmartContextMenuLabels(
   barrierDismissLabel: l10n.dismissMenu,
+  destructiveHint: l10n.destructiveAction,
+  submenuHint: l10n.opensSubmenu,
   back: l10n.back,
   retry: l10n.retry,
   loading: l10n.loading,
@@ -31,7 +33,7 @@ return SmartContextMenuTheme(
 
 Set `labels` on an existing theme or directly on one menu. A local
 `config` or `style` still inherits these translations. An explicit
-`labels` replaces all ten strings and omitted fields default to English.
+`labels` replaces the whole group and omitted fields default to English.
 To change one translation use the existing labels, for example
 `SmartContextMenuTheme.of(context).labels.copyWith(back: l10n.back)`.
 
@@ -47,6 +49,8 @@ To change one translation use the existing labels, for example
 - Check the screen reader action for dismissing the overlay. It uses
   `barrierDismissLabel` (default `Dismiss`) when `barrierDismissible` is
   true. The package does not read the app's Cupertino localizations.
+- Check `submenuHint` on items that open submenus and `destructiveHint`
+  on destructive actions. A destructive submenu uses both hints.
 - Switch the app's locale and reopen the menu. The menu captures its
   configuration when it opens. Check that the gesture, width and style
   stayed the same.

@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart'
     show
         CapturedThemes,
         InheritedTheme,
+        ModalBarrier,
         WidgetsBinding,
         PageRoute,
         NavigatorState,
@@ -63,6 +64,18 @@ final class SmartContextMenuRoute extends PageRoute<void> {
 
   @override
   Color? get barrierColor => const Color(0x00000000);
+
+  // The default barrier calls maybePop, which would only leave the
+  // current submenu. Dismissing the barrier closes the entire menu.
+  @override
+  Widget buildModalBarrier() => ModalBarrier(
+    dismissible: barrierDismissible,
+    semanticsLabel: barrierLabel,
+    barrierSemanticsDismissible: semanticsDismissible,
+    onDismiss: () {
+      if (isCurrent) navigator?.pop();
+    },
+  );
 
   @override
   Duration get transitionDuration => MotionDurations.standard;

@@ -249,10 +249,9 @@ final class _SmartContextMenuItemViewState
       container: true,
       button: isButton,
       enabled: isButton ? !isDisabled : null,
-      hint: isButton && isDestructive
-          ? widget.theme.labels.destructiveHint
-          : null,
+      hint: isButton ? _semanticHint : null,
       onTap: isButton && !isDisabled ? _handleTap : null,
+      onDismiss: isButton || _isStatus ? _dismissLevel : null,
       child: frame,
     );
     if (widget.hoverController == null) return item;
@@ -265,6 +264,27 @@ final class _SmartContextMenuItemViewState
       onExit: (_) => widget.hoverController?.unhover(this),
       child: item,
     );
+  }
+
+  // Use the same path as system Back, including the menu's PopScope.
+  void _dismissLevel() {
+    if (ModalRoute.isCurrentOf(context) == true) {
+      Navigator.of(context).maybePop();
+    }
+  }
+
+  String? get _semanticHint {
+    final item = _item;
+    if (item is! SmartContextMenuContentItem) return null;
+    final labels = widget.theme.labels;
+    if (item is SmartContextMenuSimpleItem) {
+      return item.isDestructive ? labels.destructiveHint : null;
+    }
+    if (!item.isDestructive) return labels.submenuHint;
+    return [
+      labels.destructiveHint,
+      labels.submenuHint,
+    ].where((hint) => hint.isNotEmpty).join('\n');
   }
 
   /// An interactive child of the item handles the cursor itself.

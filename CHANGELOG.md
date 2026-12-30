@@ -1,5 +1,8 @@
 ## 2.0.0 (unreleased)
 
+* System Back now returns one submenu level at a time and closes the menu
+  at the root. Screen readers can dismiss the current level from an item.
+  Translate the submenu hint with `SmartContextMenuLabels.submenuHint`.
 * Expose menu actions and individual row cells as buttons to screen readers.
   Disabled buttons have no tap action. Translate the hint for destructive
   actions with `SmartContextMenuLabels.destructiveHint`.

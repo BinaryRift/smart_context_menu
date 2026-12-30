@@ -133,7 +133,13 @@ final class _SmartContextMenuViewState extends State<SmartContextMenuView>
         child: SmartContextMenuPanel(
           width: _config.menuWidth,
           animation: widget.animation,
-          child: levels,
+          child: PopScope<void>(
+            canPop: !_controller.currentLevel.hasBack,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) _controller.popSubmenu();
+            },
+            child: levels,
+          ),
         ),
       ),
     );

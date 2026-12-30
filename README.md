@@ -1,6 +1,8 @@
-# smart_context_menu
+<h1 align="center">smart_context_menu</h1>
 
 **English** | [Русский](README.ru.md)
+
+<div align="center">
 
 [![pub package](https://img.shields.io/pub/v/smart_context_menu.svg)](https://pub.dev/packages/smart_context_menu)
 [![pub points](https://img.shields.io/pub/points/smart_context_menu)](https://pub.dev/packages/smart_context_menu/score)
@@ -9,11 +11,12 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![live demo](https://img.shields.io/badge/demo-live-8b5cf6)](https://thenothingworks.dev/demo/smart-context-menu/)
 
-<p align="center">
+<p>
   Give your Flutter app a context menu that feels native,
   <a href="#animations">comes alive under your finger</a>, and looks exactly the way you want.<br>
   Built in pure Flutter for mobile, desktop, and the web.
 </p>
+</div>
 
 **Easy to customize, down to the last detail.**<br>
 Choose adaptive [Liquid Glass](#liquid-glass), classic Standard, or
@@ -36,13 +39,17 @@ To get started, just wrap your widget in [`SmartContextMenu`](#getting-started)
 and add a few actions. Or ask your AI assistant to do it for you.
 We even have a [dedicated skill for chat apps](skills/smart-context-menu-chat/SKILL.md) 😉
 
-**[Get started →](#getting-started)** · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/) · [All features →](#features) · [Contents →](#contents)
+<div align="center">
 
-❤️ If you like the package, give it a thumbs-up 👍 on [pub.dev](https://pub.dev/packages/smart_context_menu)
-and a star ⭐️ on [GitHub](https://github.com/BinaryRift/smart_context_menu).
-I’d love to hear your feedback and ideas.
-[Bug reports](https://github.com/BinaryRift/smart_context_menu/issues) are always welcome, too!
-Sending good vibes your way!
+**[Get started →](#getting-started)** · [All features →](#features) · [Contents →](#contents) · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/)
+
+<p>
+
+  ❤️ If you like the package, give it a thumbs-up 👍 on [pub.dev](https://pub.dev/packages/smart_context_menu)
+  and a star ⭐️ on [GitHub](https://github.com/BinaryRift/smart_context_menu). 
+  I’d love to hear your feedback and ideas. [Bug reports](https://github.com/BinaryRift/smart_context_menu/issues) are always welcome, too! Sending good vibes your way!
+</p>
+</div>
 
 <table>
   <tr>
@@ -735,6 +742,10 @@ Tap the back item at the top of the submenu or swipe right in LTR (left in RTL) 
 to the parent menu.
 The submenu follows the finger and slides back in place if the swipe is short.
 To turn the swipe off, set `enableSwipeBack: false` in `SmartContextMenuConfig`.
+
+System Back and the screen reader’s dismiss action on a menu item return one level
+at a time. At the root they close the menu. Dismissing the background or calling
+`controller.close()` closes the entire menu from any level.
 
 [↑ Back to contents](#contents)
 
@@ -1574,7 +1585,7 @@ const menuConfig = SmartContextMenuConfig(
 | --- | --- | --- |
 | `activationMode` | Both modes support [opening from code](#opening-from-code). `automatic` also handles long presses and secondary clicks. `manual` leaves both gestures to the child. | `automatic` |
 | `enableHaptics` | Plays haptic feedback when the menu opens on long press, an item is highlighted or tapped, the preview is tapped, and a submenu opens or closes. | `true` |
-| `barrierDismissible` | Closes the menu on a tap outside the menu, the widget and the [header slivers](#header-slivers). When `false`, the menu closes only from an item, the preview, the header slivers or the controller. | `true` |
+| `barrierDismissible` | Closes the menu on a tap outside the menu, the widget and the [header slivers](#header-slivers). System Back and the dismiss action on an item work independently. | `true` |
 | `enableSwipeBack` | Returns from a submenu on a swipe right in LTR or left in RTL, see [Submenu](#submenu). | `true` |
 | `menuAlignment` | Horizontal [position](#positioning) of the menu below the preview. Choose `auto`, `left`, `center` or `right`. | `SmartContextMenuAlignment.auto` |
 | `menuWidth` | The width of the menu. On a narrower screen, the menu gets narrower. | 250 |
@@ -1646,12 +1657,14 @@ Pass `SmartContextMenuLabels` to `SmartContextMenuTheme` for a subtree or to
 The screen reader uses `barrierDismissLabel` when `barrierDismissible` is true.
 It defaults to “Dismiss” in every locale.
 For actions marked with `isDestructive`, `destructiveHint` defaults to “Destructive action”.
+Items that open a submenu also use `submenuHint` (“Opens submenu”).
 
 ```dart
 return SmartContextMenuTheme(
   labels: SmartContextMenuLabels(
     barrierDismissLabel: l10n.dismissMenu,
     destructiveHint: l10n.destructiveAction,
+    submenuHint: l10n.opensSubmenu,
     back: l10n.back,
     retry: l10n.retry,
     loading: l10n.loading,
