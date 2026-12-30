@@ -23,6 +23,9 @@ import '../../domain/smart_context_menu_theme_data.dart';
 /// )
 /// ```
 ///
+/// An open menu follows changes to brightness and local inherited themes.
+/// It keeps the surface, config, style and labels selected when it opened.
+///
 /// To change only the width of one menu, keep the other config fields
 /// with `SmartContextMenuTheme.of(context).config.copyWith(menuWidth: 280)`.
 final class SmartContextMenuTheme extends StatelessWidget {
@@ -35,10 +38,18 @@ final class SmartContextMenuTheme extends StatelessWidget {
   /// Strings displayed by the menu.
   final SmartContextMenuLabels? labels;
 
-  /// The preferred brightness.
+  /// The preferred brightness. Without an override, menus follow
+  /// [MediaQuery.platformBrightnessOf], falling back to `Brightness.light`.
+  ///
+  /// If the app controls its brightness, read it inside the app builder
+  /// with `Theme.brightnessOf(context)` or `CupertinoTheme.brightnessOf(context)`.
   final ui.Brightness? brightness;
 
-  /// An optional resolver for application colors.
+  /// Resolves colors other than [SmartContextMenuDynamicColor].
+  ///
+  /// For Cupertino colors, pass `CupertinoDynamicColor.resolve` from the
+  /// library used by the app. Without a resolver these colors pass through
+  /// unchanged.
   final SmartContextMenuColorResolver? colorResolver;
 
   final SmartContextMenuThemeData? _data;
@@ -72,6 +83,9 @@ final class SmartContextMenuTheme extends StatelessWidget {
        colorResolver = null;
 
   /// The effective settings, using package defaults without a theme.
+  ///
+  /// Read the individual groups with `of(context).config`, `of(context).style`
+  /// and `of(context).labels`. The returned brightness is always resolved.
   static SmartContextMenuThemeData of(BuildContext context) {
     return maybeOf(context) ??
         SmartContextMenuThemeData(

@@ -19,7 +19,8 @@ final class SmartContextMenuLabels {
   /// The accessibility label for dismissing the menu from the area outside it.
   ///
   /// Used when [SmartContextMenuConfig.barrierDismissible] is true.
-  /// Defaults to `'Dismiss'`.
+  /// Defaults to `'Dismiss'`. Supply the translation here even if the app
+  /// already provides Material or Cupertino localizations.
   final String barrierDismissLabel;
 
   /// The title of the back item in a submenu.

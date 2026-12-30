@@ -1,5 +1,28 @@
 ## 2.0.0 (unreleased)
 
+* Build menus with Flutter widgets, without importing Cupertino or Material.
+  The minimum remains Flutter 3.32 and Dart 3.8.
+* **Breaking change.** Move `style` and `labels` out of `SmartContextMenuConfig`
+  and its `copyWith`. Set them alongside `config` on `SmartContextMenuTheme`
+  or `SmartContextMenu`. The three groups inherit independently.
+  `SmartContextMenuTheme.of` and `maybeOf` now return `SmartContextMenuThemeData`
+  and `SmartContextMenuThemeData?`. Read `.config` for behavior and layout.
+  Use `SmartContextMenuTheme.fromData` to replace the entire theme.
+* **Breaking change.** Follow system brightness by default. Pass the app’s
+  brightness to the menu theme if the app overrides it. Use
+  `SmartContextMenuDynamicColor` or supply a `colorResolver` for other
+  color types, such as `CupertinoDynamicColor.resolve` for Cupertino colors.
+  Open menus follow brightness and local inherited themes while retaining
+  their surface, config, style and labels.
+* **Breaking change.** Translate the barrier action through
+  `SmartContextMenuLabels.barrierDismissLabel` (default `Dismiss`).
+  The menu no longer reads Cupertino localizations.
+* **Breaking change.** Replace the transparent Material in the overlay with
+  a platform-aware `DefaultTextStyle`. Specify custom fonts explicitly and
+  wrap an `InkWell` in a local `Material`. See [migration examples](README.md#migrating-to-200).
+* Use a built-in loading indicator. Custom `statusStyle.loadingIndicator`
+  widgets continue to work.
+
 * Wrap the contents of a menu or panel with `SmartContextMenuSurface.custom`.
   The builder receives the panel's corner radius, animation, explicit shadows
   and style. Return `null` to use Standard for that panel.

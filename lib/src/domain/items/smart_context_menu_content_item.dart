@@ -58,7 +58,12 @@ sealed class SmartContextMenuContentItem extends SmartContextMenuItem
   ///
   /// The item [padding] and press highlight are still applied, and taps
   /// are handled as usual. Interactive widgets inside, such as
-  /// buttons, handle their own taps: the item is not triggered over them.
+  /// buttons, handle their own taps.
+  ///
+  /// Plain text uses the overlay's default text style. To match the
+  /// current item state, use [SmartContextMenuItemState.foregroundColor].
+  /// Wrap widgets that require a Material ancestor, such as `InkWell`,
+  /// in a local `Material(type: MaterialType.transparency, child: ...)`.
   final SmartContextMenuItemBuilder? customBuilder;
 
   /// The padding around the item content.

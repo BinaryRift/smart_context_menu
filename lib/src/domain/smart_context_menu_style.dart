@@ -129,7 +129,9 @@ final class SmartContextMenuStyle {
   /// [SmartContextMenuContentItem.tintColor],
   /// and also tints the press highlight unless [highlightColor] is set.
   /// If the style has no color, [SmartContextMenuDefaults.foregroundColor] is used.
-  /// Defaults to [SmartContextMenuDefaults.titleStyle].
+  /// Defaults to [SmartContextMenuDefaults.titleStyle]. Titles use a
+  /// platform font unless you set a font family here. The overlay supplies
+  /// its own base text style independently of the app's `bodyMedium`.
   final TextStyle titleStyle;
 
   /// The maximum number of lines of an item title.

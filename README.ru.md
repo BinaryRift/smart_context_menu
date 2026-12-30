@@ -185,7 +185,7 @@
   - [Настройки](#настройки)
     - [Тема и конфиг](#тема-и-конфиг)
     - [Локализация](#локализация)
-    - [Приложения на `cupertino_ui`](#приложения-на-cupertino_ui)
+    - [Тема приложения и динамические цвета](#тема-приложения-и-динамические-цвета)
   - [Внешний вид](#внешний-вид)
     - [Стиль пунктов](#стиль-пунктов)
     - [Линии между пунктами](#линии-между-пунктами)
@@ -201,19 +201,23 @@
 
 ## Начало работы
 
-Нужен Flutter 3.32 или новее (Dart 3.8).
+Нужен Flutter 3.32 или новее (Dart 3.8). Меню использует виджеты Flutter
+без импортов Material и Cupertino. Здесь описан API готовящейся версии 2.0.0.
+Изменения относительно 1.x собраны в разделе [Миграция на 2.0.0](#миграция-на-200).
 
-Добавьте пакет:
-
-```sh
-flutter pub add smart_context_menu
-```
-
-Или добавьте зависимость в `pubspec.yaml`:
+Чтобы запустить примеры для 2.0.0, укажите в `pubspec.yaml` приложения путь
+к локальной копии этой ветки. Замените путь на свой.
 
 ```yaml
 dependencies:
-  smart_context_menu: ^1.3.0
+  smart_context_menu:
+    path: ../smart_context_menu
+```
+
+Для установки опубликованной версии выполните команду
+
+```sh
+flutter pub add smart_context_menu
 ```
 
 Импортируйте пакет и оберните существующий виджет в `SmartContextMenu`, чтобы добавить к нему
@@ -286,7 +290,9 @@ SmartContextMenu(
 | --- | --- |
 | `child` | Виджет, по долгому нажатию на который открывается меню; он же показывается в превью. |
 | `items` | Пункты меню, см. [Виды пунктов](#виды-пунктов). |
-| `config` | Настройки этого меню, см. [Настройки](#настройки). |
+| `config` | Поведение, размеры и положение меню. См. [Настройки](#настройки). |
+| `style` | [Внешний вид](#внешний-вид) меню и панелей. |
+| `labels` | [Переводы](#локализация) и подпись действия закрытия меню. |
 | `controller` | Открывает и закрывает меню снаружи виджета, см. [Открытие из кода](#открытие-из-кода). |
 | `onPreviewTap` | Основное действие виджета по тапу на превью; вызывается после закрытия меню. |
 | `headerSliversBuilder` | Строит контент над виджетом, см. [Контент над виджетом](#контент-над-виджетом). |
@@ -357,8 +363,8 @@ const config = SmartContextMenuConfig(
 
 Чтобы меню всегда открывалось со Standard, задайте `SmartContextMenuSurface.standard`
 в `SmartContextMenuStyle.surface`. Стили `glassStyle` и `standardStyle` настраиваются
-независимо. Для отдельного меню задайте `SmartContextMenuConfig.style`. Чтобы задать общий
-стиль для меню в поддереве, передайте конфиг в `SmartContextMenuTheme`.
+независимо. Передайте `style` в `SmartContextMenu` для одного меню или
+в `SmartContextMenuTheme` для поддерева.
 
 ```dart
 const style = SmartContextMenuStyle(
@@ -446,7 +452,7 @@ SmartContextMenuStyle withGradient(
 }
 ```
 
-Передайте `withGradient(style, gradient)` в поле `style` конфига меню.
+Передайте `withGradient(style, gradient)` в параметр `style` меню.
 Билдер `SmartContextMenuSurfaceBuilder` получает один `child` для всех уровней
 меню. Пакет управляет шириной, позицией, жестами, Liquid Stretch и переходами
 между уровнями. Ваш виджет отвечает за обрезку, тени и анимацию, включая
@@ -1574,14 +1580,12 @@ SmartContextMenu(
 
 ### Настройки
 
-Общие настройки меню собраны в `SmartContextMenuConfig`. У всех полей есть значения
-по умолчанию, так что задавайте только то, что нужно:
+`SmartContextMenuConfig` задаёт поведение, размеры и положение меню. Все поля необязательны.
 
 ```dart
 const menuConfig = SmartContextMenuConfig(
   menuWidth: 220,
   enableHaptics: false,
-  style: menuStyle,
 );
 ```
 
@@ -1598,97 +1602,75 @@ const menuConfig = SmartContextMenuConfig(
 | `menuGap` | Расстояние между виджетом и меню. | 12 |
 | `moveBackDown` | Возвращать виджет вниз, когда меню становится короче. | `false` |
 | `webGlassFrameRate` | Частота обновления страницы внутри [Liquid Glass в браузере](#liquid-glass-в-браузере). Варианты — `auto`, `limit(fps)` при `fps > 0` и `once`. | `SmartContextMenuFrameRate.auto` |
-| `labels` | Тексты, которые меню показывает само, см. [Локализация](#локализация). | английские |
-| `style` | Внешний вид меню, см. [Внешний вид](#внешний-вид). | |
 
 [↑ К содержанию](#содержание)
 
 #### Тема и конфиг
 
-Меню берёт конфиг из первого, что найдёт:
+В `SmartContextMenuTheme` можно задать яркость, обработчик цветов и три группы настроек.
+Группы наследуются независимо. Для каждой группы меню сначала берёт собственное
+значение, затем значение из ближайшей темы, где задана эта группа, и в последнюю
+очередь — значение пакета по умолчанию.
 
-1. свой `config`;
-2. ближайшая `SmartContextMenuTheme` выше по дереву;
-3. значения по умолчанию, `const SmartContextMenuConfig()`.
+| Группа | За что отвечает |
+| --- | --- |
+| `config` | Поведение, размеры и положение меню |
+| `style` | [Внешний вид](#внешний-вид) меню и панелей |
+| `labels` | [Тексты меню и подпись для экранного диктора](#локализация) |
 
-И тема, и `config` необязательны — выбирайте, как удобнее.
-
-**Всё приложение.** Задайте конфиг один раз темой в `builder` приложения, и меню
-`config` уже не понадобится:
-
-```dart
-MaterialApp(
-  builder: (context, child) => SmartContextMenuTheme(
-    config: menuConfig,
-    child: child!,
-  ),
-  home: const HomePage(),
-);
-
-SmartContextMenu(
-  items: items,
-  child: child,
-);
-```
-
-**Часть приложения.** Оберните экран, список или любое поддерево своей темой.
-Срабатывает ближайшая тема, и она полностью заменяет внешнюю, поэтому, чтобы сохранить
-внешние настройки, начинайте с неё:
-
-```dart
-SmartContextMenuTheme(
-  config: SmartContextMenuTheme.of(context).copyWith(enableSwipeBack: false),
-  child: const ChatScreen(),
-)
-```
-
-**Одно меню.** Передайте меню `config`. Для этого меню он полностью заменяет тему:
-
-```dart
-SmartContextMenu(
-  config: const SmartContextMenuConfig(menuWidth: 220),
-  items: items,
-  child: child,
-)
-```
-
-Чтобы поменять пару настроек, а остальное взять из темы, начните с неё и вызовите `copyWith`.
-У `SmartContextMenuStyle` он тоже есть:
+**Одно меню.** Переданное значение заменяет группу целиком. Чтобы поменять только
+ширину и сохранить настройки жестов, скопируйте конфиг из темы. Стиль и тексты
+меню продолжит брать из темы.
 
 ```dart
 final theme = SmartContextMenuTheme.of(context);
-
-SmartContextMenu(
-  config: theme.copyWith(
-    activationMode: SmartContextMenuActivationMode.manual,
-    style: theme.style.copyWith(
-      surface: SmartContextMenuSurface.standard,
-      standardStyle: theme.style.standardStyle.copyWith(
-        blur: SmartContextMenuBlur.small,
-      ),
-    ),
-  ),
-  controller: controller,
+return SmartContextMenu(
+  config: theme.config.copyWith(menuWidth: 280),
   items: items,
   child: child,
-)
+);
 ```
 
-`SmartContextMenuTheme.of(context)` читает тему выше `context`. Если тема создаётся в том же
-методе `build`, оберните меню в `Builder`, иначе вы получите внешнюю тему.
+**Один экран.** Оберните экран в тему. Здесь меняется только поверхность.
+Остальные группы, яркость и обработчик цветов наследуются.
+
+```dart
+final theme = SmartContextMenuTheme.of(context);
+return SmartContextMenuTheme(
+  style: theme.style.copyWith(surface: SmartContextMenuSurface.standard),
+  child: child,
+);
+```
+
+**Готовая тема.** `SmartContextMenuTheme.fromData` заменяет всю тему.
+Пропущенные настройки получат значения пакета по умолчанию.
+При `brightness: null` меню следует системной теме.
+
+```dart
+const menuTheme = SmartContextMenuThemeData(
+  config: SmartContextMenuConfig(menuWidth: 280),
+  style: SmartContextMenuStyle(surface: SmartContextMenuSurface.standard),
+);
+return SmartContextMenuTheme.fromData(data: menuTheme, child: child);
+```
+
+`SmartContextMenuTheme.of(context)` возвращает итоговую `SmartContextMenuThemeData`
+даже без обёртки. Если темы нет, `maybeOf(context)` вернёт `null`.
+Читайте тему ниже обёртки. Если создаёте её в том же методе, используйте `Builder`.
 
 [↑ К содержанию](#содержание)
 
 #### Локализация
 
-Некоторые тексты меню показывает само: пункт «Назад», подпись повтора и тексты загрузки,
-ошибки и пустого состояния, если у них нет своего `title`. Переопределить их можно через
-`SmartContextMenuLabels`, например в конфиге [темы](#тема-и-конфиг), чтобы перевести
-сразу все меню:
+Передайте `SmartContextMenuLabels` в `SmartContextMenuTheme` для поддерева или
+в `SmartContextMenu` для одного меню. Здесь `l10n` содержит переводы приложения.
+При `barrierDismissible: true` экранный диктор использует `barrierDismissLabel`
+для закрытия меню. По умолчанию во всех локалях это «Dismiss».
 
 ```dart
-SmartContextMenuConfig(
+return SmartContextMenuTheme(
   labels: SmartContextMenuLabels(
+    barrierDismissLabel: l10n.dismissMenu,
     back: l10n.back,
     retry: l10n.retry,
     loading: l10n.loading,
@@ -1699,53 +1681,74 @@ SmartContextMenuConfig(
     rowRetry: l10n.retryShort,
     rowEmpty: l10n.noItems,
   ),
-)
+  child: child,
+);
 ```
 
-Ячейки [ряда](#ряд) узкие, поэтому у загрузки, ошибки и пустого состояния в них свои короткие
-подписи: `rowLoading`, `rowError`, `rowRetry` и `rowEmpty`.
+Четыре короткие подписи с префиксом `row` нужны для узких ячеек [ряда](#ряд).
+Чтобы изменить только подпись закрытия, используйте
+`theme.labels.copyWith(barrierDismissLabel: l10n.dismissMenu)`.
 
 [↑ К содержанию](#содержание)
 
-#### Приложения на `cupertino_ui`
+#### Тема приложения и динамические цвета
 
-С Flutter 3.50 `flutter/cupertino.dart` устарел, на смену ему пришёл пакет
-[`cupertino_ui`](https://pub.dev/packages/cupertino_ui). До 2.0.0 меню использует
-`flutter/cupertino.dart` и не видит тему и локализации `CupertinoApp` из `cupertino_ui`: оно
-следует системной теме, а подпись барьера для экранного диктора — на английском. Поставьте
-`CupertinoUiCompatibilityBridge` из `cupertino_ui` в `builder` приложения. Меню открывается поверх
-всего приложения, поэтому мост вокруг одного экрана или виджета его тему не меняет.
+По умолчанию меню берёт яркость из `MediaQuery.platformBrightnessOf(context)`.
+Это работает и в обычном `WidgetsApp`.
+Если приложение само переключает тему, передайте её яркость в `builder` приложения.
+Используйте библиотеку интерфейса приложения, в том числе
+`material_ui` или `cupertino_ui`, если вы перешли на эти пакеты.
+
+**Material**
 
 ```dart
-CupertinoApp(
-  theme: const CupertinoThemeData(brightness: Brightness.dark),
-  builder: (context, child) => CupertinoUiCompatibilityBridge(child: child!),
+MaterialApp(
+  builder: (context, child) => SmartContextMenuTheme(
+    brightness: Theme.brightnessOf(context),
+    child: child!,
+  ),
   home: const HomePage(),
 )
 ```
 
-Меню резолвит только `CupertinoDynamicColor` из `flutter/cupertino.dart`, например свои значения
-по умолчанию. `CupertinoDynamicColor` из `cupertino_ui` в стиле остаётся в светлом цвете, поэтому
-резолвите его в `builder`, где тема приложения уже известна:
+**Cupertino**
+
+Передайте обработчик из библиотеки, в которой определены ваши
+цвета. Он получит локальный контекст панели или пункта.
 
 ```dart
-builder: (context, child) => CupertinoUiCompatibilityBridge(
-  child: SmartContextMenuTheme(
-    config: SmartContextMenuConfig(
-      style: SmartContextMenuStyle(
-        surface: SmartContextMenuSurface.standard,
-        standardStyle: SmartContextMenuStandardStyle(
-          color: CupertinoDynamicColor.resolve(brandMenuColor, context),
-        ),
-      ),
-    ),
+CupertinoApp(
+  builder: (context, child) => SmartContextMenuTheme(
+    brightness: CupertinoTheme.brightnessOf(context),
+    colorResolver: CupertinoDynamicColor.resolve,
     child: child!,
   ),
-),
+  home: const HomePage(),
+)
 ```
 
-Мост помечен устаревшим как временный инструмент миграции, поэтому анализатор сообщает о его
-использовании. В версии 2.0.0 пакет переходит на `cupertino_ui`, и мост станет не нужен.
+Если у экрана своя тема, прочитайте яркость под ней и оберните меню экрана
+в ещё одну `SmartContextMenuTheme`. Открытое меню реагирует на изменения яркости
+и локальных тем. При смене яркости обновляется и превью. До следующего открытия
+сохраняются выбранная поверхность, конфиг, стиль и тексты.
+
+**Динамические цвета**
+
+Меню само выбирает светлый или тёмный вариант
+`SmartContextMenuDynamicColor`. Метод `withValues(alpha: …)` меняет оба варианта.
+Остальные цвета проходят через `colorResolver`, если он задан. Без него они
+остаются как есть. В своём билдере получите цвет в месте отрисовки.
+
+```dart
+const accent = SmartContextMenuDynamicColor(
+  color: Color(0xFF2145B8),
+  darkColor: Color(0xFFA8BFFF),
+);
+return Text(
+  'Info',
+  style: TextStyle(color: SmartContextMenuTheme.resolveColor(context, accent)),
+);
+```
 
 [↑ К содержанию](#содержание)
 
@@ -1772,7 +1775,7 @@ Colorful с иконками в цветных квадратах, Brand цве�
 Навык [Styling](skills/smart-context-menu-styling/SKILL.md) поможет ИИ-ассистенту
 адаптировать понравившийся пресет под цвета и шрифты вашего приложения.
 
-Внешний вид меню задаёт `SmartContextMenuStyle` — поле `style` в конфиге. Можно
+Внешний вид меню задаёт `SmartContextMenuStyle` в теме или в самом меню. Можно
 [настроить Glass и Standard](#настройка-glass-и-standard) или [создать свою поверхность](#своя-поверхность).
 У пункта «Назад», пунктов загрузки, ошибки и пустого состояния и у рядов в нём свои части:
 [`backButtonStyle`](#стиль-пункта-назад), [`statusStyle`](#стиль-состояний) и
@@ -1782,7 +1785,7 @@ Colorful с иконками в цветных квадратах, Brand цве�
 const menuStyle = SmartContextMenuStyle(
   surface: SmartContextMenuSurface.standard,
   standardStyle: SmartContextMenuStandardStyle(blur: SmartContextMenuBlur.small),
-  backgroundColor: CupertinoDynamicColor.withBrightness(
+  backgroundColor: SmartContextMenuDynamicColor(
     color: Color(0x21000000),
     darkColor: Color(0x33000000),
   ),
@@ -1908,9 +1911,8 @@ SmartContextMenuItem.simple(
 )
 ```
 
-Цветовые поля можно задавать как `CupertinoDynamicColor` — тогда они подстраиваются
-под светлую и тёмную тему. Обычный `Color` в обеих темах одинаковый. Стандартные значения
-лежат в `SmartContextMenuDefaults`.
+Для светлой и тёмной темы используйте [динамические цвета](#тема-приложения-и-динамические-цвета).
+Значения по умолчанию собраны в `SmartContextMenuDefaults`.
 
 [↑ К содержанию](#содержание)
 
@@ -1987,7 +1989,7 @@ const style = SmartContextMenuStyle(
 | `errorIcon` | Иконка после текста пункта ошибки. | `SmartContextMenuDefaults.errorIcon` |
 | `retryIcon` | Иконка пункта ошибки, который повторяет загрузку. | `SmartContextMenuDefaults.retryIcon` |
 | `emptyIcon` | Иконка после текста пункта пустого состояния. | `SmartContextMenuDefaults.emptyIcon` |
-| `loadingIndicator` | Индикатор пунктов загрузки и загружающегося подменю или страницы, в своём размере. | `null`: `CupertinoActivityIndicator` |
+| `loadingIndicator` | Индикатор пунктов загрузки и загружающегося подменю или страницы, в своём размере. | `null` (встроенный индикатор) |
 | `loaderVerticalPadding` | Отступ сверху и снизу от индикатора загружающегося подменю или страницы. | `12` |
 
 Свой `trailing` пункта заменяет его иконку или индикатор. Подберите `loadingIndicator` под
@@ -2214,6 +2216,39 @@ SmartContextMenuItem.simple(
 Если у вас ещё 1.x, передайте ассистенту [инструкции Upgrade](skills/smart-context-menu-upgrade/SKILL.md)
 и [руководство для 2.0.0](skills/smart-context-menu-upgrade/references/upgrade-to-2.0.0.md).
 После обновления зависимости до 2.0.0 можно [установить Upgrade](#установка-навыков) из пакета.
+
+### Тема, цвета и пользовательский контент
+
+Уберите `style` и `labels` из конструктора `SmartContextMenuConfig` и его `copyWith`.
+В [теме или меню](#тема-и-конфиг) передавайте их рядом с `config`.
+Теперь меню со своим конфигом наследует стиль и переводы, если вы их не переопределили.
+
+`SmartContextMenuTheme.of(context)` теперь возвращает `SmartContextMenuThemeData`.
+Замените `theme.copyWith(menuWidth: 280)` на `theme.config.copyWith(menuWidth: 280)`.
+Если нужна проверка на отсутствие темы, используйте `SmartContextMenuTheme.maybeOf(context)?.config`.
+
+- Если [тема приложения](#тема-приложения-и-динамические-цвета) отличается от системной,
+  передайте яркость явно. Для цветов Cupertino задайте `colorResolver: CupertinoDynamicColor.resolve`
+  или перейдите на `SmartContextMenuDynamicColor`. Меню больше не требует моста совместимости.
+- Добавьте перевод [`labels.barrierDismissLabel`](#локализация).
+- У меню теперь свой индикатор загрузки. Если вы задавали `statusStyle.loadingIndicator`,
+  оставьте его.
+- В оверлее теперь свой `DefaultTextStyle` с платформенным шрифтом. Если вы полагались
+  на `bodyMedium` из Material, задайте шрифт в `style.titleStyle` и явно оформите
+  свой текст. В заголовке или содержимом пункта оберните `InkWell` в локальный `Material`.
+
+```dart
+SmartContextMenuItem.simple(
+  title: 'Details',
+  customBuilder: (context, state) => Material(
+    type: MaterialType.transparency,
+    child: InkWell(
+      onTap: showDetails,
+      child: const Text('Details'),
+    ),
+  ),
+)
+```
 
 ### Режим открытия
 

@@ -117,6 +117,9 @@ final class SmartContextMenu extends StatefulWidget {
   /// a [PinnedHeaderSliver] stays at the top, right below the status bar,
   /// while a tall preview and the menu scroll under it.
   ///
+  /// The builder and its slivers share the menu's [DefaultTextStyle].
+  /// Wrap any `InkWell` in a local `Material` inside the sliver.
+  ///
   /// If null, nothing is shown above the preview.
   final SmartContextMenuHeaderBuilder? headerSliversBuilder;
 

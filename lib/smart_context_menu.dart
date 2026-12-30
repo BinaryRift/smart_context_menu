@@ -2,7 +2,12 @@
 /// drag-to-select and rich submenus.
 ///
 /// Start with [SmartContextMenu]: wrap a widget with it and pass the menu
-/// items. The menu opens on long press.
+/// items. The menu opens on long press or secondary click.
+///
+/// The package uses Flutter widgets and ships its own icons and loading
+/// indicator. In apps that override system brightness, pass the app's
+/// brightness to [SmartContextMenuTheme.brightness]. Use
+/// [SmartContextMenuTheme.colorResolver] for application-specific colors.
 ///
 /// The main classes:
 ///
