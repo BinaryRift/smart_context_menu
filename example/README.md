@@ -2,13 +2,22 @@
 
 ## A minimal menu
 
-Long press the bubble to open its menu; `Share` opens a submenu.
+Long press the bubble to open its menu. `Share` opens a submenu.
 
 ```dart
 import 'package:flutter/cupertino.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
-void main() => runApp(const CupertinoApp(home: MessagePage()));
+void main() => runApp(
+  CupertinoApp(
+    builder: (context, child) => SmartContextMenuTheme(
+      brightness: CupertinoTheme.brightnessOf(context),
+      colorResolver: CupertinoDynamicColor.resolve,
+      child: child!,
+    ),
+    home: const MessagePage(),
+  ),
+);
 
 class MessagePage extends StatelessWidget {
   const MessagePage({super.key});
@@ -70,9 +79,25 @@ The app in this folder shows every feature of the package on four tabs. Run it w
 `flutter run` in this folder. Loads and item taps are logged with `debugPrint`, so you can
 see, for example, that a paginated submenu loads its pages only on scroll.
 
-The gear in the navigation bar opens the settings of all menus: the theme, haptics, swipe back,
-moving the widget back down after a submenu, and slow animations. They are applied with
-one `SmartContextMenuTheme` above the app (`lib/main.dart`).
+The gear in the navigation bar opens settings for the app theme, menu surface,
+haptics, swipe back, preview movement and slow animations.
+
+### How the app shares menu settings
+
+[main.dart](lib/main.dart) reads the brightness inside `CupertinoApp.builder` and
+wraps the navigator with `SmartContextMenuTheme.fromData`. The app can switch
+themes independently of the system. An open menu and its preview follow along.
+
+- [The shared theme](lib/resources/app_theme/menu_theme.dart) passes
+  `CupertinoDynamicColor.resolve` as its `colorResolver`. The Terminal preset
+  uses this for its [Glass tint](lib/pages/appearance/ui/theme_styles.dart).
+- [Brand](lib/pages/appearance/ui/appearance_styles.dart) uses
+  `SmartContextMenuDynamicColor` for the tint, border and backdrop. The menu
+  selects these colors itself. In [Lab](lib/pages/lab/ui/surface_settings_sheet.dart),
+  the opacity slider updates both variants with `withValues(alpha: …)`.
+- [Appearance](lib/pages/appearance/ui/appearance_page.dart) sets `style` and
+  `labels` independently of `config`. Try **Localized** for Russian menu text
+  and the screen reader action “Закрыть”.
 
 Choose **Settings → Surface → Custom** to try the
 [gradient surface](lib/resources/app_theme/gradient_surface.dart).
@@ -117,10 +142,10 @@ for the actions and submenus.
 
 ### Appearance
 
-Cards with menus of different looks, each with its own `SmartContextMenuTheme` built from
-the config of the app ([appearance_styles.dart](lib/pages/appearance/ui/appearance_styles.dart)):
-brand colors, an opaque menu, a compact menu, dividers between items, custom item content,
-the strings of the menu in Russian and custom loading, error and empty signs.
+Each card has its own theme. The [presets](lib/pages/appearance/ui/appearance_styles.dart)
+show brand colors, dividers, Russian labels and custom status indicators.
+Try the [compact and opaque menus](lib/pages/appearance/ui/theme_styles.dart)
+to compare spacing and surface styles.
 
 Under Rows, open `Vertical toolbar` for the icon-only version. Each small row contains
 one formatting or clipboard action.

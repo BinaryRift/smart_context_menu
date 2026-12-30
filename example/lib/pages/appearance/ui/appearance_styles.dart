@@ -7,19 +7,19 @@ import 'package:smart_context_menu/smart_context_menu.dart';
 /// Indigo with white text, rounder corners and a dimmed backdrop.
 const brandStyle = SmartContextMenuStyle(
   glassStyle: SmartContextMenuGlassStyle(
-    color: CupertinoDynamicColor.withBrightness(
+    color: SmartContextMenuDynamicColor(
       color: Color(0xBC4338CA),
       darkColor: Color(0xA62D248E),
     ),
     edgeHighlight: 0.7,
     border: BorderSide(
-      color: CupertinoDynamicColor.withBrightness(
+      color: SmartContextMenuDynamicColor(
         color: Color(0x669E97FF),
         darkColor: Color(0x808F85FF),
       ),
     ),
   ),
-  backgroundColor: CupertinoDynamicColor.withBrightness(
+  backgroundColor: SmartContextMenuDynamicColor(
     color: Color(0x7314133D),
     darkColor: Color(0x9914133D),
   ),
@@ -45,9 +45,8 @@ const insetDividersStyle = SmartContextMenuStyle(
   dividerEndIndent: 16,
 );
 
-/// Own signs of loading, error and empty items, with the titles at the
-/// start rather than in the middle: a Material progress indicator instead
-/// of the Cupertino one, and other icons.
+/// Start-aligned status titles with a Material progress indicator
+/// and custom icons.
 const statusItemsStyle = SmartContextMenuStyle(
   standardStyle: SmartContextMenuStandardStyle(border: BorderSide.none),
   statusStyle: SmartContextMenuStatusStyle(
