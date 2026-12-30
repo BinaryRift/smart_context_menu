@@ -1,6 +1,8 @@
-# smart_context_menu
+<h1 align="center"> smart_context_menu </h1>
 
 **English** | [Русский](README.ru.md)
+
+<div align="center">
 
 [![pub package](https://img.shields.io/pub/v/smart_context_menu.svg)](https://pub.dev/packages/smart_context_menu)
 [![pub points](https://img.shields.io/pub/points/smart_context_menu)](https://pub.dev/packages/smart_context_menu/score)
@@ -9,11 +11,12 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![live demo](https://img.shields.io/badge/demo-live-8b5cf6)](https://thenothingworks.dev/demo/smart-context-menu/)
 
-<p align="center">
+<p>
   Give your Flutter app a context menu that feels native,
   <a href="#animations">comes alive under your finger</a>, and looks exactly the way you want.<br>
   Built in pure Flutter for mobile, desktop, and the web.
 </p>
+</div>
 
 **Easy to customize, down to the last detail.**<br>
 Choose adaptive [Liquid Glass](#liquid-glass), classic Standard, or
@@ -36,13 +39,19 @@ To get started, just wrap your widget in [`SmartContextMenu`](#getting-started)
 and add a few actions. Or ask your AI assistant to do it for you.
 We even have a [dedicated skill for chat apps](skills/smart-context-menu-chat/SKILL.md) 😉
 
-**[Get started →](#getting-started)** · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/) · [All features →](#features) · [Contents →](#contents)
+<div align="center">
+
+**[Get started →](#getting-started)** · [All features →](#features) · [Contents →](#contents) · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/)
+
+<p>
 
 ❤️ If you like the package, give it a thumbs-up 👍 on [pub.dev](https://pub.dev/packages/smart_context_menu)
 and a star ⭐️ on [GitHub](https://github.com/BinaryRift/smart_context_menu).
 I’d love to hear your feedback and ideas.
 [Bug reports](https://github.com/BinaryRift/smart_context_menu/issues) are always welcome, too!
 Sending good vibes your way!
+</p>
+</div>
 
 <table>
   <tr>
