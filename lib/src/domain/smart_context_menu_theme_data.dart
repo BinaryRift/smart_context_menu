@@ -7,6 +7,9 @@ import 'smart_context_menu_labels.dart';
 import 'smart_context_menu_style.dart';
 
 /// Resolves an application color in the context where it is used.
+///
+/// Receives all colors except [SmartContextMenuDynamicColor]. Return the
+/// input unchanged for colors the application does not need to resolve.
 typedef SmartContextMenuColorResolver =
     Color Function(Color color, BuildContext context);
 

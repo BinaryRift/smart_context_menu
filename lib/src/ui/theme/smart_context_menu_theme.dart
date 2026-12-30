@@ -3,6 +3,7 @@ import 'dart:ui' as ui show Brightness;
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_config.dart';
+import '../../domain/smart_context_menu_dynamic_color.dart';
 import '../../domain/smart_context_menu_labels.dart';
 import '../../domain/smart_context_menu_style.dart';
 import '../../domain/smart_context_menu_theme_data.dart';
@@ -86,6 +87,20 @@ final class SmartContextMenuTheme extends StatelessWidget {
     // A theme can wrap the app, above its MediaQuery. Resolve the system
     // brightness where the settings are read.
     return data.copyWith(brightness: MediaQuery.platformBrightnessOf(context));
+  }
+
+  /// Resolves a color for a custom item, header or surface.
+  ///
+  /// [SmartContextMenuDynamicColor] follows the menu's brightness. Other
+  /// colors go through [colorResolver] when provided, or pass through unchanged.
+  static Color resolveColor(BuildContext context, Color color) {
+    if (color is SmartContextMenuDynamicColor) {
+      return of(context).brightness == ui.Brightness.dark
+          ? color.darkColor
+          : color.color;
+    }
+    final resolver = _inheritedData(context)?.colorResolver;
+    return resolver?.call(color, context) ?? color;
   }
 
   static SmartContextMenuThemeData? _inheritedData(BuildContext context) {

@@ -1,5 +1,6 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../../domain/smart_context_menu_dynamic_color.dart';
 
 /// Default values of the menu: layout, radii, colors, opacities, shadows,
 /// text and icons.
@@ -10,8 +11,8 @@ import 'package:flutter/cupertino.dart';
 /// content, for example from [SmartContextMenuContentItem.customBuilder], can match
 /// the default look.
 ///
-/// Colors are [CupertinoDynamicColor]s with light and dark variants.
-/// Resolve them with [CupertinoDynamicColor.resolve] before use.
+/// Colors are [SmartContextMenuDynamicColor]s with light and dark variants.
+/// Resolve them with [SmartContextMenuTheme.resolveColor] before use.
 abstract final class SmartContextMenuDefaults {
   // Layout
 
@@ -91,37 +92,37 @@ abstract final class SmartContextMenuDefaults {
   /// The default fill of [SmartContextMenuStandardStyle].
   ///
   /// Translucent, so the Standard panel's local blur shows through it.
-  static const CupertinoDynamicColor menuColor =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor menuColor =
+      SmartContextMenuDynamicColor(
         color: Color(0xB3F2F2F7),
         darkColor: Color(0xB324252A),
       );
 
   /// The default tint of the Liquid Glass surface.
-  static const CupertinoDynamicColor glassTint =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor glassTint =
+      SmartContextMenuDynamicColor(
         color: Color(0x85F7FAFF),
         darkColor: Color(0x862C2D30),
       );
 
   /// A theme-aware color for an optional [SmartContextMenuStandardStyle.border].
-  static const CupertinoDynamicColor borderColor =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor borderColor =
+      SmartContextMenuDynamicColor(
         color: Color(0xFF9D9D9F),
         darkColor: Color(0xFF636366),
       );
 
   /// The color of the title and icons of an enabled item that is not
   /// tinted, used when [SmartContextMenuStyle.titleStyle] has no color.
-  static const CupertinoDynamicColor foregroundColor =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor foregroundColor =
+      SmartContextMenuDynamicColor(
         color: Color(0xFF000000),
         darkColor: Color(0xFFFAFAFA),
       );
 
   /// The default of [SmartContextMenuStyle.disabledForegroundColor].
-  static const CupertinoDynamicColor disabledForegroundColor =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor disabledForegroundColor =
+      SmartContextMenuDynamicColor(
         color: Color(0x993C3C43),
         darkColor: Color(0x66FFFFFF),
       );
@@ -130,23 +131,23 @@ abstract final class SmartContextMenuDefaults {
   ///
   /// In the light theme, the high contrast red of iOS: the regular one
   /// reads poorly on the light menu.
-  static const CupertinoDynamicColor destructiveColor =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor destructiveColor =
+      SmartContextMenuDynamicColor(
         color: Color(0xFFD70015),
         darkColor: Color(0xFFF85032),
       );
 
   /// The screen dimming behind the menu, the default of
   /// [SmartContextMenuStyle.backgroundColor].
-  static const CupertinoDynamicColor backgroundColor =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor backgroundColor =
+      SmartContextMenuDynamicColor(
         color: Color(0x42000000),
         darkColor: Color(0x66000000),
       );
 
   /// The default of [SmartContextMenuStyle.dividerColor].
-  static const CupertinoDynamicColor dividerColor =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor dividerColor =
+      SmartContextMenuDynamicColor(
         color: Color(0x999E9E9E),
         darkColor: Color(0x99545458),
       );
@@ -162,8 +163,8 @@ abstract final class SmartContextMenuDefaults {
   /// Black at 20% opacity in the light theme, so the band stands out from
   /// the light menu; the dark color of [dividerColor] at 40% opacity in the
   /// dark theme.
-  static const CupertinoDynamicColor separatorColor =
-      CupertinoDynamicColor.withBrightness(
+  static const SmartContextMenuDynamicColor separatorColor =
+      SmartContextMenuDynamicColor(
         color: Color(0x33000000),
         darkColor: Color(0x66545458),
       );

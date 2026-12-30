@@ -39,7 +39,6 @@ final class SmartContextMenuBackButtonStyle {
   ///
   /// When [decoration] is null, an explicit color uses the supplied alpha
   /// together with the row's usual shape, divider and blur.
-  /// A `CupertinoDynamicColor` is resolved in the menu.
   /// If this color is null, the row uses `standardStyle.color` on Standard
   /// and custom surfaces, and the glass tint at 14% opacity on Liquid Glass.
   final Color? backgroundColor;
@@ -47,8 +46,7 @@ final class SmartContextMenuBackButtonStyle {
   /// The overlay color when the Back row is pressed or hovered.
   ///
   /// Defaults to null, which uses [SmartContextMenuStyle.highlightColor]
-  /// or the built-in Back highlight. A `CupertinoDynamicColor` is resolved
-  /// in the menu.
+  /// or the built-in Back highlight.
   final Color? highlightColor;
 
   /// The blur behind the back item.

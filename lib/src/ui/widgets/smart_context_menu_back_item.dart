@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart' show CupertinoDynamicColor;
+
 import 'package:flutter/widgets.dart';
 
 import '../../core/ui/motion/tokens/motion_curves.dart';
 import '../../core/ui/motion/tokens/motion_durations.dart';
 import '../../core/ui/styles/smart_context_menu_defaults.dart';
 import '../../domain/smart_context_menu_blur.dart';
+import '../../domain/smart_context_menu_dynamic_color.dart';
 import '../../domain/smart_context_menu_item.dart';
 import '../../domain/smart_context_menu_theme_data.dart';
 import '../keys/service_item_key.dart';
@@ -20,7 +20,7 @@ import 'smart_context_menu_glass_surface.dart';
 
 /// The item that returns to the parent menu level.
 final class SmartContextMenuBackItem extends StatelessWidget {
-  static const _glassDividerColor = CupertinoDynamicColor.withBrightness(
+  static const _glassDividerColor = SmartContextMenuDynamicColor(
     color: Color(0x2E000000),
     darkColor: Color(0x38FFFFFF),
   );

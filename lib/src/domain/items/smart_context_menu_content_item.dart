@@ -46,7 +46,7 @@ sealed class SmartContextMenuContentItem extends SmartContextMenuItem
   /// a translucent shade of it. A disabled item has only the dimmed title
   /// and icons, see [SmartContextMenuStyle.disabledBackgroundColor]. Takes
   /// precedence over [SmartContextMenuStyle.destructiveColor] and the color
-  /// of [titleStyle]. May be a [CupertinoDynamicColor] to follow the theme.
+  /// of [titleStyle]. May be a [SmartContextMenuDynamicColor] to follow the theme.
   final Color? tintColor;
 
   /// Whether the item is disabled.

@@ -58,9 +58,10 @@ final class SmartContextMenuItemColors {
       SmartContextMenuRowItem() => (null, false, null),
     };
 
+    final tint = tintColor == null ? null : resolve(tintColor);
     final Color foreground;
-    if (tintColor != null) {
-      foreground = resolve(tintColor).withValues(
+    if (tint != null) {
+      foreground = tint.withValues(
         alpha: isDisabled
             ? SmartContextMenuDefaults.tintDisabledForegroundOpacity
             : 1,
@@ -81,8 +82,8 @@ final class SmartContextMenuItemColors {
       overlay = disabledBackgroundColor == null
           ? const Color(0x00000000)
           : resolve(disabledBackgroundColor);
-    } else if (tintColor != null) {
-      overlay = resolve(tintColor).withValues(
+    } else if (tint != null) {
+      overlay = tint.withValues(
         alpha: switch ((isHighlighted, isDark)) {
           (true, true) => SmartContextMenuDefaults.darkTintPressedOpacity,
           (true, false) => SmartContextMenuDefaults.tintPressedOpacity,

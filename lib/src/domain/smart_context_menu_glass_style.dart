@@ -19,8 +19,8 @@ final class SmartContextMenuGlassStyle {
 
   /// The tint of the glass. Its alpha sets the opacity of the tint.
   ///
-  /// A `CupertinoDynamicColor` is resolved at the menu anchor when the menu
-  /// opens. Channels are limited to 0–1 and non-finite channels become zero.
+  /// The tint follows the menu theme. Channels are limited to 0–1 and
+  /// non-finite channels become zero.
   /// Defaults to [SmartContextMenuDefaults.glassTint].
   final Color color;
 
@@ -75,8 +75,8 @@ final class SmartContextMenuGlassStyle {
   /// The border drawn over the glass and its contents.
   ///
   /// Defaults to [BorderSide.none]. Set a [BorderSide] to choose the color,
-  /// width and stroke alignment. A `CupertinoDynamicColor` is resolved at the
-  /// menu anchor when the menu opens. A border with invalid geometry is hidden.
+  /// width and stroke alignment. The color follows the menu theme.
+  /// A border with invalid geometry is hidden.
   final BorderSide border;
 
   /// Creates a Liquid Glass style.
