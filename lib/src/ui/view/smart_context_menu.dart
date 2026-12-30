@@ -1,8 +1,5 @@
 import 'dart:async' show FutureOr, unawaited;
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart'
-    show CupertinoLocalizations, DefaultCupertinoLocalizations;
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
 
@@ -346,16 +343,6 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
       // Capture one theme and surface for this opening, before the preview.
       final theme = _theme;
       final surface = _glass.select(context, theme.style, navigator);
-      // An app without Cupertino localizations, such as a bare WidgetsApp,
-      // gets the English label.
-      final localizations =
-          Localizations.of<CupertinoLocalizations>(
-            context,
-            CupertinoLocalizations,
-          ) ??
-          const DefaultCupertinoLocalizations();
-      final barrierLabel = localizations.modalBarrierDismissLabel;
-
       final image = await _preview.captureForOpening(context);
       if (!_session.canContinueOpening(sessionId, mounted: mounted) ||
           image == null) {
@@ -384,7 +371,6 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         headerSliversBuilder: widget.headerSliversBuilder,
         fadeHeaderSlivers: widget.fadeHeaderSlivers,
         headerSliversDelay: widget.headerSliversDelay,
-        barrierLabel: barrierLabel,
       )..captureThemes(from: context, root: navigator, source: _theme);
 
       _session.attachRoute(

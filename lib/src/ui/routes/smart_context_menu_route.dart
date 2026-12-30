@@ -38,9 +38,6 @@ final class SmartContextMenuRoute extends PageRoute<void> {
   final bool fadeHeaderSlivers;
   final Duration headerSliversDelay;
 
-  @override
-  final String? barrierLabel;
-
   SmartContextMenuRoute({
     required this.anchorRect,
     required this.snapshot,
@@ -53,7 +50,6 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     this.headerSliversBuilder,
     this.fadeHeaderSlivers = true,
     this.headerSliversDelay = Duration.zero,
-    this.barrierLabel,
   }) : _theme = theme;
 
   @override
@@ -61,6 +57,9 @@ final class SmartContextMenuRoute extends PageRoute<void> {
 
   @override
   bool get barrierDismissible => _theme.config.barrierDismissible;
+
+  @override
+  String get barrierLabel => _theme.labels.barrierDismissLabel;
 
   @override
   Color? get barrierColor => const Color(0x00000000);
@@ -104,7 +103,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     return _capturedThemes?.wrap(page) ?? page;
   }
 
-    /// Keep the route and its current menu level when the source theme changes.
+  /// Keep the route and its current menu level when the source theme changes.
   void captureThemes({
     required BuildContext from,
     required NavigatorState root,
@@ -124,7 +123,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     });
   }
 
-    /// A navigator that rejects the push before taking ownership won't
+  /// A navigator that rejects the push before taking ownership won't
   /// dispose the route.
   void pushTo(NavigatorState target) {
     try {

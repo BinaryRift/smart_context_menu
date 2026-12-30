@@ -37,7 +37,10 @@ void main() {
         ),
       );
       const config = SmartContextMenuConfig(menuWidth: 216);
-      const labels = SmartContextMenuLabels(back: 'Return');
+      const labels = SmartContextMenuLabels(
+        barrierDismissLabel: 'Close menu',
+        back: 'Return',
+      );
       final menu = SmartContextMenu(
         controller: controller,
         headerSliversBuilder: (context, details) => [
@@ -134,6 +137,7 @@ void main() {
       expect(data.config, same(config));
       expect(data.style, same(style));
       expect(data.labels, same(labels));
+      expect(ModalRoute.of(state.context)!.barrierLabel, 'Close menu');
       controller.close();
       await tester.settleMenu();
     },

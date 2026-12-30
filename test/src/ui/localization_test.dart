@@ -1,8 +1,6 @@
 import 'dart:async';
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart' show SynchronousFuture;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -38,49 +36,56 @@ void main() {
     await tester.settleMenu();
   });
 
-  testWidgets('takes the barrier label from CupertinoLocalizations', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      CupertinoApp(
-        localizationsDelegates: const [_LocalizationsDelegate()],
-        home: Center(
-          child: SmartContextMenu(
-            items: [SmartContextMenuItem.simple(title: 'Copy')],
-            child: const Text(menuTargetText),
+  const themeLabels = SmartContextMenuLabels(barrierDismissLabel: 'Close menu');
+  const menuLabels = SmartContextMenuLabels(barrierDismissLabel: 'Cerrar menú');
+  for (final (source, labels, expected) in [
+    ('theme', null, themeLabels.barrierDismissLabel),
+    ('menu', menuLabels, menuLabels.barrierDismissLabel),
+  ]) {
+    testWidgets(
+      'the barrier can dismiss the menu using the label from the $source',
+      (tester) async {
+        await tester.pumpWidget(
+          _app(
+            SmartContextMenuTheme(
+              labels: themeLabels,
+              child: SmartContextMenu(
+                labels: labels,
+                items: [SmartContextMenuItem.simple(title: 'Copy')],
+                child: const Text(menuTargetText),
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+        await tester.openMenu();
+        final barrier = find.semantics.byLabel(expected);
+        expect(barrier, findsOne);
+        tester.semantics.dismiss(barrier);
+        await tester.settleMenu();
+        expect(find.text('Copy'), findsNothing);
+      },
+      variant: const TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+      }),
     );
-    await tester.openMenu();
+  }
 
-    final route = ModalRoute.of(tester.element(find.text('Copy')))!;
-    expect(route.barrierLabel, _Localizations.dismissLabel);
-  });
-
-  testWidgets('opens in an app without Cupertino localizations', (
-    tester,
-  ) async {
+  testWidgets('uses the default label in a bare WidgetsApp', (tester) async {
     var taps = 0;
-
     await tester.pumpWidget(
-      WidgetsApp(
-        color: const Color(0xFF000000),
-        pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
-          pageBuilder: (context, _, _) => builder(context),
-        ),
-        home: Center(
-          child: SmartContextMenu(
-            items: [
-              SmartContextMenuItem.simple(title: 'Copy', onTap: () => taps++),
-            ],
-            child: const Text(menuTargetText),
-          ),
+      _app(
+        SmartContextMenu(
+          items: [
+            SmartContextMenuItem.simple(title: 'Copy', onTap: () => taps++),
+          ],
+          child: const Text(menuTargetText),
         ),
       ),
     );
     await tester.openMenu();
-    expect(find.text('Copy'), findsOneWidget);
+    final route = ModalRoute.of(tester.element(find.text('Copy')))!;
+    expect(route.barrierLabel, 'Dismiss');
 
     await tester.tap(find.text('Copy'));
     await tester.settleMenu();
@@ -90,26 +95,9 @@ void main() {
   });
 }
 
-final class _Localizations extends DefaultCupertinoLocalizations {
-  static const dismissLabel = 'Close the menu';
-
-  const _Localizations();
-
-  @override
-  String get modalBarrierDismissLabel => dismissLabel;
-}
-
-final class _LocalizationsDelegate
-    extends LocalizationsDelegate<CupertinoLocalizations> {
-  const _LocalizationsDelegate();
-
-  @override
-  bool isSupported(Locale locale) => true;
-
-  @override
-  Future<CupertinoLocalizations> load(Locale locale) =>
-      SynchronousFuture(const _Localizations());
-
-  @override
-  bool shouldReload(_LocalizationsDelegate old) => false;
-}
+Widget _app(Widget child) => WidgetsApp(
+  color: const Color(0xFF000000),
+  pageRouteBuilder: <T>(settings, builder) =>
+      PageRouteBuilder<T>(pageBuilder: (context, _, _) => builder(context)),
+  home: Center(child: child),
+);

@@ -13,6 +13,8 @@ void main() {
     await tester.openAppearance();
     await tester.openPreset('Localized');
     expect(find.text('Загрузка…'), findsOneWidget);
+    final route = ModalRoute.of(tester.element(find.text('Копировать')))!;
+    expect(route.barrierLabel, 'Закрыть меню');
 
     // The first load fails.
     await tester.pump(demoLoadDelay);

@@ -2,7 +2,6 @@ import 'dart:ui' as ui;
 
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 import 'package:smart_context_menu/src/ui/routes/smart_context_menu_route.dart';
@@ -15,18 +14,16 @@ void main() {
   ) async {
     final controller = SmartContextMenuController();
     addTearDown(controller.dispose);
-    final localizations = _FailingLocalizations();
-
+    // Move the same menu under a Navigator after the first attempt fails.
+    final menu = KeyedSubtree(key: GlobalKey(), child: _menu(controller));
     await tester.pumpWidget(
-      CupertinoApp(
-        localizationsDelegates: [_LocalizationsDelegate(localizations)],
-        home: _menu(controller),
-      ),
+      Directionality(textDirection: TextDirection.ltr, child: menu),
     );
+    final state = tester.state(find.byType(SmartContextMenu));
+    await expectLater(controller.open(), throwsFlutterError);
 
-    await expectLater(controller.open(), throwsStateError);
-
-    localizations.fail = false;
+    await tester.pumpWidget(CupertinoApp(home: menu));
+    expect(tester.state(find.byType(SmartContextMenu)), same(state));
     await _expectReopens(tester, controller);
   });
 
@@ -80,33 +77,6 @@ Future<void> _expectReopens(
   await tester.settleMenu();
   await Future.wait([opening, closing]);
   expect(controller.isClosed, isTrue);
-}
-
-class _FailingLocalizations extends DefaultCupertinoLocalizations {
-  bool fail = true;
-
-  @override
-  String get modalBarrierDismissLabel {
-    if (fail) throw StateError('Cannot resolve barrier label');
-    return super.modalBarrierDismissLabel;
-  }
-}
-
-class _LocalizationsDelegate
-    extends LocalizationsDelegate<CupertinoLocalizations> {
-  const _LocalizationsDelegate(this.localizations);
-
-  final CupertinoLocalizations localizations;
-
-  @override
-  bool isSupported(Locale locale) => true;
-
-  @override
-  Future<CupertinoLocalizations> load(Locale locale) =>
-      SynchronousFuture(localizations);
-
-  @override
-  bool shouldReload(_LocalizationsDelegate old) => false;
 }
 
 class _FailingNavigator extends Navigator {

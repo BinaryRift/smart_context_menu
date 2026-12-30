@@ -1,4 +1,4 @@
-/// Strings shown by the menu itself.
+/// Strings used by the menu and its accessibility actions.
 ///
 /// Override them to localize the menu, for example in
 /// a [SmartContextMenuTheme] to localize all menus at once:
@@ -6,6 +6,7 @@
 /// ```dart
 /// const SmartContextMenuThemeData(
 ///   labels: SmartContextMenuLabels(
+///     barrierDismissLabel: 'Cerrar el menú',
 ///     back: 'Atrás',
 ///     retry: 'Reintentar',
 ///     loading: 'Cargando…',
@@ -15,6 +16,12 @@
 /// )
 /// ```
 final class SmartContextMenuLabels {
+  /// The accessibility label for dismissing the menu from the area outside it.
+  ///
+  /// Used when [SmartContextMenuConfig.barrierDismissible] is true.
+  /// Defaults to `'Dismiss'`.
+  final String barrierDismissLabel;
+
   /// The title of the back item in a submenu.
   ///
   /// Defaults to `'Back'`.
@@ -72,6 +79,7 @@ final class SmartContextMenuLabels {
 
   /// Creates the strings of the menu.
   const SmartContextMenuLabels({
+    this.barrierDismissLabel = "Dismiss",
     this.back = "Back",
     this.retry = "Try again",
     this.loading = "Loading…",
@@ -85,6 +93,7 @@ final class SmartContextMenuLabels {
 
   /// Creates a copy with the given translations replaced.
   SmartContextMenuLabels copyWith({
+    String? barrierDismissLabel,
     String? back,
     String? retry,
     String? loading,
@@ -96,6 +105,7 @@ final class SmartContextMenuLabels {
     String? rowEmpty,
   }) {
     return SmartContextMenuLabels(
+      barrierDismissLabel: barrierDismissLabel ?? this.barrierDismissLabel,
       back: back ?? this.back,
       retry: retry ?? this.retry,
       loading: loading ?? this.loading,

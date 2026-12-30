@@ -36,9 +36,11 @@ void main() {
   testWidgets('keeps the menu open when false', (tester) async {
     await tester.pumpMenu(
       config: const SmartContextMenuConfig(barrierDismissible: false),
+      labels: const SmartContextMenuLabels(barrierDismissLabel: 'Close menu'),
       items: [SmartContextMenuItem.simple(title: 'Copy')],
     );
     await tester.openMenu();
+    expect(find.semantics.byLabel('Close menu'), findsNothing);
 
     await tester.tapAt(const Offset(5, 5));
     await tester.settleMenu();
