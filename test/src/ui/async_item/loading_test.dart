@@ -1,7 +1,6 @@
 import 'dart:async';
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -25,7 +24,7 @@ void main() {
     await tester.openMenu();
 
     expect(find.text('Loading'), findsOneWidget);
-    expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+    expect(menuLoadingIndicator, findsOneWidget);
 
     completer.complete(loadedItem);
     await tester.settleMenu();

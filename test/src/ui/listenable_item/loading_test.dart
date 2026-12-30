@@ -1,7 +1,6 @@
 import 'dart:async';
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -30,13 +29,13 @@ void main() {
       await tester.openMenu();
 
       expect(find.text('Syncing'), findsOneWidget);
-      expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+      expect(menuLoadingIndicator, findsOneWidget);
 
       notifier.finishLoading();
       await tester.settleMenu();
 
       expect(find.text('Syncing'), findsNothing);
-      expect(find.byType(CupertinoActivityIndicator), findsNothing);
+      expect(menuLoadingIndicator, findsNothing);
       expect(find.text('Synced'), findsOneWidget);
     });
 
@@ -108,7 +107,7 @@ void main() {
 
       expect(find.text('Step 0'), findsNothing);
       expect(find.text('Step 1'), findsOneWidget);
-      expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+      expect(menuLoadingIndicator, findsOneWidget);
     });
 
     testWidgets('looks like the loading of an async item', (tester) async {

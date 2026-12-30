@@ -1,7 +1,5 @@
 import 'dart:async';
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -32,12 +30,12 @@ void main() {
 
     await tester.tap(find.text('More'));
     await tester.settleMenu();
-    expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+    expect(menuLoadingIndicator, findsOneWidget);
 
     completer.complete(_items(['Loaded']));
     await tester.settleMenu();
 
-    expect(find.byType(CupertinoActivityIndicator), findsNothing);
+    expect(menuLoadingIndicator, findsNothing);
     expect(find.text('Loaded'), findsOneWidget);
   });
 
@@ -58,7 +56,7 @@ void main() {
     await tester.settleMenu();
 
     expect(find.text('Loading files'), findsOneWidget);
-    expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+    expect(menuLoadingIndicator, findsOneWidget);
 
     completer.complete(_items(['Loaded']));
     await tester.settleMenu();
@@ -82,7 +80,7 @@ void main() {
     await tester.tap(find.text('More'));
     await tester.settleMenu();
 
-    expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+    expect(menuLoadingIndicator, findsOneWidget);
     expect(find.text(_labels.loading), findsNothing);
 
     completer.complete([]);

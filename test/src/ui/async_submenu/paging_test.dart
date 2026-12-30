@@ -1,7 +1,6 @@
 import 'dart:async';
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -45,7 +44,42 @@ void main() {
 
     expect(pages, [1, 2]);
     expect(find.text('Page 2 B'), findsOneWidget);
-    expect(find.byType(CupertinoActivityIndicator), findsNothing);
+    expect(menuLoadingIndicator, findsNothing);
+  });
+
+  testWidgets('keeps the submenu spinner size while loading the next page', (
+    tester,
+  ) async {
+    final nextPage = Completer<List<SmartContextMenuItem>>();
+    await tester.pumpMenu(
+      style: const SmartContextMenuStyle(defaultIconSize: 32),
+      items: [
+        SmartContextMenuItem.pagingSubmenu(
+          title: 'More',
+          initialMetadata: const SmartContextMenuPagingMetadata(limit: 1),
+          asyncPagingChildren: (metadata) async {
+            if (metadata.page > 1) return nextPage.future;
+            return [
+              SmartContextMenuItem.simple(
+                title: 'First',
+                pagingMetadata: metadata.copyWith(page: 2),
+              ),
+            ];
+          },
+        ),
+      ],
+    );
+    await tester.openMenu();
+    await tester.tap(find.text('More'));
+    await tester.settleMenu();
+    expect(tester.getSize(menuLoadingIndicator), const Size.square(24));
+    expect(
+      tester.getTopLeft(menuLoadingIndicator).dy,
+      greaterThan(tester.getBottomLeft(find.text('First')).dy),
+    );
+    nextPage.complete([]);
+    await tester.settleMenu();
+    expect(menuLoadingIndicator, findsNothing);
   });
 
   testWidgets('shows the loading item for the first and the next pages', (

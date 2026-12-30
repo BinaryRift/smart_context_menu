@@ -2,8 +2,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
+import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_loading_indicator.dart';
 
 const String menuTargetText = 'Target';
+
+/// The built-in spinner, excluding custom loading widgets.
+final menuLoadingIndicator = find.byType(SmartContextMenuLoadingIndicator);
 
 extension MenuTester on WidgetTester {
   /// Pumps a [SmartContextMenu] with a text child centered on the screen.

@@ -18,7 +18,7 @@ void main() {
     await tester.openMenu();
 
     expect(find.text('Syncing'), findsOneWidget);
-    expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+    expect(menuLoadingIndicator, findsOneWidget);
   });
 
   testWidgets('shows its trailing instead of the activity indicator', (
@@ -36,7 +36,7 @@ void main() {
 
     expect(find.text('Syncing'), findsOneWidget);
     expect(find.byIcon(CupertinoIcons.clock), findsOneWidget);
-    expect(find.byType(CupertinoActivityIndicator), findsNothing);
+    expect(menuLoadingIndicator, findsNothing);
   });
 
   testWidgets('is not highlighted under the finger', (tester) async {
@@ -70,7 +70,7 @@ void main() {
     await tester.settleMenu();
 
     expect(find.text('Syncing'), findsOneWidget);
-    expect(find.byType(CupertinoActivityIndicator), findsOneWidget);
+    expect(menuLoadingIndicator, findsOneWidget);
   });
 
   testWidgets('gives its child the color of the item', (tester) async {
@@ -132,14 +132,7 @@ void main() {
     );
     await tester.openMenu();
 
-    expect(
-      tester
-          .widget<CupertinoActivityIndicator>(
-            find.byType(CupertinoActivityIndicator),
-          )
-          .radius,
-      14,
-    );
+    expect(tester.getSize(menuLoadingIndicator), const Size.square(28));
   });
 
   group('with the loading indicator of the style', () {
@@ -157,7 +150,7 @@ void main() {
       await tester.openMenu();
 
       expect(find.byIcon(CupertinoIcons.hourglass), findsOneWidget);
-      expect(find.byType(CupertinoActivityIndicator), findsNothing);
+      expect(menuLoadingIndicator, findsNothing);
     });
 
     testWidgets('keeps the trailing of the item', (tester) async {
@@ -192,7 +185,7 @@ void main() {
       await tester.settleMenu();
 
       expect(find.byIcon(CupertinoIcons.hourglass), findsOneWidget);
-      expect(find.byType(CupertinoActivityIndicator), findsNothing);
+      expect(menuLoadingIndicator, findsNothing);
       expect(find.text(const SmartContextMenuLabels().loading), findsNothing);
 
       completer.complete([]);

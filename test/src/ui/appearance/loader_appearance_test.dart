@@ -1,7 +1,6 @@
 import 'dart:async';
 
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
@@ -26,11 +25,12 @@ void main() {
     await tester.tap(find.text('More'));
     await tester.settleMenu();
 
+    expect(tester.getSize(menuLoadingIndicator), const Size.square(24));
     final padding = tester
         .widget<Padding>(
           find
               .ancestor(
-                of: find.byType(CupertinoActivityIndicator),
+                of: menuLoadingIndicator,
                 matching: find.byType(Padding),
               )
               .first,

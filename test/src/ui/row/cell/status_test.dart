@@ -1,8 +1,8 @@
-// ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
 
+import '../../../../helpers/menu_tester.dart';
 import '../../../../helpers/row_tester.dart';
 
 void main() {
@@ -10,7 +10,7 @@ void main() {
     final signs = <String, (SmartContextMenuItem, Finder, String)>{
       'loading': (
         SmartContextMenuItem.loading(),
-        find.byType(CupertinoActivityIndicator),
+        menuLoadingIndicator,
         'Loading…',
       ),
       'error': (
@@ -45,6 +45,27 @@ void main() {
         );
       });
     }
+
+    testWidgets('a loader follows the icon size unless the style replaces it', (
+      tester,
+    ) async {
+      const style = SmartContextMenuStyle(defaultIconSize: 26);
+      final items = [SmartContextMenuItem.loading()];
+      await tester.pumpCells(items, style: style);
+      expect(tester.getSize(menuLoadingIndicator), const Size.square(26));
+
+      const custom = SizedBox(width: 14, height: 18);
+      await tester.pumpCells(
+        items,
+        style: style.copyWith(
+          statusStyle: const SmartContextMenuStatusStyle(
+            loadingIndicator: custom,
+          ),
+        ),
+      );
+      expect(menuLoadingIndicator, findsNothing);
+      expect(tester.getSize(find.byWidget(custom)), const Size(14, 18));
+    });
 
     testWidgets('a failed load shows the retry sign and title', (tester) async {
       await tester.pumpCells([SmartContextMenuItem.error()], failed: true);
@@ -107,7 +128,7 @@ void main() {
       ]);
 
       expect(find.text('Syncing'), findsOneWidget);
-      expect(find.byType(CupertinoActivityIndicator), findsNothing);
+      expect(menuLoadingIndicator, findsNothing);
     });
   });
 }
