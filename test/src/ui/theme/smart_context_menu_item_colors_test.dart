@@ -18,8 +18,8 @@ extension on WidgetTester {
   }) async {
     late SmartContextMenuItemColors colors;
     await pumpWidget(
-      CupertinoTheme(
-        data: CupertinoThemeData(brightness: brightness),
+      SmartContextMenuTheme(
+        brightness: brightness,
         child: Builder(
           builder: (context) {
             colors = SmartContextMenuItemColors.resolve(

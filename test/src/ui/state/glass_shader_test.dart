@@ -123,8 +123,8 @@ void main() {
       },
     );
     await tester.pumpWidget(
-      const CupertinoTheme(
-        data: CupertinoThemeData(brightness: Brightness.dark),
+      const SmartContextMenuTheme(
+        brightness: Brightness.dark,
         child: SizedBox(),
       ),
     );
@@ -202,8 +202,8 @@ void main() {
     expect(withoutBlur.style.blur, same(SmartContextMenuBlur.none));
 
     await tester.pumpWidget(
-      const CupertinoTheme(
-        data: CupertinoThemeData(brightness: Brightness.light),
+      const SmartContextMenuTheme(
+        brightness: Brightness.light,
         child: SizedBox(),
       ),
     );

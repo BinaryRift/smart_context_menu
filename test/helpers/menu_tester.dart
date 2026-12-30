@@ -22,8 +22,10 @@ extension MenuTester on WidgetTester {
     return pumpWidget(
       CupertinoApp(
         theme: CupertinoThemeData(brightness: brightness),
-        builder: (context, child) =>
-            Directionality(textDirection: textDirection, child: child!),
+        builder: (context, child) => SmartContextMenuTheme(
+          brightness: brightness,
+          child: Directionality(textDirection: textDirection, child: child!),
+        ),
         home: Center(
           child: SmartContextMenu(
             items: items,

@@ -38,31 +38,30 @@ void main() {
             ),
           ),
         );
-        root.push(
-          SmartContextMenuRoute(
-            anchorRect: tester.getRect(find.text('Anchor')),
-            snapshot: const AlwaysStoppedAnimation(null),
-            heroTag: 'theme',
-            items: [
-              SmartContextMenuItem.submenu(
-                title: 'Move',
-                children: [SmartContextMenuItem.simple(title: 'Archive')],
-              ),
-            ],
-            headerSliversBuilder: (_, _) => [
-              const PinnedHeaderSliver(
-                child: SmartContextMenuPanel(child: SizedBox(height: 40)),
-              ),
-            ],
-            theme: theme,
-            glass: SmartContextMenuGlassShader.resolve(
-              program!,
-              theme.style.glassStyle,
-              anchor,
+        final route = SmartContextMenuRoute(
+          anchorRect: tester.getRect(find.text('Anchor')),
+          snapshot: const AlwaysStoppedAnimation(null),
+          heroTag: 'theme',
+          items: [
+            SmartContextMenuItem.submenu(
+              title: 'Move',
+              children: [SmartContextMenuItem.simple(title: 'Archive')],
             ),
-            webPage: web ? webGlassPage(anchor, root)! : null,
+          ],
+          headerSliversBuilder: (_, _) => [
+            const PinnedHeaderSliver(
+              child: SmartContextMenuPanel(child: SizedBox(height: 40)),
+            ),
+          ],
+          theme: theme,
+          glass: SmartContextMenuGlassShader.resolve(
+            program!,
+            theme.style.glassStyle,
+            anchor,
           ),
-        );
+          webPage: web ? webGlassPage(anchor, root)! : null,
+        )..captureThemes(from: anchor, root: root, source: theme);
+        root.push(route);
         await tester.pumpAndSettle();
         await tester.tap(find.text('Move'));
         await tester.pumpAndSettle();
@@ -99,6 +98,33 @@ void main() {
               ),
             );
           }
+        }
+        // The screen can force dark menus while the system stays light.
+        // The source normally recaptures its themes during a build.
+        tester.binding.scheduleFrame();
+        route.captureThemes(
+          from: anchor,
+          root: root,
+          source: theme.copyWith(brightness: Brightness.dark),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Archive').hitTestable(), findsOneWidget);
+        expect(surfaces, findsNWidgets(2));
+        for (final panel in panels()) {
+          expect(panel.program, same(program));
+          expect(
+            panel.style.color,
+            isSameColorAs(SmartContextMenuDefaults.glassTint.darkColor),
+          );
+          expect(panel.style.blur.sigmaX, 1.8);
+          expect(panel.style.edgeHighlight, 0.45);
+          expect(panel.webBackdrop, same(source));
+        }
+        if (web) {
+          expect(
+            source!.dim,
+            isSameColorAs(SmartContextMenuDefaults.backgroundColor.darkColor),
+          );
         }
         root.pop();
         await tester.pumpAndSettle();

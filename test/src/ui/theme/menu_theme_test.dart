@@ -263,18 +263,21 @@ void main() {
     expect(find.text('Copy'), findsNothing);
   });
 
-  // CupertinoUiCompatibilityBridge of cupertino_ui puts a CupertinoTheme
-  // of flutter/cupertino.dart in the app builder like this.
   group('with a CupertinoTheme', () {
     const darkTheme = CupertinoThemeData(brightness: Brightness.dark);
     final darkTitle = SmartContextMenuDefaults.foregroundColor.darkColor;
     final lightTitle = SmartContextMenuDefaults.foregroundColor.color;
 
-    testWidgets('in the app builder takes its brightness', (tester) async {
+    testWidgets('the app can pass its forced brightness above the navigator', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         CupertinoApp(
-          builder: (context, child) =>
-              CupertinoTheme(data: darkTheme, child: child!),
+          theme: darkTheme,
+          builder: (context, child) => SmartContextMenuTheme(
+            brightness: CupertinoTheme.brightnessOf(context),
+            child: child!,
+          ),
           home: buildMenu(),
         ),
       );
@@ -283,7 +286,9 @@ void main() {
       expect(titleColor(tester), isSameColorAs(darkTitle));
     });
 
-    testWidgets('around the widget does not reach the menu', (tester) async {
+    testWidgets('without an explicit brightness the menu follows the system', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         CupertinoApp(
           home: CupertinoTheme(data: darkTheme, child: buildMenu()),
@@ -291,6 +296,10 @@ void main() {
       );
       await tester.openMenu();
 
+      expect(
+        CupertinoTheme.brightnessOf(tester.element(find.text('Copy'))),
+        Brightness.dark,
+      );
       expect(titleColor(tester), isSameColorAs(lightTitle));
     });
   });

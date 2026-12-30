@@ -30,6 +30,10 @@ void main() {
             key: screen,
             child: CupertinoApp(
               theme: const CupertinoThemeData(brightness: Brightness.dark),
+              builder: (_, child) => SmartContextMenuTheme(
+                brightness: Brightness.dark,
+                child: child!,
+              ),
               home: ColoredBox(
                 key: page,
                 color: const Color(0xFF101010),
@@ -49,6 +53,7 @@ void main() {
         addTearDown(preview.dispose);
         var tapped = false;
         final theme = SmartContextMenuThemeData(
+          brightness: Brightness.dark,
           config: SmartContextMenuConfig(
             menuGap: gap,
             webGlassFrameRate: SmartContextMenuFrameRate.once,
