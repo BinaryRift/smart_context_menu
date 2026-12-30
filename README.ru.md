@@ -1,4 +1,4 @@
-<h1 align="center">smart_context_menu</h1>
+<h1 align="center"> smart_context_menu </h1>
 
 [English](README.md) | **Русский**
 
