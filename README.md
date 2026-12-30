@@ -195,6 +195,12 @@ We even have a [dedicated skill for chat apps](skills/smart-context-menu-chat/SK
     - [Row style](#row-style)
     - [Custom item content](#custom-item-content)
   - [Design guidelines](#design-guidelines)
+- [Accessibility](#accessibility)
+  - [Items and cells](#items-and-cells)
+  - [Navigation](#navigation)
+  - [Loading and errors](#loading-and-errors)
+  - [Labels for custom content](#labels-for-custom-content)
+  - [Localizing screen reader labels](#localizing-screen-reader-labels)
 - [Animations](#animations)
 - [Migrating to 2.0.0](#migrating-to-200)
 - [Coming soon](#coming-soon)
@@ -687,7 +693,7 @@ Simple items and submenus share these settings:
 | `title` | The text of the item, in up to `titleMaxLines` lines of the style. |
 | `leading` | A widget before the title, usually an icon. |
 | `trailing` | A widget after the title; a submenu shows it before its chevron. Not shown in a [row](#row). |
-| `isDestructive` | Tints the item with `destructiveColor` and adds a [screen reader hint](#localization). |
+| `isDestructive` | Tints the item with `destructiveColor` and adds a [screen reader hint](#items-and-cells). |
 | `tintColor` | Tints the item with its own color, see [Item style](#item-style). |
 | `isDisabled` | Dims the item; it ignores taps. |
 | `titleStyle`, `padding`, `childrenGap` | Replace the settings of the style for this item, see [Item style](#item-style). |
@@ -743,9 +749,8 @@ to the parent menu.
 The submenu follows the finger and slides back in place if the swipe is short.
 To turn the swipe off, set `enableSwipeBack: false` in `SmartContextMenuConfig`.
 
-System Back and the screen reader’s dismiss action on a menu item return one level
-at a time. At the root they close the menu. Dismissing the background or calling
-`controller.close()` closes the entire menu from any level.
+System Back returns one level at a time. To close the entire menu from any level,
+call `controller.close()`. See [Navigation](#navigation) for screen reader actions.
 
 [↑ Back to contents](#contents)
 
@@ -1009,8 +1014,8 @@ content; text and icons in it take the color of the item. The menu replaces the 
 finishes when it is the `loading` of an async item or an async or paginated submenu, or when
 a listenable item returns it. Anywhere else it stays until the menu closes.
 
-Loading, error and empty items look alike: the title in the middle, a sign of the state
-after it, and `leading` free for your own icon. They do not respond to taps and are not dimmed.
+Loading, error and empty items share a centered title, a status indicator after it
+and space in `leading` for your own icon. Only a retry item responds to taps.
 The [style](#item-style) sets their alignment, icons and loading indicator for all menus.
 
 | Item | Title | After the title |
@@ -1022,12 +1027,9 @@ The [style](#item-style) sets their alignment, icons and loading indicator for a
 
 Your own `title`, `leading` and `trailing` replace the defaults, and `child` replaces the row.
 
-Loading and error items are live regions. Screen readers can announce changes without
-moving focus. The default submenu indicator uses `SmartContextMenuLabels.loading`.
-If you supply a `child`, give it text or a semantic label that describes the state.
-
 While a submenu loads, it shows an activity indicator in the middle by default. A `loading` item
-you pass is shown as a row; to center your own indicator, pass it in `child`:
+you pass is shown as a row. To center your own indicator, pass it in `child` and give it
+a [screen reader label](#loading-and-errors).
 
 ```dart
 SmartContextMenuItem.asyncSubmenu(
@@ -1080,11 +1082,8 @@ As the `error` of an async item, an async or a paginated submenu, it loads again
 the retry label and icon unless it has its own `title` and `trailing`. Anywhere else,
 for example from the builder of a listenable item, it ignores taps.
 
-The default retry button combines the error and the action in its screen reader label
-(`error` and `retry`, or `rowError` and `rowRetry` in a cell). With a custom `title` or
-`child`, the menu uses your description and supplies the retry action as a hint.
-
-A button in `child` handles its own taps, while the rest of the row still retries:
+A button in `child` handles its own taps, while the rest of the row still retries.
+See [Loading and errors](#loading-and-errors) for how screen readers announce the retry.
 
 ```dart
 SmartContextMenuItem.asyncSubmenu(
@@ -1223,12 +1222,9 @@ can consist of rows only.
 `size` sets the look of the cells:
 
 - `SmartContextMenuRowSize.medium`, the default, shows the `leading` above the `title`.
-- `SmartContextMenuRowSize.small` shows only the `leading`, and the `title` is what a screen
-  reader says. A cell without a `leading` shows its `title`, for example `0.5×`, `1×`, `2×`.
-
-Screen readers can focus each action separately. Give icon cells a `title` and leave
-the icon’s `semanticLabel` unset if it would repeat the title. For a decorative emoji,
-use `leading: ExcludeSemantics(child: Text(emoji))`.
+- `SmartContextMenuRowSize.small` shows only `leading` and keeps `title` as the
+  [screen reader label](#items-and-cells). A cell without `leading` shows its `title`,
+  for example `0.5×`, `1×`, `2×`.
 
 A row is one line and does not wrap: for six cells in two lines, make two rows of three.
 The Only rows menu of the example has eight small cells in two rows and a row of medium cells:
@@ -1595,7 +1591,7 @@ const menuConfig = SmartContextMenuConfig(
 | --- | --- | --- |
 | `activationMode` | Both modes support [opening from code](#opening-from-code). `automatic` also handles long presses and secondary clicks. `manual` leaves both gestures to the child. | `automatic` |
 | `enableHaptics` | Plays haptic feedback when the menu opens on long press, an item is highlighted or tapped, the preview is tapped, and a submenu opens or closes. | `true` |
-| `barrierDismissible` | Closes the menu on a tap outside the menu, the widget and the [header slivers](#header-slivers). System Back and the dismiss action on an item work independently. | `true` |
+| `barrierDismissible` | Closes the menu on a tap outside the menu, the widget and the [header slivers](#header-slivers). This setting does not affect [system Back or the dismiss action on an item](#navigation). | `true` |
 | `enableSwipeBack` | Returns from a submenu on a swipe right in LTR or left in RTL, see [Submenu](#submenu). | `true` |
 | `menuAlignment` | Horizontal [position](#positioning) of the menu below the preview. Choose `auto`, `left`, `center` or `right`. | `SmartContextMenuAlignment.auto` |
 | `menuWidth` | The width of the menu. On a narrower screen, the menu gets narrower. | 250 |
@@ -1664,10 +1660,8 @@ Read the theme below the wrapper, using a `Builder` if you create both in one me
 
 Pass `SmartContextMenuLabels` to `SmartContextMenuTheme` for a subtree or to
 `SmartContextMenu` for one menu. Here `l10n` supplies the app’s translations.
-The screen reader uses `barrierDismissLabel` when `barrierDismissible` is true.
-It defaults to “Dismiss” in every locale.
-For actions marked with `isDestructive`, `destructiveHint` defaults to “Destructive action”.
-Items that open a submenu also use `submenuHint` (“Opens submenu”).
+Include the [screen reader labels and hints](#localizing-screen-reader-labels)
+in your translations.
 
 ```dart
 return SmartContextMenuTheme(
@@ -2065,11 +2059,8 @@ receives the item state, including `foregroundColor`: the color of the title and
 for the current state and theme. `isPressed` and `isHovered` tell a press from cursor
 hover, so the content can react to each in its own way.
 
-The menu supplies the button role, enabled state and tap action. Your builder supplies
-the label through its text, `Icon.semanticLabel` or `Semantics`. Give each independent
-control its own semantics node. For example, wrap a nested `GestureDetector` in
-`Semantics(container: true, button: true, child: ...)` so it stays separate even when
-the menu item is disabled.
+Your builder supplies the [screen reader label](#labels-for-custom-content).
+In this example, the text “Reply” provides it.
 
 ```dart
 SmartContextMenuItem.simple(
@@ -2085,10 +2076,9 @@ SmartContextMenuItem.simple(
 ```
 
 In a [row](#row), `state.rowSize` is the size of the cell, and `null` in the list, so one
-builder can fit both. The cell keeps its padding and highlight, but only the built-in content
-is centered in it: align your own content yourself. In a small cell, also label it with
-`Semantics`, as the built-in content is labeled with the `title`. For example, an icon with
-a badge, as Inbox in the Styled rows menu of the example ([code in the
+builder can fit both. The cell keeps its padding and highlight. Align your own content
+inside it. In a small cell, the Inbox item in the Styled rows menu uses `Semantics`
+to label an icon with a badge ([code in the
 example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/widgets/inbox_item_content.dart#L8-L76)):
 
 ```dart
@@ -2152,11 +2142,71 @@ with you:
   of 48 into 336. On a screen narrower than the menu and its `screenPadding`, the menu gets
   narrower, so check it on the narrowest phone you support. With a mouse, narrower cells are
   easy to hit too.
-- **A title for every cell.** Give each cell a `title` and a `leading`: a small cell shows only
-  the icon, and its title is what a screen reader says. Keep small cells for icons people know
-  without a label, such as text formatting, and use medium cells for the rest.
+- **A title for every cell.** Give each icon cell a [`title`](#items-and-cells).
+  Keep small cells for icons people know without a label, such as text formatting,
+  and use medium cells for the rest.
 - **The most used actions first.** A row at the top of the menu keeps them a short reach away,
   and the rest of the actions stay in the list below.
+
+[↑ Back to contents](#contents)
+
+## Accessibility
+
+### Items and cells
+
+The menu exposes each action as a separate button, including each action in a
+[row](#row). Screen readers can identify disabled buttons but cannot activate them.
+An item marked `isDestructive` has an extra hint, `destructiveHint`.
+
+Give each icon cell a `title`. In a small cell, the menu uses it as the label even
+when only the icon is visible. Leave `Icon.semanticLabel` unset if it would repeat
+the title. For a decorative emoji, use `leading: ExcludeSemantics(child: Text(emoji))`.
+
+### Navigation
+
+Items that open a [submenu](#submenu) have a `submenuHint`. A destructive submenu
+also has a `destructiveHint`. To go back, activate Back or use the screen reader’s
+dismiss action on a menu button or status item.
+
+Like system Back, this action returns one level at a time and closes the menu at
+the root. It works even with `enableSwipeBack` and `barrierDismissible` turned off.
+When `barrierDismissible` is on, dismissing the background closes the entire menu
+from any level.
+
+### Loading and errors
+
+The menu marks [loading](#loading-item) and [error](#error-item) items as live regions
+(`liveRegion`). Screen readers can announce a change without moving focus. During a
+transition, only the current status is available to the screen reader. The default
+spinner uses `loading` while a submenu or another page loads.
+
+The default retry button combines the error and the action in one label, such as
+“Could not load. Try again.” It uses `error` and `retry` in a list, or `rowError`
+and `rowRetry` in a cell. With a custom `title` or `child`, describe the error
+yourself. The menu adds a retry hint when tapping the item retries the request.
+If a page fails, retrying loads that page again and keeps the earlier items.
+
+### Labels for custom content
+
+When you use [`customBuilder`](#custom-item-content) for an action, the menu supplies
+the button role, enabled state and tap action. Your builder supplies the label
+through text, `Icon.semanticLabel` or `Semantics`. Also provide a label when you
+replace a status item’s content with a `child`, such as a [spinner](#loading-item).
+
+Give each independent control its own semantics node. For example, wrap a nested
+`GestureDetector` in `Semantics(container: true, button: true, child: ...)` so the
+screen reader can focus it separately even when the menu item is disabled.
+
+### Localizing screen reader labels
+
+Use [`SmartContextMenuLabels`](#localization) to translate these strings along with
+the menu text. Omitted labels keep their English defaults in every locale.
+
+| Field | Used for | Default |
+| --- | --- | --- |
+| `destructiveHint` | Destructive actions | Destructive action |
+| `submenuHint` | Items that open a submenu | Opens submenu |
+| `barrierDismissLabel` | Dismissing the background when `barrierDismissible` is on | Dismiss |
 
 [↑ Back to contents](#contents)
 
@@ -2314,8 +2364,8 @@ Replace `separatorHeight` with `separatorThickness` in `SmartContextMenuStyle` a
 
 Planned for the next versions:
 
-- A full accessibility pass with VoiceOver and TalkBack: opening the menu, every item type,
-  rows and submenus, and announcements of loading and errors.
+- Complete the [accessibility](#accessibility) review with checks for opening the menu,
+  focus order and announcements on devices running VoiceOver and TalkBack.
 - `SmartContextMenuItem.listenableSubmenu`: a submenu that rebuilds from the state of your app
   while it is open, for example the people who liked a post, updated as new likes come in.
 
