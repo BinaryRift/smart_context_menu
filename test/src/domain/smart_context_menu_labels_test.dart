@@ -6,6 +6,7 @@ void main() {
     const labels = SmartContextMenuLabels();
 
     expect(labels.barrierDismissLabel, 'Dismiss');
+    expect(labels.destructiveHint, 'Destructive action');
     expect(labels.back, 'Back');
     expect(labels.retry, 'Try again');
     expect(labels.loading, 'Loading…');
@@ -20,6 +21,7 @@ void main() {
   test('a partial translation keeps the other labels', () {
     const original = SmartContextMenuLabels(
       barrierDismissLabel: 'Close',
+      destructiveHint: 'Danger',
       back: 'A',
       retry: 'B',
       loading: 'C',
@@ -32,6 +34,7 @@ void main() {
     );
     final copy = original.copyWith(back: 'Return');
     expect(copy.barrierDismissLabel, 'Close');
+    expect(copy.destructiveHint, 'Danger');
     expect(copy.back, 'Return');
     expect(copy.retry, 'B');
     expect(copy.loading, 'C');
@@ -43,8 +46,12 @@ void main() {
     expect(copy.rowEmpty, 'I');
     expect(original.back, 'A');
 
-    final translated = copy.copyWith(barrierDismissLabel: 'Cerrar');
+    final translated = copy.copyWith(
+      barrierDismissLabel: 'Cerrar',
+      destructiveHint: 'Acción destructiva',
+    );
     expect(translated.barrierDismissLabel, 'Cerrar');
+    expect(translated.destructiveHint, 'Acción destructiva');
     expect(translated.back, 'Return');
   });
 }

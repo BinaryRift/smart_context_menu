@@ -7,6 +7,7 @@
 /// const SmartContextMenuThemeData(
 ///   labels: SmartContextMenuLabels(
 ///     barrierDismissLabel: 'Cerrar el menú',
+///     destructiveHint: 'Acción destructiva',
 ///     back: 'Atrás',
 ///     retry: 'Reintentar',
 ///     loading: 'Cargando…',
@@ -22,6 +23,11 @@ final class SmartContextMenuLabels {
   /// Defaults to `'Dismiss'`. Supply the translation here even if the app
   /// already provides Material or Cupertino localizations.
   final String barrierDismissLabel;
+
+  /// The screen reader hint for actions marked as destructive.
+  ///
+  /// Defaults to `'Destructive action'`.
+  final String destructiveHint;
 
   /// The title of the back item in a submenu.
   ///
@@ -81,6 +87,7 @@ final class SmartContextMenuLabels {
   /// Creates the strings of the menu.
   const SmartContextMenuLabels({
     this.barrierDismissLabel = "Dismiss",
+    this.destructiveHint = "Destructive action",
     this.back = "Back",
     this.retry = "Try again",
     this.loading = "Loading…",
@@ -95,6 +102,7 @@ final class SmartContextMenuLabels {
   /// Creates a copy with the given translations replaced.
   SmartContextMenuLabels copyWith({
     String? barrierDismissLabel,
+    String? destructiveHint,
     String? back,
     String? retry,
     String? loading,
@@ -107,6 +115,7 @@ final class SmartContextMenuLabels {
   }) {
     return SmartContextMenuLabels(
       barrierDismissLabel: barrierDismissLabel ?? this.barrierDismissLabel,
+      destructiveHint: destructiveHint ?? this.destructiveHint,
       back: back ?? this.back,
       retry: retry ?? this.retry,
       loading: loading ?? this.loading,

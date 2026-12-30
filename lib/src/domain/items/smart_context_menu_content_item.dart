@@ -37,7 +37,8 @@ sealed class SmartContextMenuContentItem extends SmartContextMenuItem
   /// Whether the item performs a destructive action.
   ///
   /// Destructive items are tinted with [SmartContextMenuStyle.destructiveColor]
-  /// unless [tintColor] is set.
+  /// unless [tintColor] is set. The screen reader hint comes from
+  /// [SmartContextMenuLabels.destructiveHint] even with a custom tint.
   final bool isDestructive;
 
   /// The color the item is tinted with, like a destructive item.
@@ -59,6 +60,12 @@ sealed class SmartContextMenuContentItem extends SmartContextMenuItem
   /// The item [padding] and press highlight are still applied, and taps
   /// are handled as usual. Interactive widgets inside, such as
   /// buttons, handle their own taps.
+  ///
+  /// The content also supplies the screen reader label. For an icon with
+  /// no text, set `Icon.semanticLabel` or wrap it in `Semantics`. Give
+  /// each independent control its own semantics node, for example with
+  /// `Semantics(container: true, button: true, child: ...)` around a
+  /// `GestureDetector`.
   ///
   /// Plain text uses the overlay's default text style. To match the
   /// current item state, use [SmartContextMenuItemState.foregroundColor].

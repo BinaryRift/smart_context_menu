@@ -637,13 +637,17 @@ sealed class SmartContextMenuItem implements _MenuNode {
   /// * [SmartContextMenuRowSize.small] shows only the `leading`, or the
   ///   `title` if there is no `leading`.
   ///
-  /// Give each cell a `title` and a `leading`: in a small row the title is
-  /// read by screen readers. The `trailing` of a cell is not shown; a
-  /// `customBuilder` can draw it. Loading, error and empty cells show the
-  /// sign of their state instead of their `leading` and `trailing`. Async
-  /// and listenable cells stay compact while they load and after. A cell
-  /// that opens a submenu shows a small icon in its top corner; the submenu
-  /// shows its items as usual.
+  /// Give each icon cell a `title`. Screen readers can focus each action
+  /// separately and read its title even in a small row. If the icon repeats
+  /// the title, leave its `Icon.semanticLabel` unset. Wrap decorative text
+  /// such as an emoji in `ExcludeSemantics` to avoid reading it twice.
+  ///
+  /// The `trailing` of a cell is not shown. A `customBuilder` can draw it
+  /// and supplies its own screen reader label. Loading, error and empty
+  /// cells show the sign of their state instead of their `leading` and
+  /// `trailing`. Async and listenable cells stay compact while they load
+  /// and after. A cell that opens a submenu shows a small icon in its top
+  /// corner. The submenu shows its items as usual.
   ///
   /// The width of the row is divided between the cells by their flex, 1 by
   /// default, see [SmartContextMenuRowFlex]. The width of a cell does not

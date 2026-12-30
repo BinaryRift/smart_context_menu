@@ -1,5 +1,8 @@
 ## 2.0.0 (unreleased)
 
+* Expose menu actions and individual row cells as buttons to screen readers.
+  Disabled buttons have no tap action. Translate the hint for destructive
+  actions with `SmartContextMenuLabels.destructiveHint`.
 * Build menus with Flutter widgets, without importing Cupertino or Material.
   The minimum remains Flutter 3.32 and Dart 3.8.
 * **Breaking change.** Move `style` and `labels` out of `SmartContextMenuConfig`

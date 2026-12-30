@@ -220,7 +220,7 @@ final class _SmartContextMenuItemViewState
       rowSize: widget.rowSize,
     );
 
-    final item = MetaData(
+    final frame = MetaData(
       metaData: widget.key,
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
@@ -241,6 +241,19 @@ final class _SmartContextMenuItemViewState
           child: _buildContent(itemState),
         ),
       ),
+    );
+    // Keep each cell separate and let the content supply its label. An
+    // item with no action can still contain controls of its own.
+    final isButton = _hasInteractions;
+    final item = Semantics(
+      container: true,
+      button: isButton,
+      enabled: isButton ? !isDisabled : null,
+      hint: isButton && isDestructive
+          ? widget.theme.labels.destructiveHint
+          : null,
+      onTap: isButton && !isDisabled ? _handleTap : null,
+      child: frame,
     );
     if (widget.hoverController == null) return item;
 

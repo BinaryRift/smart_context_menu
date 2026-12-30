@@ -105,9 +105,12 @@ final class SmartContextMenuBackItem extends StatelessWidget {
     );
 
     if (_isPlaceholder) {
-      return Visibility.maintain(
+      return Visibility(
         visible: false,
-        child: IgnorePointer(child: itemWithDivider),
+        maintainState: true,
+        maintainAnimation: true,
+        maintainSize: true,
+        child: itemWithDivider,
       );
     }
 

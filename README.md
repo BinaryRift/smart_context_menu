@@ -680,7 +680,7 @@ Simple items and submenus share these settings:
 | `title` | The text of the item, in up to `titleMaxLines` lines of the style. |
 | `leading` | A widget before the title, usually an icon. |
 | `trailing` | A widget after the title; a submenu shows it before its chevron. Not shown in a [row](#row). |
-| `isDestructive` | Tints the item with `destructiveColor` of the style. |
+| `isDestructive` | Tints the item with `destructiveColor` and adds a [screen reader hint](#localization). |
 | `tintColor` | Tints the item with its own color, see [Item style](#item-style). |
 | `isDisabled` | Dims the item; it ignores taps. |
 | `titleStyle`, `padding`, `childrenGap` | Replace the settings of the style for this item, see [Item style](#item-style). |
@@ -1205,6 +1205,10 @@ can consist of rows only.
 - `SmartContextMenuRowSize.small` shows only the `leading`, and the `title` is what a screen
   reader says. A cell without a `leading` shows its `title`, for example `0.5×`, `1×`, `2×`.
 
+Screen readers can focus each action separately. Give icon cells a `title` and leave
+the icon’s `semanticLabel` unset if it would repeat the title. For a decorative emoji,
+use `leading: ExcludeSemantics(child: Text(emoji))`.
+
 A row is one line and does not wrap: for six cells in two lines, make two rows of three.
 The Only rows menu of the example has eight small cells in two rows and a row of medium cells:
 
@@ -1641,11 +1645,13 @@ Pass `SmartContextMenuLabels` to `SmartContextMenuTheme` for a subtree or to
 `SmartContextMenu` for one menu. Here `l10n` supplies the app’s translations.
 The screen reader uses `barrierDismissLabel` when `barrierDismissible` is true.
 It defaults to “Dismiss” in every locale.
+For actions marked with `isDestructive`, `destructiveHint` defaults to “Destructive action”.
 
 ```dart
 return SmartContextMenuTheme(
   labels: SmartContextMenuLabels(
     barrierDismissLabel: l10n.dismissMenu,
+    destructiveHint: l10n.destructiveAction,
     back: l10n.back,
     retry: l10n.retry,
     loading: l10n.loading,
@@ -2035,6 +2041,12 @@ buttons, handle their own taps: the item is not triggered over them. The builder
 receives the item state, including `foregroundColor`: the color of the title and icons
 for the current state and theme. `isPressed` and `isHovered` tell a press from cursor
 hover, so the content can react to each in its own way.
+
+The menu supplies the button role, enabled state and tap action. Your builder supplies
+the label through its text, `Icon.semanticLabel` or `Semantics`. Give each independent
+control its own semantics node. For example, wrap a nested `GestureDetector` in
+`Semantics(container: true, button: true, child: ...)` so it stays separate even when
+the menu item is disabled.
 
 ```dart
 SmartContextMenuItem.simple(

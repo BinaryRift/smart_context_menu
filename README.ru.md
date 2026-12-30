@@ -695,7 +695,7 @@ const config = SmartContextMenuConfig(
 | `title` | Текст пункта, не больше `titleMaxLines` строк из стиля. |
 | `leading` | Виджет перед текстом, обычно значок. |
 | `trailing` | Виджет после текста; у подменю — перед стрелкой. В [ряду](#ряд) не показывается. |
-| `isDestructive` | Красит пункт в `destructiveColor` из стиля. |
+| `isDestructive` | Красит пункт в `destructiveColor` и добавляет [подсказку для диктора](#локализация). |
 | `tintColor` | Красит пункт в свой цвет, см. [Стиль пунктов](#стиль-пунктов). |
 | `isDisabled` | Делает пункт неактивным: он приглушён и не нажимается. |
 | `titleStyle`, `padding`, `childrenGap` | Переопределяют стиль для этого пункта, см. [Стиль пунктов](#стиль-пунктов). |
@@ -1225,6 +1225,10 @@ SmartContextMenuItem.asyncSubmenu(
 - `SmartContextMenuRowSize.small` — только `leading`, а `title` читает диктор. Ячейка без
   `leading` показывает `title`, например `0.5×`, `1×`, `2×`.
 
+Диктор может перевести фокус на каждое действие отдельно. Для ячейки со значком задайте
+`title`. Если `semanticLabel` значка повторяет заголовок, оставьте его пустым. Для
+декоративного эмодзи используйте `leading: ExcludeSemantics(child: Text(emoji))`.
+
 Ряд — одна строка без переноса: шесть ячеек в две строки — это два ряда по три. В меню Only
 rows из примера восемь маленьких ячеек в двух рядах и ряд средних:
 
@@ -1666,11 +1670,14 @@ return SmartContextMenuTheme.fromData(data: menuTheme, child: child);
 в `SmartContextMenu` для одного меню. Здесь `l10n` содержит переводы приложения.
 При `barrierDismissible: true` экранный диктор использует `barrierDismissLabel`
 для закрытия меню. По умолчанию во всех локалях это «Dismiss».
+Для действий с `isDestructive` подсказка `destructiveHint` по умолчанию звучит
+как «Destructive action».
 
 ```dart
 return SmartContextMenuTheme(
   labels: SmartContextMenuLabels(
     barrierDismissLabel: l10n.dismissMenu,
+    destructiveHint: l10n.destructiveAction,
     back: l10n.back,
     retry: l10n.retry,
     loading: l10n.loading,
@@ -2062,6 +2069,12 @@ const style = SmartContextMenuStyle(
 `foregroundColor` — цвет текста и значков для текущего состояния и темы. `isPressed`
 и `isHovered` отличают нажатие от наведения курсора, и контент может отвечать
 на каждое по-своему.
+
+Меню задаёт роль кнопки, её активность и действие по нажатию. Подпись для диктора
+задаёт ваш builder через текст, `Icon.semanticLabel` или `Semantics`. Для каждого
+самостоятельного элемента управления выделите отдельный узел семантики. Например,
+оберните вложенный `GestureDetector` в `Semantics(container: true, button: true, child: ...)`,
+чтобы диктор мог выбрать его отдельно даже при отключённом пункте меню.
 
 ```dart
 SmartContextMenuItem.simple(
