@@ -495,6 +495,9 @@ sealed class SmartContextMenuItem implements _MenuNode {
   /// [trailing] replaces the activity indicator. Pass [child] to replace
   /// this content; text and icons in it take the color of the item.
   ///
+  /// This item is a live region. Give a custom [child] text or a semantic
+  /// label so screen readers can announce the loading state.
+  ///
   /// ```dart
   /// SmartContextMenuItem.listenable(
   ///   listenable: sync,
@@ -535,6 +538,11 @@ sealed class SmartContextMenuItem implements _MenuNode {
   /// respond to taps. [trailing] replaces the icon. Pass [child] to replace
   /// this content; text and icons in it take the color of the item.
   /// Interactive widgets in [child], such as buttons, handle their own taps.
+  ///
+  /// This item is a live region. The default retry button announces both
+  /// the error and the retry action. With a custom [title] or [child],
+  /// describe the error there. The menu supplies a hint when a tap retries
+  /// the load.
   ///
   /// Pass it as `error` to [SmartContextMenuItem.async],
   /// [SmartContextMenuItem.asyncSubmenu] or

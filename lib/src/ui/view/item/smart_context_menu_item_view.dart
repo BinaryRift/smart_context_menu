@@ -144,6 +144,7 @@ final class _SmartContextMenuItemViewState
     final content = SmartContextMenuItemSemantics(
       item: _item,
       labels: widget.theme.labels,
+      isCell: widget.rowSize != null,
       enabled: _actionEnabled,
       onTap: _handleTap,
       child: SmartContextMenuItemFrame(

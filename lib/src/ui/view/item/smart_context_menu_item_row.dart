@@ -11,6 +11,7 @@ import '../../theme/smart_context_menu_colors.dart';
 /// title unless it has its own; icons take the title color.
 final class SmartContextMenuItemRow extends StatelessWidget {
   final String title;
+  final String? titleSemanticsLabel;
   final TextStyle? titleStyle;
   final Widget? leading;
   final Widget? trailing;
@@ -30,6 +31,7 @@ final class SmartContextMenuItemRow extends StatelessWidget {
   const SmartContextMenuItemRow({
     super.key,
     required this.title,
+    this.titleSemanticsLabel,
     this.titleStyle,
     this.leading,
     this.trailing,
@@ -48,6 +50,7 @@ final class SmartContextMenuItemRow extends StatelessWidget {
     required this.style,
     required this.foregroundColor,
   }) : title = item.title ?? "",
+       titleSemanticsLabel = null,
        titleStyle = item.titleStyle,
        leading = item.leading,
        trailing = item.trailing,
@@ -72,6 +75,7 @@ final class SmartContextMenuItemRow extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
+                semanticsLabel: titleSemanticsLabel,
                 style: textStyle,
                 textAlign: titleAlign,
                 maxLines: style.titleMaxLines,

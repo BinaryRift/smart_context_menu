@@ -80,9 +80,17 @@ final class SmartContextMenuStatusContent extends StatelessWidget {
         Icon(statusStyle.emptyIcon, size: style.defaultIconSize),
       ),
     };
+    // Keep both parts on the title so they appear together, without
+    // capturing the semantics of independent controls in the item.
+    String? retryLabel(String error, String retry) {
+      if (!retries || item.title != null || error == retry) return null;
+      return [error, retry].where((text) => text.isNotEmpty).join('\n');
+    }
+
     if (rowSize case final size?) {
       return SmartContextMenuItemCell(
         title: item.title ?? rowTitle,
+        titleSemanticsLabel: retryLabel(labels.rowError, labels.rowRetry),
         titleStyle: item.titleStyle,
         leading: sign,
         childrenGap: item.childrenGap,
@@ -93,6 +101,7 @@ final class SmartContextMenuStatusContent extends StatelessWidget {
     }
     return SmartContextMenuItemRow(
       title: item.title ?? title,
+      titleSemanticsLabel: retryLabel(labels.error, labels.retry),
       titleStyle: item.titleStyle,
       leading: item.leading,
       trailing: item.trailing ?? sign,

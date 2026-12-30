@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 
 import '../../controllers/smart_context_menu_overlay_controller.dart';
 import '../../core/ui/motion/tokens/motion_durations.dart';
-import '../../core/ui/motion/transitions/tricky_transition.dart';
 import '../../core/ui/styles/smart_context_menu_defaults.dart';
 import '../../domain/smart_context_menu_item.dart';
 import '../../domain/smart_context_menu_level.dart';
@@ -18,6 +17,7 @@ import '../widgets/smart_context_menu_pagination_trigger.dart';
 import '../widgets/smart_context_menu_retry_row.dart';
 import '../widgets/smart_context_menu_row_layout.dart';
 import '../widgets/smart_context_menu_swipe_back_exclusion.dart';
+import 'item/smart_context_menu_item_switcher.dart';
 import 'item/smart_context_menu_item_view.dart';
 import 'smart_context_menu_submenu_view.dart';
 
@@ -125,19 +125,10 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       isTransitionState = false;
     }
 
-    return AnimatedSwitcher(
+    return SmartContextMenuItemSwitcher(
       duration: isTransitionState ? MotionDurations.fast : Duration.zero,
-      transitionBuilder: _transitionBuilder,
       child: child,
     );
-  }
-
-  // A static method stays equal between builds. AnimatedSwitcher rebuilds
-  // the transitions of all its children when its transitionBuilder changes,
-  // so a leaving paging trigger would be mounted again and load one more
-  // page.
-  static Widget _transitionBuilder(Widget child, Animation<double> animation) {
-    return TrickyTransition(animation: animation, child: child);
   }
 
   Widget _buildLoadingRow() {
@@ -179,12 +170,15 @@ final class SmartContextMenuLevelView extends StatelessWidget {
       padding: EdgeInsets.symmetric(
         vertical: statusStyle.loaderVerticalPadding,
       ),
-      child: Center(
-        child:
-            statusStyle.loadingIndicator ??
-            const SmartContextMenuLoadingIndicator(
-              radius: SmartContextMenuDefaults.loaderIndicatorRadius,
-            ),
+      child: Semantics(
+        label: theme.labels.loading,
+        child: Center(
+          child:
+              statusStyle.loadingIndicator ??
+              const SmartContextMenuLoadingIndicator(
+                radius: SmartContextMenuDefaults.loaderIndicatorRadius,
+              ),
+        ),
       ),
     );
   }

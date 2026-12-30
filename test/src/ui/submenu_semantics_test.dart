@@ -204,7 +204,9 @@ void main() {
     await tester.openMenu();
     tester.semantics.tap(find.semantics.byLabel('More'));
     await tester.settleMenu();
-    tester.semantics.dismiss(find.semantics.byLabel('Try again'));
+    tester.semantics.dismiss(
+      find.semantics.byLabel('Could not load\nTry again'),
+    );
     await tester.settleMenu();
     expect(loads, 1);
     expect(find.text('More'), findsOneWidget);

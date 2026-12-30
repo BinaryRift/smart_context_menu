@@ -1022,6 +1022,10 @@ The [style](#item-style) sets their alignment, icons and loading indicator for a
 
 Your own `title`, `leading` and `trailing` replace the defaults, and `child` replaces the row.
 
+Loading and error items are live regions. Screen readers can announce changes without
+moving focus. The default submenu indicator uses `SmartContextMenuLabels.loading`.
+If you supply a `child`, give it text or a semantic label that describes the state.
+
 While a submenu loads, it shows an activity indicator in the middle by default. A `loading` item
 you pass is shown as a row; to center your own indicator, pass it in `child`:
 
@@ -1029,7 +1033,9 @@ you pass is shown as a row; to center your own indicator, pass it in `child`:
 SmartContextMenuItem.asyncSubmenu(
   title: 'Recent files',
   loading: SmartContextMenuItem.loading(
-    child: const Center(child: CircularProgressIndicator()),
+    child: const Center(
+      child: CircularProgressIndicator(semanticsLabel: 'Loading recent files'),
+    ),
   ),
   asyncChildren: () => loadRecentFiles(),
 )
@@ -1073,6 +1079,10 @@ An error item shows a failed load: its `title` (the error label by default) with
 As the `error` of an async item, an async or a paginated submenu, it loads again on tap and shows
 the retry label and icon unless it has its own `title` and `trailing`. Anywhere else,
 for example from the builder of a listenable item, it ignores taps.
+
+The default retry button combines the error and the action in its screen reader label
+(`error` and `retry`, or `rowError` and `rowRetry` in a cell). With a custom `title` or
+`child`, the menu uses your description and supplies the retry action as a hint.
 
 A button in `child` handles its own taps, while the rest of the row still retries:
 

@@ -26,6 +26,7 @@ final class SmartContextMenuItemCell extends StatelessWidget {
   static const double _submenuIconScale = 0.6;
 
   final String title;
+  final String? titleSemanticsLabel;
   final TextStyle? titleStyle;
   final Widget? leading;
   final double? childrenGap;
@@ -43,6 +44,7 @@ final class SmartContextMenuItemCell extends StatelessWidget {
   const SmartContextMenuItemCell({
     super.key,
     required this.title,
+    this.titleSemanticsLabel,
     this.titleStyle,
     this.leading,
     this.childrenGap,
@@ -64,6 +66,7 @@ final class SmartContextMenuItemCell extends StatelessWidget {
     required this.style,
     required this.foregroundColor,
   }) : title = item.title ?? "",
+       titleSemanticsLabel = null,
        titleStyle = item.titleStyle,
        leading = item.leading,
        childrenGap = item.childrenGap,
@@ -77,16 +80,18 @@ final class SmartContextMenuItemCell extends StatelessWidget {
         .copyWith(color: foregroundColor);
     final titleText = Text(
       title,
+      semanticsLabel: titleSemanticsLabel,
       style: textStyle,
       textAlign: TextAlign.center,
       maxLines: style.titleMaxLines,
       overflow: TextOverflow.ellipsis,
     );
     final leading = this.leading;
+    final label = titleSemanticsLabel ?? title;
 
     final List<Widget> children = switch (size) {
       SmartContextMenuRowSize.small when leading != null => [
-        title.isEmpty ? leading : Semantics(label: title, child: leading),
+        label.isEmpty ? leading : Semantics(label: label, child: leading),
       ],
       SmartContextMenuRowSize.small => [titleText],
       SmartContextMenuRowSize.medium => [

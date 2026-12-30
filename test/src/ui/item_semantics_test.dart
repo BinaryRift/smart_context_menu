@@ -95,6 +95,7 @@ void main() {
           isButton: false,
           hasEnabledState: false,
           hasTapAction: false,
+          isLiveRegion: label == 'Waiting' || label == 'Failed',
           hasDismissAction: ['Waiting', 'Failed', 'Empty'].contains(label),
         ),
       );
@@ -236,11 +237,11 @@ void main() {
     );
     await tester.openMenu();
 
-    _expectButton('Retry');
-    tester.semantics.tap(find.semantics.byLabel('Retry'));
+    _expectButton('Error\nRetry', liveRegion: true);
+    tester.semantics.tap(find.semantics.byLabel('Error\nRetry'));
     await tester.settleMenu();
     expect(attempts, 2);
-    expect(find.semantics.byLabel('Retry'), findsNothing);
+    expect(find.semantics.byLabel('Error\nRetry'), findsNothing);
     _expectButton('Pin');
     tester.semantics.tap(find.semantics.byLabel('Pin'));
     expect(taps, 1);
@@ -278,6 +279,7 @@ void main() {
 void _expectButton(
   String label, {
   bool enabled = true,
+  bool liveRegion = false,
   String hint = '',
   String? value,
 }) {
@@ -290,6 +292,7 @@ void _expectButton(
       hint: hint,
       value: value,
       isButton: true,
+      isLiveRegion: liveRegion,
       hasEnabledState: true,
       isEnabled: enabled,
       hasTapAction: enabled,

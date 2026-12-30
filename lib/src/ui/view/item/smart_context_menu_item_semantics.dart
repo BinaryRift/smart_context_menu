@@ -8,6 +8,7 @@ import '../../../domain/smart_context_menu_labels.dart';
 final class SmartContextMenuItemSemantics extends StatelessWidget {
   final SmartContextMenuItem item;
   final SmartContextMenuLabels labels;
+  final bool isCell;
 
   /// Null when the item has no action.
   final bool? enabled;
@@ -19,6 +20,7 @@ final class SmartContextMenuItemSemantics extends StatelessWidget {
     super.key,
     required this.item,
     required this.labels,
+    required this.isCell,
     required this.enabled,
     required this.onTap,
     required this.child,
@@ -31,6 +33,9 @@ final class SmartContextMenuItemSemantics extends StatelessWidget {
       container: true,
       button: isButton,
       enabled: enabled,
+      liveRegion:
+          item is SmartContextMenuLoadingItem ||
+          item is SmartContextMenuErrorItem,
       hint: isButton ? _hint : null,
       onTap: enabled == true ? onTap : null,
       onDismiss: isButton || item is SmartContextMenuStatusItem
@@ -49,6 +54,11 @@ final class SmartContextMenuItemSemantics extends StatelessWidget {
 
   String? get _hint {
     final item = this.item;
+    if (item is SmartContextMenuErrorItem) {
+      final retry = isCell ? labels.rowRetry : labels.retry;
+      if (item.child != null) return retry;
+      return item.title == null || item.title == retry ? null : retry;
+    }
     if (item is! SmartContextMenuContentItem) return null;
     if (item is SmartContextMenuSimpleItem) {
       return item.isDestructive ? labels.destructiveHint : null;

@@ -67,6 +67,9 @@ return SmartContextMenuTheme(
 - Translate `submenuHint` and `destructiveHint` for screen readers.
   System Back now leaves one submenu at a time, as does dismissing a
   focused menu item. Use `controller.close()` to close all levels at once.
+- Loading and error items are live regions. Give custom status children
+  accessible labels. Update semantics tests for the default retry button
+  to expect both the error and the action, including in row cells.
 - For two variants, replace `CupertinoDynamicColor.withBrightness` with
   `SmartContextMenuDynamicColor(color: light, darkColor: dark)`.
   Its `withValues(alpha: …)` changes both variants. Keep the app resolver

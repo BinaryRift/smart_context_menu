@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../core/ui/motion/tokens/motion_durations.dart';
-import '../../../core/ui/motion/transitions/tricky_transition.dart';
 import '../../../domain/smart_context_menu_item.dart';
 import '../../../domain/smart_context_menu_item_state.dart';
 import '../../../domain/smart_context_menu_row_size.dart';
@@ -12,6 +11,7 @@ import '../../keys/service_item_key.dart';
 import '../../theme/smart_context_menu_item_colors.dart';
 import 'smart_context_menu_item_cell.dart';
 import 'smart_context_menu_item_row.dart';
+import 'smart_context_menu_item_switcher.dart';
 import 'smart_context_menu_status_content.dart';
 
 /// The animated background and content of a list item or row cell.
@@ -84,17 +84,9 @@ final class SmartContextMenuItemFrame extends StatelessWidget {
         duration: MotionDurations.instant,
         color: colors.overlay,
         padding: _padding,
-        child: AnimatedSwitcher(
-          duration: MotionDurations.fast,
-          transitionBuilder: (child, animation) =>
-              TrickyTransition(animation: animation, child: child),
+        child: SmartContextMenuItemSwitcher(
           // A cell lower than its row keeps its content at the top.
-          layoutBuilder: rowSize == null
-              ? AnimatedSwitcher.defaultLayoutBuilder
-              : (currentChild, previousChildren) => Stack(
-                  alignment: Alignment.topCenter,
-                  children: [...previousChildren, ?currentChild],
-                ),
+          alignment: rowSize == null ? Alignment.center : Alignment.topCenter,
           child: _buildContent(context, itemState),
         ),
       ),

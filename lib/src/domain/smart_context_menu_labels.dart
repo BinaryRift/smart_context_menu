@@ -45,12 +45,15 @@ final class SmartContextMenuLabels {
   ///
   /// Shown when a submenu or a [SmartContextMenuItem.async] item fails
   /// to load, unless its [SmartContextMenuItem.error] item has its own
-  /// title. Defaults to `'Try again'`.
+  /// title. Screen readers get [error] and [retry] together for the
+  /// default button, or [retry] as a hint for custom content.
+  /// Defaults to `'Try again'`.
   final String retry;
 
   /// The title of a [SmartContextMenuItem.loading] item without its own
   /// title, for example the default loading item of
-  /// a [SmartContextMenuItem.async] item.
+  /// a [SmartContextMenuItem.async] item. Also labels the default
+  /// indicator while a submenu or page loads.
   /// Defaults to `'Loading…'`.
   final String loading;
 
@@ -81,7 +84,9 @@ final class SmartContextMenuLabels {
   /// a failed load, instead of [retry].
   ///
   /// Shown in a [SmartContextMenuRowSize.medium] row, unless the error item
-  /// has its own title. Defaults to `'Retry'`.
+  /// has its own title. The default retry button uses [rowError] and
+  /// [rowRetry] for its screen reader label in both cell sizes.
+  /// Defaults to `'Retry'`.
   final String rowRetry;
 
   /// The title of an empty cell of a [SmartContextMenuItem.row] without its

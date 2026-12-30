@@ -1,5 +1,7 @@
 ## 2.0.0 (unreleased)
 
+* Mark loading and error items as live regions for screen readers. Label
+  the default submenu spinner and announce failed loads with the retry action.
 * System Back now returns one submenu level at a time and closes the menu
   at the root. Screen readers can dismiss the current level from an item.
   Translate the submenu hint with `SmartContextMenuLabels.submenuHint`.

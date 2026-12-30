@@ -1037,6 +1037,11 @@ final class StreamListenable extends ChangeNotifier {
 
 Свои `title`, `leading` и `trailing` заменяют стандартные, а `child` — всю строку.
 
+Пункты загрузки и ошибки помечены как `liveRegion`. Диктор может сообщать об изменениях
+без переноса фокуса. Для стандартного индикатора подменю используется подпись
+`SmartContextMenuLabels.loading`. Если передаёте свой `child`, опишите состояние
+текстом или задайте виджету подпись для диктора.
+
 По умолчанию подменю во время загрузки показывает индикатор посередине, а переданный пункт
 `loading` показывается строкой. Чтобы показать свой индикатор по центру, передайте его в `child`:
 
@@ -1044,7 +1049,9 @@ final class StreamListenable extends ChangeNotifier {
 SmartContextMenuItem.asyncSubmenu(
   title: 'Recent files',
   loading: SmartContextMenuItem.loading(
-    child: const Center(child: CircularProgressIndicator()),
+    child: const Center(
+      child: CircularProgressIndicator(semanticsLabel: 'Loading recent files'),
+    ),
   ),
   asyncChildren: () => loadRecentFiles(),
 )
@@ -1089,6 +1096,10 @@ SmartContextMenuItem.listenable(
 загрузку, а вместо подписи и значка ошибки показываются подпись и значок повтора — если
 у пункта нет своих `title` и `trailing`. В остальных местах, например в builder пункта
 на `Listenable`, он не нажимается.
+
+По умолчанию подпись кнопки повтора для диктора объединяет сообщение об ошибке и действие
+(`error` и `retry`, в ячейке — `rowError` и `rowRetry`). Если передать свой `title` или
+`child`, меню сохранит ваше описание и добавит подсказку о повторе.
 
 Кнопка в `child` обрабатывает свой тап сама, а тап по остальной строке повторяет загрузку:
 

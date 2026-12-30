@@ -44,6 +44,9 @@ To change one translation use the existing labels, for example
   uses `retry`. A standalone `.error()` has no retry action.
 - Repeat in a medium row to check `rowLoading`, `rowError`, `rowEmpty`
   and `rowRetry`. Small cells show only the icon or indicator.
+- Check the screen reader label of the default submenu spinner (`loading`)
+  and retry button (`error` followed by `retry`). Cells use `rowLoading`,
+  `rowError` and `rowRetry`, including in small rows.
 - If a status still uses the old language, check its explicit `title`
   or custom `child`. These take precedence over the default text.
 - Check the screen reader action for dismissing the overlay. It uses

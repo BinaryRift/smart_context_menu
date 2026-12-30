@@ -23,7 +23,7 @@ SmartContextMenuAsyncItem seenByItem({
 }) {
   return SmartContextMenuItem.async(
     loading: SmartContextMenuItem.loading(title: 'Seen by'),
-    error: SmartContextMenuItem.error(title: 'Retry loading readers'),
+    error: SmartContextMenuItem.error(title: 'Could not load readers'),
     asyncItem: () async {
       final readers = await loadReaders();
       if (readers.isEmpty) {
@@ -67,7 +67,7 @@ SmartContextMenuAsyncSubmenuItem moveToItem({
   return SmartContextMenuItem.asyncSubmenu(
     title: 'Move to',
     loading: SmartContextMenuItem.loading(title: 'Loading folders'),
-    error: SmartContextMenuItem.error(title: 'Retry loading folders'),
+    error: SmartContextMenuItem.error(title: 'Could not load folders'),
     empty: SmartContextMenuItem.empty(title: 'No folders'),
     asyncChildren: () async {
       final folders = await loadFolders();
@@ -93,6 +93,9 @@ SmartContextMenuAsyncSubmenuItem moveToItem({
   timeout, the menu displays the configured `error` item. Tapping it calls the
   loader again. Converting a failure to an empty list would cache an empty
   result and hide the retry action.
+- Loading and error items are live regions. Give a custom `child` text or
+  a semantic label describing the state. The menu adds a retry hint to
+  custom error content when the request can be retried.
 - Both constructors accept `timeout` and default to
   `SmartContextMenuDefaults.loadingTimeout` (10 seconds). Keep side effects
   such as moving the file in the selected action's `onTap`.
