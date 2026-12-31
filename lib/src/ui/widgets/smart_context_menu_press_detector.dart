@@ -9,6 +9,8 @@ import 'package:flutter/widgets.dart';
 import '../../core/ui/motion/tokens/motion_curves.dart';
 import '../../core/ui/motion/tokens/motion_durations.dart';
 import '../../core/ui/motion/tokens/motion_scales.dart';
+import '../../domain/smart_context_menu_labels.dart';
+import 'smart_context_menu_opening_semantics.dart';
 
 /// Shrinks [child] while it is pressed and calls [onLongPress] after
 /// a long press, once [child] is back to its size. A secondary click calls
@@ -24,6 +26,7 @@ final class SmartContextMenuPressDetector extends StatefulWidget {
   /// Whether the menu is opening, open or closing. Presses are ignored then.
   final bool isMenuActive;
 
+  final SmartContextMenuLabels labels;
   final VoidCallback onLongPress;
   final VoidCallback onSecondaryClick;
   final Widget child;
@@ -32,6 +35,7 @@ final class SmartContextMenuPressDetector extends StatefulWidget {
     super.key,
     required this.enabled,
     required this.isMenuActive,
+    required this.labels,
     required this.onLongPress,
     required this.onSecondaryClick,
     required this.child,
@@ -92,6 +96,8 @@ final class _SmartContextMenuPressDetectorState
         if (!widget.isMenuActive) _scaleController.reverse();
       },
       child: RawGestureDetector(
+        // Its tap recognizer only animates the press. The child owns tap.
+        excludeFromSemantics: true,
         behavior: HitTestBehavior.translucent,
         gestures: {
           LongPressGestureRecognizer:
@@ -112,7 +118,11 @@ final class _SmartContextMenuPressDetectorState
                 },
               ),
         },
-        child: ScaleTransition(scale: _scaleAnimation, child: widget.child),
+        child: SmartContextMenuOpeningSemantics(
+          labels: widget.labels,
+          onLongPress: widget.isMenuActive ? null : widget.onLongPress,
+          child: ScaleTransition(scale: _scaleAnimation, child: widget.child),
+        ),
       ),
     );
   }

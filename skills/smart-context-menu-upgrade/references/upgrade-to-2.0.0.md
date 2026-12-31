@@ -64,6 +64,8 @@ return SmartContextMenuTheme(
 
 - The barrier action defaults to `Dismiss` regardless of locale. Translate
   it explicitly. It is available when `barrierDismissible` is true.
+- Translate `showMenuHint` for the long press in automatic mode. TalkBack
+  supports it. VoiceOver on iOS ignores it.
 - Translate `submenuHint` and `destructiveHint` for screen readers.
   System Back now leaves one submenu at a time, as does dismissing a
   focused menu item. Use `controller.close()` to close all levels at once.

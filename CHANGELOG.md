@@ -1,5 +1,9 @@
 ## 2.0.0 (unreleased)
 
+* Add a localized long press hint in automatic mode and remove the extra
+  tap action from the screen reader controls. The child keeps its own tap
+  action and hint. Set `SmartContextMenuLabels.showMenuHint` to translate
+  “Show menu”. VoiceOver on iOS ignores this hint.
 * Expose the menu and its submenus as named screens to screen readers.
   Translate `SmartContextMenuLabels.menu`, `submenu` and `preview`. Set
   `previewSemanticLabel` alongside `onPreviewTap` to name the preview action.

@@ -6,6 +6,7 @@
 /// ```dart
 /// const SmartContextMenuThemeData(
 ///   labels: SmartContextMenuLabels(
+///     showMenuHint: 'Mostrar menú',
 ///     menu: 'Menú contextual',
 ///     submenu: 'Submenú',
 ///     preview: 'Vista previa',
@@ -21,7 +22,14 @@
 /// )
 /// ```
 final class SmartContextMenuLabels {
-  /// The screen reader name of the root menu. Defaults to 'Context menu'.
+  /// The screen reader hint for opening the menu with a long press.
+  ///
+  /// Used in automatic mode when there are items. TalkBack supports this
+  /// hint. VoiceOver on iOS ignores it. Defaults to 'Show menu'.
+  final String showMenuHint;
+
+  /// The screen reader name of the root menu. Also names the long press
+  /// target if it has no label or value. Defaults to 'Context menu'.
   final String menu;
 
   /// The screen reader name of a submenu without a title. Defaults to 'Submenu'.
@@ -111,6 +119,7 @@ final class SmartContextMenuLabels {
 
   /// Creates the strings of the menu.
   const SmartContextMenuLabels({
+    this.showMenuHint = "Show menu",
     this.menu = "Context menu",
     this.submenu = "Submenu",
     this.preview = "Preview",
@@ -130,6 +139,7 @@ final class SmartContextMenuLabels {
 
   /// Creates a copy with the given translations replaced.
   SmartContextMenuLabels copyWith({
+    String? showMenuHint,
     String? menu,
     String? submenu,
     String? preview,
@@ -147,6 +157,7 @@ final class SmartContextMenuLabels {
     String? rowEmpty,
   }) {
     return SmartContextMenuLabels(
+      showMenuHint: showMenuHint ?? this.showMenuHint,
       menu: menu ?? this.menu,
       submenu: submenu ?? this.submenu,
       preview: preview ?? this.preview,

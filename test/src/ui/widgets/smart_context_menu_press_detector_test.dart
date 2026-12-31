@@ -1,9 +1,10 @@
-import 'dart:ui' show PointerDeviceKind;
+import 'dart:ui' show PointerDeviceKind, SemanticsAction;
 
 import 'package:flutter/gestures.dart' show kSecondaryButton;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/src/core/ui/motion/tokens/motion_scales.dart';
+import 'package:smart_context_menu/src/domain/smart_context_menu_labels.dart';
 import 'package:smart_context_menu/src/ui/widgets/smart_context_menu_press_detector.dart';
 
 void main() {
@@ -22,6 +23,7 @@ void main() {
         child: Center(
           child: SmartContextMenuPressDetector(
             enabled: enabled,
+            labels: const SmartContextMenuLabels(),
             isMenuActive: isMenuActive,
             onLongPress: onLongPress ?? () {},
             onSecondaryClick: onSecondaryClick ?? () {},
@@ -154,6 +156,7 @@ void main() {
       isMenuActive: true,
       onLongPress: () => longPresses++,
     );
+    expect(find.semantics.byAction(SemanticsAction.longPress), findsNothing);
 
     final gesture = await tester.startGesture(
       tester.getCenter(find.byKey(target)),

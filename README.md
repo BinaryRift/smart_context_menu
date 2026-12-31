@@ -197,6 +197,7 @@ We even have a [dedicated skill for chat apps](skills/smart-context-menu-chat/SK
     - [Custom item content](#custom-item-content)
   - [Design guidelines](#design-guidelines)
 - [Accessibility](#accessibility)
+  - [Opening the menu](#opening-the-menu)
   - [Items and cells](#items-and-cells)
   - [Navigation](#navigation)
   - [Loading and errors](#loading-and-errors)
@@ -1593,7 +1594,7 @@ const menuConfig = SmartContextMenuConfig(
 
 | Field | What it sets | Default |
 | --- | --- | --- |
-| `activationMode` | Both modes support [opening from code](#opening-from-code). `automatic` also handles long presses and secondary clicks. `manual` leaves both gestures to the child. | `automatic` |
+| `activationMode` | Both modes support [opening from code](#opening-from-code). `automatic` also handles [long presses](#opening-the-menu) and secondary clicks. `manual` leaves both gestures to the child. | `automatic` |
 | `enableHaptics` | Plays haptic feedback when the menu opens on long press, an item is highlighted or tapped, the preview is tapped, and a submenu opens or closes. | `true` |
 | `barrierDismissible` | Closes the menu on a tap outside the menu, the widget and the [header slivers](#header-slivers). This setting does not affect [system Back or the dismiss action on an item](#navigation). | `true` |
 | `enableSwipeBack` | Returns from a submenu on a swipe right in LTR or left in RTL, see [Submenu](#submenu). | `true` |
@@ -1670,6 +1671,7 @@ in your translations.
 ```dart
 return SmartContextMenuTheme(
   labels: SmartContextMenuLabels(
+    showMenuHint: l10n.showMenu,
     menu: l10n.contextMenu,
     submenu: l10n.submenu,
     preview: l10n.preview,
@@ -2159,6 +2161,16 @@ with you:
 
 ## Accessibility
 
+### Opening the menu
+
+In `automatic` mode, a nonempty menu exposes a long press to screen readers.
+The child keeps its own tap action and hint. If the long press has no label
+or value of its own, the menu uses `SmartContextMenuLabels.menu` as its label.
+In `manual` mode or with an empty menu, the child's semantics stay unchanged.
+
+Translate the long press hint with `SmartContextMenuLabels.showMenuHint`.
+TalkBack supports this hint. VoiceOver on iOS ignores it.
+
 ### Items and cells
 
 The menu exposes each action as a separate button, including each action in a
@@ -2225,7 +2237,8 @@ the menu text. Omitted labels keep their English defaults in every locale.
 
 | Field | Used for | Default |
 | --- | --- | --- |
-| `menu` | Root menu name | Context menu |
+| `showMenuHint` | Long press to open the menu | Show menu |
+| `menu` | Root menu name and fallback label for the long press target | Context menu |
 | `submenu` | Submenu name when the item has no title | Submenu |
 | `preview` | Tappable preview without its own label | Preview |
 | `destructiveHint` | Destructive actions | Destructive action |

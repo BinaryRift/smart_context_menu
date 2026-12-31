@@ -5,6 +5,7 @@ void main() {
   test('has English defaults', () {
     const labels = SmartContextMenuLabels();
 
+    expect(labels.showMenuHint, 'Show menu');
     expect(labels.menu, 'Context menu');
     expect(labels.submenu, 'Submenu');
     expect(labels.preview, 'Preview');
@@ -24,6 +25,7 @@ void main() {
 
   test('a partial translation keeps the other labels', () {
     const original = SmartContextMenuLabels(
+      showMenuHint: 'Show actions',
       menu: 'Actions',
       submenu: 'More',
       preview: 'Open',
@@ -41,6 +43,7 @@ void main() {
       rowEmpty: 'I',
     );
     final copy = original.copyWith(back: 'Return');
+    expect(copy.showMenuHint, 'Show actions');
     expect(copy.menu, 'Actions');
     expect(copy.submenu, 'More');
     expect(copy.preview, 'Open');
@@ -59,6 +62,7 @@ void main() {
     expect(original.back, 'A');
 
     final translated = copy.copyWith(
+      showMenuHint: 'Mostrar menú',
       menu: 'Menú',
       submenu: 'Submenú',
       preview: 'Vista previa',
@@ -66,6 +70,7 @@ void main() {
       destructiveHint: 'Acción destructiva',
       submenuHint: 'Abre un submenú',
     );
+    expect(translated.showMenuHint, 'Mostrar menú');
     expect(translated.menu, 'Menú');
     expect(translated.submenu, 'Submenú');
     expect(translated.preview, 'Vista previa');

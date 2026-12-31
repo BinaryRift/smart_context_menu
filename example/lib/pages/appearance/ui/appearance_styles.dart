@@ -81,6 +81,7 @@ const wideRowMenuWidth = 336.0;
 
 /// The strings the menu shows itself, in Russian.
 const russianLabels = SmartContextMenuLabels(
+  showMenuHint: 'Показать меню',
   menu: 'Контекстное меню',
   submenu: 'Подменю',
   preview: 'Превью',

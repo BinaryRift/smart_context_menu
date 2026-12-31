@@ -12,6 +12,7 @@ labels short enough for the narrowest cell.
 
 ```dart
 final labels = SmartContextMenuLabels(
+  showMenuHint: l10n.showMenu,
   menu: l10n.contextMenu,
   submenu: l10n.submenu,
   preview: l10n.preview,
@@ -42,6 +43,9 @@ To change one translation use the existing labels, for example
 
 ## Check which string appears
 
+- In automatic mode, check `showMenuHint` on the long press with TalkBack.
+  VoiceOver on iOS ignores this hint. The target uses `menu` if it has
+  no label or value.
 - Screen readers use `menu` for the root and the opening item's `title`
   for a submenu. A missing or blank title falls back to `submenu`.
 - Give a tappable preview a localized `previewSemanticLabel` next to

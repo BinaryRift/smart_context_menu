@@ -271,6 +271,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
   Widget build(BuildContext context) {
     return SmartContextMenuPressDetector(
       enabled: _hasInternalActivation && _items.isNotEmpty,
+      labels: _theme.labels,
       isMenuActive: _session.hasActiveSession,
       onLongPress: _handleLongPress,
       onSecondaryClick: _handleSecondaryClick,
