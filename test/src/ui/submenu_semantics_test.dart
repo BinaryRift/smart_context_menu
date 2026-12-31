@@ -74,11 +74,6 @@ void main() {
             children: [SmartContextMenuItem.simple(title: 'Delete')],
           ),
         ),
-        SmartContextMenuItem.submenu(
-          title: 'Folders',
-          isDisabled: true,
-          children: [],
-        ),
       ],
     );
     await tester.openMenu();
@@ -87,10 +82,38 @@ void main() {
       find.semantics.byLabel('Remove').evaluate().single.hint,
       'Опасное действие\nОткрывает подменю',
     );
-    expect(
-      find.semantics.byLabel('Folders').evaluate().single.hint,
-      'Открывает подменю',
+  });
+
+  testWidgets('a disabled submenu allows dismissal but has no tap action', (
+    tester,
+  ) async {
+    await tester.pumpMenu(
+      labels: const SmartContextMenuLabels(submenuHint: 'Открывает подменю'),
+      items: [
+        SmartContextMenuItem.submenu(
+          title: 'Folders',
+          isDisabled: true,
+          children: [],
+        ),
+      ],
     );
+    await tester.openMenu();
+    final folders = find.semantics.byLabel('Folders');
+    expect(
+      folders.evaluate().single,
+      matchesSemantics(
+        label: 'Folders',
+        hint: 'Открывает подменю',
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: false,
+        hasTapAction: false,
+        hasDismissAction: true,
+      ),
+    );
+    tester.semantics.dismiss(folders);
+    await tester.settleMenu();
+    expect(find.semantics.byLabel(menuTargetText), findsOne);
   });
 
   testWidgets('dismiss returns one level at a time and closes the root', (

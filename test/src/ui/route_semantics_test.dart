@@ -67,6 +67,39 @@ void main() {
     expect(find.semantics.byLabel(menuTargetText), findsOne);
   });
 
+  testWidgets(
+    'enabling semantics in an open submenu exposes only its current actions',
+    (tester) async {
+      await tester.pumpMenu(
+        config: const SmartContextMenuConfig(barrierDismissible: false),
+        items: [
+          SmartContextMenuItem.submenu(
+            title: 'Share',
+            children: [SmartContextMenuItem.simple(title: 'Copy link')],
+          ),
+          SmartContextMenuItem.simple(title: 'Save'),
+        ],
+      );
+      await tester.openMenu();
+      await tester.tap(find.text('Share'));
+      await tester.settleMenu();
+
+      final handle = tester.ensureSemantics();
+      try {
+        await tester.pump();
+        _expectRoute('Share');
+        _expectOrder(tester, ['Back', 'Copy link']);
+        tester.semantics.tap(find.semantics.byLabel('Back'));
+        await tester.settleMenu();
+        _expectRoute('Context menu');
+        _expectOrder(tester, ['Share', 'Save']);
+      } finally {
+        handle.dispose();
+      }
+    },
+    semanticsEnabled: false,
+  );
+
   testWidgets('only the scrollable list offers scrolling in a long submenu', (
     tester,
   ) async {

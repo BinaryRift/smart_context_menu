@@ -51,6 +51,41 @@ void main() {
     expect(find.semantics.byLabel('Загрузка'), findsNothing);
   });
 
+  testWidgets('dismiss on a loading or empty status returns to the parent', (
+    tester,
+  ) async {
+    final load = Completer<List<SmartContextMenuItem>>();
+    await tester.pumpMenu(
+      config: const SmartContextMenuConfig(
+        barrierDismissible: false,
+        enableSwipeBack: false,
+      ),
+      items: [
+        SmartContextMenuItem.asyncSubmenu(
+          title: 'Files',
+          asyncChildren: () => load.future,
+        ),
+        SmartContextMenuItem.submenu(title: 'Archive', children: []),
+      ],
+    );
+    await tester.openMenu();
+    for (final (title, status) in [
+      ('Files', 'Loading…'),
+      ('Archive', 'No items'),
+    ]) {
+      tester.semantics.tap(find.semantics.byLabel(title));
+      await tester.settleMenu();
+      tester.semantics.dismiss(find.semantics.byLabel(status));
+      await tester.settleMenu();
+      expect(find.semantics.byLabel('Back'), findsNothing);
+      expect(find.semantics.byLabel('Files'), findsOne);
+      expect(find.semantics.byLabel('Archive'), findsOne);
+    }
+    load.complete([]);
+    await tester.settleMenu();
+    expect(find.semantics.byLabel('No items'), findsNothing);
+  });
+
   testWidgets('a failed next page retries without reloading earlier pages', (
     tester,
   ) async {

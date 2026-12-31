@@ -177,6 +177,46 @@ void main() {
     expect(presses, 1);
   });
 
+  testWidgets('switching activation modes keeps the child tap available', (
+    tester,
+  ) async {
+    var taps = 0;
+    for (final mode in [
+      SmartContextMenuActivationMode.automatic,
+      SmartContextMenuActivationMode.manual,
+      SmartContextMenuActivationMode.automatic,
+    ]) {
+      await tester.pumpWidget(
+        _app(
+          SmartContextMenu(
+            items: items,
+            config: SmartContextMenuConfig(activationMode: mode),
+            child: GestureDetector(
+              onTap: () => taps++,
+              child: const Text('Photo'),
+            ),
+          ),
+        ),
+      );
+      final target = find.semantics.byLabel('Photo');
+      final automatic = mode == SmartContextMenuActivationMode.automatic;
+      if (!automatic) expect(target.evaluate().single.hintOverrides, isNull);
+      expect(
+        target.evaluate().single,
+        matchesSemantics(
+          label: 'Photo',
+          hasTapAction: true,
+          hasLongPressAction: automatic,
+          onLongPressHint: automatic ? 'Show menu' : null,
+        ),
+      );
+      tester.semantics.tap(target);
+      await tester.pump();
+      expect(find.text('Copy'), findsNothing);
+    }
+    expect(taps, 3);
+  });
+
   testWidgets('an empty menu adds no activation actions', (tester) async {
     await tester.pumpMenu(items: []);
     expect(find.semantics.byAction(SemanticsAction.longPress), findsNothing);

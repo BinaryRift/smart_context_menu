@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/widgets.dart';
 
 import '../../domain/smart_context_menu_blur.dart';
@@ -41,12 +42,17 @@ final class _SmartContextMenuSubmenuViewState
     final clipper = _glassBlurClipper(context);
     final stack = Stack(
       children: [
-        _buildList(clipper),
+        // The list extends under Back. Their overlapping bounds would put
+        // the list first in RTL traversal.
+        Semantics(sortKey: const OrdinalSortKey(1), child: _buildList(clipper)),
         Positioned(
           top: -_backItemOverlap,
           left: 0,
           right: 0,
-          child: _buildBackItem(clipper),
+          child: Semantics(
+            sortKey: const OrdinalSortKey(0),
+            child: _buildBackItem(clipper),
+          ),
         ),
       ],
     );
