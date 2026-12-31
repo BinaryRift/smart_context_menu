@@ -40,6 +40,12 @@ To get started, just wrap your widget in [`SmartContextMenu`](#getting-started)
 and add a few actions. Or ask your AI assistant to do it for you.
 We even have a [dedicated skill for chat apps](skills/smart-context-menu-chat/SKILL.md) 😉
 
+**Quality of life for users and developers.**<br>
+In RTL layouts, action rows and the [swipe-back gesture](#submenu) automatically reverse direction.
+[Screen reader users](#accessibility) can select each action separately, even in icon-only rows.
+Moving from 1.x to 2.0.0? The [Upgrade skill](skills/smart-context-menu-upgrade/SKILL.md)
+helps your AI assistant update your existing menus.
+
 <div align="center">
 
 **[Get started →](#getting-started)** · [All features →](#features) · [Contents →](#contents) · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/)
