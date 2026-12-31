@@ -14,12 +14,17 @@ extension AppearanceTester on WidgetTester {
     await pumpAndSettle();
   }
 
-  /// Centers the preset card clear of the tab bar and opens its menu.
-  Future<void> openPreset(String preset) async {
+  /// Centers the preset card clear of the tab bar.
+  Future<Finder> revealPreset(String preset) async {
     final card = find.text(preset);
     await scrollUntilVisible(card, 200);
     await Scrollable.ensureVisible(element(card), alignment: 0.5);
     await pumpAndSettle();
+    return card;
+  }
+
+  Future<void> openPreset(String preset) async {
+    final card = await revealPreset(preset);
     await openMenu(card);
   }
 }

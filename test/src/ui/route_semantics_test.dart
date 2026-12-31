@@ -97,25 +97,30 @@ void main() {
     expect(find.semantics.byLabel('Back'), findsOne);
   });
 
-  testWidgets('a submenu without a title uses its localized route name', (
-    tester,
-  ) async {
-    await tester.pumpMenu(
-      labels: const SmartContextMenuLabels(submenu: 'Подменю'),
-      items: [
-        SmartContextMenuItem.submenu(
-          customBuilder: (_, _) => const Text('Open'),
-          children: [],
-        ),
-      ],
-    );
-    await tester.openMenu();
-    _expectRoute('Context menu');
-    tester.semantics.tap(find.semantics.byLabel('Open'));
-    await tester.settleMenu();
-    _expectRoute('Подменю');
-    _expectOrder(tester, ['Back', 'No items']);
-  });
+  for (final (labels, name) in [
+    (null, 'Submenu'),
+    (const SmartContextMenuLabels(submenu: 'Подменю'), 'Подменю'),
+  ]) {
+    testWidgets('a submenu without a title uses the route name "$name"', (
+      tester,
+    ) async {
+      await tester.pumpMenu(
+        labels: labels,
+        items: [
+          SmartContextMenuItem.submenu(
+            customBuilder: (_, _) => const Text('Open'),
+            children: [],
+          ),
+        ],
+      );
+      await tester.openMenu();
+      _expectRoute('Context menu');
+      tester.semantics.tap(find.semantics.byLabel('Open'));
+      await tester.settleMenu();
+      _expectRoute(name);
+      _expectOrder(tester, ['Back', 'No items']);
+    });
+  }
 
   for (final paged in [false, true]) {
     final type = paged ? 'paged' : 'async';
