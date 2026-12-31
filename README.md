@@ -146,7 +146,7 @@ We even have a [dedicated skill for chat apps](skills/smart-context-menu-chat/SK
   755 KB to the Android ARM64 release APK, including the icon font.
 - **[Example app](example/).** Try the file and chat menus, explore styles
   in Appearance, or test edge cases in Lab.
-- **[AI Skills](#ai-skills).** Choose from seven optional skills with instructions
+- **[AI Skills](#ai-skills).** Choose from eight optional skills with instructions
   and Dart examples for your coding assistant. For example, use Chat to add
   reactions to a message or Migration to replace an existing menu.
 
@@ -521,7 +521,7 @@ more reactions. Tap the arrow again or swipe up on the row to collapse the panel
 
 ## AI Skills
 
-Version 1.3.0 introduced six optional skills. Version 2.0.0 adds Upgrade.
+Version 1.3.0 introduced six optional skills. Version 2.0.0 adds Upgrade and Accessibility.
 Each gives your coding assistant instructions and Dart examples for a specific task.
 You can install any skill on its own or use several together.
 
@@ -532,6 +532,7 @@ You can install any skill on its own or use several together.
 | [Styling](skills/smart-context-menu-styling/SKILL.md) | [Themes and surfaces](#appearance) | Match the menu in this screenshot and use my app’s colors in dark mode. |
 | [Slivers](skills/smart-context-menu-slivers/SKILL.md) | [Widgets above the preview](#header-slivers) | Pin the toolbar above the photo and let the caption scroll with the photo. |
 | [Chat](skills/smart-context-menu-chat/SKILL.md) | [Message menus](#message-menu), reactions, and views | Add a context menu and a reactions bar to a chat message.<br><br>For messages I sent, add an Activity submenu. Show who viewed the message and when. If someone reacted, put their emoji next to their name. |
+| [Accessibility](skills/smart-context-menu-accessibility/SKILL.md) | [Accessibility](#accessibility) audits, fixes, and widget tests | VoiceOver reads all reactions as one item. Make each one selectable.<br><br>Write a test that checks whether dismissing an item goes back one submenu level at a time. |
 | [Migration](skills/smart-context-menu-migration/SKILL.md) | Replacing an existing menu | Replace `showMenu` with `smart_context_menu`. Keep the selected value and return `null` on cancellation. |
 | [Upgrade](skills/smart-context-menu-upgrade/SKILL.md) | [Upgrading the package](#migrating-to-200) in an existing app | Upgrade `smart_context_menu` to 2.0.0. Keep the look and behavior of all menus. |
 
@@ -2160,6 +2161,11 @@ with you:
 [↑ Back to contents](#contents)
 
 ## Accessibility
+
+Use the [Accessibility skill](skills/smart-context-menu-accessibility/SKILL.md)
+to audit an existing menu, fix missing labels, or add Flutter semantics tests.
+It includes [device checks](skills/smart-context-menu-accessibility/references/device-checks.md)
+for VoiceOver, TalkBack, large text, and contrast.
 
 ### Opening the menu
 

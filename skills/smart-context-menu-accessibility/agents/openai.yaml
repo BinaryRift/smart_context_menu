@@ -1,0 +1,3 @@
+interface:
+  display_name: "SCM · Accessibility"
+  short_description: "Audit and test accessibility in Flutter context menus"

@@ -1,5 +1,8 @@
 ## 2.0.0 (unreleased)
 
+* Add the [Accessibility skill](skills/smart-context-menu-accessibility/SKILL.md)
+  for auditing and fixing menus in Flutter apps. It includes runnable
+  semantics tests and a guide to checking menus with VoiceOver and TalkBack.
 * Add a localized long press hint in automatic mode and remove the extra
   tap action from the screen reader controls. The child keeps its own tap
   action and hint. Set `SmartContextMenuLabels.showMenuHint` to translate
