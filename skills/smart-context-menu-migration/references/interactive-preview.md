@@ -88,6 +88,7 @@ return SmartContextMenu(
     enableHaptics: false,
   ),
   items: items,
+  previewSemanticLabel: 'Open photo',
   onPreviewTap: () {
     if (context.mounted) openPhoto();
   },

@@ -39,6 +39,7 @@ final class SmartContextMenuOverlay extends StatefulWidget {
   final SmartContextMenuResolvedGlass? glass;
   final RenderRepaintBoundary? webPage;
   final FutureOr<void> Function()? onPreviewTap;
+  final String? previewSemanticLabel;
   final SmartContextMenuHeaderBuilder? headerSliversBuilder;
   final bool fadeHeaderSlivers;
   final Duration headerSliversDelay;
@@ -54,6 +55,7 @@ final class SmartContextMenuOverlay extends StatefulWidget {
     this.glass,
     this.webPage,
     this.onPreviewTap,
+    this.previewSemanticLabel,
     this.headerSliversBuilder,
     this.fadeHeaderSlivers = true,
     this.headerSliversDelay = Duration.zero,
@@ -228,11 +230,13 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     );
 
     final headers = _buildHeader(context);
+    final previewLabel = widget.previewSemanticLabel?.trim();
     final body = <Widget>[
       _webSliver(
-        SliverPersistentHeader(
-          pinned: false,
-          delegate: FixedExtentHeaderDelegate(
+        // A persistent header is grouped outside the scrollable semantics,
+        // which would put the preview after the menu in traversal order.
+        SliverToBoxAdapter(
+          child: SizedBox(
             height: widget.anchorRect.height,
             child: SmartContextMenuPreview(
               snapshot: widget.snapshot,
@@ -242,6 +246,9 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
               motion: _previewMotion,
               snapshotKey: _barrier.previewKey,
               onTap: widget.onPreviewTap == null ? null : _onPreviewTap,
+              semanticLabel: previewLabel == null || previewLabel.isEmpty
+                  ? widget.theme.labels.preview
+                  : previewLabel,
             ),
           ),
         ),
@@ -353,6 +360,7 @@ final class _SmartContextMenuOverlayState extends State<SmartContextMenuOverlay>
     final menu = Padding(
       padding: _horizontalLayout.menuPadding,
       child: GestureDetector(
+        excludeFromSemantics: true,
         onVerticalDragStart: (_) {},
         child: SmartContextMenuView(
           key: _barrier.menuKey,

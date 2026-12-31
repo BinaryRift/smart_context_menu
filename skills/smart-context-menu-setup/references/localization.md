@@ -12,6 +12,9 @@ labels short enough for the narrowest cell.
 
 ```dart
 final labels = SmartContextMenuLabels(
+  menu: l10n.contextMenu,
+  submenu: l10n.submenu,
+  preview: l10n.preview,
   barrierDismissLabel: l10n.dismissMenu,
   destructiveHint: l10n.destructiveAction,
   submenuHint: l10n.opensSubmenu,
@@ -39,6 +42,11 @@ To change one translation use the existing labels, for example
 
 ## Check which string appears
 
+- Screen readers use `menu` for the root and the opening item's `title`
+  for a submenu. A missing or blank title falls back to `submenu`.
+- Give a tappable preview a localized `previewSemanticLabel` next to
+  `onPreviewTap`. A missing or blank label falls back to `preview`.
+  Without a tap handler the snapshot is skipped.
 - Enter a submenu to see `back`. A status without its own title uses
   `loading`, `error` or `empty`. A failed load that offers a tap to retry
   uses `retry`. A standalone `.error()` has no retry action.

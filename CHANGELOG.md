@@ -1,5 +1,9 @@
 ## 2.0.0 (unreleased)
 
+* Expose the menu and its submenus as named screens to screen readers.
+  Translate `SmartContextMenuLabels.menu`, `submenu` and `preview`. Set
+  `previewSemanticLabel` alongside `onPreviewTap` to name the preview action.
+  Screen readers skip passive snapshots and items on outgoing levels.
 * Mark loading and error items as live regions for screen readers. Label
   the default submenu spinner and announce failed loads with the retry action.
 * System Back now returns one submenu level at a time and closes the menu

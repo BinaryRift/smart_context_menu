@@ -276,6 +276,7 @@ SmartContextMenu(
 SmartContextMenu(
   config: const SmartContextMenuConfig(menuWidth: 280),
   onPreviewTap: () => openMessage(message),
+  previewSemanticLabel: 'Open message',
   items: [
     SmartContextMenuItem.simple(
       title: 'Copy',
@@ -307,6 +308,7 @@ SmartContextMenu(
 | `labels` | [Переводы](#локализация) и подпись действия закрытия меню. |
 | `controller` | Открывает и закрывает меню снаружи виджета, см. [Открытие из кода](#открытие-из-кода). |
 | `onPreviewTap` | Основное действие виджета по тапу на превью; вызывается после закрытия меню. |
+| `previewSemanticLabel` | [Подпись действия превью](#навигация) для диктора. Используется при заданном `onPreviewTap`. По умолчанию берётся из `labels.preview`. |
 | `headerSliversBuilder` | Строит контент над виджетом, см. [Контент над виджетом](#контент-над-виджетом). |
 | `fadeHeaderSlivers` | Плавно ли контент над виджетом появляется и исчезает вместе с меню, по умолчанию `true`. |
 | `headerSliversDelay` | Задержка появления контента над виджетом, по умолчанию без задержки. |
@@ -1584,6 +1586,7 @@ SmartContextMenu(
 SmartContextMenu(
   items: items,
   onPreviewTap: () => openPhoto(photo),
+  previewSemanticLabel: 'Open photo',
   child: GestureDetector(
     onTap: () => openPhoto(photo),
     child: Hero(
@@ -1690,6 +1693,9 @@ return SmartContextMenuTheme.fromData(data: menuTheme, child: child);
 ```dart
 return SmartContextMenuTheme(
   labels: SmartContextMenuLabels(
+    menu: l10n.contextMenu,
+    submenu: l10n.submenu,
+    preview: l10n.preview,
     barrierDismissLabel: l10n.dismissMenu,
     destructiveHint: l10n.destructiveAction,
     submenuHint: l10n.opensSubmenu,
@@ -2191,6 +2197,21 @@ SmartContextMenuItem.simple(
 
 ### Навигация
 
+Для диктора меню открывается как отдельный экран с названием из `SmartContextMenuLabels.menu`.
+Сначала диктор обходит элементы управления [над превью](#контент-над-виджетом),
+затем превью с действием и пункты меню. Задайте своим кнопкам над превью
+понятные подписи.
+
+Превью — это снимок виджета. Если задан `onPreviewTap`, диктор воспринимает снимок
+как одну кнопку. Опишите действие в `previewSemanticLabel`, например «Открыть фото».
+Если подпись пропущена или пуста, меню использует `SmartContextMenuLabels.preview`.
+Без `onPreviewTap` диктор пропускает снимок.
+
+При входе в подменю и возврате в него диктор получает название из `title` пункта,
+открывшего это подменю. Если заголовок пропущен или пуст, используется
+`SmartContextMenuLabels.submenu`. Во время перехода доступны только пункты
+текущего уровня.
+
 У пунктов, открывающих [подменю](#подменю), есть подсказка `submenuHint`.
 Если пункт помечен как опасный, добавляется и `destructiveHint`. Чтобы вернуться,
 нажмите «Назад» или вызовите действие диктора «Закрыть» на кнопке меню
@@ -2234,6 +2255,9 @@ SmartContextMenuItem.simple(
 
 | Поле | Где используется | По умолчанию |
 | --- | --- | --- |
+| `menu` | Название корневого меню | Context menu |
+| `submenu` | Название подменю у пункта без заголовка | Submenu |
+| `preview` | Превью с действием без собственной подписи | Preview |
 | `destructiveHint` | Опасные действия | Destructive action |
 | `submenuHint` | Пункты, открывающие подменю | Opens submenu |
 | `barrierDismissLabel` | Закрытие меню через фон при включённом `barrierDismissible` | Dismiss |

@@ -272,6 +272,7 @@ sets the menu width to 280 logical pixels.
 SmartContextMenu(
   config: const SmartContextMenuConfig(menuWidth: 280),
   onPreviewTap: () => openMessage(message),
+  previewSemanticLabel: 'Open message',
   items: [
     SmartContextMenuItem.simple(
       title: 'Copy',
@@ -303,6 +304,7 @@ uses `onPreviewTap` to open a photo.
 | `labels` | [Localized strings](#localization) and the barrier dismissal label. |
 | `controller` | Opens and closes the menu from outside the child, see [Opening from code](#opening-from-code). |
 | `onPreviewTap` | Runs the main action of the child once the menu has closed after a tap on the preview. |
+| `previewSemanticLabel` | [Screen reader label](#navigation) for the action in `onPreviewTap`. Defaults to `labels.preview`. |
 | `headerSliversBuilder` | Builds your slivers above the widget, see [Header slivers](#header-slivers). |
 | `fadeHeaderSlivers` | Whether the slivers fade in and out with the menu, `true` by default. |
 | `headerSliversDelay` | Shows the slivers later than the menu, no delay by default. |
@@ -1562,6 +1564,7 @@ spot as when you tap the photo directly.
 SmartContextMenu(
   items: items,
   onPreviewTap: () => openPhoto(photo),
+  previewSemanticLabel: 'Open photo',
   child: GestureDetector(
     onTap: () => openPhoto(photo),
     child: Hero(
@@ -1667,6 +1670,9 @@ in your translations.
 ```dart
 return SmartContextMenuTheme(
   labels: SmartContextMenuLabels(
+    menu: l10n.contextMenu,
+    submenu: l10n.submenu,
+    preview: l10n.preview,
     barrierDismissLabel: l10n.dismissMenu,
     destructiveHint: l10n.destructiveAction,
     submenuHint: l10n.opensSubmenu,
@@ -2165,6 +2171,20 @@ the title. For a decorative emoji, use `leading: ExcludeSemantics(child: Text(em
 
 ### Navigation
 
+The menu opens as a separate screen named by `SmartContextMenuLabels.menu`.
+Screen readers can visit controls in the [header slivers](#header-slivers),
+then the tappable preview and the menu items. Give your header controls their
+own accessible labels.
+
+The preview is a snapshot. With `onPreviewTap`, it becomes a single button.
+Use `previewSemanticLabel` to describe the action, for example “Open photo”.
+A missing or blank label falls back to `SmartContextMenuLabels.preview`.
+Without `onPreviewTap`, screen readers skip the snapshot.
+
+On entry and return, the current submenu takes its name from the `title` of
+the item that opened it, or `SmartContextMenuLabels.submenu` if the title is
+missing or blank. Only the current level’s items are available during transitions.
+
 Items that open a [submenu](#submenu) have a `submenuHint`. A destructive submenu
 also has a `destructiveHint`. To go back, activate Back or use the screen reader’s
 dismiss action on a menu button or status item.
@@ -2205,6 +2225,9 @@ the menu text. Omitted labels keep their English defaults in every locale.
 
 | Field | Used for | Default |
 | --- | --- | --- |
+| `menu` | Root menu name | Context menu |
+| `submenu` | Submenu name when the item has no title | Submenu |
+| `preview` | Tappable preview without its own label | Preview |
 | `destructiveHint` | Destructive actions | Destructive action |
 | `submenuHint` | Items that open a submenu | Opens submenu |
 | `barrierDismissLabel` | Dismissing the background when `barrierDismissible` is on | Dismiss |

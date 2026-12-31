@@ -56,6 +56,7 @@ Widget photoMenu({
   return SmartContextMenu(
     items: items,
     onPreviewTap: openPhoto,
+    previewSemanticLabel: 'Open photo',
     fadeHeaderSlivers: false,
     headerSliversBuilder: (context, header) => [
       PinnedHeaderSliver(

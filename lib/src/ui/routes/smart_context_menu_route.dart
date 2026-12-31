@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart'
         CapturedThemes,
         InheritedTheme,
         ModalBarrier,
+        Semantics,
         WidgetsBinding,
         PageRoute,
         NavigatorState,
@@ -35,6 +36,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
   final SmartContextMenuResolvedGlass? glass;
   final RenderRepaintBoundary? webPage;
   final FutureOr<void> Function()? onPreviewTap;
+  final String? previewSemanticLabel;
   final SmartContextMenuHeaderBuilder? headerSliversBuilder;
   final bool fadeHeaderSlivers;
   final Duration headerSliversDelay;
@@ -48,6 +50,7 @@ final class SmartContextMenuRoute extends PageRoute<void> {
     this.glass,
     this.webPage,
     this.onPreviewTap,
+    this.previewSemanticLabel,
     this.headerSliversBuilder,
     this.fadeHeaderSlivers = true,
     this.headerSliversDelay = Duration.zero,
@@ -108,12 +111,19 @@ final class SmartContextMenuRoute extends PageRoute<void> {
         webPage: webPage,
         snapshot: snapshot,
         onPreviewTap: onPreviewTap,
+        previewSemanticLabel: previewSemanticLabel,
         headerSliversBuilder: headerSliversBuilder,
         fadeHeaderSlivers: fadeHeaderSlivers,
         headerSliversDelay: headerSliversDelay,
       ),
     );
-    return _capturedThemes?.wrap(page) ?? page;
+    return Semantics(
+      scopesRoute: true,
+      namesRoute: true,
+      explicitChildNodes: true,
+      label: _theme.labels.menu,
+      child: _capturedThemes?.wrap(page) ?? page,
+    );
   }
 
   /// Keep the route and its current menu level when the source theme changes.

@@ -6,6 +6,9 @@
 /// ```dart
 /// const SmartContextMenuThemeData(
 ///   labels: SmartContextMenuLabels(
+///     menu: 'Menú contextual',
+///     submenu: 'Submenú',
+///     preview: 'Vista previa',
 ///     barrierDismissLabel: 'Cerrar el menú',
 ///     destructiveHint: 'Acción destructiva',
 ///     submenuHint: 'Abre un submenú',
@@ -18,6 +21,16 @@
 /// )
 /// ```
 final class SmartContextMenuLabels {
+  /// The screen reader name of the root menu. Defaults to 'Context menu'.
+  final String menu;
+
+  /// The screen reader name of a submenu without a title. Defaults to 'Submenu'.
+  final String submenu;
+
+  /// The fallback label for a tappable preview without a
+  /// [SmartContextMenu.previewSemanticLabel]. Defaults to 'Preview'.
+  final String preview;
+
   /// The accessibility label for dismissing the menu from the area outside it.
   ///
   /// Used when [SmartContextMenuConfig.barrierDismissible] is true.
@@ -98,6 +111,9 @@ final class SmartContextMenuLabels {
 
   /// Creates the strings of the menu.
   const SmartContextMenuLabels({
+    this.menu = "Context menu",
+    this.submenu = "Submenu",
+    this.preview = "Preview",
     this.barrierDismissLabel = "Dismiss",
     this.destructiveHint = "Destructive action",
     this.submenuHint = "Opens submenu",
@@ -114,6 +130,9 @@ final class SmartContextMenuLabels {
 
   /// Creates a copy with the given translations replaced.
   SmartContextMenuLabels copyWith({
+    String? menu,
+    String? submenu,
+    String? preview,
     String? barrierDismissLabel,
     String? destructiveHint,
     String? submenuHint,
@@ -128,6 +147,9 @@ final class SmartContextMenuLabels {
     String? rowEmpty,
   }) {
     return SmartContextMenuLabels(
+      menu: menu ?? this.menu,
+      submenu: submenu ?? this.submenu,
+      preview: preview ?? this.preview,
       barrierDismissLabel: barrierDismissLabel ?? this.barrierDismissLabel,
       destructiveHint: destructiveHint ?? this.destructiveHint,
       submenuHint: submenuHint ?? this.submenuHint,

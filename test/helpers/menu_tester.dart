@@ -22,6 +22,7 @@ extension MenuTester on WidgetTester {
     SmartContextMenuController? controller,
     Brightness? brightness,
     VoidCallback? onPreviewTap,
+    String? previewSemanticLabel,
     TextDirection textDirection = TextDirection.ltr,
   }) {
     return pumpWidget(
@@ -39,6 +40,7 @@ extension MenuTester on WidgetTester {
             labels: labels,
             controller: controller,
             onPreviewTap: onPreviewTap,
+            previewSemanticLabel: previewSemanticLabel,
             child: const Text(menuTargetText),
           ),
         ),

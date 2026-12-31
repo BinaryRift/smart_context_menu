@@ -19,6 +19,7 @@ final class SmartContextMenuPreview extends StatefulWidget {
   final SmartContextMenuHorizontalLayout layout;
   final ValueNotifier<Offset> motion;
   final VoidCallback? onTap;
+  final String semanticLabel;
 
   /// The key of the box with the snapshot, without the padding around it.
   final GlobalKey snapshotKey;
@@ -32,6 +33,7 @@ final class SmartContextMenuPreview extends StatefulWidget {
     required this.motion,
     required this.snapshotKey,
     this.onTap,
+    required this.semanticLabel,
   });
 
   @override
@@ -45,13 +47,22 @@ final class _SmartContextMenuPreviewState
 
   @override
   Widget build(BuildContext context) {
+    final onTap = widget.onTap;
+    final snapshot = Hero(
+      tag: widget.heroTag,
+      child: ValueListenableBuilder(
+        valueListenable: widget.snapshot,
+        builder: (_, image, _) => RawImage(image: image, fit: BoxFit.fill),
+      ),
+    );
     return SmartContextMenuMotion(
       motion: widget.motion,
       builder: (context, offset, child) {
         return Transform.translate(offset: offset, child: child);
       },
       child: GestureDetector(
-        onTap: widget.onTap,
+        excludeFromSemantics: true,
+        onTap: onTap,
         onPanStart: _onPanStart,
         onPanUpdate: _onPanUpdate,
         onPanEnd: (_) => _reset(),
@@ -61,18 +72,17 @@ final class _SmartContextMenuPreviewState
           child: Align(
             alignment: widget.layout.previewAlignment,
             child: SizedBox.fromSize(
+              key: widget.snapshotKey,
               size: widget.size,
-              child: KeyedSubtree(
-                key: widget.snapshotKey,
-                child: Hero(
-                  tag: widget.heroTag,
-                  child: ValueListenableBuilder(
-                    valueListenable: widget.snapshot,
-                    builder: (_, image, _) =>
-                        RawImage(image: image, fit: BoxFit.fill),
-                  ),
-                ),
-              ),
+              // Only the image bounds belong to the button, not the padding.
+              child: onTap == null
+                  ? ExcludeSemantics(child: snapshot)
+                  : Semantics(
+                      button: true,
+                      label: widget.semanticLabel,
+                      onTap: onTap,
+                      child: snapshot,
+                    ),
             ),
           ),
         ),

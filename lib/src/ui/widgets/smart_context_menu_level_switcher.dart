@@ -30,6 +30,9 @@ final class SmartContextMenuLevelSwitcher extends StatefulWidget {
   /// Whether [child] is a submenu opened from the current level.
   final bool isForward;
 
+  /// The current submenu name. The enclosing route names the root menu.
+  final String? submenuLabel;
+
   /// The parent level of [child], shown under it while swiping back.
   final Widget? previous;
 
@@ -47,6 +50,7 @@ final class SmartContextMenuLevelSwitcher extends StatefulWidget {
   const SmartContextMenuLevelSwitcher({
     super.key,
     required this.isForward,
+    this.submenuLabel,
     required this.child,
     required this.onSwipeBack,
     this.previous,
@@ -183,6 +187,7 @@ final class _SmartContextMenuLevelSwitcherState
     // The gesture detector stays in the tree even when swiping is off,
     // so the levels are not mounted again when it turns on or off.
     return RawGestureDetector(
+      excludeFromSemantics: true,
       gestures: {
         if (_canSwipe)
           SmartContextMenuSwipeBackRecognizer:
@@ -215,13 +220,22 @@ final class _SmartContextMenuLevelSwitcherState
   Widget _buildEntry(SmartContextMenuLevelEntry entry) {
     final cover = entry == _revealed ? _cover : null;
 
-    // The clip stays in the tree with Clip.none, so the level is not
-    // mounted again when a swipe starts or ends.
-    return ClipRect(
+    // Name the level outside the clip and fade, even on the first frame
+    // of a return. A swipe reveals the parent before it becomes current.
+    final current = entry == _current;
+    final label = current ? widget.submenuLabel : null;
+    return Semantics(
       key: ObjectKey(entry),
-      clipBehavior: cover == null ? Clip.none : Clip.hardEdge,
-      clipper: cover == null ? null : _UncoveredClipper(cover.position),
-      child: _buildTransition(entry),
+      excludeSemantics: !current,
+      scopesRoute: label != null,
+      namesRoute: label != null,
+      explicitChildNodes: true,
+      label: label,
+      child: ClipRect(
+        clipBehavior: cover == null ? Clip.none : Clip.hardEdge,
+        clipper: cover == null ? null : _UncoveredClipper(cover.position),
+        child: _buildTransition(entry),
+      ),
     );
   }
 

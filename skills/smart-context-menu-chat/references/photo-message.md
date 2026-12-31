@@ -73,6 +73,7 @@ Widget photoMessageMenu(
     controller: controller,
     items: items,
     onPreviewTap: openPhoto,
+    previewSemanticLabel: 'Open photo',
     headerSliversBuilder: buildReactions,
     fadeHeaderSlivers: false,
     child: bubble,

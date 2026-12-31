@@ -5,6 +5,9 @@ final class SmartMenuLevel {
   final List<SmartContextMenuItem> items;
   final SmartContextMenuSubmenuLoader? asyncLoader;
   final String? parentId;
+
+  /// The title of the item that opened this level, including async items.
+  final String? parentTitle;
   final SmartContextMenuPageLoader? pagingMethod;
 
   /// How long a load of the items or of a page may take, if limited.
@@ -28,6 +31,7 @@ final class SmartMenuLevel {
     required List<SmartContextMenuItem> items,
     this.asyncLoader,
     this.parentId,
+    this.parentTitle,
     this.pagingMethod,
     this.loadingTimeout,
     this.loadingItem,

@@ -44,7 +44,7 @@ final class SmartContextMenuOverlayController extends ChangeNotifier {
   SmartContextMenuCache get cache => _cache;
 
   SmartMenuLevel _pushSubmenuLevel({
-    required String parentId,
+    required SmartContextMenuContentItem parent,
     required List<SmartContextMenuItem> items,
     SmartContextMenuPageLoader? pagingMethod,
     SmartContextMenuSubmenuLoader? asyncLoader,
@@ -65,7 +65,8 @@ final class SmartContextMenuOverlayController extends ChangeNotifier {
       errorItem: errorItem,
       emptyItem: emptyItem,
       nextMetadata: initialMetadata,
-      parentId: parentId,
+      parentId: parent.id,
+      parentTitle: parent.title,
       isLoading: loading,
     );
     _menuStack.add(level);
@@ -91,7 +92,7 @@ final class SmartContextMenuOverlayController extends ChangeNotifier {
       case SmartContextMenuSimpleItem():
         _handleOnTap(item);
       case SmartContextMenuSubmenuItem():
-        _pushSubmenuLevel(items: item.children, parentId: item.id);
+        _pushSubmenuLevel(items: item.children, parent: item);
       case SmartContextMenuAsyncSubmenuItem():
         _handleAsyncSubmenu(item);
       case SmartContextMenuPagingSubmenuItem():
@@ -120,7 +121,7 @@ final class SmartContextMenuOverlayController extends ChangeNotifier {
     SmartContextMenuAsyncSubmenuItem item,
   ) async {
     if (_cache.submenus[item.id] case final items?) {
-      _pushSubmenuLevel(items: items, emptyItem: item.empty, parentId: item.id);
+      _pushSubmenuLevel(items: items, emptyItem: item.empty, parent: item);
       return;
     }
     final task = item.asyncChildren()._limit(item.timeout);
@@ -128,7 +129,7 @@ final class SmartContextMenuOverlayController extends ChangeNotifier {
     final level = _pushSubmenuLevel(
       items: [],
       loading: true,
-      parentId: item.id,
+      parent: item,
       asyncLoader: item.asyncChildren,
       loadingTimeout: item.timeout,
       loadingItem: item.loading,
@@ -158,7 +159,7 @@ final class SmartContextMenuOverlayController extends ChangeNotifier {
         loadingItem: item.loading,
         errorItem: item.error,
         emptyItem: item.empty,
-        parentId: item.id,
+        parent: item,
       );
       return;
     }
@@ -170,7 +171,7 @@ final class SmartContextMenuOverlayController extends ChangeNotifier {
     final level = _pushSubmenuLevel(
       items: [],
       loading: true,
-      parentId: item.id,
+      parent: item,
       pagingMethod: loader,
       initialMetadata: metadata,
       loadingTimeout: item.timeout,

@@ -90,6 +90,7 @@ final class _MessageRowState extends State<MessageRow> {
             fadeHeaderSlivers: false,
             // A tap on the photo or its preview starts the same Hero flight.
             onPreviewTap: openPhoto,
+            previewSemanticLabel: 'Open photo',
             child: openPhoto == null
                 ? bubble
                 : GestureDetector(onTap: openPhoto, child: bubble),

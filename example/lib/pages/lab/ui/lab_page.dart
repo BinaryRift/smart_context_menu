@@ -294,6 +294,7 @@ final class _LabPageState extends State<LabPage> {
       child: SmartContextMenu(
         items: items,
         onPreviewTap: () => DemoNotice.show('$title preview tapped'),
+        previewSemanticLabel: '$title preview',
         headerSliversBuilder: _headerBuilder(title),
         fadeHeaderSlivers: false,
         headerSliversDelay: _delayHeader ? _headerDelay : Duration.zero,
@@ -311,6 +312,7 @@ final class _LabPageState extends State<LabPage> {
       child: SmartContextMenu(
         items: outerCardItems(),
         onPreviewTap: () => DemoNotice.show('$title preview tapped'),
+        previewSemanticLabel: '$title preview',
         headerSliversBuilder: _headerBuilder(title),
         fadeHeaderSlivers: false,
         headerSliversDelay: _delayHeader ? _headerDelay : Duration.zero,
@@ -320,6 +322,7 @@ final class _LabPageState extends State<LabPage> {
           trailing: SmartContextMenu(
             items: innerPhotoItems(),
             onPreviewTap: () => DemoNotice.show('Photo preview tapped'),
+            previewSemanticLabel: 'Photo preview',
             child: ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: Image.asset(

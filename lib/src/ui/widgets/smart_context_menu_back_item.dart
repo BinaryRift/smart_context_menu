@@ -160,6 +160,7 @@ final class SmartContextMenuBackItem extends StatelessWidget {
     }
 
     return GestureDetector(
+      excludeFromSemantics: true,
       onPanStart: (_) {},
       behavior: HitTestBehavior.opaque,
       child: decoratedItem,

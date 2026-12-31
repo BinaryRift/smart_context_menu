@@ -101,6 +101,7 @@ final class _SmartContextMenuViewState extends State<SmartContextMenuView>
         onRelease: _resetMenuEffect,
         child: SmartContextMenuLevelSwitcher(
           isForward: _controller.isForward,
+          submenuLabel: _submenuLabel,
           enableSwipeBack: _config.enableSwipeBack,
           isSwiping: _isSwiping,
           onSwipeBack: _controller.popSubmenu,
@@ -143,6 +144,13 @@ final class _SmartContextMenuViewState extends State<SmartContextMenuView>
         ),
       ),
     );
+  }
+
+  String? get _submenuLabel {
+    final level = _controller.currentLevel;
+    if (!level.hasBack) return null;
+    final title = level.parentTitle?.trim();
+    return title == null || title.isEmpty ? widget.theme.labels.submenu : title;
   }
 
   Widget? _buildPreviousLevel(Color? glassTint) {

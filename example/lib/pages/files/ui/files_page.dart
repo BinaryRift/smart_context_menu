@@ -153,6 +153,7 @@ final class _FilesPageState extends State<FilesPage> {
       items: _menuItems(file),
       // A tap on the lifted file opens it, like a tap on the file itself.
       onPreviewTap: () => _open(file),
+      previewSemanticLabel: 'Open ${file.name}',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _open(file),

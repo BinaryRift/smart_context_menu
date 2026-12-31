@@ -104,6 +104,13 @@ final class SmartContextMenu extends StatefulWidget {
   /// tapping the preview does nothing.
   final FutureOr<void> Function()? onPreviewTap;
 
+  /// The screen reader label for the snapshot when [onPreviewTap] is set.
+  ///
+  /// Describe the action, for example 'Open photo'. A null or blank label
+  /// falls back to [SmartContextMenuLabels.preview]. Without [onPreviewTap]
+  /// the snapshot is excluded from semantics.
+  final String? previewSemanticLabel;
+
   /// Builds slivers shown above the preview while the menu is open.
   ///
   /// Use it for content tied to [child], for example a reactions bar above
@@ -154,6 +161,7 @@ final class SmartContextMenu extends StatefulWidget {
     this.labels,
     this.controller,
     this.onPreviewTap,
+    this.previewSemanticLabel,
     this.headerSliversBuilder,
     this.fadeHeaderSlivers = true,
     this.headerSliversDelay = Duration.zero,
@@ -371,6 +379,7 @@ final class _SmartContextMenuState extends State<SmartContextMenu> {
         glass: surface.glass,
         webPage: surface.webPage,
         onPreviewTap: widget.onPreviewTap,
+        previewSemanticLabel: widget.previewSemanticLabel,
         headerSliversBuilder: widget.headerSliversBuilder,
         fadeHeaderSlivers: widget.fadeHeaderSlivers,
         headerSliversDelay: widget.headerSliversDelay,
