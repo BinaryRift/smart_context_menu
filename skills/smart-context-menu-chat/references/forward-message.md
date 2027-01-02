@@ -64,6 +64,6 @@ recipients. Back and dismissal should leave the message unsent.
   that loading alone never invokes `onSelected`.
 - Select a chat and check that the app receives the original message ID
   and the chosen chat ID exactly once. Repeat with another message.
-- If the chevrons or status icons appear as squares, check that the app
-  bundles the `cupertino_icons` font or supplies its own icons through
-  the menu style. In widget tests, load the font before taking snapshots.
+- The default chevrons and status icons use the package's bundled font.
+  If a custom icon appears as a square, check that the app includes its font.
+  In widget tests, load the relevant fonts before taking snapshots.

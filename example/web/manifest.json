@@ -5,30 +5,30 @@
     "display": "standalone",
     "background_color": "#091824",
     "theme_color": "#091824",
-    "description": "A powerful, fully customizable iOS-style context menu for Flutter: smart positioning, fluid animations, drag-to-select, rich submenus (async, paginated) and your own content above the widget.",
+    "description": "Try a customizable context menu built in pure Flutter. Compare Liquid Glass and Standard, drag to select actions and explore chat menus with reactions.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
         {
-            "src": "icons/Icon-192.png",
+            "src": "icons/Icon-192.webp",
             "sizes": "192x192",
-            "type": "image/png"
+            "type": "image/webp"
         },
         {
-            "src": "icons/Icon-512.png",
+            "src": "icons/Icon-512.webp",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/webp"
         },
         {
-            "src": "icons/Icon-maskable-192.png",
+            "src": "icons/Icon-maskable-192.webp",
             "sizes": "192x192",
-            "type": "image/png",
+            "type": "image/webp",
             "purpose": "maskable"
         },
         {
-            "src": "icons/Icon-maskable-512.png",
+            "src": "icons/Icon-maskable-512.webp",
             "sizes": "512x512",
-            "type": "image/png",
+            "type": "image/webp",
             "purpose": "maskable"
         }
     ]

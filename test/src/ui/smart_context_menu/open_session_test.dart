@@ -30,7 +30,7 @@ void main() {
     await _expectReopens(tester, controller);
   });
 
-  testWidgets('a failed route push releases its snapshot and permits retry', (
+  testWidgets('a failed push releases the route and snapshot before retry', (
     tester,
   ) async {
     final controller = SmartContextMenuController();
@@ -52,6 +52,7 @@ void main() {
     await tester.settleMenu();
     await failure;
     expect(navigator.failedSnapshot?.debugDisposed, isTrue);
+    expect(navigator.failedRouteDisposed, isTrue);
 
     navigator.fail = false;
     await _expectReopens(tester, controller);
@@ -118,11 +119,14 @@ class _FailingNavigator extends Navigator {
 class _FailingNavigatorState extends NavigatorState {
   bool fail = true;
   ui.Image? failedSnapshot;
+  bool failedRouteDisposed = false;
 
   @override
   Future<T?> push<T extends Object?>(Route<T> route) {
     if (fail && route is SmartContextMenuRoute) {
-      failedSnapshot = (route as SmartContextMenuRoute).snapshot.value;
+      final menu = route as SmartContextMenuRoute;
+      failedSnapshot = menu.snapshot.value;
+      menu.completed.then((_) => failedRouteDisposed = true);
       throw StateError('Cannot push menu route');
     }
     return super.push(route);

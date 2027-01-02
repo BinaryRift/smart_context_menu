@@ -1,6 +1,6 @@
 name: smart_context_menu
 description: "Flutter context menu with Liquid Glass, custom styling, drag-to-select and AI Skills. From a simple list to a chat message menu with a reactions bar, submenus and live updates."
-version: 1.3.0
+version: 1.3.1
 repository: https://github.com/BinaryRift/smart_context_menu
 issue_tracker: https://github.com/BinaryRift/smart_context_menu/issues
 topics:
@@ -8,7 +8,7 @@ topics:
   - menu
   - popup
   - liquid-glass
-  - chat-context-menu
+  - agent-skills
 screenshots:
   - description: "Drag-to-select in file and chat menus"
     path: doc/media/open_and_select_themes.webp
@@ -38,5 +38,9 @@ dev_dependencies:
   leak_tracker_flutter_testing: any
 
 flutter:
+  fonts:
+    - family: SmartContextMenuIcons
+      fonts:
+        - asset: assets/fonts/SmartContextMenuIcons.ttf
   shaders:
     - lib/src/ui/shaders/smart_context_menu_glass.frag

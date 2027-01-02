@@ -1,6 +1,8 @@
-# smart_context_menu
+<h1 align="center"> smart_context_menu </h1>
 
 [English](README.md) | **Русский**
+
+<div align="center">
 
 [![pub package](https://img.shields.io/pub/v/smart_context_menu.svg)](https://pub.dev/packages/smart_context_menu)
 [![pub points](https://img.shields.io/pub/points/smart_context_menu)](https://pub.dev/packages/smart_context_menu/score)
@@ -9,40 +11,50 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![live demo](https://img.shields.io/badge/demo-live-8b5cf6)](https://thenothingworks.dev/demo/smart-context-menu/)
 
-Добавьте во Flutter-приложение контекстное меню, которое ощущается нативно,
-[оживает под пальцем](#анимации) и выглядит так, как вы задумали.
-Написано на чистом Flutter для мобильных устройств, десктопа и браузера.
+<p>
+  Добавьте во Flutter-приложение контекстное меню, которое ощущается нативно,
+  <a href="#анимации">оживает под пальцем</a> и выглядит так, как вы задумали.<br>
+  Написано на чистом Flutter для мобильных устройств, десктопа и браузера.
+</p>
+</div>
 
-**Полная и удобная кастомизация.** В вашем распоряжении две поверхности
-с поддержкой тем - адаптивный [Liquid Glass](#liquid-glass) и классический Standard.
+**Полная и удобная кастомизация.**<br>
+В вашем распоряжении две поверхности
+с поддержкой тем — адаптивный [Liquid Glass](#liquid-glass) и классический Standard.
 Всё можно [детально настроить](#внешний-вид) под дизайн вашего приложения,
 вплоть до отдельных пунктов меню. А с помощью
 [`SmartContextMenuPanel`](#поверхность-для-любого-виджета-через-smartcontextmenupanel)
 можно легко придать такое же оформление любому своему виджету,
 например панели реакций над сообщением.
 
-**Меню любой сложности.** Комбинируя [готовые элементы](#виды-пунктов)
+**Меню любой сложности.**<br>
+Комбинируя [готовые элементы](#виды-пунктов)
 и собственные виджеты, можно собрать практически любое меню.
 От простого списка действий или компактной панели инструментов
 до меню в стиле Telegram с интерактивной панелью реакций,
 подменю с пагинацией и живым обновлением содержимого.
 При этом сохраняются плавные анимации и drag-to-select.
 
-**Простой API и готовые [AI Skills](#ai-skills)** помогут быстро и легко
-собрать меню, настроить его внешний вид или мигрировать с другого решения.
+**Простой API и готовые [AI Skills](#agent-skills).**<br>
+С ними легко и быстро собрать меню, настроить его внешний вид
+или перейти с другого решения.
 Чтобы начать, достаточно обернуть свой виджет в [`SmartContextMenu`](#начало-работы)
-и добавить действия. Или просто попросить сделать это своего ИИ-ассистента.
-А еще у нас есть [отдельный скилл для чатов](skills/smart-context-menu-chat/SKILL.md) 😉
+и добавить несколько действий. Или попросить ИИ-ассистента сделать это за вас.
+А ещё у нас есть [отдельный скилл для чатов](skills/smart-context-menu-chat/SKILL.md) 😉
 
-**[Начать →](#начало-работы)** · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/) · [Все возможности →](#возможности) · [Содержание →](#содержание)
+<div align="center">
 
-Требуется Flutter 3.32 или новее (Dart 3.8).
+**[Начать →](#начало-работы)** · [Все возможности →](#возможности) · [Содержание →](#содержание) · [Demo →](https://thenothingworks.dev/demo/smart-context-menu/)
+
+<p>
 
 ❤️ Если вам нравится пакет, поддержите его лайком 👍
 на [pub.dev](https://pub.dev/packages/smart_context_menu) и звездой ⭐️
 на [GitHub](https://github.com/BinaryRift/smart_context_menu).
 Буду рад обратной связи, идеям и
 [багрепортам](https://github.com/BinaryRift/smart_context_menu/issues)! Лучей добра вам!
+</p>
+</div>
 
 <table>
   <tr>
@@ -50,7 +62,7 @@
       <img src="doc/media/open_and_select_themes.webp" width="600" alt="На Android подсветка проходит по ряду действий с файлом и спускается до Delete. На iOS под панелью реакций подсветка движется от Reply до Delete.">
       <p><b>Drag-to-select</b></p>
       <p>Проведите пальцем до нужного пункта и отпустите.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L164-L195">Меню файла с быстрыми действиями&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Меню в стиле Telegram с реакциями&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L164-L195">Меню файла с быстрыми действиями&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Меню в стиле Telegram с реакциями&nbsp;↗</a></p>
     </td>
   </tr>
   <tr>
@@ -58,13 +70,13 @@
       <img src="doc/media/vertical_menu.webp" width="260" alt="В чате со светлой темой панель реакций остаётся сверху. При прокрутке под длинным сообщением появляется вертикальное меню.">
       <p><b>Закреплённая панель реакций</b></p>
       <p>Когда панель сворачивается, превью поднимается.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Исходный код&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/toolbars.webp" width="300" alt="На панели рисования открывается подменю фигур. На панели форматирования меняются курсив и выравнивание текста.">
       <p><b>Панели инструментов</b></p>
       <p>Меняйте перо или стиль текста, не закрывая меню.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_theme_items.dart#L172-L208">Рисование&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_theme_items.dart#L24-L78">Текст&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_theme_items.dart#L172-L208">Рисование&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_theme_items.dart#L24-L78">Текст&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -131,11 +143,15 @@
 - **Приподнятое превью с [поддержкой Hero](#hero).** Тап по превью может
   выполнить основное действие виджета, например открыть фото с переходом Hero.
 
-**Примеры и инструменты**
+**Интеграция, примеры и инструменты**
 
+- **Небольшой размер.** Пакет написан на чистом Flutter без нативных плагинов
+  и сторонних UI-фреймворков. В минимальном приложении на Flutter 3.47.7
+  простое меню вместе со шрифтом иконок увеличило размер релизного APK
+  для Android ARM64 примерно на 755 КБ.
 - **[Приложение-пример](example/).** Попробуйте меню файла и сообщения в чате,
   изучите стили в Appearance или проверьте пограничные случаи в Lab.
-- **[AI Skills](#ai-skills).** Для ИИ-ассистентов доступны шесть навыков
+- **[Agent Skills](#agent-skills).** Для ИИ-ассистентов доступны шесть навыков
   с инструкциями и примерами на Dart. Например, Chat поможет добавить реакции
   к сообщению, а Migration — заменить существующее меню.
 
@@ -143,7 +159,6 @@
 
 ## Содержание
 
-- [Почему не `CupertinoContextMenu`?](#почему-не-cupertinocontextmenu)
 - [Начало работы](#начало-работы)
 - [Использование](#использование)
   - [Меню сообщения](#меню-сообщения)
@@ -153,7 +168,7 @@
   - [Liquid Glass в браузере](#liquid-glass-в-браузере)
   - [Настройка Glass и Standard](#настройка-glass-и-standard)
   - [Поверхность для любого виджета через `SmartContextMenuPanel`](#поверхность-для-любого-виджета-через-smartcontextmenupanel)
-- [AI Skills](#ai-skills)
+- [Agent Skills](#agent-skills)
 - [Расширенное использование](#расширенное-использование)
   - [Жесты и вложенные меню](#жесты-и-вложенные-меню)
   - [Контекстное меню браузера](#контекстное-меню-браузера)
@@ -189,27 +204,6 @@
 - [В планах](#в-планах)
 - [Дополнительно](#дополнительно)
 
-## Почему не `CupertinoContextMenu`?
-
-`CupertinoContextMenu` из Flutter открывает список действий только по долгому нажатию.
-Этот пакет сохраняет долгое нажатие и добавляет то, чего обычно не хватает в реальных
-приложениях:
-
-- правый клик, клик двумя пальцами по трекпаду и наведение курсора на desktop и в web;
-- подменю: обычные, с асинхронной загрузкой и с пагинацией, со свайпом назад;
-- ряды компактных действий в одну строку, как в меню iOS;
-- drag-to-select по пунктам;
-- liquid-эффект под пальцем, который связывает меню и превью в одно целое;
-- плавная смена высоты и превью, которое поднимается, освобождая место для меню;
-- свой контент над виджетом, например панель реакций;
-- открытие по кнопке в виджете или из кода;
-- полный контроль над внешним видом: одна тема для всех меню или настройки отдельного меню,
-  стиль для цветов, текста, размытия и теней, стили пунктов и своё содержимое пунктов;
-- полный контроль над поведением: ширина и высота меню, отступы до виджета и краёв экрана,
-  haptics, закрытие по тапу снаружи или свайпом назад.
-
-[↑ К содержанию](#содержание)
-
 ## Начало работы
 
 Нужен Flutter 3.32 или новее (Dart 3.8).
@@ -224,7 +218,7 @@ flutter pub add smart_context_menu
 
 ```yaml
 dependencies:
-  smart_context_menu: ^1.3.0
+  smart_context_menu: ^1.3.1
 ```
 
 Импортируйте пакет и оберните существующий виджет в `SmartContextMenu`, чтобы добавить к нему
@@ -247,6 +241,12 @@ SmartContextMenu(
 ```
 
 Откройте меню долгим нажатием, правым кликом или кликом двумя пальцами по трекпаду.
+
+С помощью навыка [Setup](skills/smart-context-menu-setup/SKILL.md) ИИ-ассистент
+может добавить меню к вашему виджету и настроить способ открытия.
+Для перехода с `CupertinoContextMenu` или другого меню используйте навык
+[Migration](skills/smart-context-menu-migration/SKILL.md).
+
 В разделе [Использование](#использование) есть пример меню сообщения с действиями
 и обработчиком тапа по превью.
 
@@ -282,7 +282,7 @@ SmartContextMenu(
 )
 ```
 
-В [примере чата](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L100)
+В [примере чата](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L100)
 `onPreviewTap` открывает фото.
 
 ### Параметры виджета
@@ -444,7 +444,7 @@ SmartContextMenuPanel(
     <td width="50%" valign="middle">
       <p><b>Панель реакций</b></p>
       <p>Под стеклом полосы изгибаются.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/core/ui/reactions_bar.dart#L23-L42">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/core/ui/reactions_bar.dart#L23-L42">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -455,7 +455,9 @@ SmartContextMenuPanel(
 
 [↑ К содержанию](#содержание)
 
-## AI Skills
+<a name="ai-skills"></a>
+
+## Agent Skills
 
 Начиная с версии 1.3.0 в `smart_context_menu` входят шесть навыков для ИИ-ассистентов.
 В каждом есть инструкции и примеры на Dart для конкретной задачи.
@@ -612,6 +614,10 @@ const config = SmartContextMenuConfig(
 | `SmartContextMenuItem.separator` | Отделяет группы пунктов. | [Разделитель](#разделитель) |
 | `SmartContextMenuItem.row` | Показывает другие пункты компактными ячейками в одну строку. | [Ряд](#ряд) |
 
+Опишите нужные действия, и ИИ-ассистент с помощью навыка
+[Items](skills/smart-context-menu-items/SKILL.md) подберёт типы пунктов
+и сгруппирует действия в ряды, разделы и подменю.
+
 Асинхронные пункты и подменю загружают данные сами: меню вызывает загрузчик, показывает
 загрузку и ошибку и хранит результат, пока не закроется. Пункт на `Listenable`, наоборот,
 показывает состояние, которое хранит и обновляет ваше приложение, и перестраивается при
@@ -662,7 +668,7 @@ const config = SmartContextMenuConfig(
     <td width="50%" valign="middle">
       <p><b>Вложенные подменю</b></p>
       <p>В Share откройте Messages. Чтобы вернуться, нажмите Back или смахните вправо.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L197-L235">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L197-L235">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -698,7 +704,7 @@ SmartContextMenuItem.submenu(
     <td width="50%" valign="middle">
       <p><b>Загрузка папок</b></p>
       <p>Move to загружает все папки. Папка Work недоступна, так как файл уже в ней.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L237-L255">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L237-L255">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -741,7 +747,7 @@ SmartContextMenuItem.asyncSubmenu(
     <td width="50%" valign="middle">
       <p><b>Реакции по страницам</b></p>
       <p>Прокрутите Reactions до конца, чтобы загрузить ещё одну страницу.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L87-L135">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/message_menu_items.dart#L87-L135">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -791,7 +797,7 @@ SmartContextMenuItem.pagingSubmenu(
     <td width="50%" valign="middle">
       <p><b>Просмотры и реакции</b></p>
       <p>Нажмите на «3/24 reacted», чтобы увидеть время просмотра и реакции.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L137-L196">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/message_menu_items.dart#L137-L196">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -860,7 +866,7 @@ SmartContextMenuItem.async(
     <td width="50%" valign="middle">
       <p><b>Ход загрузки</b></p>
       <p>Приложение хранит состояние загрузки и после закрытия меню. Откройте меню снова, и вы увидите текущий прогресс или действие Remove Download.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L279-L307">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L279-L307">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -999,13 +1005,13 @@ SmartContextMenuItem.listenable(
       <img src="doc/media/error_item.webp" width="260" alt="В Shared files появляется ошибка Could not load files. После нажатия на строку загружаются три PDF.">
       <p><b>Повтор запроса</b></p>
       <p>Нажмите на ошибку в Shared files, чтобы повторить запрос.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/lab/domain/lab_items.dart#L158-L185">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/lab/domain/lab_items.dart#L158-L185">Исходный код&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/empty_item.webp" width="260" alt="В Archive индикатор загрузки сменяется строкой No items.">
       <p><b>Пустая папка</b></p>
       <p>Если папка пуста, в Archive появится надпись «No items».</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/lab/domain/lab_items.dart#L150-L157">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/lab/domain/lab_items.dart#L150-L157">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1072,7 +1078,7 @@ SmartContextMenuItem.asyncSubmenu(
     <td width="50%" valign="middle">
       <p><b>Группы действий</b></p>
       <p>Линии разделяют действия, полоса и заголовок выделяют группы.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/style_items.dart#L53-L62">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/style_items.dart#L53-L62">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1117,7 +1123,7 @@ SmartContextMenuItem.asyncSubmenu(
 
 *В примере на iOS показаны ряд над списком, меню только из рядов, семь инструментов в широком
 меню и его подменю Shapes из одного ряда. Сверху светлая тема, снизу тёмная. [Код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L9-L91).*
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_items.dart#L9-L91).*
 
 Ряд ставит самые частые действия рядом, как компактные меню iOS. Его ячейки — пункты других
 видов: действия, подменю, асинхронные пункты и пункты на `Listenable`, загрузка, ошибка, пустое
@@ -1188,13 +1194,13 @@ rows из примера восемь маленьких ячеек в двух 
       <img src="doc/media/vertical_icons.webp" width="260" alt="В узкой панели над разделителем четыре иконки форматирования, под ним три действия с буфером обмена.">
       <p><b>Без подписей</b></p>
       <p>В режиме <code>small</code> подписи скрыты, но диктор их читает.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L53-L67">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_items.dart#L53-L67">Исходный код&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/vertical_labels.webp" width="260" alt="Под сообщением в столбец расположены Reply, Copy, Forward, Pin, Reactions и Delete.">
       <p><b>С подписями</b></p>
       <p>В режиме <code>medium</code> подписи видны под иконками.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L23-L52">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/message_menu_items.dart#L23-L52">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1289,7 +1295,7 @@ SmartContextMenuItem.row(
     <td width="50%" valign="middle">
       <p><b>Из ряда в список</b></p>
       <p>Ведите палец по ряду и вниз по списку. Отпустите, чтобы выбрать действие.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L9-L28">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_items.dart#L9-L28">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1377,10 +1383,13 @@ GestureDetector(
     <td width="50%" valign="middle">
       <p><b>Закреплённые реакции</b></p>
       <p>Раскройте панель реакций и прокрутите фото. Панель останется наверху.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
+
+С помощью навыка [Slivers](skills/smart-context-menu-slivers/SKILL.md) ИИ-ассистент
+может закрепить панель реакций над превью или настроить прокрутку подписи вместе с фото.
 
 Чтобы показать свой контент над виджетом, пока меню открыто, передайте `headerSliversBuilder`.
 Он возвращает список слайверов: они плавно появляются и исчезают вместе с меню и двигаются
@@ -1479,7 +1488,7 @@ SmartContextMenu(
     <td width="50%" valign="middle">
       <p><b>Из превью на весь экран</b></p>
       <p>Дважды нажмите рядом с фото. Тап по превью запустит анимацию <code>Hero</code>.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L39-L100">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L39-L100">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1506,7 +1515,7 @@ SmartContextMenu(
 )
 ```
 
-Для [полноэкранного фото](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_photo.dart#L8-L23)
+Для [полноэкранного фото](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/chat_photo.dart#L8-L23)
 задайте тот же тег `Hero`, что и для фото в чате.
 
 [↑ К содержанию](#содержание)
@@ -1706,7 +1715,10 @@ builder: (context, child) => CupertinoUiCompatibilityBridge(
 форматирования и буфера обмена. Снизу Paper со шрифтом с засечками на поверхности Standard,
 Colorful с иконками в цветных квадратах, Brand цвета индиго и Drawing toolbar с семью
 инструментами. [Код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/appearance_page.dart).*
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/ui/appearance_page.dart).*
+
+Навык [Styling](skills/smart-context-menu-styling/SKILL.md) поможет ИИ-ассистенту
+адаптировать понравившийся пресет под цвета и шрифты вашего приложения.
 
 Внешний вид меню задаёт `SmartContextMenuStyle` — поле `style` в конфиге. Обе поверхности
 и их настройки описаны в разделе [Liquid Glass](#liquid-glass).
@@ -1797,6 +1809,10 @@ const style = SmartContextMenuStyle(
 );
 ```
 
+В пакет входит шрифт со стрелками подменю и возврата, а также иконками ошибки,
+повторной попытки и пустого состояния. Их можно использовать и отдельно, например
+`const Icon(SmartContextMenuDefaults.submenuIcon)`. Обе стрелки учитывают направление текста.
+
 Цвет из `titleStyle` используется для активных пунктов, кроме destructive; неактивные
 и destructive пункты берут `disabledForegroundColor` и `destructiveColor`. Нажатый пункт
 подсвечивается полупрозрачным цветом текста или `highlightColor`, если он задан.
@@ -1881,7 +1897,7 @@ const style = SmartContextMenuStyle(
 | `borderRadius` | Углы стандартного фона; с `decoration` не действует. | 16 px сверху |
 | `foregroundColor` | Цвет текста и иконки. | `null`: цвета меню |
 | `titleStyle` | Стиль текста поверх `titleStyle` меню. | полужирный |
-| `icon` | Иконка перед текстом. Стандартная смотрит в другую сторону при письме справа налево. | `CupertinoIcons.chevron_back` |
+| `icon` | Иконка перед текстом. Стандартная смотрит в другую сторону при письме справа налево. | `SmartContextMenuDefaults.backIcon` |
 
 Отступы, подсветка нажатия и размер иконки берутся из стиля меню, а под пунктом «Назад» всегда
 есть линия.
@@ -1917,16 +1933,16 @@ const style = SmartContextMenuStyle(
 | Поле | Что делает | По умолчанию |
 | --- | --- | --- |
 | `titleAlign` | Выравнивание текста между `leading` и `trailing`. | `TextAlign.center` |
-| `errorIcon` | Иконка после текста пункта ошибки. | `CupertinoIcons.exclamationmark_triangle` |
-| `retryIcon` | Иконка пункта ошибки, который повторяет загрузку. | `CupertinoIcons.refresh` |
-| `emptyIcon` | Иконка после текста пункта пустого состояния. | `CupertinoIcons.tray` |
+| `errorIcon` | Иконка после текста пункта ошибки. | `SmartContextMenuDefaults.errorIcon` |
+| `retryIcon` | Иконка пункта ошибки, который повторяет загрузку. | `SmartContextMenuDefaults.retryIcon` |
+| `emptyIcon` | Иконка после текста пункта пустого состояния. | `SmartContextMenuDefaults.emptyIcon` |
 | `loadingIndicator` | Индикатор пунктов загрузки и загружающегося подменю или страницы, в своём размере. | `null`: `CupertinoActivityIndicator` |
 | `loaderVerticalPadding` | Отступ сверху и снизу от индикатора загружающегося подменю или страницы. | `12` |
 
 Свой `trailing` пункта заменяет его иконку или индикатор. Подберите `loadingIndicator` под
 высоту строки. Меню Status items в примере ставит текст в начало строки, а индикатор и иконки
 берёт другие ([код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/appearance_styles.dart#L48-L66)):
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/ui/appearance_styles.dart#L48-L66)):
 
 ```dart
 const style = SmartContextMenuStyle(
@@ -1970,7 +1986,7 @@ const style = SmartContextMenuStyle(
 Свои `padding` и `childrenGap` ряда, а также `padding` и `childrenGap` пункта в ячейке важнее
 стиля. Цвета, значки, `titleMaxLines`, разделители и линии рядов берутся из стиля меню. Меню
 Styled rows из примера задаёт подписи пожирнее, промежутки между ячейками и линии, которые
-не доходят до краёв ([код в примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/appearance_styles.dart#L68-L75)):
+не доходят до краёв ([код в примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/ui/appearance_styles.dart#L68-L75)):
 
 ```dart
 const style = SmartContextMenuStyle(
@@ -2014,7 +2030,7 @@ SmartContextMenuItem.simple(
 только встроенное содержимое: своё выравнивайте сами. В маленькой ячейке ещё и подпишите его
 через `Semantics` — встроенное содержимое подписано `title`. Например, значок с бейджем, как
 Inbox в меню Styled rows из примера ([код в
-примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/widgets/inbox_item_content.dart#L8-L76)):
+примере](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/ui/widgets/inbox_item_content.dart#L8-L76)):
 
 ```dart
 SmartContextMenuItem.simple(
@@ -2095,7 +2111,7 @@ SmartContextMenuItem.simple(
     <td width="50%" valign="middle">
       <p><b>Растяжение меню</b></p>
       <p>Ведите палец за край меню. Меню тянется за пальцем, а сообщение следует за ним.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -2127,13 +2143,13 @@ SmartContextMenuItem.simple(
       <img src="doc/media/make_room.webp" width="260" alt="При открытии меню файл Backup.zip поднимается. Высота меню плавно меняется при переходе в Share и обратно.">
       <p><b>Место для меню</b></p>
       <p>Backup.zip поднимается. При открытии Share меню меняет высоту.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L146-L162">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L146-L162">Исходный код&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/swipe_back.webp" width="260" alt="После первого жеста Messages возвращается на место. После второго открывается Share, и меню плавно меняет высоту.">
       <p><b>Свайп назад</b></p>
       <p>Плавно сдвиньте Messages за середину, чтобы вернуться в Share.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L197-L235">Исходный код&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L197-L235">Исходный код&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
