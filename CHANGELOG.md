@@ -1,6 +1,12 @@
-## 1.3.1 (unreleased)
+## 1.3.1
 
+* Bundle a custom icon font for the default submenu and Back arrows and the error,
+  retry and empty icons. Both arrows follow the text direction.
 * Dispose the menu route if the navigator throws before accepting it.
+* Refresh the introduction in both READMEs, document the impact on Android APK
+  size and link to the relevant AI Skills throughout the guides.
+* Reduce file sizes and fix WebP compression artifacts in the README animations
+  for drag-to-select and the sticky reactions bar.
 
 ## 1.3.0
 
