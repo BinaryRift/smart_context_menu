@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#091824",
     "theme_color": "#091824",
-    "description": "A powerful, fully customizable iOS-style context menu for Flutter: smart positioning, fluid animations, drag-to-select, rich submenus (async, paginated) and your own content above the widget.",
+    "description": "Try a customizable context menu built in pure Flutter. Compare Liquid Glass and Standard, drag to select actions and explore chat menus with reactions.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

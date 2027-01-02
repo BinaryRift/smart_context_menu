@@ -34,7 +34,7 @@ or a compact toolbar to a Telegram-style chat menu
 with an interactive reactions bar, paginated submenus, and live updates.
 You get smooth animations and drag-to-select throughout.
 
-**A simple API and ready-to-use [AI Skills](#ai-skills).**<br>
+**A simple API and ready-to-use [AI Skills](#agent-skills).**<br>
 They make it quick and easy to build and style a menu or migrate an existing one.
 To get started, just wrap your widget in [`SmartContextMenu`](#getting-started)
 and add a few actions. Or ask your AI assistant to do it for you.
@@ -64,7 +64,7 @@ helps your AI assistant update your existing menus.
       <img src="doc/media/open_and_select_themes.webp" width="600" alt="On Android, the highlight moves across the file actions and down to Delete. On iOS, it moves from Reply to Delete below the reactions bar.">
       <p><b>Drag-to-select</b></p>
       <p>Drag to an action and release to select it.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L164-L195">File menu with quick actions&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Telegram-style menu with reactions&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L164-L195">File menu with quick actions&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Telegram-style menu with reactions&nbsp;↗</a></p>
     </td>
   </tr>
   <tr>
@@ -72,13 +72,13 @@ helps your AI assistant update your existing menus.
       <img src="doc/media/vertical_menu.webp" width="260" alt="In the light theme, the reactions bar stays pinned as a long message scrolls to reveal a vertical menu.">
       <p><b>Sticky reactions bar</b></p>
       <p>The preview moves up as the bar collapses.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Source code&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/toolbars.webp" width="300" alt="The drawing toolbar opens the Shapes submenu. The formatting toolbar toggles italics and changes text alignment.">
       <p><b>Custom toolbars</b></p>
       <p>Switch tools or format text without closing the menu.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_theme_items.dart#L172-L208">Drawing&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_theme_items.dart#L24-L78">Formatting&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_theme_items.dart#L172-L208">Drawing&nbsp;↗</a> &ensp; <a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_theme_items.dart#L24-L78">Formatting&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -152,7 +152,7 @@ helps your AI assistant update your existing menus.
   755 KB to the Android ARM64 release APK, including the icon font.
 - **[Example app](example/).** Try the file and chat menus, explore styles
   in Appearance, or test edge cases in Lab.
-- **[AI Skills](#ai-skills).** Choose from eight optional skills with instructions
+- **[Agent Skills](#agent-skills).** Choose from eight optional skills with instructions
   and Dart examples for your coding assistant. For example, use Chat to add
   reactions to a message or Migration to replace an existing menu.
 
@@ -170,7 +170,7 @@ helps your AI assistant update your existing menus.
   - [Configure Glass and Standard](#configure-glass-and-standard)
   - [Custom surfaces](#custom-surfaces)
   - [Reuse the surface with `SmartContextMenuPanel`](#reuse-the-surface-with-smartcontextmenupanel)
-- [AI Skills](#ai-skills)
+- [Agent Skills](#agent-skills)
 - [Advanced usage](#advanced-usage)
   - [Gestures and nested menus](#gestures-and-nested-menus)
   - [Browser context menu](#browser-context-menu)
@@ -297,7 +297,7 @@ SmartContextMenu(
 )
 ```
 
-The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L100)
+The [chat example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L55-L100)
 uses `onPreviewTap` to open a photo.
 
 ### Widget parameters
@@ -515,7 +515,7 @@ set `fadeHeaderSlivers: false` on the menu. This disables the fade for all heade
     <td width="50%" valign="middle">
       <p><b>Liquid Glass reactions bar</b></p>
       <p>Watch the stripes bend behind the glass.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/core/ui/reactions_bar.dart#L23-L42">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/core/ui/reactions_bar.dart#L23-L42">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -525,7 +525,9 @@ more reactions. Tap the arrow again or swipe up on the row to collapse the panel
 
 [↑ Back to contents](#contents)
 
-## AI Skills
+<a name="ai-skills"></a>
+
+## Agent Skills
 
 Version 1.3.0 introduced six optional skills. Version 2.0.0 adds Upgrade and Accessibility.
 Each gives your coding assistant instructions and Dart examples for a specific task.
@@ -736,7 +738,7 @@ returning from a submenu, and the submenu loads again when it opens again.
     <td width="50%" valign="middle">
       <p><b>Nested submenus</b></p>
       <p>Open Messages from Share. Tap Back or swipe right to return.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L197-L235">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L197-L235">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -775,7 +777,7 @@ call `controller.close()`. See [Navigation](#navigation) for screen reader actio
     <td width="50%" valign="middle">
       <p><b>Load folders on open</b></p>
       <p>Move to loads all folders. Work is disabled because the file is already there.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L237-L255">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L237-L255">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -817,7 +819,7 @@ SmartContextMenuItem.asyncSubmenu(
     <td width="50%" valign="middle">
       <p><b>Load more reactions</b></p>
       <p>Scroll to the end of Reactions to load the next page.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L87-L135">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/message_menu_items.dart#L87-L135">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -866,7 +868,7 @@ SmartContextMenuItem.pagingSubmenu(
     <td width="50%" valign="middle">
       <p><b>Message activity</b></p>
       <p>Tap “3/24 reacted” to see view times and reactions.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L137-L196">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/message_menu_items.dart#L137-L196">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -934,7 +936,7 @@ SmartContextMenuItem.async(
     <td width="50%" valign="middle">
       <p><b>Download progress</b></p>
       <p>The app keeps track of the download even after you close the menu. Reopen it to see the current progress or the Remove Download action.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L279-L307">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L279-L307">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1077,13 +1079,13 @@ SmartContextMenuItem.listenable(
       <img src="doc/media/error_item.webp" width="260" alt="Shared files shows Could not load files. Tapping the row loads three PDFs.">
       <p><b>Retry a failed request</b></p>
       <p>Tap the error in Shared files to retry.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/lab/domain/lab_items.dart#L158-L185">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/lab/domain/lab_items.dart#L158-L185">Source code&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/empty_item.webp" width="260" alt="In Archive, the loading indicator gives way to No items.">
       <p><b>An empty result</b></p>
       <p>Archive shows “No items” when the folder is empty.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/lab/domain/lab_items.dart#L150-L157">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/lab/domain/lab_items.dart#L150-L157">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1149,7 +1151,7 @@ SmartContextMenuItem.asyncSubmenu(
     <td width="50%" valign="middle">
       <p><b>Dividers and groups</b></p>
       <p>Lines separate actions. A band and the Danger zone heading mark groups.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/style_items.dart#L53-L62">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/style_items.dart#L53-L62">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1192,7 +1194,7 @@ For a thin line instead of a band, set a small `separatorThickness` and the
 <img src="doc/media/rows.webp" width="800" alt="Quick actions, Only rows, Wide row, and its Shapes submenu on iOS, in the light theme above and the dark theme below.">
 
 *The iOS example shows a row above the list, a menu of rows only, seven tools in a wider menu,
-and its single-row Shapes submenu. The light theme is above the dark theme. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L9-L91).*
+and its single-row Shapes submenu. The light theme is above the dark theme. [Code in the example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_items.dart#L9-L91).*
 
 A row puts the most used actions side by side, as the compact menus of iOS do. Its cells
 are items of the other types: actions, submenus, async and listenable items, loading, error
@@ -1263,13 +1265,13 @@ For a vertical menu, put one action in each row and set `menuWidth` in the menu 
       <img src="doc/media/vertical_icons.webp" width="260" alt="A narrow vertical toolbar with four formatting icons above a separator and three clipboard icons below it.">
       <p><b>Icons only</b></p>
       <p>With <code>small</code>, labels stay available to screen readers.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L53-L67">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_items.dart#L53-L67">Source code&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/vertical_labels.webp" width="260" alt="Reply, Copy, Forward, Pin, Reactions and Delete form a single column below a chat message.">
       <p><b>Icons with labels</b></p>
       <p>With <code>medium</code>, each label appears below its icon.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/message_menu_items.dart#L23-L52">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/message_menu_items.dart#L23-L52">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1365,7 +1367,7 @@ The look of all rows is set by the [row style](#row-style).
     <td width="50%" valign="middle">
       <p><b>Drag from a row into a list</b></p>
       <p>Drag across the row and down the list. Release to select the highlighted action.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/domain/row_items.dart#L9-L28">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/domain/row_items.dart#L9-L28">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1451,7 +1453,7 @@ Dispose a controller you create when it is no longer needed; the menu disposes i
     <td width="50%" valign="middle">
       <p><b>Pinned reactions</b></p>
       <p>Expand the reactions bar and scroll the photo. The bar stays pinned.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L102-L133">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1555,7 +1557,7 @@ SmartContextMenu(
     <td width="50%" valign="middle">
       <p><b>From preview to full screen</b></p>
       <p>Double-tap next to the photo. Tap its preview to start the <code>Hero</code> animation.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L39-L100">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L39-L100">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -1583,7 +1585,7 @@ SmartContextMenu(
 )
 ```
 
-Use the same `Hero` tag on the [full-screen photo](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/chat_photo.dart#L8-L23)
+Use the same `Hero` tag on the [full-screen photo](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/chat_photo.dart#L8-L23)
 as on the photo in the chat.
 
 [↑ Back to contents](#contents)
@@ -1782,7 +1784,7 @@ content, and styled rows with a badge and color choices. The light theme is abov
 Terminal, a narrow Compact menu, cyan Glow, and Editing rows with formatting and clipboard
 actions. Below are Paper with a serif font on the Standard surface, Colorful with icons in
 colored squares, indigo Brand, and Drawing toolbar with seven tools. [Code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/appearance_page.dart).*
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/ui/appearance_page.dart).*
 
 The [Styling](skills/smart-context-menu-styling/SKILL.md) skill helps your AI assistant
 adapt your favorite preset to your app’s colors and typography.
@@ -2006,7 +2008,7 @@ indicator of a loading submenu or page:
 The own `trailing` of an item replaces its icon or indicator. Size `loadingIndicator` to fit an
 item row. The Status items menu of the example puts the titles at the start and uses a Material
 indicator and other icons ([code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/appearance_styles.dart#L48-L66)):
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/ui/appearance_styles.dart#L48-L66)):
 
 ```dart
 const style = SmartContextMenuStyle(
@@ -2049,7 +2051,7 @@ The own `padding` and `childrenGap` of a row, and the `padding` and `childrenGap
 in a cell, take precedence. Colors, icons, `titleMaxLines`, separators and dividers of rows
 come from the menu style. The Styled rows menu of the example sets bolder titles, gaps between
 the cells and dividers that stop short of the edges ([code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/appearance_styles.dart#L68-L75)):
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/ui/appearance_styles.dart#L68-L75)):
 
 ```dart
 const style = SmartContextMenuStyle(
@@ -2095,7 +2097,7 @@ In a [row](#row), `state.rowSize` is the size of the cell, and `null` in the lis
 builder can fit both. The cell keeps its padding and highlight. Align your own content
 inside it. In a small cell, the Inbox item in the Styled rows menu uses `Semantics`
 to label an icon with a badge ([code in the
-example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/appearance/ui/widgets/inbox_item_content.dart#L8-L76)):
+example](https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/appearance/ui/widgets/inbox_item_content.dart#L8-L76)):
 
 ```dart
 SmartContextMenuItem.simple(
@@ -2269,7 +2271,7 @@ the menu text. Omitted labels keep their English defaults in every locale.
     <td width="50%" valign="middle">
       <p><b>Liquid stretch</b></p>
       <p>Drag past the edge. The menu stretches and the message follows.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/chat/ui/widgets/message_row.dart#L81-L133">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>
@@ -2301,13 +2303,13 @@ and while a finger is on the menu, both respond to every movement of it.
       <img src="doc/media/make_room.webp" width="260" alt="Backup.zip moves up as the menu opens. The menu changes height on Share and again on Back.">
       <p><b>Make room for the menu</b></p>
       <p>Backup.zip slides up. The menu resizes as Share opens.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L146-L162">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L146-L162">Source code&nbsp;↗</a></p>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="doc/media/swipe_back.webp" width="260" alt="Messages slides back into place after the first drag. The second drag reveals Share and the menu adjusts to its height.">
       <p><b>Swipe back</b></p>
       <p>Slowly drag Messages past halfway to return to Share.</p>
-      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.0/example/lib/pages/files/ui/files_page.dart#L197-L235">Source code&nbsp;↗</a></p>
+      <p><a href="https://github.com/BinaryRift/smart_context_menu/blob/v1.3.1/example/lib/pages/files/ui/files_page.dart#L197-L235">Source code&nbsp;↗</a></p>
     </td>
   </tr>
 </table>

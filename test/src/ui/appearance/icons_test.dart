@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' show Icons;
 import 'package:flutter/services.dart' show rootBundle;
@@ -11,9 +12,8 @@ import '../../../helpers/appearance_tester.dart';
 import '../../../helpers/menu_tester.dart';
 
 void main() {
-  testWidgets('bundles the font used by all five default icons', (
-    tester,
-  ) async {
+  testWidgets('all five default icons use the bundled font', (tester) async {
+    const family = 'SmartContextMenuIcons';
     const icons = [
       SmartContextMenuDefaults.submenuIcon,
       SmartContextMenuDefaults.backIcon,
@@ -21,18 +21,22 @@ void main() {
       SmartContextMenuDefaults.retryIcon,
       SmartContextMenuDefaults.emptyIcon,
     ];
-    final manifest =
-        jsonDecode(await rootBundle.loadString('FontManifest.json'))
-            as List<dynamic>;
-    final families = manifest.map((font) => font['family']);
     for (final icon in icons) {
       expect(icon.fontPackage, 'smart_context_menu');
-      expect(families, contains(icon.fontFamily));
+      expect(icon.fontFamily, family);
     }
     expect(
       icons.map((icon) => icon.codePoint).toSet(),
       hasLength(icons.length),
     );
+
+    // The web test engine ignores flutter/assets messages.
+    if (!kIsWeb) {
+      final manifest =
+          jsonDecode(await rootBundle.loadString('FontManifest.json'))
+              as List<dynamic>;
+      expect(manifest.map((font) => font['family']), contains(family));
+    }
   });
 
   testWidgets('uses the default icons', (tester) async {
