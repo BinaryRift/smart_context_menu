@@ -25,7 +25,7 @@ void configureWebWidgetTests() {
 }
 
 void _trackSceneCaptures() {
-  // Match individual CanvasKit events, never an entire class of leaks.
+  // Match individual scene captures, never an entire class of leaks.
   final unpaired = <(String, int)>{};
   setUp(() {
     final images = <ui.Image>[];
@@ -34,13 +34,20 @@ void _trackSceneCaptures() {
       final object = event.object;
       if (object is! ui.Image && object is! ui.Picture) return;
       final stack = StackTrace.current.toString();
-      if (!stack.contains('/engine/layer/layer_scene_builder.dart')) return;
+      // CanvasKit reports Dart source paths. Skwasm reports function names.
+      final canvasKit = stack.contains(
+        '/engine/layer/layer_scene_builder.dart',
+      );
+      final skwasm = stack.contains('LayerScene.toImage');
+      if (!canvasKit && !skwasm) return;
       if (object is ui.Image) {
         images.add(object);
-      } else if (stack.contains('/engine/layer/layer_tree.dart')) {
+      } else if ((canvasKit &&
+              stack.contains('/engine/layer/layer_tree.dart')) ||
+          (skwasm && stack.contains('LayerTree.flatten'))) {
         // LayerScene.toImage flattens the scene into a temporary picture.
         // The engine owns it and sends no corresponding disposal event.
-        unpaired.add(('CkPicture', identityHashCode(object)));
+        unpaired.add((object.runtimeType.toString(), identityHashCode(object)));
       }
     }
 
