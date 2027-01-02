@@ -33,7 +33,7 @@ or a compact toolbar to a Telegram-style chat menu
 with an interactive reactions bar, paginated submenus, and live updates.
 You get smooth animations and drag-to-select throughout.
 
-**A simple API and ready-to-use [AI Skills](#ai-skills).**<br>
+**A simple API and ready-to-use [AI Skills](#agent-skills).**<br>
 They make it quick and easy to build and style a menu or migrate an existing one.
 To get started, just wrap your widget in [`SmartContextMenu`](#getting-started)
 and add a few actions. Or ask your AI assistant to do it for you.
@@ -145,7 +145,7 @@ Sending good vibes your way!
   755 KB to the Android ARM64 release APK, including the icon font.
 - **[Example app](example/).** Try the file and chat menus, explore styles
   in Appearance, or test edge cases in Lab.
-- **[AI Skills](#ai-skills).** Choose from six optional skills with instructions
+- **[Agent Skills](#agent-skills).** Choose from six optional skills with instructions
   and Dart examples for your coding assistant. For example, use Chat to add
   reactions to a message or Migration to replace an existing menu.
 
@@ -162,7 +162,7 @@ Sending good vibes your way!
   - [Liquid Glass on the web](#liquid-glass-on-the-web)
   - [Configure Glass and Standard](#configure-glass-and-standard)
   - [Reuse the surface with `SmartContextMenuPanel`](#reuse-the-surface-with-smartcontextmenupanel)
-- [AI Skills](#ai-skills)
+- [Agent Skills](#agent-skills)
 - [Advanced usage](#advanced-usage)
   - [Gestures and nested menus](#gestures-and-nested-menus)
   - [Browser context menu](#browser-context-menu)
@@ -445,7 +445,9 @@ more reactions. Tap the arrow again or swipe up on the row to collapse the panel
 
 [↑ Back to contents](#contents)
 
-## AI Skills
+<a name="ai-skills"></a>
+
+## Agent Skills
 
 Starting with `smart_context_menu` 1.3.0, the package includes six optional skills.
 Each gives your coding assistant instructions and Dart examples for a specific task.

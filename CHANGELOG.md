@@ -33,7 +33,7 @@
   size or the new capture fails.
 * Add six optional AI Skills for coding assistants. Setup, Items, Styling, Slivers,
   Chat and Migration each include instructions and Dart examples. Install them
-  individually or together. See the [README](README.md#ai-skills) for installation
+  individually or together. See the [README](README.md#agent-skills) for installation
   commands and example prompts.
 * The Liquid Glass rim picks up colors from nearby objects outside the panel and beneath
   the glass. The default `glassStyle.rimWidth` is now 4.6 logical pixels, down from 5.8.
