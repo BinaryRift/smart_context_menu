@@ -1,3 +1,5 @@
+import 'dart:ui' as ui show Brightness;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_context_menu/smart_context_menu.dart';
@@ -43,7 +45,7 @@ void main() {
       expect(tester.getRect(icon).left - cell.left, 4);
     });
 
-    for (final brightness in Brightness.values) {
+    for (final brightness in ui.Brightness.values) {
       testWidgets('is dimmed on a disabled cell in ${brightness.name} mode', (
         tester,
       ) async {
@@ -60,7 +62,7 @@ void main() {
         ]);
 
         const disabled = SmartContextMenuDefaults.disabledForegroundColor;
-        final expected = brightness == Brightness.dark
+        final expected = brightness == ui.Brightness.dark
             ? disabled.darkColor
             : disabled.color;
         expect(
