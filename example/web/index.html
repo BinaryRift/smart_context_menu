@@ -23,14 +23,14 @@
   <meta name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A powerful, fully customizable iOS-style context menu for Flutter: smart positioning, fluid animations, drag-to-select, rich submenus (async, paginated) and your own content above the widget.">
+  <meta name="description" content="Try a customizable context menu built in pure Flutter. Compare Liquid Glass and Standard, drag to select actions and explore chat menus with reactions.">
   <meta name="theme-color" content="#091824">
 
   <!-- Link previews -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The NothingWorks">
   <meta property="og:title" content="smart_context_menu — live demo">
-  <meta property="og:description" content="A powerful, fully customizable iOS-style context menu for Flutter: smart positioning, fluid animations, drag-to-select, rich submenus (async, paginated) and your own content above the widget.">
+  <meta property="og:description" content="Try a customizable context menu built in pure Flutter. Compare Liquid Glass and Standard, drag to select actions and explore chat menus with reactions.">
   <meta property="og:url" content="https://thenothingworks.dev/demo/smart-context-menu/">
   <meta property="og:image" content="https://thenothingworks.dev/demo/smart-context-menu/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -400,16 +400,16 @@
       <section>
         <h1>smart_context_menu <span class="version">1.3.1</span></h1>
         <p class="lead" data-i18n="lead">
-          A powerful, fully customizable iOS-style context menu for Flutter:
-          smart positioning, fluid animations, drag-to-select, rich submenus
-          (async, paginated) and your own content above the widget.
+          A customizable context menu built in pure Flutter, with adaptive
+          Liquid Glass, smooth animations and drag-to-select. From simple
+          actions to interactive chat menus with reactions and live updates.
         </p>
         <ul class="features">
-          <li data-i18n="featureStretch">Liquid stretch under the finger</li>
+          <li data-i18n="featureStretch">The menu stretches as you drag</li>
           <li data-i18n="featurePreview">A preview that glides up to make room</li>
           <li data-i18n="featureSubmenus">Async and paginated submenus</li>
-          <li data-i18n="featureStates">Loading, error with retry and empty states</li>
-          <li data-i18n="featureListenable">Listenable items that update in the open menu</li>
+          <li data-i18n="featureStates">Loading, empty states and retry on error</li>
+          <li data-i18n="featureListenable">Items that update while the menu is open</li>
           <li data-i18n="featureRows">Compact rows of actions, as in iOS</li>
         </ul>
       </section>
@@ -450,9 +450,11 @@
           </button>
         </div>
         <p>
-          <a href="https://pub.dev/packages/smart_context_menu" data-i18n="packageLink">Package on pub.dev</a>
+          <a href="https://pub.dev/packages/smart_context_menu">pub.dev</a>
           ·
-          <a href="https://github.com/BinaryRift/smart_context_menu" data-i18n="sourceLink">Source on GitHub</a>
+          <a href="https://github.com/BinaryRift/smart_context_menu">GitHub</a>
+          ·
+          <a class="skills" href="https://github.com/BinaryRift/smart_context_menu/blob/main/README.md#ai-skills">AI Skills</a>
         </p>
       </section>
       <section>
@@ -469,31 +471,31 @@
 
       <h3 data-i18n="everywhere">Everywhere</h3>
       <ul>
-        <li data-i18n="hintLongPress">Long press or right-click any file, message or card to open its menu.</li>
-        <li data-i18n="hintSelect">Slide across the items and release on one.</li>
-        <li data-i18n="hintStretch">Slide slowly past the edges: the menu stretches towards the finger.</li>
-        <li data-i18n="hintSwipe">Swipe right in a submenu to go back, as in iOS.</li>
-        <li data-i18n="hintPreview">Tap the preview to open the file or the photo; photos fly there with their own Hero.</li>
+        <li data-i18n="hintLongPress">Long-press or right-click a file, message or card.</li>
+        <li data-i18n="hintSelect">Drag to an action and release to select it.</li>
+        <li data-i18n="hintStretch">Drag past the edge to stretch the menu.</li>
+        <li data-i18n="hintSwipe">Swipe right in a submenu to go back.</li>
+        <li data-i18n="hintPreview">Tap the preview to open a file or photo.</li>
       </ul>
 
       <h3>Files</h3>
       <ul>
-        <li data-i18n="hintRow">Open, Share and Rename sit in one row: slide across them as across any items.</li>
-        <li data-i18n="hintFilesButton">The ⋯ button in a row opens the same menu.</li>
-        <li data-i18n="hintMoveTo">Move to loads the folders when it opens.</li>
-        <li data-i18n="hintDownload">Tap Download: the progress shows in the open menu.</li>
+        <li data-i18n="hintRow">Slide across Open, Share and Rename.</li>
+        <li data-i18n="hintFilesButton">Tap ⋯ in the list to open the same menu.</li>
+        <li data-i18n="hintMoveTo">Folders load when you open Move to.</li>
+        <li data-i18n="hintDownload">Tap Download to see progress in the menu.</li>
       </ul>
 
       <h3>Chat</h3>
       <ul>
         <li data-i18n="hintReaction">Tap a reaction above a message.</li>
-        <li data-i18n="hintReactions">Open Reactions of the lake photo: people load as you scroll.</li>
-        <li data-i18n="hintDoubleTap">Double tap next to a message to open its menu.</li>
+        <li data-i18n="hintReactions">Open Reactions on the lake photo. Scroll to load more.</li>
+        <li data-i18n="hintDoubleTap">Double-tap beside a message to open its menu.</li>
       </ul>
 
       <p class="note" data-i18n="note">
-        Appearance shows the menu in other styles. The gear sets the theme,
-        haptics and slow animations.
+        Tap the gear to switch between Glass and Standard.
+        Explore more styles in Appearance.
       </p>
     </div>
   </aside>
@@ -503,41 +505,39 @@
     <div id="splash">
       <img src="favicon.svg" width="56" height="56" alt="">
       <h1>smart_context_menu</h1>
-      <p data-i18n="splashDescription">A powerful, fully customizable iOS-style context menu for Flutter.</p>
+      <p data-i18n="splashDescription">A context menu with Liquid Glass, built in pure Flutter.</p>
       <div class="progress"></div>
       <div class="brand" data-i18n="brand">The NothingWorks project</div>
     </div>
   </div>
   <script>
     const ru = {
-      lead: 'Контекстное меню в стиле iOS для Flutter: умное позиционирование, плавные анимации, drag-to-select, асинхронные и постраничные подменю и свой контент над виджетом.',
+      lead: 'Настраиваемое контекстное меню на чистом Flutter с адаптивным Liquid Glass, плавными анимациями и drag-to-select. От простого списка действий до интерактивного меню чата с реакциями и живыми обновлениями.',
       featureStretch: 'Меню тянется за пальцем',
       featurePreview: 'Превью плавно поднимается, освобождая место',
       featureSubmenus: 'Асинхронные подменю и пагинация',
-      featureStates: 'Загрузка, ошибки с повтором и пустые состояния',
+      featureStates: 'Загрузка, пустые состояния и повтор при ошибке',
       featureListenable: 'Пункты обновляются прямо в открытом меню',
       featureRows: 'Компактные ряды действий, как в iOS',
       addToApp: 'Добавьте в приложение',
       orIn: 'или в',
-      packageLink: 'Пакет на pub.dev',
-      sourceLink: 'Исходный код на GitHub',
       brand: 'Проект The NothingWorks',
       tryIt: 'Попробуйте',
       everywhere: 'Везде',
-      hintLongPress: 'Удерживайте или нажмите правой кнопкой на файл, сообщение или карточку, чтобы открыть меню.',
+      hintLongPress: 'Откройте меню файла, сообщения или карточки долгим нажатием или правым кликом.',
       hintSelect: 'Проведите по пунктам и отпустите палец на нужном.',
-      hintStretch: 'Медленно проведите за край меню: оно потянется за пальцем.',
-      hintSwipe: 'Свайпните вправо в подменю, чтобы вернуться назад, как в iOS.',
-      hintPreview: 'Нажмите превью, чтобы открыть файл или фото. Фото перейдёт на экран со своим Hero.',
-      hintRow: 'Open, Share и Rename стоят в одном ряду: проведите по ним, как по любым пунктам.',
-      hintFilesButton: 'Кнопка ⋯ в строке открывает то же меню.',
-      hintMoveTo: 'Пункт Move to загружает папки при открытии.',
-      hintDownload: 'Нажмите Download: прогресс появится прямо в открытом меню.',
-      hintReaction: 'Нажмите реакцию над сообщением.',
-      hintReactions: 'Откройте Reactions у фото озера: люди подгружаются при прокрутке.',
-      hintDoubleTap: 'Дважды нажмите рядом с сообщением, чтобы открыть его меню.',
-      note: 'На вкладке Appearance меню показано в других стилях. Шестерёнка меняет тему, тактильный отклик и скорость анимаций.',
-      splashDescription: 'Гибко настраиваемое контекстное меню в стиле iOS для Flutter.',
+      hintStretch: 'Проведите за край меню, и оно потянется за пальцем.',
+      hintSwipe: 'Смахните подменю вправо, чтобы вернуться.',
+      hintPreview: 'Нажмите на превью, чтобы открыть файл или фото.',
+      hintRow: 'Проведите по ряду Open, Share и Rename.',
+      hintFilesButton: 'Кнопка ⋯ в списке открывает то же меню.',
+      hintMoveTo: 'Move to загружает папки при открытии.',
+      hintDownload: 'Нажмите Download и следите за загрузкой в меню.',
+      hintReaction: 'Выберите реакцию над сообщением.',
+      hintReactions: 'Откройте Reactions у фото озера и прокрутите список.',
+      hintDoubleTap: 'Двойной тап рядом с сообщением открывает меню.',
+      note: 'Нажмите на шестерёнку и выберите Glass или Standard. Другие стили — на вкладке Appearance.',
+      splashDescription: 'Контекстное меню с Liquid Glass на чистом Flutter.',
       copy: 'Копировать',
       copied: 'Скопировано',
     };
@@ -551,6 +551,7 @@
         button.title = label;
         button.setAttribute('aria-label', label);
       }
+      document.querySelector('.about-left .skills').href = 'https://github.com/BinaryRift/smart_context_menu/blob/main/README.ru.md#ai-skills';
       document.querySelector('.about-left .brand').href = 'https://thenothingworks.dev/ru/';
       document.documentElement.lang = 'ru';
       document.documentElement.classList.remove('i18n-pending');
